@@ -25,3 +25,13 @@ for b in ("nd", "az"):
     CASES.append((f"{b}.option_exit_signals", f"{d}/scripts/option_exit_signals.py", [], []))
     for g in ("exit", "addon", "entry"):
         CASES.append((f"{b}.order_ticket_{g}", f"{d}/scripts/build_order_ticket.py", [g], []))
+
+for b in ("nd", "az", "ic"):
+    d = f"{b}-live"
+    CASES.append((f"{b}.fetch_fno_ban", f"{d}/scripts/fetch_fno_ban.py", [], [f"{d}/data/fno_ban.json"]))
+    CASES.append((f"{b}.set_level_list", f"{d}/scripts/set_level.py", ["list"], []))
+    CASES.append((f"{b}.option_journal", f"{d}/scripts/option_journal.py", ["--open"], []))
+for b in ("nd", "az"):
+    d = f"{b}-live"
+    CASES.append((f"{b}.exit_notes", f"{d}/scripts/exit_notes.py", ["--html", f"{d}/data/cache/exit_ticket.html"],
+                  [f"{d}/data/exit_notes.json", f"{d}/data/cache/exit_ticket.html"]))

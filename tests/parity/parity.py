@@ -17,7 +17,7 @@ EXPECTED = HERE / "expected.tar.gz"
 NOW = "2026-12-27T21:00:00+05:30"
 RAW = "https://raw.githubusercontent.com/jayanthmk/trade/main/backtester/{}"
 CACHE_FILES = ["market_screens_full.json", "supertrend_full.json"]
-VOLATILE = re.compile(r"(^|_)(generated|fetched|written|computed|built|saved|run|pulled)_?(at|time)$|^(timestamp|now)$")
+VOLATILE = re.compile(r"(^|_)(generated|fetched|written|computed|built|saved|run|pulled|checked)_?(at|time)$|^(timestamp|now)$")
 sys.path.insert(0, str(HERE))
 from cases import CASES  # noqa: E402
 
