@@ -14,7 +14,7 @@ SK = ROOT / ".claude" / "skills"
 FROZEN = {"az-option-order"}
 OLD = "<!-- shared:output-format:begin -->"
 PTR = "<!-- shared:output-rules -->"
-HAD_BLOCK = {"az-gtt-clean", "ic-refresh", "nd-order", "az-gtt-order", "nd-refresh", "az-refresh", "nd-superorder", "az-order"}
+HAD_BLOCK = {"az-gtt-order", "ic-refresh", "nd-order", "az-gtt-order", "nd-refresh", "az-refresh", "nd-superorder", "az-order"}
 
 
 def main():

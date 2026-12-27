@@ -15,7 +15,7 @@ This skill only READS and REPORTS. It never places, modifies, cancels or closes 
 4. **Section 2, run a skill.** The order skill and its counts (exits, add-ons, entries; investment-share stages for ND), the GTT or stop skill for shorts with no stop, and any pending order to record after the next open. An entry signal already bought today is not counted as pending. If a guardrail BLOCK is open, the line says orders are blocked until a refresh clears it.
 5. **Section 3, decide.** The user's calls: unhedged short puts, orphaned long legs (and which are in profit), Supertrend colour flips with the old structure open, profit exits, and an unrecorded split.
 6. **Section 4, housekeeping.** Uncommitted files in the repo. Data refreshes are pushed under the standing rule; code, skill and docs edits wait for the user's "push".
-7. **End with the single most urgent next step** (for example "close the 5 legs past 3x in AZ, then run `/az-refresh` after the close"), and offer the broker-specific detail skills: `/nd-option-exit-signal`, `/az-option-exit-signal`, `/nd-option-scan-signal`, `/az-option-scan-signal`.
+7. **End with the single most urgent next step** (for example "close the 5 legs past 3x in AZ, then run `/az-refresh` after the close"), and offer the broker-specific detail skills: `/nd-option-check`, `/az-option-check`, `/nd-option-check`, `/az-option-check`.
 
 ## Rules
 - Read-only. Never close, place, cancel or push anything from here.
