@@ -1,0 +1,8 @@
+{
+ "_note": "Stocks excluded from the AZ F&O dashboard entirely: no entry, exit or add signals, not counted in positions, trades or P&L. They belong to the AZ investment portfolio; the user will say later how to handle them.",
+ "symbols": [
+  "BSE",
+  "BEL"
+ ],
+ "reason": "AZ investment portfolio (user, 2026-11-09); RECLTD released to the WHEEL on 2026-12-14"
+}

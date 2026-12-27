@@ -1,0 +1,1035 @@
+{
+ "_note": "Supertrend colour when a stock's tracked option legs were first seen = the entry colour for the FLIP exit. Edit by hand if the real entry colour differed.",
+ "tags": {
+  "360ONE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ABB": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-16"
+  },
+  "ABCAPITAL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ADANIENSOL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-27"
+  },
+  "ADANIGREEN": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-30"
+  },
+  "ADANIPOWER": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-08"
+  },
+  "AMBER": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ANGELONE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "APOLLOHOSP": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ASHOKLEY": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-26"
+  },
+  "ATHERENERG": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "AUBANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-13"
+  },
+  "BAJFINANCE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "BANKINDIA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "BDL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-13"
+  },
+  "BHARTIARTL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-11"
+  },
+  "BHEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-12-03"
+  },
+  "BIOCON": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "BOSCHLTD": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "BPCL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-03"
+  },
+  "BRITANNIA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "CAMS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "CANBK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-13"
+  },
+  "CHOLAFIN": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-11"
+  },
+  "COCHINSHIP": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-23"
+  },
+  "COFORGE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "DABUR": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "DIVISLAB": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "DMART": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "DRREDDY": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ETERNAL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "FEDERALBNK": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-21"
+  },
+  "GMRAIRPORT": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-15"
+  },
+  "HCLTECH": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "HDFCBANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "HEROMOTOCO": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-15"
+  },
+  "HINDPETRO": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "HINDZINC": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-20"
+  },
+  "INFY": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "IRFC": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-15"
+  },
+  "ITC": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "KARURVYSYA": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-11"
+  },
+  "LAURUSLABS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "LODHA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "MAHABANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "MANAPPURAM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-18"
+  },
+  "MCX": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "MOTILALOFS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "MUTHOOTFIN": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-20"
+  },
+  "NAM-INDIA": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-02"
+  },
+  "NATIONALUM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-25"
+  },
+  "NAUKRI": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "NESTLEIND": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "OFSS": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "PERSISTENT": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "PNBHOUSING": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-20"
+  },
+  "POLICYBZR": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-13"
+  },
+  "RADICO": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-13"
+  },
+  "SHRIRAMFIN": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "SYRMA": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "TCS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "TECHM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-18"
+  },
+  "TIINDIA": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-21"
+  },
+  "UNITDSPR": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
+  },
+  "INDHOTEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ALKEM": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-25"
+  },
+  "BANDHANBNK": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "BHARATFORG": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "CUMMINSIND": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "SUNPHARMA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-08",
+   "source": "first_seen"
+  },
+  "ASTRAL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "CGPOWER": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "COALINDIA": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "MAZDOCK": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "OIL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "POWERINDIA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "SOLARINDS": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "SWIGGY": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "LUPIN": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-13",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-30"
+  },
+  "PIIND": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "PREMIERENE": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-13",
+   "source": "first_seen"
+  },
+  "KAYNES": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-16",
+   "source": "first_seen"
+  },
+  "KEI": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-16",
+   "source": "first_seen"
+  },
+  "POLYCAB": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-16",
+   "source": "first_seen"
+  },
+  "TMPV": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-16",
+   "source": "first_seen"
+  },
+  "COLPAL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "ICICIGI": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "IDFCFIRSTB": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "NHPC": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-12-03"
+  },
+  "PAYTM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-17",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-20"
+  },
+  "PFC": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "SAIL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "SIEMENS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "first_seen"
+  },
+  "TORNTPHARM": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-17",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-25"
+  },
+  "HAL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "red",
+   "restamped": "2026-11-30"
+  },
+  "ICICILIFE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-18",
+   "source": "first_seen"
+  },
+  "INDUSTOWER": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-23"
+  },
+  "NMDC": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-25"
+  },
+  "PAGEIND": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "first_seen"
+  },
+  "RBLBANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-18",
+   "source": "first_seen"
+  },
+  "VMM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "WAAREEENER": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "CONCOR": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-11"
+  },
+  "HAVELLS": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-10"
+  },
+  "HDFCLIFE": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-18",
+   "source": "first_seen"
+  },
+  "RVNL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-23"
+  },
+  "BAJAJFINSV": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-04"
+  },
+  "TITAN": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "VEDL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "WIPRO": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
+  },
+  "INOXWIND": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "SUPREMEIND": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "UJJIVANSFB": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "CUB": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-20",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-04"
+  },
+  "ENRIN": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-20",
+   "source": "first_seen"
+  },
+  "APLAPOLLO": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "LICHSGFIN": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "MFSL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "SBILIFE": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-15"
+  },
+  "TATAPOWER": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "TATASTEEL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "FORTIS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "GODREJCP": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "AMBUJACEM": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "AUROPHARMA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "INDUSINDBK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "JUBLFOOD": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-23"
+  },
+  "KALYANKJIL": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "MAXHEALTH": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "MOTHERSON": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "OBEROIRLTY": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "PATANJALI": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "PNB": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "RELIANCE": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-10"
+  },
+  "UPL": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-22"
+  },
+  "ADANIENT": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-09"
+  },
+  "ASIANPAINT": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "AXISBANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "BAJAJ-AUTO": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-25",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-01"
+  },
+  "BANKBARODA": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-25",
+   "source": "first_seen"
+  },
+  "BLUESTARCO": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-26",
+   "source": "first_seen"
+  },
+  "DATAPATTNS": {
+   "entry_colour": "green",
+   "first_seen": "2026-11-26",
+   "source": "first_seen"
+  },
+  "HYUNDAI": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-26",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-11-27"
+  },
+  "LTF": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-26",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-23"
+  },
+  "LTM": {
+   "entry_colour": "red",
+   "first_seen": "2026-11-26",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
+  },
+  "APARINDS": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-03",
+   "source": "first_seen"
+  },
+  "TVSMOTOR": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-03",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
+  },
+  "CROMPTON": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "DIXON": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "GODFRYPHLP": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "GODREJPROP": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "GRASIM": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-04",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "GVT&D": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "HINDALCO": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-04",
+   "source": "first_seen"
+  },
+  "JINDALSTEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-03",
+   "source": "first_seen"
+  },
+  "JIOFIN": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-03",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-08"
+  },
+  "SHREECEM": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-03",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "ULTRACEMCO": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-03",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-07"
+  },
+  "KPITTECH": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-09",
+   "source": "first_seen"
+  },
+  "MPHASIS": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-09",
+   "source": "first_seen"
+  },
+  "NTPC": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-09",
+   "source": "first_seen"
+  },
+  "ONGC": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-10",
+   "source": "first_seen"
+  },
+  "PGEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-10",
+   "source": "first_seen"
+  },
+  "SBICARD": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-10",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-22"
+  },
+  "VBL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-10",
+   "source": "first_seen"
+  },
+  "ADANIPORTS": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-11",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
+  },
+  "CDSL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-11",
+   "source": "first_seen"
+  },
+  "JSWENERGY": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-11",
+   "source": "first_seen"
+  },
+  "JSWSTEEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-11",
+   "source": "first_seen"
+  },
+  "RECLTD": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-11",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-15"
+  },
+  "LT": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-15",
+   "source": "first_seen"
+  },
+  "UNOMINDA": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-18",
+   "source": "first_seen"
+  },
+  "ZYDUSLIFE": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-18",
+   "source": "first_seen"
+  },
+  "INDIANB": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-18",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-21"
+  },
+  "VOLTAS": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-18",
+   "source": "first_seen"
+  },
+  "ACUTAAS": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-23",
+   "source": "first_seen"
+  },
+  "CIPLA": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-23",
+   "source": "first_seen"
+  },
+  "KOTAKBANK": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-23",
+   "source": "first_seen"
+  },
+  "POWERGRID": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-23",
+   "source": "first_seen"
+  },
+  "SAGILITY": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-23",
+   "source": "first_seen"
+  }
+ }
+}

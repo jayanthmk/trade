@@ -1,0 +1,8 @@
+{
+ "note": "Lines the user drew on the chart reference charts (2026-12-27). Prices read from the images (AUROPHARMA and EICHERMOT to about 1%, IDFCFIRSTB labelled exactly). A level is a band of repeated touches; spikes are ignored.",
+ "charts": [
+  {"symbol": "AUROPHARMA", "exchange": "NSE", "tf": "M", "lines": [1590, 975, 390]},
+  {"symbol": "EICHERMOT", "exchange": "NSE", "tf": "W", "lines": [8130, 6870, 6640]},
+  {"symbol": "IDFCFIRSTB", "exchange": "NSE", "tf": "M", "lines": [95.56, 72.13, 58.78, 53.69, 30.66, 19.57]}
+ ]
+}

@@ -1,0 +1,1176 @@
+{
+ "fetched_at": "2026-12-25T20:52:00+05:30",
+ "source": "portfolio_agent_tool (holdings)",
+ "holdings": [
+  {
+   "symbol": "INFY",
+   "qty": 30,
+   "avg_cost": 1450.59,
+   "invested": 43517.7
+  },
+  {
+   "symbol": "ACUTAAS",
+   "qty": 1,
+   "avg_cost": 3892.7,
+   "invested": 3892.7
+  },
+  {
+   "symbol": "SEDEMAC",
+   "qty": 1,
+   "avg_cost": 3620.0,
+   "invested": 3620.0
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "qty": 1,
+   "avg_cost": 1241.0,
+   "invested": 1241.0
+  },
+  {
+   "symbol": "LTTS",
+   "qty": 1,
+   "avg_cost": 4732.0,
+   "invested": 4732.0
+  },
+  {
+   "symbol": "JSWSTEEL",
+   "qty": 3,
+   "avg_cost": 1349.0,
+   "invested": 4047.0
+  },
+  {
+   "symbol": "STYLEBAAZA",
+   "qty": 2,
+   "avg_cost": 467.35,
+   "invested": 934.7
+  },
+  {
+   "symbol": "BPCL",
+   "qty": 96,
+   "avg_cost": 363.05,
+   "invested": 34852.8
+  },
+  {
+   "symbol": "CORONA",
+   "qty": 1,
+   "avg_cost": 2530.9,
+   "invested": 2530.9
+  },
+  {
+   "symbol": "ARVSMART",
+   "qty": 7,
+   "avg_cost": 699.95,
+   "invested": 4899.65
+  },
+  {
+   "symbol": "MAXESTATES",
+   "qty": 8,
+   "avg_cost": 617.95,
+   "invested": 4943.6
+  },
+  {
+   "symbol": "ALIVUS",
+   "qty": 1,
+   "avg_cost": 1474.1,
+   "invested": 1474.1
+  },
+  {
+   "symbol": "COHANCE",
+   "qty": 8,
+   "avg_cost": 569.0,
+   "invested": 4552.0
+  },
+  {
+   "symbol": "UNIVPHOTO",
+   "qty": 8,
+   "avg_cost": 617.0,
+   "invested": 4936.0
+  },
+  {
+   "symbol": "VIJAYA",
+   "qty": 1,
+   "avg_cost": 1578.3,
+   "invested": 1578.3
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "qty": 2,
+   "avg_cost": 2034.9,
+   "invested": 4069.8
+  },
+  {
+   "symbol": "PARAS",
+   "qty": 3,
+   "avg_cost": 1553.4,
+   "invested": 4660.2
+  },
+  {
+   "symbol": "NAVINFLUOR",
+   "qty": 1,
+   "avg_cost": 9097.5,
+   "invested": 9097.5
+  },
+  {
+   "symbol": "WOCKPHARMA",
+   "qty": 2,
+   "avg_cost": 2444.2,
+   "invested": 4888.4
+  },
+  {
+   "symbol": "SBC",
+   "qty": 15,
+   "avg_cost": 63.9,
+   "invested": 958.5
+  },
+  {
+   "symbol": "VSSL",
+   "qty": 12,
+   "avg_cost": 416.72,
+   "invested": 5000.64
+  },
+  {
+   "symbol": "INDHOTEL",
+   "qty": 1,
+   "avg_cost": 795.15,
+   "invested": 795.15
+  },
+  {
+   "symbol": "IVALUE",
+   "qty": 15,
+   "avg_cost": 314.58,
+   "invested": 4718.7
+  },
+  {
+   "symbol": "CIPLA",
+   "qty": 3,
+   "avg_cost": 1528.5,
+   "invested": 4585.5
+  },
+  {
+   "symbol": "RATNAVEER",
+   "qty": 2,
+   "avg_cost": 344.5,
+   "invested": 689.0
+  },
+  {
+   "symbol": "ALICON",
+   "qty": 1,
+   "avg_cost": 955.25,
+   "invested": 955.25
+  },
+  {
+   "symbol": "INDGN",
+   "qty": 1,
+   "avg_cost": 625.0,
+   "invested": 625.0
+  },
+  {
+   "symbol": "EICHERMOT",
+   "qty": 1,
+   "avg_cost": 8149.0,
+   "invested": 8149.0
+  },
+  {
+   "symbol": "CGPOWER",
+   "qty": 184,
+   "avg_cost": 930.9,
+   "invested": 171285.94
+  },
+  {
+   "symbol": "GLAND",
+   "qty": 1,
+   "avg_cost": 3329.1,
+   "invested": 3329.1
+  },
+  {
+   "symbol": "SONACOMS",
+   "qty": 1,
+   "avg_cost": 861.1,
+   "invested": 861.1
+  },
+  {
+   "symbol": "ICICIBANK",
+   "qty": 1,
+   "avg_cost": 1592.0,
+   "invested": 1592.0
+  },
+  {
+   "symbol": "FLUOROCHEM",
+   "qty": 1,
+   "avg_cost": 4990.8,
+   "invested": 4990.8
+  },
+  {
+   "symbol": "AKUMS",
+   "qty": 5,
+   "avg_cost": 854.0,
+   "invested": 4270.0
+  },
+  {
+   "symbol": "THELEELA",
+   "qty": 1,
+   "avg_cost": 604.75,
+   "invested": 604.75
+  },
+  {
+   "symbol": "AETHER",
+   "qty": 2,
+   "avg_cost": 1830.0,
+   "invested": 3660.0
+  },
+  {
+   "symbol": "URBANCO",
+   "qty": 26,
+   "avg_cost": 186.84,
+   "invested": 4857.84
+  },
+  {
+   "symbol": "KMEW",
+   "qty": 1,
+   "avg_cost": 665.4,
+   "invested": 665.4
+  },
+  {
+   "symbol": "ANTHEM",
+   "qty": 1,
+   "avg_cost": 957.55,
+   "invested": 957.55
+  },
+  {
+   "symbol": "PPLPHARMA",
+   "qty": 4,
+   "avg_cost": 234.9,
+   "invested": 939.6
+  },
+  {
+   "symbol": "HMAAGRO",
+   "qty": 58,
+   "avg_cost": 34.37,
+   "invested": 1993.46
+  },
+  {
+   "symbol": "GROWW",
+   "qty": 4,
+   "avg_cost": 225.4,
+   "invested": 901.6
+  },
+  {
+   "symbol": "DBOL",
+   "qty": 32,
+   "avg_cost": 155.14,
+   "invested": 4964.48
+  },
+  {
+   "symbol": "AEGISVOPAK",
+   "qty": 15,
+   "avg_cost": 324.5,
+   "invested": 4867.5
+  },
+  {
+   "symbol": "HONASA",
+   "qty": 3,
+   "avg_cost": 519.2,
+   "invested": 1557.6
+  },
+  {
+   "symbol": "KRISHNADEF",
+   "qty": 3,
+   "avg_cost": 1432.0,
+   "invested": 4296.0
+  },
+  {
+   "symbol": "SANATHAN",
+   "qty": 4,
+   "avg_cost": 597.33,
+   "invested": 2389.32
+  },
+  {
+   "symbol": "HARSHA",
+   "qty": 10,
+   "avg_cost": 500.65,
+   "invested": 5006.5
+  },
+  {
+   "symbol": "ATHERENERG",
+   "qty": 1,
+   "avg_cost": 1751.0,
+   "invested": 1751.0
+  },
+  {
+   "symbol": "AARTIPHARM",
+   "qty": 1,
+   "avg_cost": 1018.6,
+   "invested": 1018.6
+  },
+  {
+   "symbol": "BLSE",
+   "qty": 30,
+   "avg_cost": 165.3,
+   "invested": 4959.0
+  },
+  {
+   "symbol": "ROSSTECH",
+   "qty": 2,
+   "avg_cost": 1728.0,
+   "invested": 3456.0
+  },
+  {
+   "symbol": "IGIL",
+   "qty": 2,
+   "avg_cost": 376.35,
+   "invested": 752.7
+  },
+  {
+   "symbol": "SUDEEPPHRM",
+   "qty": 3,
+   "avg_cost": 1361.0,
+   "invested": 4083.0
+  },
+  {
+   "symbol": "GALAPREC",
+   "qty": 3,
+   "avg_cost": 1387.8,
+   "invested": 4163.4
+  },
+  {
+   "symbol": "QPOWER",
+   "qty": 2,
+   "avg_cost": 1727.9,
+   "invested": 3455.8
+  },
+  {
+   "symbol": "UNIMECH",
+   "qty": 2,
+   "avg_cost": 2047.0,
+   "invested": 4094.0
+  },
+  {
+   "symbol": "CARRARO",
+   "qty": 7,
+   "avg_cost": 626.75,
+   "invested": 4387.25
+  },
+  {
+   "symbol": "MEESHO",
+   "qty": 3,
+   "avg_cost": 258.07,
+   "invested": 774.21
+  },
+  {
+   "symbol": "63MOONS",
+   "qty": 4,
+   "avg_cost": 1004.6,
+   "invested": 4018.4
+  },
+  {
+   "symbol": "PDSL",
+   "qty": 2,
+   "avg_cost": 411.95,
+   "invested": 823.9
+  },
+  {
+   "symbol": "METROPOLIS",
+   "qty": 8,
+   "avg_cost": 611.06,
+   "invested": 4888.48
+  },
+  {
+   "symbol": "BAJAJHLDNG",
+   "qty": 1,
+   "avg_cost": 11876.0,
+   "invested": 11876.0
+  },
+  {
+   "symbol": "BSE",
+   "qty": 37,
+   "avg_cost": 3882.74,
+   "invested": 143661.3
+  },
+  {
+   "symbol": "DELTACORP",
+   "qty": 58,
+   "avg_cost": 83.89,
+   "invested": 4865.62
+  },
+  {
+   "symbol": "SAMBHV",
+   "qty": 27,
+   "avg_cost": 180.0,
+   "invested": 4860.0
+  },
+  {
+   "symbol": "SHADOWFAX",
+   "qty": 6,
+   "avg_cost": 299.2,
+   "invested": 1795.2
+  },
+  {
+   "symbol": "CYIENT",
+   "qty": 3,
+   "avg_cost": 1139.17,
+   "invested": 3417.51
+  },
+  {
+   "symbol": "SHAILY",
+   "qty": 1,
+   "avg_cost": 3451.9,
+   "invested": 3451.9
+  },
+  {
+   "symbol": "MACPOWER",
+   "qty": 2,
+   "avg_cost": 2228.9,
+   "invested": 4457.8
+  },
+  {
+   "symbol": "PNB",
+   "qty": 7,
+   "avg_cost": 144.68,
+   "invested": 1012.76
+  },
+  {
+   "symbol": "EMCURE",
+   "qty": 1,
+   "avg_cost": 2268.4,
+   "invested": 2268.4
+  },
+  {
+   "symbol": "KOVAI",
+   "qty": 1,
+   "avg_cost": 6515.5,
+   "invested": 6515.5
+  },
+  {
+   "symbol": "DIFFNKG",
+   "qty": 10,
+   "avg_cost": 497.5,
+   "invested": 4975.0
+  },
+  {
+   "symbol": "ORCHPHARMA",
+   "qty": 4,
+   "avg_cost": 1154.75,
+   "invested": 4619.0
+  },
+  {
+   "symbol": "PVRINOX",
+   "qty": 1,
+   "avg_cost": 1440.6,
+   "invested": 1440.6
+  },
+  {
+   "symbol": "WELSPUNLIV",
+   "qty": 4,
+   "avg_cost": 246.23,
+   "invested": 984.92
+  },
+  {
+   "symbol": "MARICO",
+   "qty": 1,
+   "avg_cost": 903.55,
+   "invested": 903.55
+  },
+  {
+   "symbol": "SHREEJISPG",
+   "qty": 1,
+   "avg_cost": 866.0,
+   "invested": 866.0
+  },
+  {
+   "symbol": "POLYMED",
+   "qty": 2,
+   "avg_cost": 1935.0,
+   "invested": 3870.0
+  },
+  {
+   "symbol": "AEGISLOG",
+   "qty": 3,
+   "avg_cost": 1566.5,
+   "invested": 4699.5
+  },
+  {
+   "symbol": "PHOENIXLTD",
+   "qty": 2,
+   "avg_cost": 2332.0,
+   "invested": 4664.0
+  },
+  {
+   "symbol": "GREAVESCOT",
+   "qty": 7,
+   "avg_cost": 264.65,
+   "invested": 1852.55
+  },
+  {
+   "symbol": "MMFL",
+   "qty": 2,
+   "avg_cost": 670.83,
+   "invested": 1341.66
+  },
+  {
+   "symbol": "NITINSPIN",
+   "qty": 1,
+   "avg_cost": 678.9,
+   "invested": 678.9
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "qty": 2,
+   "avg_cost": 460.35,
+   "invested": 920.7
+  },
+  {
+   "symbol": "AXISBANK",
+   "qty": 1,
+   "avg_cost": 1440.2,
+   "invested": 1440.2
+  },
+  {
+   "symbol": "VINYLINDIA",
+   "qty": 15,
+   "avg_cost": 318.99,
+   "invested": 4784.85
+  },
+  {
+   "symbol": "ZENTEC",
+   "qty": 2,
+   "avg_cost": 2046.5,
+   "invested": 4093.0
+  },
+  {
+   "symbol": "BEML",
+   "qty": 2,
+   "avg_cost": 2353.8,
+   "invested": 4707.6
+  },
+  {
+   "symbol": "DLF",
+   "qty": 2,
+   "avg_cost": 787.35,
+   "invested": 1574.7
+  },
+  {
+   "symbol": "AJAXENGG",
+   "qty": 7,
+   "avg_cost": 652.6,
+   "invested": 4568.2
+  },
+  {
+   "symbol": "KDDL",
+   "qty": 1,
+   "avg_cost": 4438.3,
+   "invested": 4438.3
+  },
+  {
+   "symbol": "CUMMINSIND",
+   "qty": 18,
+   "avg_cost": 5548.78,
+   "invested": 99878.0
+  },
+  {
+   "symbol": "KALYANKJIL",
+   "qty": 7,
+   "avg_cost": 709.9,
+   "invested": 4969.3
+  },
+  {
+   "symbol": "QUICKHEAL",
+   "qty": 16,
+   "avg_cost": 305.87,
+   "invested": 4893.92
+  },
+  {
+   "symbol": "SYNCOMF",
+   "qty": 180,
+   "avg_cost": 27.93,
+   "invested": 5027.4
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "qty": 50,
+   "avg_cost": 2985.0,
+   "invested": 149250.0
+  },
+  {
+   "symbol": "MOTILALOFS",
+   "qty": 1,
+   "avg_cost": 1142.65,
+   "invested": 1142.65
+  },
+  {
+   "symbol": "SOLARINDS",
+   "qty": 5,
+   "avg_cost": 20050.0,
+   "invested": 100250.0
+  },
+  {
+   "symbol": "HINDOILEXP",
+   "qty": 9,
+   "avg_cost": 207.38,
+   "invested": 1866.42
+  },
+  {
+   "symbol": "PETRONET",
+   "qty": 14,
+   "avg_cost": 330.7,
+   "invested": 4629.8
+  },
+  {
+   "symbol": "DIVISLAB",
+   "qty": 1,
+   "avg_cost": 9887.0,
+   "invested": 9887.0
+  },
+  {
+   "symbol": "VRLLOG",
+   "qty": 3,
+   "avg_cost": 330.65,
+   "invested": 991.95
+  },
+  {
+   "symbol": "GRAPHITE",
+   "qty": 5,
+   "avg_cost": 864.97,
+   "invested": 4324.85
+  },
+  {
+   "symbol": "ITCHOTELS",
+   "qty": 24,
+   "avg_cost": 203.82,
+   "invested": 4891.68
+  },
+  {
+   "symbol": "SBCL",
+   "qty": 4,
+   "avg_cost": 398.33,
+   "invested": 1593.32
+  },
+  {
+   "symbol": "NYKAA",
+   "qty": 2,
+   "avg_cost": 350.35,
+   "invested": 700.7
+  },
+  {
+   "symbol": "NINSYS",
+   "qty": 1,
+   "avg_cost": 946.45,
+   "invested": 946.45
+  },
+  {
+   "symbol": "RKFORGE",
+   "qty": 2,
+   "avg_cost": 788.35,
+   "invested": 1576.7
+  },
+  {
+   "symbol": "UNOMINDA",
+   "qty": 1,
+   "avg_cost": 1368.0,
+   "invested": 1368.0
+  },
+  {
+   "symbol": "AUROPHARMA",
+   "qty": 1,
+   "avg_cost": 1812.9,
+   "invested": 1812.9
+  },
+  {
+   "symbol": "NH",
+   "qty": 2,
+   "avg_cost": 2097.8,
+   "invested": 4195.6
+  },
+  {
+   "symbol": "BAJAJHCARE",
+   "qty": 10,
+   "avg_cost": 468.15,
+   "invested": 4681.5
+  },
+  {
+   "symbol": "BLISSGVS",
+   "qty": 6,
+   "avg_cost": 779.55,
+   "invested": 4677.3
+  },
+  {
+   "symbol": "CHALET",
+   "qty": 5,
+   "avg_cost": 911.92,
+   "invested": 4559.6
+  },
+  {
+   "symbol": "TEXINFRA",
+   "qty": 9,
+   "avg_cost": 129.22,
+   "invested": 1162.98
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "qty": 1,
+   "avg_cost": 9282.5,
+   "invested": 9282.5
+  },
+  {
+   "symbol": "ASAHIINDIA",
+   "qty": 1,
+   "avg_cost": 1114.8,
+   "invested": 1114.8
+  },
+  {
+   "symbol": "HLEGLAS",
+   "qty": 10,
+   "avg_cost": 497.35,
+   "invested": 4973.5
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "qty": 1,
+   "avg_cost": 2228.3,
+   "invested": 2228.3
+  },
+  {
+   "symbol": "360ONE",
+   "qty": 1,
+   "avg_cost": 1204.75,
+   "invested": 1204.75
+  },
+  {
+   "symbol": "MEDANTA",
+   "qty": 1,
+   "avg_cost": 1533.2,
+   "invested": 1533.2
+  },
+  {
+   "symbol": "ICIL",
+   "qty": 3,
+   "avg_cost": 575.25,
+   "invested": 1725.75
+  },
+  {
+   "symbol": "CHEMPLASTS",
+   "qty": 14,
+   "avg_cost": 344.75,
+   "invested": 4826.5
+  },
+  {
+   "symbol": "AVTNPL",
+   "qty": 19,
+   "avg_cost": 101.15,
+   "invested": 1921.85
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "qty": 1,
+   "avg_cost": 4505.9,
+   "invested": 4505.9
+  },
+  {
+   "symbol": "DALMIASUG",
+   "qty": 9,
+   "avg_cost": 529.0,
+   "invested": 4761.0
+  },
+  {
+   "symbol": "SANGAMIND",
+   "qty": 2,
+   "avg_cost": 688.35,
+   "invested": 1376.7
+  },
+  {
+   "symbol": "SCPL",
+   "qty": 2,
+   "avg_cost": 716.95,
+   "invested": 1433.9
+  },
+  {
+   "symbol": "HALDYNGL",
+   "qty": 30,
+   "avg_cost": 166.88,
+   "invested": 5006.4
+  },
+  {
+   "symbol": "RUBICON",
+   "qty": 2,
+   "avg_cost": 1951.8,
+   "invested": 3903.6
+  },
+  {
+   "symbol": "KRISHANA",
+   "qty": 4,
+   "avg_cost": 210.28,
+   "invested": 841.12
+  },
+  {
+   "symbol": "ENGINERSIN",
+   "qty": 15,
+   "avg_cost": 318.95,
+   "invested": 4784.25
+  },
+  {
+   "symbol": "POONAWALLA",
+   "qty": 3,
+   "avg_cost": 494.85,
+   "invested": 1484.55
+  },
+  {
+   "symbol": "ZIMLAB",
+   "qty": 32,
+   "avg_cost": 154.99,
+   "invested": 4959.68
+  },
+  {
+   "symbol": "ROTO",
+   "qty": 59,
+   "avg_cost": 81.14,
+   "invested": 4787.26
+  },
+  {
+   "symbol": "GMMPFAUDLR",
+   "qty": 3,
+   "avg_cost": 1499.2,
+   "invested": 4497.6
+  },
+  {
+   "symbol": "KPL",
+   "qty": 1,
+   "avg_cost": 3887.2,
+   "invested": 3887.2
+  },
+  {
+   "symbol": "SAILIFE",
+   "qty": 1,
+   "avg_cost": 1859.0,
+   "invested": 1859.0
+  },
+  {
+   "symbol": "STARHEALTH",
+   "qty": 7,
+   "avg_cost": 632.2,
+   "invested": 4425.4
+  },
+  {
+   "symbol": "COFORGE",
+   "qty": 1,
+   "avg_cost": 2089.0,
+   "invested": 2089.0
+  },
+  {
+   "symbol": "SHARDAMOTR",
+   "qty": 2,
+   "avg_cost": 996.85,
+   "invested": 1993.7
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "qty": 2,
+   "avg_cost": 2047.1,
+   "invested": 4094.2
+  },
+  {
+   "symbol": "INOXINDIA",
+   "qty": 2,
+   "avg_cost": 2298.7,
+   "invested": 4597.4
+  },
+  {
+   "symbol": "SOLARA",
+   "qty": 6,
+   "avg_cost": 765.45,
+   "invested": 4592.7
+  },
+  {
+   "symbol": "MANKIND",
+   "qty": 1,
+   "avg_cost": 2679.1,
+   "invested": 2679.1
+  },
+  {
+   "symbol": "SALSTEEL",
+   "qty": 49,
+   "avg_cost": 100.3,
+   "invested": 4914.7
+  },
+  {
+   "symbol": "SUNRAKSHAK",
+   "qty": 12,
+   "avg_cost": 403.0,
+   "invested": 4836.0
+  },
+  {
+   "symbol": "ABCAPITAL",
+   "qty": 11,
+   "avg_cost": 420.25,
+   "invested": 4622.75
+  },
+  {
+   "symbol": "BBOX",
+   "qty": 4,
+   "avg_cost": 1140.0,
+   "invested": 4560.0
+  },
+  {
+   "symbol": "JUBLPHARMA",
+   "qty": 4,
+   "avg_cost": 1139.8,
+   "invested": 4559.2
+  },
+  {
+   "symbol": "AKCAPIT",
+   "qty": 1,
+   "avg_cost": 2001.1,
+   "invested": 2001.1
+  },
+  {
+   "symbol": "HUBTOWN",
+   "qty": 18,
+   "avg_cost": 276.84,
+   "invested": 4983.12
+  },
+  {
+   "symbol": "APOLLO",
+   "qty": 3,
+   "avg_cost": 457.93,
+   "invested": 1373.79
+  },
+  {
+   "symbol": "TIPSMUSIC",
+   "qty": 1,
+   "avg_cost": 753.2,
+   "invested": 753.2
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "qty": 156,
+   "avg_cost": 1070.95,
+   "invested": 167068.65
+  },
+  {
+   "symbol": "ACE",
+   "qty": 1,
+   "avg_cost": 1295.0,
+   "invested": 1295.0
+  },
+  {
+   "symbol": "ANGELONE",
+   "qty": 5,
+   "avg_cost": 361.05,
+   "invested": 1805.25
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "qty": 1,
+   "avg_cost": 1951.2,
+   "invested": 1951.2
+  },
+  {
+   "symbol": "MCX",
+   "qty": 37,
+   "avg_cost": 3292.97,
+   "invested": 121840.0
+  },
+  {
+   "symbol": "ORIENTHOT",
+   "qty": 12,
+   "avg_cost": 158.27,
+   "invested": 1899.24
+  },
+  {
+   "symbol": "ETERNAL",
+   "qty": 2,
+   "avg_cost": 345.7,
+   "invested": 691.4
+  },
+  {
+   "symbol": "AARTIDRUGS",
+   "qty": 9,
+   "avg_cost": 521.9,
+   "invested": 4697.1
+  },
+  {
+   "symbol": "MOTHERSON",
+   "qty": 28,
+   "avg_cost": 171.45,
+   "invested": 4800.6
+  },
+  {
+   "symbol": "ARFIN",
+   "qty": 45,
+   "avg_cost": 109.96,
+   "invested": 4948.2
+  },
+  {
+   "symbol": "SHYAMMETL",
+   "qty": 1,
+   "avg_cost": 1212.9,
+   "invested": 1212.9
+  },
+  {
+   "symbol": "SMSPHARMA",
+   "qty": 2,
+   "avg_cost": 497.0,
+   "invested": 994.0
+  },
+  {
+   "symbol": "FILATEX",
+   "qty": 44,
+   "avg_cost": 113.59,
+   "invested": 4997.96
+  },
+  {
+   "symbol": "CPPLUS",
+   "qty": 1,
+   "avg_cost": 4550.0,
+   "invested": 4550.0
+  },
+  {
+   "symbol": "TCPLPACK",
+   "qty": 2,
+   "avg_cost": 4472.2,
+   "invested": 8944.4
+  },
+  {
+   "symbol": "ONEPOINT",
+   "qty": 58,
+   "avg_cost": 86.9,
+   "invested": 5040.2
+  },
+  {
+   "symbol": "MINDACORP",
+   "qty": 2,
+   "avg_cost": 749.95,
+   "invested": 1499.9
+  },
+  {
+   "symbol": "HCLTECH",
+   "qty": 27,
+   "avg_cost": 1596.41,
+   "invested": 43103.07
+  },
+  {
+   "symbol": "LUMAXTECH",
+   "qty": 1,
+   "avg_cost": 2359.2,
+   "invested": 2359.2
+  },
+  {
+   "symbol": "PARAGMILK",
+   "qty": 13,
+   "avg_cost": 363.15,
+   "invested": 4720.95
+  },
+  {
+   "symbol": "SPORTKING",
+   "qty": 18,
+   "avg_cost": 263.4,
+   "invested": 4741.2
+  },
+  {
+   "symbol": "GOKEX",
+   "qty": 5,
+   "avg_cost": 937.0,
+   "invested": 4685.0
+  },
+  {
+   "symbol": "BELRISE",
+   "qty": 17,
+   "avg_cost": 272.85,
+   "invested": 4638.45
+  },
+  {
+   "symbol": "MBAPL",
+   "qty": 5,
+   "avg_cost": 177.82,
+   "invested": 889.1
+  },
+  {
+   "symbol": "APLLTD",
+   "qty": 1,
+   "avg_cost": 1013.85,
+   "invested": 1013.85
+  },
+  {
+   "symbol": "ASTERDM",
+   "qty": 5,
+   "avg_cost": 870.65,
+   "invested": 4353.25
+  },
+  {
+   "symbol": "KPRMILL",
+   "qty": 1,
+   "avg_cost": 1230.9,
+   "invested": 1230.9
+  },
+  {
+   "symbol": "GLENMARK",
+   "qty": 1,
+   "avg_cost": 2679.8,
+   "invested": 2679.8
+  },
+  {
+   "symbol": "DIXON",
+   "qty": 14,
+   "avg_cost": 13815.07,
+   "invested": 193410.98
+  },
+  {
+   "symbol": "PGIL",
+   "qty": 3,
+   "avg_cost": 1512.0,
+   "invested": 4536.0
+  },
+  {
+   "symbol": "AGARWALEYE",
+   "qty": 3,
+   "avg_cost": 578.75,
+   "invested": 1736.25
+  },
+  {
+   "symbol": "LAURUSLABS",
+   "qty": 1,
+   "avg_cost": 2164.0,
+   "invested": 2164.0
+  },
+  {
+   "symbol": "SANSERA",
+   "qty": 1,
+   "avg_cost": 4655.4,
+   "invested": 4655.4
+  },
+  {
+   "symbol": "LENSKART",
+   "qty": 1,
+   "avg_cost": 727.75,
+   "invested": 727.75
+  },
+  {
+   "symbol": "PRIVISCL",
+   "qty": 1,
+   "avg_cost": 3902.0,
+   "invested": 3902.0
+  },
+  {
+   "symbol": "FAZE3Q",
+   "qty": 7,
+   "avg_cost": 670.6,
+   "invested": 4694.2
+  },
+  {
+   "symbol": "JYOTICNC",
+   "qty": 4,
+   "avg_cost": 1142.3,
+   "invested": 4569.2
+  },
+  {
+   "symbol": "DIACABS",
+   "qty": 12,
+   "avg_cost": 398.55,
+   "invested": 4782.6
+  },
+  {
+   "symbol": "LIQUIDCASE",
+   "qty": 43060,
+   "avg_cost": 115.92,
+   "invested": 4991494.53
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "first_buy_rs": 20000,
+ "stocks": 1513,
+ "study": {
+  "all days": {
+   "n": 123734,
+   "20": {
+    "n": 122221,
+    "median": -0.3,
+    "win": 46.4,
+    "p10": -13.9,
+    "mean": 1.9
+   },
+   "60": {
+    "n": 119203,
+    "median": 0.0,
+    "win": 48.5,
+    "p10": -23.1,
+    "mean": 6.2
+   },
+   "120": {
+    "n": 114815,
+    "median": 0.5,
+    "win": 50.6,
+    "p10": -31.2,
+    "mean": 14.7
+   },
+   "250": {
+    "n": 105625,
+    "median": 3.8,
+    "win": 52.9,
+    "p10": -41.7,
+    "mean": 38.2
+   },
+   "500": {
+    "n": 88853,
+    "median": 28.5,
+    "win": 63.4,
+    "p10": -48.9,
+    "mean": 108.7
+   }
+  },
+  "RSI < 30": {
+   "n": 18327,
+   "20": {
+    "n": 18037,
+    "median": 0.3,
+    "win": 51.0,
+    "p10": -15.6,
+    "mean": 1.2
+   },
+   "60": {
+    "n": 17386,
+    "median": -0.4,
+    "win": 48.9,
+    "p10": -22.9,
+    "mean": 4.2
+   },
+   "120": {
+    "n": 16855,
+    "median": 0.3,
+    "win": 50.5,
+    "p10": -31.4,
+    "mean": 10.0
+   },
+   "250": {
+    "n": 15254,
+    "median": -3.6,
+    "win": 46.7,
+    "p10": -45.2,
+    "mean": 21.5
+   },
+   "500": {
+    "n": 12329,
+    "median": 19.7,
+    "win": 59.6,
+    "p10": -55.8,
+    "mean": 93.8
+   }
+  },
+  "52-week low": {
+   "n": 9736,
+   "20": {
+    "n": 9554,
+    "median": -0.6,
+    "win": 46.9,
+    "p10": -18.1,
+    "mean": -0.2
+   },
+   "60": {
+    "n": 9242,
+    "median": -1.1,
+    "win": 47.1,
+    "p10": -25.9,
+    "mean": 2.5
+   },
+   "120": {
+    "n": 9058,
+    "median": -1.3,
+    "win": 47.4,
+    "p10": -34.1,
+    "mean": 7.3
+   },
+   "250": {
+    "n": 7873,
+    "median": -5.5,
+    "win": 44.6,
+    "p10": -48.1,
+    "mean": 18.5
+   },
+   "500": {
+    "n": 6290,
+    "median": 28.1,
+    "win": 62.2,
+    "p10": -55.3,
+    "mean": 111.5
+   }
+  },
+  "score 80+": {
+   "n": 3765,
+   "20": {
+    "n": 3690,
+    "median": 0.8,
+    "win": 53.3,
+    "p10": -14.1,
+    "mean": 2.3
+   },
+   "60": {
+    "n": 3493,
+    "median": 2.5,
+    "win": 55.5,
+    "p10": -19.6,
+    "mean": 7.2
+   },
+   "120": {
+    "n": 3374,
+    "median": 6.7,
+    "win": 59.9,
+    "p10": -23.5,
+    "mean": 16.4
+   },
+   "250": {
+    "n": 2887,
+    "median": 4.5,
+    "win": 54.5,
+    "p10": -35.7,
+    "mean": 35.1
+   },
+   "500": {
+    "n": 1996,
+    "median": 47.4,
+    "win": 71.6,
+    "p10": -33.8,
+    "mean": 128.0
+   }
+  },
+  "score 100": {
+   "n": 1089,
+   "20": {
+    "n": 1064,
+    "median": 1.9,
+    "win": 56.4,
+    "p10": -14.6,
+    "mean": 3.8
+   },
+   "60": {
+    "n": 1022,
+    "median": 5.8,
+    "win": 61.4,
+    "p10": -18.9,
+    "mean": 8.8
+   },
+   "120": {
+    "n": 1009,
+    "median": 7.8,
+    "win": 62.4,
+    "p10": -21.0,
+    "mean": 15.5
+   },
+   "250": {
+    "n": 745,
+    "median": 0.8,
+    "win": 51.3,
+    "p10": -36.5,
+    "mean": 26.9
+   },
+   "500": {
+    "n": 411,
+    "median": 52.7,
+    "win": 75.7,
+    "p10": -25.2,
+    "mean": 144.8
+   }
+  }
+ },
+ "variants": {
+  "no cap": {
+   "trades": 4684,
+   "closed": 4654,
+   "open": 30,
+   "invested_rs": null,
+   "pnl_rs": null,
+   "roi_pct": null,
+   "closed_win_pct": 100.0,
+   "closed_median_ret_pct": 1.9,
+   "closed_median_days": 3,
+   "open_in_loss": 21,
+   "open_cost_rs": null,
+   "open_loss_rs": null,
+   "open_median_days": 3,
+   "peak_deployed_rs": null,
+   "worst_mae_pct": -58.4,
+   "median_mae_pct": 0.0,
+   "top5_pnl_share_pct": null,
+   "cagr_pct": null,
+   "adds_hist": {
+    "0": 3638,
+    "1": 478,
+    "2": 205,
+    "3": 126,
+    "4": 84,
+    "5": 47,
+    "6": 30,
+    "7": 14,
+    "8": 10,
+    "9": 6,
+    "10": 9,
+    "11": 5,
+    "12": 5,
+    "13": 1,
+    "14": 3,
+    "15": 1,
+    "16": 3,
+    "18": 1,
+    "19": 2,
+    "21": 1,
+    "27": 1,
+    "31": 1,
+    "36": 2,
+    "40": 1,
+    "41": 1,
+    "50": 1,
+    "60": 1,
+    "63": 1,
+    "80": 1,
+    "84": 1,
+    "104": 1,
+    "107": 1,
+    "114": 1,
+    "174": 1
+   },
+   "note": "rupee figures not meaningful: doubling is unbounded (up to 174 adds in one trade)",
+   "trades_5plus_adds": 153,
+   "trades_10plus_adds": 46
+  },
+  "no adds": {
+   "trades": 4357,
+   "closed": 4204,
+   "open": 153,
+   "invested_rs": 86338109,
+   "pnl_rs": 7380343,
+   "roi_pct": 8.5,
+   "closed_win_pct": 100.0,
+   "closed_median_ret_pct": 2.1,
+   "closed_median_days": 3,
+   "open_in_loss": 143,
+   "open_cost_rs": 3029937,
+   "open_loss_rs": -1012380,
+   "open_median_days": 392,
+   "peak_deployed_rs": 4383008,
+   "worst_mae_pct": -94.5,
+   "median_mae_pct": 0.0,
+   "top5_pnl_share_pct": 47.5,
+   "cagr_pct": 13.8,
+   "adds_hist": {
+    "0": 4357
+   }
+  },
+  "max 2 adds": {
+   "trades": 4588,
+   "closed": 4512,
+   "open": 76,
+   "invested_rs": 128726694,
+   "pnl_rs": 19549387,
+   "roi_pct": 15.2,
+   "closed_win_pct": 100.0,
+   "closed_median_ret_pct": 2.0,
+   "closed_median_days": 3,
+   "open_in_loss": 68,
+   "open_cost_rs": 4492980,
+   "open_loss_rs": -1397789,
+   "open_median_days": 307,
+   "peak_deployed_rs": 7667426,
+   "worst_mae_pct": -92.8,
+   "median_mae_pct": 0.0,
+   "top5_pnl_share_pct": 63.4,
+   "cagr_pct": 18.0,
+   "adds_hist": {
+    "0": 3571,
+    "1": 461,
+    "2": 556
+   }
+  },
+  "max 3 adds": {
+   "trades": 4642,
+   "closed": 4589,
+   "open": 53,
+   "invested_rs": 153226913,
+   "pnl_rs": 31877848,
+   "roi_pct": 20.8,
+   "closed_win_pct": 100.0,
+   "closed_median_ret_pct": 1.9,
+   "closed_median_days": 3,
+   "open_in_loss": 45,
+   "open_cost_rs": 4988038,
+   "open_loss_rs": -1586766,
+   "open_median_days": 121,
+   "peak_deployed_rs": 11003041,
+   "worst_mae_pct": -91.6,
+   "median_mae_pct": 0.0,
+   "top5_pnl_share_pct": 70.8,
+   "cagr_pct": 19.5,
+   "adds_hist": {
+    "0": 3609,
+    "1": 475,
+    "2": 204,
+    "3": 354
+   }
+  }
+ },
+ "caveats": [
+  "universe = today's microcaps (survivorship bias: delisted names are missing)",
+  "buys at the signal day's close; no costs, no slippage, no liquidity limit",
+  "monthly support bands use completed months only",
+  "stocks are independent; no portfolio cap"
+ ],
+ "study_80_by_year_250d": {
+  "2019": {
+   "n": 185,
+   "median": -13.4,
+   "win": 38.9
+  },
+  "2020": {
+   "n": 282,
+   "median": 63.6,
+   "win": 90.4
+  },
+  "2021": {
+   "n": 246,
+   "median": 12.2,
+   "win": 61.8
+  },
+  "2022": {
+   "n": 524,
+   "median": 13.9,
+   "win": 63.9
+  },
+  "2023": {
+   "n": 342,
+   "median": 59.7,
+   "win": 86.5
+  },
+  "2024": {
+   "n": 440,
+   "median": -11.5,
+   "win": 37.3
+  },
+  "2025": {
+   "n": 868,
+   "median": -12.4,
+   "win": 34.3
+  }
+ },
+ "WARNING": "OVERSTATED: this run had no tradeability guard and bought stocks with stale, non-moving quotes (e.g. APIS on BSE), which cannot be traded. Use the *_liquid.json results (--liquid) instead."
+}

@@ -1,0 +1,55 @@
+{
+ "first_buy_rs": 20000,
+ "stocks": 1513,
+ "note": "shared book; entries best score first, ties lowest RSI; capital unlimited, peak reported; CAGR on peak capital, idle cash earns 0",
+ "runs": {
+  "20 positions, no adds": {
+   "trades": 49,
+   "skipped_signals": 3696,
+   "open": 20,
+   "open_in_loss": 18,
+   "peak_capital_rs": 397155,
+   "pnl_rs": -64866,
+   "cagr_pct": -8.6,
+   "max_drawdown_pct_of_peak": 34.0,
+   "closed_median_ret_pct": 8.9,
+   "worst_mae_pct": -81.4
+  },
+  "20 positions, max 3 adds": {
+   "trades": 59,
+   "skipped_signals": 3663,
+   "open": 20,
+   "open_in_loss": 19,
+   "peak_capital_rs": 2942495,
+   "pnl_rs": -362075,
+   "cagr_pct": -6.4,
+   "max_drawdown_pct_of_peak": 37.9,
+   "closed_median_ret_pct": 6.7,
+   "worst_mae_pct": -73.7
+  },
+  "80 positions, no adds": {
+   "trades": 223,
+   "skipped_signals": 3086,
+   "open": 80,
+   "open_in_loss": 71,
+   "peak_capital_rs": 1584865,
+   "pnl_rs": -110793,
+   "cagr_pct": -3.6,
+   "max_drawdown_pct_of_peak": 27.2,
+   "closed_median_ret_pct": 6.9,
+   "worst_mae_pct": -82.0
+  },
+  "80 positions, max 3 adds": {
+   "trades": 287,
+   "skipped_signals": 2946,
+   "open": 80,
+   "open_in_loss": 72,
+   "peak_capital_rs": 11652444,
+   "pnl_rs": -325178,
+   "cagr_pct": -1.4,
+   "max_drawdown_pct_of_peak": 24.0,
+   "closed_median_ret_pct": 3.6,
+   "worst_mae_pct": -73.7
+  }
+ }
+}

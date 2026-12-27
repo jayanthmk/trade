@@ -1,0 +1,17 @@
+{
+ "fetched_at": "2026-12-27T21:30:08+05:30",
+ "source": "MC MCP get_equity_portfolio_holdings",
+ "mc_timestamp": "2026-12-27 Sunday 09:29:59 PM IST",
+ "holdings": [
+  {
+   "symbol": "GOLDBEES",
+   "name": "Nippon India ETF Gold BeES",
+   "isin": "INF204KB17I5",
+   "qty": 24,
+   "avg_cost": 102.11,
+   "invested": 2450.64,
+   "in_mc_universe": false
+  }
+ ],
+ "mc_holdings": 0
+}

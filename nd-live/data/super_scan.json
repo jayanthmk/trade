@@ -1,0 +1,139 @@
+{
+ "fetched_at": "2026-12-25T20:49:42+05:30",
+ "orders_checked": 0,
+ "shorts": 27,
+ "findings": [
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "BANKINDIA",
+   "expiry": "2027-01-25",
+   "strike": 200.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (5200 @ 0.92): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "BOSCHLTD",
+   "expiry": "2027-01-25",
+   "strike": 3250.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (300 @ 15.78): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "BOSCHLTD",
+   "expiry": "2027-01-25",
+   "strike": 2625.0,
+   "opt_type": "PE",
+   "concern": "No super order matches this short (300 @ 18): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "BSE",
+   "expiry": "2027-01-25",
+   "strike": 4800.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (200 @ 41.4): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "BSE",
+   "expiry": "2027-01-25",
+   "strike": 4400.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (200 @ 113.3): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "CGPOWER",
+   "expiry": "2027-01-25",
+   "strike": 940.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (850 @ 4.9): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "HCLTECH",
+   "expiry": "2027-01-25",
+   "strike": 1600.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (400 @ 7.25): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "MCX",
+   "expiry": "2027-01-25",
+   "strike": 4650.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (450 @ 38.38): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "SOLARINDS",
+   "expiry": "2027-01-25",
+   "strike": 18000.0,
+   "opt_type": "PE",
+   "concern": "No super order matches this short (25 @ 159.3): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "SOLARINDS",
+   "expiry": "2027-01-25",
+   "strike": 23000.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (25 @ 62.35): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "SOLARINDS",
+   "expiry": "2026-12-29",
+   "strike": 18500.0,
+   "opt_type": "PE",
+   "concern": "No super order matches this short (25 @ 93.25): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  }
+ ]
+}

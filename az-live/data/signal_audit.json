@@ -1,0 +1,266 @@
+{
+ "generated_at": "2026-12-25T19:10:16+05:30",
+ "market_data_date": "2026-12-24",
+ "special_sessions": [
+  "2026-11-08"
+ ],
+ "checked": 306,
+ "skipped_no_bar": 4,
+ "corrected": [
+  {
+   "symbol": "GRASIM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-04",
+    "flip_trading_days_ago": 14
+   }
+  },
+  {
+   "symbol": "INDIGO",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-24"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-23",
+    "flip_trading_days_ago": 1
+   }
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-24"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-22",
+    "flip_trading_days_ago": 2
+   }
+  },
+  {
+   "symbol": "JSWENERGY",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-24"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-30",
+    "flip_trading_days_ago": 18
+   }
+  },
+  {
+   "symbol": "LUMAXIND",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "green",
+    "flip_date": "2026-12-23",
+    "flip_trading_days_ago": 1
+   }
+  },
+  {
+   "symbol": "NELCO",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-18"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-16",
+    "flip_trading_days_ago": 6
+   }
+  },
+  {
+   "symbol": "TECHM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-09",
+    "flip_trading_days_ago": 31
+   }
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-24",
+    "flip_trading_days_ago": 0
+   }
+  },
+  {
+   "symbol": "UPL",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-16"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-15",
+    "flip_trading_days_ago": 7
+   }
+  },
+  {
+   "symbol": "WAAREEENER",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-16"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-04",
+    "flip_trading_days_ago": 14
+   }
+  }
+ ],
+ "unexplained": [
+  {
+   "symbol": "AFFLE",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-14"
+   }
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-21"
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-11-09"
+   }
+  },
+  {
+   "symbol": "EMMVEE",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-15"
+   }
+  },
+  {
+   "symbol": "GAIL",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-15"
+   }
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-14"
+   }
+  },
+  {
+   "symbol": "INGERRAND",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "green",
+    "flip_date": "2026-12-15"
+   }
+  },
+  {
+   "symbol": "IRFC",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-15"
+   }
+  },
+  {
+   "symbol": "ONGC",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-16"
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-02"
+   }
+  },
+  {
+   "symbol": "PARADEEP",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "green",
+    "flip_date": "2026-12-14"
+   }
+  },
+  {
+   "symbol": "PFC",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-16"
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-11"
+   }
+  },
+  {
+   "symbol": "RECLTD",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-15"
+   }
+  },
+  {
+   "symbol": "SBILIFE",
+   "published": {
+    "colour": "red",
+    "flip_date": null
+   },
+   "recomputed": {
+    "colour": "red",
+    "flip_date": "2026-12-14"
+   }
+  }
+ ],
+ "dry_run": false
+}

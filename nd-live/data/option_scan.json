@@ -1,0 +1,322 @@
+{
+ "fetched_at": "2026-12-25T20:53:00+05:30",
+ "stale_inputs": [],
+ "open_legs": 44,
+ "shorts": 27,
+ "super_orders": 0,
+ "fired_cleanly": [],
+ "findings": [
+  {
+   "section": "B",
+   "severity": "HIGH",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 2625PE 2027-01-25",
+   "concern": "Short 2625PE: 300 of 300 qty has no put hedge below it (expiry 2027-01-25)",
+   "action": "Buy the hedge put or close the short"
+  },
+  {
+   "section": "B",
+   "severity": "HIGH",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18000PE 2027-01-25",
+   "concern": "Short 18000PE: 25 of 25 qty has no put hedge below it (expiry 2027-01-25)",
+   "action": "Buy the hedge put or close the short"
+  },
+  {
+   "section": "B",
+   "severity": "HIGH",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18500PE 2026-12-29",
+   "concern": "Short 18500PE: 25 of 25 qty has no put hedge below it (expiry 2026-12-29)",
+   "action": "Buy the hedge put or close the short"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "ABB",
+   "leg": "ABB 8400CE 2027-01-25",
+   "concern": "Short 8400CE (250 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BANKINDIA",
+   "leg": "BANKINDIA 200CE 2027-01-25",
+   "concern": "Short 200CE (5200 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 3250CE 2027-01-25",
+   "concern": "Short 3250CE (300 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BPCL",
+   "leg": "BPCL 350CE 2027-01-25",
+   "concern": "Short 350CE (3950 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BSE",
+   "leg": "BSE 4400CE 2027-01-25",
+   "concern": "Short 4400CE (200 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BSE",
+   "leg": "BSE 4800CE 2027-01-25",
+   "concern": "Short 4800CE (200 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "CGPOWER",
+   "leg": "CGPOWER 940CE 2027-01-25",
+   "concern": "Short 940CE (850 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "CUMMINSIND",
+   "leg": "CUMMINSIND 4800CE 2027-01-25",
+   "concern": "Short 4800CE (100 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "DIXON",
+   "leg": "DIXON 15000CE 2027-01-25",
+   "concern": "Short 15000CE (100 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "HCLTECH",
+   "leg": "HCLTECH 1600CE 2027-01-25",
+   "concern": "Short 1600CE (400 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "INFY",
+   "leg": "INFY 1280CE 2027-01-25",
+   "concern": "Short 1280CE (1000 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "MCX",
+   "leg": "MCX 4650CE 2027-01-25",
+   "concern": "Short 4650CE (450 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "SHRIRAMFIN",
+   "leg": "SHRIRAMFIN 1040CE 2027-01-25",
+   "concern": "Short 1040CE (1650 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 23000CE 2027-01-25",
+   "concern": "Short 23000CE (25 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BANKINDIA",
+   "leg": "BANKINDIA 200CE 2027-01-25",
+   "concern": "No super order matches this short (5200 @ 0.92, premium 0.42)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 2625PE 2027-01-25",
+   "concern": "No super order matches this short (300 @ 18, premium 34.91)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 3250CE 2027-01-25",
+   "concern": "No super order matches this short (300 @ 15.78, premium 18.1)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BSE",
+   "leg": "BSE 4400CE 2027-01-25",
+   "concern": "No super order matches this short (200 @ 113.3, premium 108.6)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BSE",
+   "leg": "BSE 4800CE 2027-01-25",
+   "concern": "No super order matches this short (200 @ 41.4, premium 31.2)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "CGPOWER",
+   "leg": "CGPOWER 940CE 2027-01-25",
+   "concern": "No super order matches this short (850 @ 4.9, premium 2.25)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "HCLTECH",
+   "leg": "HCLTECH 1600CE 2027-01-25",
+   "concern": "No super order matches this short (400 @ 7.25, premium 6.8)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "MCX",
+   "leg": "MCX 4650CE 2027-01-25",
+   "concern": "No super order matches this short (450 @ 38.38, premium 21.51)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18000PE 2027-01-25",
+   "concern": "No super order matches this short (25 @ 159.3, premium 174)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18500PE 2026-12-29",
+   "concern": "No super order matches this short (25 @ 93.25, premium 31.55)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 23000CE 2027-01-25",
+   "concern": "No super order matches this short (25 @ 62.35, premium 62)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "BANKINDIA",
+   "leg": "BANKINDIA 200CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (5200 @ 0.92): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 2625PE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (300 @ 18): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "BOSCHLTD",
+   "leg": "BOSCHLTD 3250CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (300 @ 15.78): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "BSE",
+   "leg": "BSE 4400CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (200 @ 113.3): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "BSE",
+   "leg": "BSE 4800CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (200 @ 41.4): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "CGPOWER",
+   "leg": "CGPOWER 940CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (850 @ 4.9): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "HCLTECH",
+   "leg": "HCLTECH 1600CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (400 @ 7.25): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "MCX",
+   "leg": "MCX 4650CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (450 @ 38.38): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18000PE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (25 @ 159.3): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 18500PE 2026-12-29",
+   "concern": "S2 NO STOP: No super order matches this short (25 @ 93.25): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "section": "F",
+   "severity": "WARN",
+   "symbol": "SOLARINDS",
+   "leg": "SOLARINDS 23000CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (25 @ 62.35): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "generated_at": "2026-12-26T09:56:53+05:30",
+ "broker": "nd",
+ "market_data_date": "2026-12-24",
+ "signals_generated_at": "2026-12-25T15:22:16.268302+00:00",
+ "status": "WARN",
+ "global_block": false,
+ "counts": {
+  "block": 0,
+  "warn": 3,
+  "info": 0
+ },
+ "per_symbol_blocks": {},
+ "findings": [
+  {
+   "id": "F7",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "signal audit: 6 Supertrend rows corrected for special sessions 2026-11-08: GRASIM, GRWRHITECH, SPAL, SPORTKING, TECHM, TVSMOTOR; 9 differ from an independent recompute and were left as published: BOSCHLTD, GAIL, HLEGLAS, MINDSPACE, NXST, RAYMOND, SBCL, SHRIPISTON, SOLARA (data/signal_audit.json)"
+  },
+  {
+   "id": "I6",
+   "level": "WARN",
+   "symbol": "HUBTOWN",
+   "msg": "HUBTOWN: fill price 276.84 is 74% away from the current price 159.47 (typo / split?)"
+  },
+  {
+   "id": "P5",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "11 super order stop findings (0 high: likely orphaned stop legs that could BUY a new long) - see Options > Alerts; the nd-superorder skill can cancel them"
+  }
+ ]
+}

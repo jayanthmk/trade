@@ -1,0 +1,2031 @@
+{
+ "fetched_at": "2026-12-25T19:10:00+05:30",
+ "active": {
+  "ADANIENT27JAN2900CE": [
+   {
+    "id": 350386621,
+    "type": "single",
+    "trigger_values": [
+     60.75
+    ],
+    "qty": 618
+   }
+  ],
+  "ADANIENT27JAN2600CE": [
+   {
+    "id": 350386620,
+    "type": "single",
+    "trigger_values": [
+     39.75
+    ],
+    "qty": 618
+   }
+  ],
+  "MAHABANK27JAN105CE": [
+   {
+    "id": 350199513,
+    "type": "single",
+    "trigger_values": [
+     1.6
+    ],
+    "qty": 13000
+   }
+  ],
+  "CAMS27JAN800CE": [
+   {
+    "id": 350199492,
+    "type": "two-leg",
+    "trigger_values": [
+     2.55,
+     25.5
+    ],
+    "qty": 825
+   },
+   {
+    "id": 350199492,
+    "type": "two-leg",
+    "trigger_values": [
+     2.55,
+     25.5
+    ],
+    "qty": 825
+   }
+  ],
+  "VOLTAS27JAN1400CE": [
+   {
+    "id": 349969488,
+    "type": "two-leg",
+    "trigger_values": [
+     1.05,
+     10.5
+    ],
+    "qty": 475
+   },
+   {
+    "id": 349969488,
+    "type": "two-leg",
+    "trigger_values": [
+     1.05,
+     10.5
+    ],
+    "qty": 475
+   }
+  ],
+  "CANBK27JAN145CE": [
+   {
+    "id": 349969485,
+    "type": "single",
+    "trigger_values": [
+     3.65
+    ],
+    "qty": 6750
+   }
+  ],
+  "ABCAPITAL27JAN450CE": [
+   {
+    "id": 349969484,
+    "type": "two-leg",
+    "trigger_values": [
+     0.65,
+     6.6
+    ],
+    "qty": 1550
+   },
+   {
+    "id": 349969484,
+    "type": "two-leg",
+    "trigger_values": [
+     0.65,
+     6.6
+    ],
+    "qty": 1550
+   }
+  ],
+  "ABCAPITAL27JAN360PE": [
+   {
+    "id": 349969466,
+    "type": "two-leg",
+    "trigger_values": [
+     0.4,
+     4.2
+    ],
+    "qty": 1550
+   },
+   {
+    "id": 349969466,
+    "type": "two-leg",
+    "trigger_values": [
+     0.4,
+     4.2
+    ],
+    "qty": 1550
+   }
+  ],
+  "KEI27JAN4400CE": [
+   {
+    "id": 349884861,
+    "type": "two-leg",
+    "trigger_values": [
+     6.85,
+     68.4
+    ],
+    "qty": 350
+   },
+   {
+    "id": 349884861,
+    "type": "two-leg",
+    "trigger_values": [
+     6.85,
+     68.4
+    ],
+    "qty": 350
+   }
+  ],
+  "WAAREEENER27JAN2600CE": [
+   {
+    "id": 349878366,
+    "type": "two-leg",
+    "trigger_values": [
+     1.8,
+     18.15
+    ],
+    "qty": 225
+   },
+   {
+    "id": 349878366,
+    "type": "two-leg",
+    "trigger_values": [
+     1.8,
+     18.15
+    ],
+    "qty": 225
+   }
+  ],
+  "PGEL27JAN650CE": [
+   {
+    "id": 349878356,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 950
+   },
+   {
+    "id": 349878356,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 950
+   }
+  ],
+  "OFSS27JAN11000CE": [
+   {
+    "id": 349878347,
+    "type": "two-leg",
+    "trigger_values": [
+     18.65,
+     186.3
+    ],
+    "qty": 50
+   },
+   {
+    "id": 349878347,
+    "type": "two-leg",
+    "trigger_values": [
+     18.65,
+     186.3
+    ],
+    "qty": 50
+   }
+  ],
+  "CUB27JAN240CE": [
+   {
+    "id": 349878296,
+    "type": "two-leg",
+    "trigger_values": [
+     0.4,
+     3.9
+    ],
+    "qty": 2325
+   },
+   {
+    "id": 349878296,
+    "type": "two-leg",
+    "trigger_values": [
+     0.4,
+     3.9
+    ],
+    "qty": 2325
+   }
+  ],
+  "TVSMOTOR27JAN5200CE": [
+   {
+    "id": 349812206,
+    "type": "two-leg",
+    "trigger_values": [
+     3.3,
+     33.15
+    ],
+    "qty": 175
+   },
+   {
+    "id": 349812206,
+    "type": "two-leg",
+    "trigger_values": [
+     3.3,
+     33.15
+    ],
+    "qty": 175
+   }
+  ],
+  "TITAN27JAN5400CE": [
+   {
+    "id": 349812203,
+    "type": "two-leg",
+    "trigger_values": [
+     5.35,
+     53.4
+    ],
+    "qty": 175
+   },
+   {
+    "id": 349812203,
+    "type": "two-leg",
+    "trigger_values": [
+     5.35,
+     53.4
+    ],
+    "qty": 175
+   }
+  ],
+  "TECHM27JAN1100CE": [
+   {
+    "id": 349812200,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 1200
+   },
+   {
+    "id": 349812200,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 1200
+   }
+  ],
+  "DABUR26DEC425CE": [
+   {
+    "id": 349812194,
+    "type": "single",
+    "trigger_values": [
+     1.65
+    ],
+    "qty": 2500
+   }
+  ],
+  "CAMS27JAN840CE": [
+   {
+    "id": 349586451,
+    "type": "two-leg",
+    "trigger_values": [
+     2.5,
+     24.75
+    ],
+    "qty": 825
+   },
+   {
+    "id": 349586451,
+    "type": "two-leg",
+    "trigger_values": [
+     2.5,
+     24.75
+    ],
+    "qty": 825
+   }
+  ],
+  "BHEL26DEC420PE": [
+   {
+    "id": 349586448,
+    "type": "single",
+    "trigger_values": [
+     3.75
+    ],
+    "qty": 2625
+   }
+  ],
+  "AUBANK27JAN1100CE": [
+   {
+    "id": 349586445,
+    "type": "two-leg",
+    "trigger_values": [
+     1.65,
+     16.5
+    ],
+    "qty": 500
+   },
+   {
+    "id": 349586445,
+    "type": "two-leg",
+    "trigger_values": [
+     1.65,
+     16.5
+    ],
+    "qty": 500
+   }
+  ],
+  "AMBER27JAN7600CE": [
+   {
+    "id": 349586443,
+    "type": "two-leg",
+    "trigger_values": [
+     10.65,
+     106.35
+    ],
+    "qty": 100
+   },
+   {
+    "id": 349586443,
+    "type": "two-leg",
+    "trigger_values": [
+     10.65,
+     106.35
+    ],
+    "qty": 100
+   }
+  ],
+  "WIPRO27JAN220CE": [
+   {
+    "id": 349381633,
+    "type": "single",
+    "trigger_values": [
+     4.2
+    ],
+    "qty": 3000
+   }
+  ],
+  "SHRIRAMFIN26DEC1000CE": [
+   {
+    "id": 349369545,
+    "type": "single",
+    "trigger_values": [
+     6.3
+    ],
+    "qty": 1650
+   }
+  ],
+  "MAHABANK26DEC83PE": [
+   {
+    "id": 349369543,
+    "type": "single",
+    "trigger_values": [
+     1.7
+    ],
+    "qty": 6500
+   }
+  ],
+  "IDFCFIRSTB26DEC85CE": [
+   {
+    "id": 349369537,
+    "type": "single",
+    "trigger_values": [
+     1.9
+    ],
+    "qty": 9275
+   }
+  ],
+  "BAJFINANCE26DEC1010PE": [
+   {
+    "id": 348765693,
+    "type": "single",
+    "trigger_values": [
+     8.85
+    ],
+    "qty": 1500
+   }
+  ],
+  "HINDZINC26DEC500PE": [
+   {
+    "id": 349191124,
+    "type": "single",
+    "trigger_values": [
+     6.45
+    ],
+    "qty": 1225
+   }
+  ],
+  "CAMS27JAN700PE": [
+   {
+    "id": 349191122,
+    "type": "single",
+    "trigger_values": [
+     27.3
+    ],
+    "qty": 1650
+   }
+  ],
+  "BEL27JAN380PE": [
+   {
+    "id": 349191115,
+    "type": "two-leg",
+    "trigger_values": [
+     0.45,
+     4.5
+    ],
+    "qty": 1425
+   },
+   {
+    "id": 349191115,
+    "type": "two-leg",
+    "trigger_values": [
+     0.45,
+     4.5
+    ],
+    "qty": 1425
+   }
+  ],
+  "BAJFINANCE27JAN1240CE": [
+   {
+    "id": 349191110,
+    "type": "single",
+    "trigger_values": [
+     23.4
+    ],
+    "qty": 750
+   }
+  ],
+  "AUBANK27JAN860PE": [
+   {
+    "id": 349191109,
+    "type": "two-leg",
+    "trigger_values": [
+     1.75,
+     17.45
+    ],
+    "qty": 1500
+   },
+   {
+    "id": 349191109,
+    "type": "two-leg",
+    "trigger_values": [
+     1.75,
+     17.45
+    ],
+    "qty": 1500
+   }
+  ],
+  "POWERINDIA26DEC33000CE": [
+   {
+    "id": 348765761,
+    "type": "single",
+    "trigger_values": [
+     915
+    ],
+    "qty": 25
+   }
+  ],
+  "NHPC26DEC82CE": [
+   {
+    "id": 348765752,
+    "type": "single",
+    "trigger_values": [
+     1.6
+    ],
+    "qty": 13900
+   }
+  ],
+  "NESTLEIND26DEC1230PE": [
+   {
+    "id": 348765750,
+    "type": "single",
+    "trigger_values": [
+     16.8
+    ],
+    "qty": 1000
+   }
+  ],
+  "NATIONALUM27JAN350CE": [
+   {
+    "id": 348765747,
+    "type": "two-leg",
+    "trigger_values": [
+     0.65,
+     6.6
+    ],
+    "qty": 3750
+   },
+   {
+    "id": 348765747,
+    "type": "two-leg",
+    "trigger_values": [
+     0.65,
+     6.6
+    ],
+    "qty": 3750
+   }
+  ],
+  "MFSL26DEC1480CE": [
+   {
+    "id": 348765741,
+    "type": "single",
+    "trigger_values": [
+     35.7
+    ],
+    "qty": 800
+   }
+  ],
+  "CUMMINSIND26DEC4500CE": [
+   {
+    "id": 348765714,
+    "type": "single",
+    "trigger_values": [
+     111.4
+    ],
+    "qty": 200
+   }
+  ],
+  "COALINDIA27JAN410CE": [
+   {
+    "id": 348765713,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 1350
+   },
+   {
+    "id": 348765713,
+    "type": "two-leg",
+    "trigger_values": [
+     1.35,
+     13.65
+    ],
+    "qty": 1350
+   }
+  ],
+  "CGPOWER26DEC840CE": [
+   {
+    "id": 348765708,
+    "type": "single",
+    "trigger_values": [
+     24.15
+    ],
+    "qty": 850
+   }
+  ],
+  "CDSL26DEC1480CE": [
+   {
+    "id": 348765707,
+    "type": "single",
+    "trigger_values": [
+     36.6
+    ],
+    "qty": 475
+   }
+  ],
+  "BHEL26DEC460CE": [
+   {
+    "id": 348765699,
+    "type": "single",
+    "trigger_values": [
+     12.15
+    ],
+    "qty": 2625
+   }
+  ],
+  "APARINDS26DEC16250CE": [
+   {
+    "id": 348765690,
+    "type": "single",
+    "trigger_values": [
+     534.15
+    ],
+    "qty": 50
+   }
+  ],
+  "VBL26DEC450CE": [
+   {
+    "id": 348584808,
+    "type": "single",
+    "trigger_values": [
+     10.9
+    ],
+    "qty": 2550
+   }
+  ],
+  "PGEL26DEC600CE": [
+   {
+    "id": 348584792,
+    "type": "single",
+    "trigger_values": [
+     17.85
+    ],
+    "qty": 950
+   }
+  ],
+  "NESTLEIND26DEC1360CE": [
+   {
+    "id": 348584784,
+    "type": "single",
+    "trigger_values": [
+     25.35
+    ],
+    "qty": 1000
+   }
+  ],
+  "KALYANKJIL26DEC560PE": [
+   {
+    "id": 348584783,
+    "type": "single",
+    "trigger_values": [
+     3.9
+    ],
+    "qty": 1350
+   }
+  ],
+  "INDUSINDBK26DEC930PE": [
+   {
+    "id": 348584777,
+    "type": "single",
+    "trigger_values": [
+     19.5
+    ],
+    "qty": 1400
+   }
+  ],
+  "APOLLOHOSP26DEC8400PE": [
+   {
+    "id": 348584769,
+    "type": "single",
+    "trigger_values": [
+     48
+    ],
+    "qty": 250
+   }
+  ],
+  "PNB26DEC135PE": [
+   {
+    "id": 348385102,
+    "type": "single",
+    "trigger_values": [
+     1.7
+    ],
+    "qty": 16000
+   }
+  ],
+  "IRFC26DEC82CE": [
+   {
+    "id": 348385054,
+    "type": "single",
+    "trigger_values": [
+     5
+    ],
+    "qty": 5425
+   }
+  ],
+  "ICICILIFE26DEC430PE": [
+   {
+    "id": 348385051,
+    "type": "single",
+    "trigger_values": [
+     4.2
+    ],
+    "qty": 1850
+   }
+  ],
+  "GODREJCP26DEC840PE": [
+   {
+    "id": 348385038,
+    "type": "single",
+    "trigger_values": [
+     13.35
+    ],
+    "qty": 1000
+   }
+  ],
+  "BANKINDIA26DEC155PE": [
+   {
+    "id": 348385004,
+    "type": "single",
+    "trigger_values": [
+     2.9
+    ],
+    "qty": 5200
+   }
+  ],
+  "AUBANK26DEC900PE": [
+   {
+    "id": 348384997,
+    "type": "single",
+    "trigger_values": [
+     14.4
+    ],
+    "qty": 1000
+   }
+  ],
+  "ASIANPAINT26DEC2380PE": [
+   {
+    "id": 348384986,
+    "type": "single",
+    "trigger_values": [
+     25.8
+    ],
+    "qty": 500
+   }
+  ],
+  "ANGELONE26DEC335PE": [
+   {
+    "id": 348384981,
+    "type": "single",
+    "trigger_values": [
+     4.05
+    ],
+    "qty": 5000
+   }
+  ]
+ },
+ "gtts": [
+  {
+   "id": 350386621,
+   "type": "single",
+   "created_at": "2026-12-23T20:44:35+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "ADANIENT27JAN2900CE",
+   "last_price": 4.9,
+   "triggers": [
+    60.75
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 618,
+     "price": 61.35,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 350386620,
+   "type": "single",
+   "created_at": "2026-12-23T20:44:31+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "ADANIENT27JAN2600CE",
+   "last_price": 13.3,
+   "triggers": [
+    39.75
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 618,
+     "price": 40.15,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 350199513,
+   "type": "single",
+   "created_at": "2026-12-22T19:49:27+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "MAHABANK27JAN105CE",
+   "last_price": 0.44,
+   "triggers": [
+    1.6
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 13000,
+     "price": 1.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 350199492,
+   "type": "two-leg",
+   "created_at": "2026-12-22T19:49:15+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CAMS27JAN800CE",
+   "last_price": 9,
+   "triggers": [
+    2.55,
+    25.5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 2.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 25.75,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349969488,
+   "type": "two-leg",
+   "created_at": "2026-12-21T15:54:40+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "VOLTAS27JAN1400CE",
+   "last_price": 4.6,
+   "triggers": [
+    1.05,
+    10.5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 475,
+     "price": 1.1,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 475,
+     "price": 10.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349969485,
+   "type": "single",
+   "created_at": "2026-12-21T15:54:39+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CANBK27JAN145CE",
+   "last_price": 0.98,
+   "triggers": [
+    3.65
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 6750,
+     "price": 3.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349969484,
+   "type": "two-leg",
+   "created_at": "2026-12-21T15:54:37+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "ABCAPITAL27JAN450CE",
+   "last_price": 2.3,
+   "triggers": [
+    0.65,
+    6.6
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1550,
+     "price": 0.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1550,
+     "price": 6.65,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349969466,
+   "type": "two-leg",
+   "created_at": "2026-12-21T15:54:27+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "ABCAPITAL27JAN360PE",
+   "last_price": 1.4,
+   "triggers": [
+    0.4,
+    4.2
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1550,
+     "price": 0.45,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1550,
+     "price": 4.25,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349884861,
+   "type": "two-leg",
+   "created_at": "2026-12-21T10:39:16+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "KEI27JAN4400CE",
+   "last_price": 24,
+   "triggers": [
+    6.85,
+    68.4
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 350,
+     "price": 6.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 350,
+     "price": 69.1,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349878366,
+   "type": "two-leg",
+   "created_at": "2026-12-21T10:24:03+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "WAAREEENER27JAN2600CE",
+   "last_price": 6.2,
+   "triggers": [
+    1.8,
+    18.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 225,
+     "price": 1.85,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 225,
+     "price": 18.35,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349878356,
+   "type": "two-leg",
+   "created_at": "2026-12-21T10:24:01+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "PGEL27JAN650CE",
+   "last_price": 4.55,
+   "triggers": [
+    1.35,
+    13.65
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 950,
+     "price": 1.4,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 950,
+     "price": 13.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349878347,
+   "type": "two-leg",
+   "created_at": "2026-12-21T10:23:59+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "OFSS27JAN11000CE",
+   "last_price": 62,
+   "triggers": [
+    18.65,
+    186.3
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 50,
+     "price": 18.85,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 50,
+     "price": 188.15,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349878296,
+   "type": "two-leg",
+   "created_at": "2026-12-21T10:23:52+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CUB27JAN240CE",
+   "last_price": 1.32,
+   "triggers": [
+    0.4,
+    3.9
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 2325,
+     "price": 0.45,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 2325,
+     "price": 3.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349812206,
+   "type": "two-leg",
+   "created_at": "2026-12-20T20:32:10+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "TVSMOTOR27JAN5200CE",
+   "last_price": 11.05,
+   "triggers": [
+    3.3,
+    33.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 3.35,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 33.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349812203,
+   "type": "two-leg",
+   "created_at": "2026-12-20T20:32:09+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "TITAN27JAN5400CE",
+   "last_price": 16.2,
+   "triggers": [
+    5.35,
+    53.4
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 5.45,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 53.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349812200,
+   "type": "two-leg",
+   "created_at": "2026-12-20T20:32:07+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "TECHM27JAN1100CE",
+   "last_price": 4.75,
+   "triggers": [
+    1.35,
+    13.65
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1200,
+     "price": 1.4,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1200,
+     "price": 13.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349812194,
+   "type": "single",
+   "created_at": "2026-12-20T20:31:59+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "DABUR26DEC425CE",
+   "last_price": 0.45,
+   "triggers": [
+    1.65
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 2500,
+     "price": 1.65,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349586451,
+   "type": "two-leg",
+   "created_at": "2026-12-17T22:21:34+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CAMS27JAN840CE",
+   "last_price": 8.6,
+   "triggers": [
+    2.5,
+    24.75
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 2.55,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 25,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349586448,
+   "type": "single",
+   "created_at": "2026-12-17T22:21:32+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "BHEL26DEC420PE",
+   "last_price": 1.25,
+   "triggers": [
+    3.75
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 2625,
+     "price": 3.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349586445,
+   "type": "two-leg",
+   "created_at": "2026-12-17T22:21:31+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "AUBANK27JAN1100CE",
+   "last_price": 5.5,
+   "triggers": [
+    1.65,
+    16.5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 500,
+     "price": 1.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 500,
+     "price": 16.65,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349586443,
+   "type": "two-leg",
+   "created_at": "2026-12-17T22:21:25+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "AMBER27JAN7600CE",
+   "last_price": 43.15,
+   "triggers": [
+    10.65,
+    106.35
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 100,
+     "price": 10.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 100,
+     "price": 107.4,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349381633,
+   "type": "single",
+   "created_at": "2026-12-16T22:22:03+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "WIPRO27JAN220CE",
+   "last_price": 1.4,
+   "triggers": [
+    4.2
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 3000,
+     "price": 4.25,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349369545,
+   "type": "single",
+   "created_at": "2026-12-16T18:54:22+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "SHRIRAMFIN26DEC1000CE",
+   "last_price": 2.05,
+   "triggers": [
+    6.3
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1650,
+     "price": 6.35,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349369543,
+   "type": "single",
+   "created_at": "2026-12-16T18:54:21+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "MAHABANK26DEC83PE",
+   "last_price": 0.33,
+   "triggers": [
+    1.7
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 6500,
+     "price": 1.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349369537,
+   "type": "single",
+   "created_at": "2026-12-16T18:54:12+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "IDFCFIRSTB26DEC85CE",
+   "last_price": 0.63,
+   "triggers": [
+    1.9
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 9275,
+     "price": 1.9,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765693,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:34+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "BAJFINANCE26DEC1010PE",
+   "last_price": 3.05,
+   "triggers": [
+    8.85
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1500,
+     "price": 8.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349191124,
+   "type": "single",
+   "created_at": "2026-12-15T19:28:53+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "HINDZINC26DEC500PE",
+   "last_price": 2.05,
+   "triggers": [
+    6.45
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1225,
+     "price": 6.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349191122,
+   "type": "single",
+   "created_at": "2026-12-15T19:28:52+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CAMS27JAN700PE",
+   "last_price": 13.75,
+   "triggers": [
+    27.3
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1650,
+     "price": 27.55,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349191115,
+   "type": "two-leg",
+   "created_at": "2026-12-15T19:28:49+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "BEL27JAN380PE",
+   "last_price": 1.4,
+   "triggers": [
+    0.45,
+    4.5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1425,
+     "price": 0.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1425,
+     "price": 4.55,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349191110,
+   "type": "single",
+   "created_at": "2026-12-15T19:28:47+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "BAJFINANCE27JAN1240CE",
+   "last_price": 5.85,
+   "triggers": [
+    23.4
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 750,
+     "price": 23.65,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 349191109,
+   "type": "two-leg",
+   "created_at": "2026-12-15T19:28:46+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "AUBANK27JAN860PE",
+   "last_price": 7.15,
+   "triggers": [
+    1.75,
+    17.45
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1500,
+     "price": 1.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1500,
+     "price": 17.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765761,
+   "type": "single",
+   "created_at": "2026-12-11T20:07:19+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "POWERINDIA26DEC33000CE",
+   "last_price": 350,
+   "triggers": [
+    915
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 25,
+     "price": 924.15,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765752,
+   "type": "single",
+   "created_at": "2026-12-11T20:07:13+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "NHPC26DEC82CE",
+   "last_price": 0.5,
+   "triggers": [
+    1.6
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 13900,
+     "price": 1.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765750,
+   "type": "single",
+   "created_at": "2026-12-11T20:07:12+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "NESTLEIND26DEC1230PE",
+   "last_price": 6,
+   "triggers": [
+    16.8
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1000,
+     "price": 16.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765747,
+   "type": "two-leg",
+   "created_at": "2026-12-11T20:07:11+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "NATIONALUM27JAN350CE",
+   "last_price": 2.5,
+   "triggers": [
+    0.65,
+    6.6
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 3750,
+     "price": 0.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 3750,
+     "price": 6.65,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765741,
+   "type": "single",
+   "created_at": "2026-12-11T20:07:06+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "MFSL26DEC1480CE",
+   "last_price": 9.5,
+   "triggers": [
+    35.7
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 800,
+     "price": 36.05,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765714,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:50+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "CUMMINSIND26DEC4500CE",
+   "last_price": 38,
+   "triggers": [
+    111.4
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 200,
+     "price": 112.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765713,
+   "type": "two-leg",
+   "created_at": "2026-12-11T20:06:49+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "COALINDIA27JAN410CE",
+   "last_price": 4.5,
+   "triggers": [
+    1.35,
+    13.65
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1350,
+     "price": 1.4,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    },
+    {
+     "side": "BUY",
+     "qty": 1350,
+     "price": 13.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765708,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:46+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "CGPOWER26DEC840CE",
+   "last_price": 8.55,
+   "triggers": [
+    24.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 850,
+     "price": 24.4,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765707,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:45+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "CDSL26DEC1480CE",
+   "last_price": 13.5,
+   "triggers": [
+    36.6
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 475,
+     "price": 36.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765699,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:39+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "BHEL26DEC460CE",
+   "last_price": 4.7,
+   "triggers": [
+    12.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 2625,
+     "price": 12.25,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348765690,
+   "type": "single",
+   "created_at": "2026-12-11T20:06:31+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "APARINDS26DEC16250CE",
+   "last_price": 178.6,
+   "triggers": [
+    534.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 50,
+     "price": 539.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584808,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:53+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "VBL26DEC450CE",
+   "last_price": 3.35,
+   "triggers": [
+    10.9
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 2550,
+     "price": 11,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584792,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:39+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "PGEL26DEC600CE",
+   "last_price": 6.15,
+   "triggers": [
+    17.85
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 950,
+     "price": 18.05,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584784,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:31+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "NESTLEIND26DEC1360CE",
+   "last_price": 7.3,
+   "triggers": [
+    25.35
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1000,
+     "price": 25.6,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584783,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:30+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "KALYANKJIL26DEC560PE",
+   "last_price": 1.35,
+   "triggers": [
+    3.9
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1350,
+     "price": 3.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584777,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:25+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "INDUSINDBK26DEC930PE",
+   "last_price": 9.2,
+   "triggers": [
+    19.5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1400,
+     "price": 19.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348584769,
+   "type": "single",
+   "created_at": "2026-12-10T20:52:21+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "APOLLOHOSP26DEC8400PE",
+   "last_price": 16.5,
+   "triggers": [
+    48
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 250,
+     "price": 48.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348385102,
+   "type": "single",
+   "created_at": "2026-12-09T19:49:46+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "PNB26DEC135PE",
+   "last_price": 0.52,
+   "triggers": [
+    1.7
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 16000,
+     "price": 1.7,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348385054,
+   "type": "single",
+   "created_at": "2026-12-09T19:49:14+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "IRFC26DEC82CE",
+   "last_price": 1.89,
+   "triggers": [
+    5
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 5425,
+     "price": 5.05,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348385051,
+   "type": "single",
+   "created_at": "2026-12-09T19:49:12+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "ICICILIFE26DEC430PE",
+   "last_price": 2.55,
+   "triggers": [
+    4.2
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1850,
+     "price": 4.25,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348385038,
+   "type": "single",
+   "created_at": "2026-12-09T19:49:07+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "GODREJCP26DEC840PE",
+   "last_price": 4.15,
+   "triggers": [
+    13.35
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1000,
+     "price": 13.5,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348385004,
+   "type": "single",
+   "created_at": "2026-12-09T19:48:49+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "BANKINDIA26DEC155PE",
+   "last_price": 0.47,
+   "triggers": [
+    2.9
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 5200,
+     "price": 2.95,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348384997,
+   "type": "single",
+   "created_at": "2026-12-09T19:48:46+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "AUBANK26DEC900PE",
+   "last_price": 4.4,
+   "triggers": [
+    14.4
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1000,
+     "price": 14.55,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348384986,
+   "type": "single",
+   "created_at": "2026-12-09T19:48:39+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "ASIANPAINT26DEC2380PE",
+   "last_price": 6.7,
+   "triggers": [
+    25.8
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 500,
+     "price": 26.05,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 348384981,
+   "type": "single",
+   "created_at": "2026-12-09T19:48:37+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
+   "tradingsymbol": "ANGELONE26DEC335PE",
+   "last_price": 1.5,
+   "triggers": [
+    4.05
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 5000,
+     "price": 4.1,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  }
+ ],
+ "triggered": [],
+ "non_option_gtts": 8
+}

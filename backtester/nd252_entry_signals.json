@@ -1,0 +1,333 @@
+{
+  "generated_at": "2026-12-27T11:25:08.475492+00:00",
+  "source_generated_at": {
+    "market_screens": "2026-12-27T11:24:58.502696+00:00",
+    "supertrend": "2026-12-27T11:25:08.344299+00:00"
+  },
+  "latest_market_date": "2026-12-24",
+  "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
+  "base_position_rs": 1000,
+  "universe_size": 2116,
+  "entry_count": 29,
+  "entries": [
+    {
+      "symbol": "ACUTAAS",
+      "close": 4540.0,
+      "high_52w": 4540.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "AEGISLOG",
+      "close": 1576.6,
+      "high_52w": 1576.6,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "AETHER",
+      "close": 2084.8,
+      "high_52w": 2084.8,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "AJAXENGG",
+      "close": 753.2,
+      "high_52w": 753.2,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "ASTRAMICRO",
+      "close": 1892.5,
+      "high_52w": 1892.5,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "BELRISE",
+      "close": 294.64,
+      "high_52w": 294.64,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 3
+    },
+    {
+      "symbol": "COHANCE",
+      "close": 601.15,
+      "high_52w": 601.15,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "DIVISLAB",
+      "close": 12929.0,
+      "high_52w": 12929.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "ENGINERSIN",
+      "close": 333.65,
+      "high_52w": 333.65,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 2
+    },
+    {
+      "symbol": "FINEORG",
+      "close": 7271.5,
+      "high_52w": 7271.5,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "GALAPREC",
+      "close": 1409.7,
+      "high_52w": 1409.7,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "GLOBAL",
+      "close": 183.22,
+      "high_52w": 183.22,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 5
+    },
+    {
+      "symbol": "GRANDOAK",
+      "close": 71.93,
+      "high_52w": 71.93,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": 6,
+      "qty_at_base_tier": 13
+    },
+    {
+      "symbol": "HARSHA",
+      "close": 509.8,
+      "high_52w": 509.8,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "HIIL",
+      "close": 1593.35,
+      "high_52w": 1593.35,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "KMEW",
+      "close": 762.0,
+      "high_52w": 762.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "close": 2916.0,
+      "high_52w": 2916.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "LUMAXTECH",
+      "close": 2594.8,
+      "high_52w": 2594.8,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "PRABHATAM",
+      "close": 40.57,
+      "high_52w": 40.57,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 24
+    },
+    {
+      "symbol": "RAJSEC",
+      "close": 74.71,
+      "high_52w": 74.71,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 13
+    },
+    {
+      "symbol": "RENTOMOJO",
+      "close": 631.35,
+      "high_52w": 631.35,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": true,
+      "recent_bullish_flip_days_ago": 0,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SAILIFE",
+      "close": 2250.6,
+      "high_52w": 2250.6,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SANCODE",
+      "close": 1707.0,
+      "high_52w": 1707.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SCPL",
+      "close": 812.9,
+      "high_52w": 812.9,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SHAILY",
+      "close": 3868.3,
+      "high_52w": 3868.3,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SOBME",
+      "close": 226.35,
+      "high_52w": 226.35,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 4
+    },
+    {
+      "symbol": "STARHEALTH",
+      "close": 639.75,
+      "high_52w": 639.75,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "TCPLPACK",
+      "close": 4835.9,
+      "high_52w": 4835.9,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "UNIVPHOTO",
+      "close": 663.2,
+      "high_52w": 663.2,
+      "pct_from_high": 0.0,
+      "date": "2026-12-24",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    }
+  ]
+}

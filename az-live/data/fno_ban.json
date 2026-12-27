@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "fetched_at": "2026-12-25T19:10:57+05:30",
+ "trade_date": "28-DEC-2026",
+ "symbols": [
+  "AMBUJACEM",
+  "BANDHANBNK",
+  "KAYNES",
+  "MANAPPURAM",
+  "SAIL"
+ ],
+ "source": "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
+}

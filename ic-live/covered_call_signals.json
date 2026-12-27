@@ -1,0 +1,4035 @@
+{
+ "generated_at": "2026-12-21T17:18:04.600729+00:00",
+ "market_data_date": "2026-12-04",
+ "live_prices_at": null,
+ "gtt_scan_at": null,
+ "gtt_checked_at": null,
+ "rules": {
+  "short_call_delta": 0.1,
+  "short_put_delta": 0.1,
+  "hedge_strikes_below": 2,
+  "stop_premium_multiple": 3,
+  "near_stop_multiple": 2.5,
+  "near_strike_pct": 1,
+  "gap_alert_pct": 1.5,
+  "profit_exit_decay_pct": 70,
+  "spread_profit_alert_pct": 75,
+  "expiry_risk_days": 7,
+  "gtt_limit_buffer_pct": 3,
+  "show_next_month_after_day": 15,
+  "expiry_week_days": 5,
+  "risk_free_rate": 0.065,
+  "rsi_sell_call_above": 70,
+  "rsi_sell_put_below": 30,
+  "expiry_min_days": 15,
+  "event_close_days": 7,
+  "rsi_override": false,
+  "supertrend_option_alerts": false
+ },
+ "show_expiries": [
+  "2026-12-29"
+ ],
+ "stocks": [
+  {
+   "symbol": "BANKBARODA",
+   "spot": 289.0,
+   "colour": "green",
+   "rsi": 54.6,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-10-29",
+   "flip_trading_days": 26,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 2925
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Hedge call: Supertrend GREEN, Heikin-Ashi RED 1d - hold; close it when HA turns green.",
+   "hedge_call": true,
+   "legs": [
+    {
+     "symbol": "BANKBARODA",
+     "expiry": "2026-12-29",
+     "strike": 315.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 2925,
+     "avg": 0.95,
+     "ltp": 1.9,
+     "pnl_rs": -2778.75,
+     "tradingsymbol": "BANKBARODA26DEC315CE",
+     "spread": false,
+     "lot": 2925,
+     "lots": 1.0,
+     "dist_pct": 9.0,
+     "stop_at": 2.85,
+     "stop_hit": false,
+     "beyond_pct": -8.25,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 290.4,
+     "v2_level_src": "ha_high5",
+     "v2_first_seen": "2026-12-05"
+    },
+    {
+     "symbol": "BANKBARODA",
+     "expiry": "2026-12-29",
+     "strike": 255.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 5850,
+     "avg": 1.2,
+     "ltp": 0.55,
+     "pnl_rs": -3802.5,
+     "tradingsymbol": "BANKBARODA26DEC255PE",
+     "spread": false,
+     "lot": 2925,
+     "lots": 2.0,
+     "dist_pct": -11.76,
+     "beyond_pct": -13.33,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "BANKBARODA",
+     "expiry": "2026-12-29",
+     "strike": 260.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 5850,
+     "avg": 1.65,
+     "ltp": 0.8,
+     "pnl_rs": 4972.5,
+     "tradingsymbol": "BANKBARODA26DEC260PE",
+     "spread": true,
+     "lot": 2925,
+     "lots": 2.0,
+     "dist_pct": -10.03,
+     "stop_at": 4.95,
+     "stop_hit": false,
+     "beyond_pct": -11.15,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 272.23,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-29",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-06-05",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 46,
+   "iv": 26.6,
+   "ivr": 29,
+   "iv_tier": "D",
+   "iv_tier_rank": 135,
+   "st_colour": "green",
+   "st_line": 274.31,
+   "st_price": 288.95,
+   "st_dist_pct": 5.07,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 288.95,
+   "ha_high5": 303.1,
+   "ha_res": 303.0,
+   "ha_sup": 272.23,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": "rejected",
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 48,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 303.0,
+    "dist_atr": 1.62,
+    "dist_pct": 4.8,
+    "structure": "bear call spread",
+    "strike": 325,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 272.56,
+     "p1": 272.23,
+     "p2": 272.9,
+     "bars_ago": 11,
+     "gap": 7,
+     "d1": "2026-11-25",
+     "d2": "2026-12-04"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 6.59,
+    "xc": {
+     "side": "above",
+     "age": 35,
+     "colour": "green",
+     "date": "2026-10-29"
+    },
+    "open": {
+     "cs": true,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "BPCL",
+   "spot": 292.4,
+   "colour": "red",
+   "rsi": 46.8,
+   "basis": "Supertrend red",
+   "desired": "CALL",
+   "flip_date": "2026-12-02",
+   "flip_trading_days": 2,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1975
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "BPCL",
+     "expiry": "2026-12-29",
+     "strike": 260.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 3950,
+     "avg": 1.4,
+     "ltp": 0.95,
+     "pnl_rs": -1777.5,
+     "tradingsymbol": "BPCL26DEC260PE",
+     "spread": false,
+     "lot": 1975,
+     "lots": 2.0,
+     "dist_pct": -11.08,
+     "beyond_pct": -12.46,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "BPCL",
+     "expiry": "2026-12-29",
+     "strike": 270.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 3950,
+     "avg": 2,
+     "ltp": 1.9,
+     "pnl_rs": 395,
+     "tradingsymbol": "BPCL26DEC270PE",
+     "spread": true,
+     "lot": 1975,
+     "lots": 2.0,
+     "dist_pct": -7.66,
+     "stop_at": 6,
+     "stop_hit": false,
+     "beyond_pct": -8.3,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 300.1,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-21",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-02",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 49,
+   "iv": 28.5,
+   "ivr": 29,
+   "iv_tier": "D",
+   "iv_tier_rank": 118,
+   "st_colour": "red",
+   "st_line": 313.33,
+   "st_price": 297.0,
+   "st_dist_pct": 5.5,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 3,
+   "ha_next_open": 297.0,
+   "ha_high5": 301.9,
+   "ha_res": 315.65,
+   "ha_sup": 288.05,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": "held",
+   "v2": {
+    "side": "BPS",
+    "score": 35,
+    "parts": {
+     "flip": 10,
+     "loc": 18,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "half",
+    "level": 288.05,
+    "dist_atr": 0.6,
+    "dist_pct": 1.5,
+    "structure": "bull put spread",
+    "strike": 258,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 2,
+    "blocks": [
+     "same side already open"
+    ],
+    "cautions": [
+     "doji flip candle"
+    ],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -1.38,
+    "xc": {
+     "side": "below",
+     "age": 5,
+     "colour": "red",
+     "date": "2026-12-14"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "CAMS",
+   "spot": 734.6,
+   "colour": "green",
+   "rsi": 55.1,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-05",
+   "flip_trading_days": 21,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 825
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "CAMS",
+     "expiry": "2026-12-29",
+     "strike": 640.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 1650,
+     "avg": 5.12,
+     "ltp": 2.5,
+     "pnl_rs": -4331.25,
+     "tradingsymbol": "CAMS26DEC640PE",
+     "spread": false,
+     "lot": 825,
+     "lots": 2.0,
+     "dist_pct": -12.88,
+     "beyond_pct": -14.78,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "CAMS",
+     "expiry": "2026-12-29",
+     "strike": 660.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 1650,
+     "avg": 8.05,
+     "ltp": 2.7,
+     "pnl_rs": 8827.5,
+     "tradingsymbol": "CAMS26DEC660PE",
+     "spread": true,
+     "lot": 825,
+     "lots": 2.0,
+     "dist_pct": -10.16,
+     "stop_at": 24.15,
+     "stop_hit": false,
+     "beyond_pct": -11.3,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 706.5,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-21",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-01-30",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 51,
+   "iv": 31.9,
+   "ivr": 47,
+   "iv_tier": "C",
+   "iv_tier_rank": 70,
+   "st_colour": "green",
+   "st_line": 684.96,
+   "st_price": 743.75,
+   "st_dist_pct": 7.9,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 1,
+   "ha_next_open": 743.75,
+   "ha_high5": 766.0,
+   "ha_res": 783.0,
+   "ha_sup": 706.5,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "BPS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double bottom",
+    "size": "full",
+    "level": 706.5,
+    "dist_atr": 1.31,
+    "dist_pct": 3.8,
+    "structure": "bull put spread",
+    "strike": 638,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open"
+    ],
+    "cautions": [
+     "doji flip candle"
+    ],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 715.03,
+     "p1": 713.6,
+     "p2": 716.45,
+     "bars_ago": 6,
+     "gap": 5,
+     "d1": "2026-12-04",
+     "d2": "2026-12-11"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 2.6,
+    "xc": {
+     "side": "above",
+     "age": 30,
+     "colour": "green",
+     "date": "2026-11-05"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "CDSL",
+   "spot": 1434.0,
+   "colour": "green",
+   "rsi": 49.6,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-03",
+   "flip_trading_days": 23,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 475
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Hedge call: Supertrend GREEN, Heikin-Ashi RED 1d - hold; close it when HA turns green.",
+   "hedge_call": true,
+   "legs": [
+    {
+     "symbol": "CDSL",
+     "expiry": "2026-12-29",
+     "strike": 1500.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 475,
+     "avg": 11.5,
+     "ltp": 24.4,
+     "pnl_rs": -6127.5,
+     "tradingsymbol": "CDSL26DEC1500CE",
+     "spread": false,
+     "lot": 475,
+     "lots": 1.0,
+     "dist_pct": 4.6,
+     "stop_at": 34.5,
+     "stop_hit": false,
+     "beyond_pct": -4.4,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 1511.0,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    },
+    {
+     "symbol": "CDSL",
+     "expiry": "2026-12-29",
+     "strike": 1520.0,
+     "type": "CE",
+     "side": "LONG",
+     "qty": 475,
+     "avg": 32.8,
+     "ltp": 19.9,
+     "pnl_rs": -6127.5,
+     "tradingsymbol": "CDSL26DEC1520CE",
+     "spread": false,
+     "lot": 475,
+     "lots": 1.0,
+     "dist_pct": 6.0,
+     "beyond_pct": -5.66,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "CDSL",
+     "expiry": "2026-12-29",
+     "strike": 1600.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 475,
+     "avg": 15.5,
+     "ltp": 9.3,
+     "pnl_rs": 2945,
+     "tradingsymbol": "CDSL26DEC1600CE",
+     "spread": false,
+     "lot": 475,
+     "lots": 1.0,
+     "dist_pct": 11.58,
+     "stop_at": 46.5,
+     "stop_hit": false,
+     "beyond_pct": -10.38,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 1511.0,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    },
+    {
+     "symbol": "CDSL",
+     "expiry": "2026-12-29",
+     "strike": 1260.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 950,
+     "avg": 7.15,
+     "ltp": 5.35,
+     "pnl_rs": -1710,
+     "tradingsymbol": "CDSL26DEC1260PE",
+     "spread": false,
+     "lot": 475,
+     "lots": 2.0,
+     "dist_pct": -12.13,
+     "beyond_pct": -13.81,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "CDSL",
+     "expiry": "2026-12-29",
+     "strike": 1340.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 475,
+     "avg": 11.2,
+     "ltp": 13.75,
+     "pnl_rs": -1211.25,
+     "tradingsymbol": "CDSL26DEC1340PE",
+     "spread": true,
+     "lot": 475,
+     "lots": 1.0,
+     "dist_pct": -6.56,
+     "stop_at": 33.6,
+     "stop_hit": false,
+     "beyond_pct": -7.01,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 1395.0,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Ex-dividend",
+     "date": "2027-07-17",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 43,
+   "iv": 31.4,
+   "ivr": 22,
+   "iv_tier": "C",
+   "iv_tier_rank": 65,
+   "st_colour": "green",
+   "st_line": 1359.09,
+   "st_price": 1403.6,
+   "st_dist_pct": 3.17,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 1403.6,
+   "ha_high5": 1439.7,
+   "ha_res": 1511.0,
+   "ha_sup": 1357.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 66,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 15
+    },
+    "stru": "lower high",
+    "size": "half",
+    "level": 1511.0,
+    "dist_atr": 1.89,
+    "dist_pct": 5.4,
+    "structure": "bear call spread",
+    "strike": 1648,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 1.51,
+    "xc": {
+     "side": "above",
+     "age": 32,
+     "colour": "green",
+     "date": "2026-11-03"
+    },
+    "open": {
+     "cs": true,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "COALINDIA",
+   "spot": 387.5,
+   "colour": "red",
+   "rsi": 44.9,
+   "basis": "Supertrend red",
+   "desired": "CALL",
+   "flip_date": "2026-10-12",
+   "flip_trading_days": 39,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1350
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "COALINDIA",
+     "expiry": "2026-12-29",
+     "strike": 425.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 2700,
+     "avg": 1.15,
+     "ltp": 0.6,
+     "pnl_rs": 1485,
+     "tradingsymbol": "COALINDIA26DEC425CE",
+     "stop_trigger": 1.7,
+     "spread": false,
+     "lot": 1350,
+     "lots": 2.0,
+     "dist_pct": 9.68,
+     "stop_at": 3.45,
+     "stop_hit": false,
+     "beyond_pct": -8.82,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 397.3,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-11",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-18",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 12,
+   "iv": 17.3,
+   "ivr": 19,
+   "iv_tier": "E",
+   "iv_tier_rank": 182,
+   "st_colour": "red",
+   "st_line": 403.37,
+   "st_price": 386.9,
+   "st_dist_pct": 4.26,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 386.9,
+   "ha_high5": 391.2,
+   "ha_res": 397.3,
+   "ha_sup": 380.6,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double top",
+    "size": "none",
+    "level": 397.3,
+    "dist_atr": 1.58,
+    "dist_pct": 2.5,
+    "structure": "naked call",
+    "strike": 418,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open",
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": {
+     "level": 395.45,
+     "p1": 397.3,
+     "p2": 393.6,
+     "bars_ago": 7,
+     "gap": 7,
+     "d1": "2026-12-01",
+     "d2": "2026-12-10"
+    },
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -2.41,
+    "xc": {
+     "side": "below",
+     "age": 51,
+     "colour": "red",
+     "date": "2026-10-06"
+    },
+    "open": {
+     "cs": true,
+     "bps": false,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "GAIL",
+   "spot": 192.28,
+   "colour": "green",
+   "rsi": 45.7,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-02",
+   "flip_trading_days": 24,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 3550
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "GAIL",
+     "expiry": "2026-12-29",
+     "strike": 170.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 7100,
+     "avg": 0.59,
+     "ltp": 0.23,
+     "pnl_rs": -2591.5,
+     "tradingsymbol": "GAIL26DEC170PE",
+     "spread": false,
+     "lot": 3550,
+     "lots": 2.0,
+     "dist_pct": -11.59,
+     "beyond_pct": -13.11,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "GAIL",
+     "expiry": "2026-12-29",
+     "strike": 175.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 7100,
+     "avg": 0.75,
+     "ltp": 0.41,
+     "pnl_rs": 2414,
+     "tradingsymbol": "GAIL26DEC175PE",
+     "spread": true,
+     "lot": 3550,
+     "lots": 2.0,
+     "dist_pct": -8.99,
+     "stop_at": 2.25,
+     "stop_hit": false,
+     "beyond_pct": -9.87,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 184.31,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-28",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-05",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 25,
+   "iv": 21.7,
+   "ivr": 17,
+   "iv_tier": "D",
+   "iv_tier_rank": 150,
+   "st_colour": "red",
+   "st_line": 202.67,
+   "st_price": 186.5,
+   "st_dist_pct": 8.67,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 186.5,
+   "ha_high5": 197.3,
+   "ha_res": 203.0,
+   "ha_sup": 184.31,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 203.0,
+    "dist_atr": 2.17,
+    "dist_pct": 5.6,
+    "structure": "bear call spread",
+    "strike": 212,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 184.49,
+     "p1": 184.31,
+     "p2": 184.66,
+     "bars_ago": 3,
+     "gap": 12,
+     "d1": "2026-11-30",
+     "d2": "2026-12-16"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 0.66,
+    "xc": {
+     "side": "above",
+     "age": 33,
+     "colour": "green",
+     "date": "2026-11-02"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "HAL",
+   "spot": 5452.0,
+   "colour": "green",
+   "rsi": 75.9,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-30",
+   "flip_trading_days": 4,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 150
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "HAL",
+     "expiry": "2026-12-29",
+     "strike": 5400.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 150,
+     "avg": 20.4,
+     "ltp": 208.1,
+     "pnl_rs": -28155,
+     "tradingsymbol": "HAL26DEC5400CE",
+     "spread": false,
+     "lot": 150,
+     "lots": 1.0,
+     "dist_pct": -0.95,
+     "stop_at": 61.2,
+     "stop_hit": true,
+     "beyond_pct": 0.96,
+     "intrinsic_rs": 7800,
+     "touched": true,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 5508.5,
+     "v2_level_src": "ha_high5",
+     "v2_first_seen": "2026-12-05"
+    },
+    {
+     "symbol": "HAL",
+     "expiry": "2026-12-29",
+     "strike": 5450.0,
+     "type": "CE",
+     "side": "LONG",
+     "qty": 150,
+     "avg": 108.35,
+     "ltp": 179.15,
+     "pnl_rs": 10620,
+     "tradingsymbol": "HAL26DEC5450CE",
+     "spread": false,
+     "lot": 150,
+     "lots": 1.0,
+     "dist_pct": -0.04,
+     "beyond_pct": 0.04,
+     "intrinsic_rs": 300,
+     "touched": true,
+     "near": false,
+     "touched_h": true
+    },
+    {
+     "symbol": "HAL",
+     "expiry": "2026-12-29",
+     "strike": 5700.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 150,
+     "avg": 51.1,
+     "ltp": 77,
+     "pnl_rs": -3885,
+     "tradingsymbol": "HAL26DEC5700CE",
+     "spread": false,
+     "lot": 150,
+     "lots": 1.0,
+     "dist_pct": 4.55,
+     "stop_at": 153.3,
+     "stop_hit": false,
+     "beyond_pct": -4.35,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 5508.5,
+     "v2_level_src": "ha_high5",
+     "v2_first_seen": "2026-12-05"
+    },
+    {
+     "symbol": "HAL",
+     "expiry": "2026-12-29",
+     "strike": 4850.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 150,
+     "avg": 31,
+     "ltp": 12.1,
+     "pnl_rs": -2835,
+     "tradingsymbol": "HAL26DEC4850PE",
+     "spread": false,
+     "lot": 150,
+     "lots": 1.0,
+     "dist_pct": -11.04,
+     "beyond_pct": -12.41,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "HAL",
+     "expiry": "2026-12-29",
+     "strike": 4950.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 150,
+     "avg": 44.8,
+     "ltp": 17.3,
+     "pnl_rs": 4125,
+     "tradingsymbol": "HAL26DEC4950PE",
+     "spread": true,
+     "lot": 150,
+     "lots": 1.0,
+     "dist_pct": -9.21,
+     "stop_at": 134.4,
+     "stop_hit": false,
+     "beyond_pct": -10.14,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 4644.1,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-11",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-18",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 26,
+   "iv": 26.2,
+   "ivr": 24,
+   "iv_tier": "D",
+   "iv_tier_rank": 112,
+   "st_colour": "green",
+   "st_line": 5349.05,
+   "st_price": 5762.5,
+   "st_dist_pct": 7.17,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 2,
+   "ha_next_open": 5762.5,
+   "ha_high5": 5965.0,
+   "ha_res": 5696.0,
+   "ha_sup": 4680.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": "broke",
+   "ha_sup_state": null,
+   "v2": {
+    "side": "BPS",
+    "score": 44,
+    "parts": {
+     "flip": 20,
+     "loc": 0,
+     "stru": 15
+    },
+    "stru": "higher low",
+    "size": "none",
+    "level": 4680.0,
+    "dist_atr": 5.03,
+    "dist_pct": 14.2,
+    "structure": "bull put spread",
+    "strike": 4680,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 1,
+    "blocks": [
+     "same side already open",
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 12.08,
+    "xc": {
+     "side": "above",
+     "age": 18,
+     "colour": "green",
+     "date": "2026-11-25"
+    },
+    "open": {
+     "cs": true,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "HDFCAMC",
+   "spot": 2612.0,
+   "colour": "green",
+   "rsi": 60.3,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-03",
+   "flip_trading_days": 23,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 300
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "HDFCAMC",
+     "expiry": "2026-12-29",
+     "strike": 2360.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 600,
+     "avg": 11.3,
+     "ltp": 6.6,
+     "pnl_rs": -2820,
+     "tradingsymbol": "HDFCAMC26DEC2360PE",
+     "spread": false,
+     "lot": 300,
+     "lots": 2.0,
+     "dist_pct": -9.65,
+     "beyond_pct": -10.68,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "HDFCAMC",
+     "expiry": "2026-12-29",
+     "strike": 2400.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 600,
+     "avg": 14.45,
+     "ltp": 9.75,
+     "pnl_rs": 2820,
+     "tradingsymbol": "HDFCAMC26DEC2400PE",
+     "spread": true,
+     "lot": 300,
+     "lots": 2.0,
+     "dist_pct": -8.12,
+     "stop_at": 43.35,
+     "stop_hit": false,
+     "beyond_pct": -8.83,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 2657.4,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-14",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-06-05",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 46,
+   "iv": 27.3,
+   "ivr": 36,
+   "iv_tier": "D",
+   "iv_tier_rank": 125,
+   "st_colour": "green",
+   "st_line": 2524.69,
+   "st_price": 2729.4,
+   "st_dist_pct": 7.5,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 1,
+   "ha_next_open": 2729.4,
+   "ha_high5": 2785.4,
+   "ha_res": 2785.4,
+   "ha_sup": 2575.8,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "BPS",
+    "score": 60,
+    "parts": {
+     "flip": 30,
+     "loc": 18,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "half",
+    "level": 2575.8,
+    "dist_atr": 0.52,
+    "dist_pct": 1.4,
+    "structure": "bull put spread",
+    "strike": 2314,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 5.29,
+    "xc": {
+     "side": "above",
+     "age": 32,
+     "colour": "green",
+     "date": "2026-11-03"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "HINDZINC",
+   "spot": 538.1,
+   "colour": "red",
+   "rsi": 47.8,
+   "basis": "Supertrend red",
+   "desired": "CALL",
+   "flip_date": "2026-11-18",
+   "flip_trading_days": 12,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1225
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "HINDZINC",
+     "expiry": "2026-12-29",
+     "strike": 610.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 1225,
+     "avg": 2.4,
+     "ltp": 2.15,
+     "pnl_rs": 306.25,
+     "tradingsymbol": "HINDZINC26DEC610CE",
+     "stop_trigger": 5.4,
+     "spread": false,
+     "lot": 1225,
+     "lots": 1.0,
+     "dist_pct": 13.36,
+     "stop_at": 7.2,
+     "stop_hit": false,
+     "beyond_pct": -11.79,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 554.55,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-29",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-04-30",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 28,
+   "iv": 30.7,
+   "ivr": 20,
+   "iv_tier": "B",
+   "iv_tier_rank": 47,
+   "st_colour": "red",
+   "st_line": 569.08,
+   "st_price": 536.5,
+   "st_dist_pct": 6.07,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 536.5,
+   "ha_high5": 546.8,
+   "ha_res": 558.2,
+   "ha_sup": 503.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 66,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 15
+    },
+    "stru": "lower high",
+    "size": "none",
+    "level": 558.2,
+    "dist_atr": 1.44,
+    "dist_pct": 3.7,
+    "structure": "bear call spread",
+    "strike": 617,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open",
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": {
+     "side": "CS",
+     "age": 0,
+     "ema": 544.31,
+     "dist_pct": -1.4,
+     "date": "2026-12-21",
+     "blocks": [
+      "same side already open"
+     ]
+    },
+    "ha_rule": {
+     "side": "CS",
+     "size": "full",
+     "age": 0,
+     "flip_pos": "below",
+     "ema": 544.31,
+     "blocks": [],
+     "open_same": true
+    }
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [
+     {
+      "side": "CS",
+      "kind": "add",
+      "age": 0,
+      "prov": false,
+      "how": "crossed",
+      "date": "2026-12-21",
+      "blocks": [],
+      "ha_hi": 544.0,
+      "ha_lo": 534.0,
+      "sig_close": 536.5,
+      "valid": true,
+      "invalid": "",
+      "plan": {
+       "expiry": "2027-01-25",
+       "sell": 550.0,
+       "buy": 570.0,
+       "type": "CE",
+       "lot": 1225,
+       "level": 544.0
+      }
+     },
+     {
+      "side": "BPS",
+      "kind": "entry",
+      "age": 1,
+      "prov": false,
+      "how": "crossed",
+      "date": "2026-12-18",
+      "blocks": [],
+      "ha_hi": 546.8,
+      "ha_lo": 538.0,
+      "sig_close": 546.8,
+      "valid": false,
+      "invalid": "HA close is back below its 50 EMA (2026-12-21)",
+      "plan": {
+       "expiry": "2027-01-25",
+       "sell": 530.0,
+       "buy": 510.0,
+       "type": "PE",
+       "lot": 1225,
+       "level": 538.0
+      }
+     }
+    ],
+    "hedge": null,
+    "release": null,
+    "vs": -1.44,
+    "xc": {
+     "side": "below",
+     "age": 0,
+     "colour": "red",
+     "date": "2026-12-21"
+    },
+    "open": {
+     "cs": true,
+     "bps": false,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "ICICIBANK",
+   "spot": 1663.0,
+   "colour": "green",
+   "rsi": 51.8,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-10-07",
+   "flip_trading_days": 42,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 700
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "ICICIBANK",
+     "expiry": "2026-12-29",
+     "strike": 1470.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 1400,
+     "avg": 4.65,
+     "ltp": 1.55,
+     "pnl_rs": -4340,
+     "tradingsymbol": "ICICIBANK26DEC1470PE",
+     "spread": false,
+     "lot": 700,
+     "lots": 2.0,
+     "dist_pct": -11.61,
+     "beyond_pct": -13.13,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "ICICIBANK",
+     "expiry": "2026-12-29",
+     "strike": 1490.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 1400,
+     "avg": 6.05,
+     "ltp": 1.85,
+     "pnl_rs": 5880,
+     "tradingsymbol": "ICICIBANK26DEC1490PE",
+     "spread": true,
+     "lot": 700,
+     "lots": 2.0,
+     "dist_pct": -10.4,
+     "stop_at": 18.15,
+     "stop_hit": false,
+     "beyond_pct": -11.61,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 1584.9,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-14",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-08-03",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 38,
+   "iv": 18.2,
+   "ivr": 25,
+   "iv_tier": "E",
+   "iv_tier_rank": 198,
+   "st_colour": "green",
+   "st_line": 1574.15,
+   "st_price": 1624.4,
+   "st_dist_pct": 3.09,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 2,
+   "ha_next_open": 1624.4,
+   "ha_high5": 1683.0,
+   "ha_res": 1685.1,
+   "ha_sup": 1584.9,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 20,
+     "loc": 18,
+     "stru": 25
+    },
+    "stru": "double top",
+    "size": "full",
+    "level": 1685.1,
+    "dist_atr": 0.69,
+    "dist_pct": 1.3,
+    "structure": "bear call spread",
+    "strike": 1803,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 1,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "half",
+     "age": 1,
+     "flip_pos": "above",
+     "ema": 1559.39,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": {
+     "level": 1682.3,
+     "p1": 1681.6,
+     "p2": 1683.0,
+     "bars_ago": 4,
+     "gap": 5,
+     "d1": "2026-12-08",
+     "d2": "2026-12-15"
+    },
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 4.17,
+    "xc": {
+     "side": "above",
+     "age": 44,
+     "colour": "green",
+     "date": "2026-10-15"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "INDHOTEL",
+   "spot": 905.85,
+   "colour": "green",
+   "rsi": 51.9,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-04-15",
+   "flip_trading_days": 167,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1000
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "INDHOTEL",
+     "expiry": "2026-12-29",
+     "strike": 790.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 3000,
+     "avg": 5.85,
+     "ltp": 1.1,
+     "pnl_rs": -14250,
+     "tradingsymbol": "INDHOTEL26DEC790PE",
+     "spread": false,
+     "lot": 1000,
+     "lots": 3.0,
+     "dist_pct": -12.79,
+     "beyond_pct": -14.66,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "INDHOTEL",
+     "expiry": "2026-12-29",
+     "strike": 810.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 3000,
+     "avg": 3.1,
+     "ltp": 1.8,
+     "pnl_rs": 3900,
+     "tradingsymbol": "INDHOTEL26DEC810PE",
+     "spread": true,
+     "lot": 1000,
+     "lots": 3.0,
+     "dist_pct": -10.58,
+     "stop_at": 9.3,
+     "stop_hit": false,
+     "beyond_pct": -11.83,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 874.0,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-14",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-06-23",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 51,
+   "iv": 24.8,
+   "ivr": 34,
+   "iv_tier": "E",
+   "iv_tier_rank": 154,
+   "st_colour": "green",
+   "st_line": 857.17,
+   "st_price": 895.85,
+   "st_dist_pct": 4.32,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 895.85,
+   "ha_high5": 920.6,
+   "ha_res": 934.1,
+   "ha_sup": 875.05,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": "held",
+   "v2": {
+    "side": "CS",
+    "score": 48,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 934.1,
+    "dist_atr": 1.29,
+    "dist_pct": 3.1,
+    "structure": "bear call spread",
+    "strike": 1011,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "half",
+     "age": 0,
+     "flip_pos": "above",
+     "ema": 858.31,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 890.2,
+     "p1": 890.05,
+     "p2": 890.35,
+     "bars_ago": 6,
+     "gap": 5,
+     "d1": "2026-12-04",
+     "d2": "2026-12-11"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 4.37,
+    "xc": {
+     "side": "above",
+     "age": 46,
+     "colour": "green",
+     "date": "2026-10-13"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "IOC",
+   "spot": 144.31,
+   "colour": "green",
+   "rsi": 50.5,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-02",
+   "flip_trading_days": 24,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 4875
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "IOC",
+     "expiry": "2026-12-29",
+     "strike": 130.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 4875,
+     "avg": 0.91,
+     "ltp": 0.41,
+     "pnl_rs": 2437.5,
+     "tradingsymbol": "IOC26DEC130PE",
+     "stop_trigger": 1.01,
+     "spread": false,
+     "lot": 4875,
+     "lots": 1.0,
+     "dist_pct": -9.92,
+     "stop_at": 2.73,
+     "stop_hit": false,
+     "beyond_pct": -11.01,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 140.51,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-04",
+     "estimated": false,
+     "src": "the price feed calendar"
+    }
+   ],
+   "event_block": null,
+   "ivp": 30,
+   "iv": 23.8,
+   "ivr": 23,
+   "iv_tier": "D",
+   "iv_tier_rank": 146,
+   "st_colour": "green",
+   "st_line": 139.05,
+   "st_price": 144.0,
+   "st_dist_pct": 3.44,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 144.0,
+   "ha_high5": 147.15,
+   "ha_res": 151.84,
+   "ha_sup": 140.51,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 151.84,
+    "dist_atr": 2.43,
+    "dist_pct": 5.2,
+    "structure": "bear call spread",
+    "strike": 160,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [
+     "doji flip candle"
+    ],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 1.57,
+    "xc": {
+     "side": "above",
+     "age": 33,
+     "colour": "green",
+     "date": "2026-11-02"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "ITC",
+   "spot": 302.15,
+   "colour": "green",
+   "rsi": 54.4,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-03",
+   "flip_trading_days": 23,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1725
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "ITC",
+     "expiry": "2026-12-29",
+     "strike": 280.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 3450,
+     "avg": 1.65,
+     "ltp": 0.6,
+     "pnl_rs": -3622.5,
+     "tradingsymbol": "ITC26DEC280PE",
+     "spread": false,
+     "lot": 1725,
+     "lots": 2.0,
+     "dist_pct": -7.33,
+     "beyond_pct": -7.91,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "ITC",
+     "expiry": "2026-12-29",
+     "strike": 285.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 3450,
+     "avg": 2.35,
+     "ltp": 0.95,
+     "pnl_rs": 4830,
+     "tradingsymbol": "ITC26DEC285PE",
+     "spread": true,
+     "lot": 1725,
+     "lots": 2.0,
+     "dist_pct": -5.68,
+     "stop_at": 7.05,
+     "stop_hit": false,
+     "beyond_pct": -6.02,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 252.8,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-28",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-04",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 40,
+   "iv": 19.3,
+   "ivr": 48,
+   "iv_tier": "E",
+   "iv_tier_rank": 197,
+   "st_colour": "green",
+   "st_line": 289.58,
+   "st_price": 301.0,
+   "st_dist_pct": 3.79,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 301.0,
+   "ha_high5": 305.65,
+   "ha_res": 313.05,
+   "ha_sup": 292.2,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 48,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 313.05,
+    "dist_atr": 1.75,
+    "dist_pct": 3.6,
+    "structure": "bear call spread",
+    "strike": 329,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 3.7,
+    "xc": {
+     "side": "above",
+     "age": 33,
+     "colour": "green",
+     "date": "2026-11-02"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "LICI",
+   "spot": 405.0,
+   "colour": "green",
+   "rsi": 49.5,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-04",
+   "flip_trading_days": 22,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1400
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "LICI",
+     "expiry": "2026-12-29",
+     "strike": 370.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 1400,
+     "avg": 3.65,
+     "ltp": 0.9,
+     "pnl_rs": 3850,
+     "tradingsymbol": "LICI26DEC370PE",
+     "stop_trigger": 2.55,
+     "spread": false,
+     "lot": 1400,
+     "lots": 1.0,
+     "dist_pct": -8.64,
+     "stop_at": 10.95,
+     "stop_hit": false,
+     "beyond_pct": -9.46,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 404.15,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-04",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-06-25",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 20,
+   "iv": 21.6,
+   "ivr": 21,
+   "iv_tier": "E",
+   "iv_tier_rank": 153,
+   "st_colour": "green",
+   "st_line": 392.71,
+   "st_price": 407.0,
+   "st_dist_pct": 3.51,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 407.0,
+   "ha_high5": 417.15,
+   "ha_res": 419.9,
+   "ha_sup": 398.05,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double top",
+    "size": "none",
+    "level": 419.9,
+    "dist_atr": 1.98,
+    "dist_pct": 3.7,
+    "structure": "bear call spread",
+    "strike": 446,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "half",
+     "age": 0,
+     "flip_pos": "above",
+     "ema": 405.17,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": {
+     "level": 418.52,
+     "p1": 419.9,
+     "p2": 417.15,
+     "bars_ago": 3,
+     "gap": 11,
+     "d1": "2026-12-01",
+     "d2": "2026-12-16"
+    },
+    "db": {
+     "level": 401.1,
+     "p1": 401.0,
+     "p2": 401.2,
+     "bars_ago": 6,
+     "gap": 6,
+     "d1": "2026-12-03",
+     "d2": "2026-12-11"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 0.45,
+    "xc": {
+     "side": "above",
+     "age": 22,
+     "colour": "green",
+     "date": "2026-11-18"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "MCX",
+   "spot": 4112.3,
+   "colour": "green",
+   "rsi": 58.2,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-03",
+   "flip_trading_days": 23,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 225
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "MCX",
+     "expiry": "2026-12-29",
+     "strike": 3100.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 450,
+     "avg": 18.95,
+     "ltp": 3.7,
+     "pnl_rs": -6862.5,
+     "tradingsymbol": "MCX26DEC3100PE",
+     "spread": false,
+     "lot": 225,
+     "lots": 2.0,
+     "dist_pct": -24.62,
+     "beyond_pct": -32.65,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "MCX",
+     "expiry": "2026-12-29",
+     "strike": 3200.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 450,
+     "avg": 29.12,
+     "ltp": 4.55,
+     "pnl_rs": 11058.75,
+     "tradingsymbol": "MCX26DEC3200PE",
+     "spread": true,
+     "lot": 225,
+     "lots": 2.0,
+     "dist_pct": -22.18,
+     "stop_at": 87.36,
+     "stop_hit": false,
+     "beyond_pct": -28.51,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 3455.0,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-21",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-08-28",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 31,
+   "iv": 35.6,
+   "ivr": 31,
+   "iv_tier": "A",
+   "iv_tier_rank": 16,
+   "st_colour": "green",
+   "st_line": 3715.72,
+   "st_price": 4054.2,
+   "st_dist_pct": 8.35,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 4054.2,
+   "ha_high5": 4175.0,
+   "ha_res": 4178.9,
+   "ha_sup": 3455.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": "rejected",
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 69,
+    "parts": {
+     "flip": 30,
+     "loc": 25,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "half",
+    "level": 4178.9,
+    "dist_atr": 0.49,
+    "dist_pct": 1.6,
+    "structure": "bear call spread",
+    "strike": 4816,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "half",
+     "age": 0,
+     "flip_pos": "above",
+     "ema": 3707.4,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 9.35,
+    "xc": {
+     "side": "above",
+     "age": 37,
+     "colour": "green",
+     "date": "2026-10-27"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "NATIONALUM",
+   "spot": 300.95,
+   "colour": "red",
+   "rsi": 47.0,
+   "basis": "Supertrend red",
+   "desired": "CALL",
+   "flip_date": "2026-11-25",
+   "flip_trading_days": 7,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1875
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "NATIONALUM",
+     "expiry": "2026-12-29",
+     "strike": 350.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 1875,
+     "avg": 1.8,
+     "ltp": 1,
+     "pnl_rs": 1500,
+     "tradingsymbol": "NATIONALUM26DEC350CE",
+     "stop_trigger": 2.75,
+     "spread": false,
+     "lot": 1875,
+     "lots": 1.0,
+     "dist_pct": 16.3,
+     "stop_at": 5.4,
+     "stop_hit": false,
+     "beyond_pct": -14.01,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 309.3,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-28",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-06",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 31,
+   "iv": 34.0,
+   "ivr": 31,
+   "iv_tier": "B",
+   "iv_tier_rank": 31,
+   "st_colour": "red",
+   "st_line": 320.01,
+   "st_price": 302.05,
+   "st_dist_pct": 5.95,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 3,
+   "ha_next_open": 302.05,
+   "ha_high5": 308.9,
+   "ha_res": 313.25,
+   "ha_sup": 285.2,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "BPS",
+    "score": 54,
+    "parts": {
+     "flip": 10,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double bottom",
+    "size": "half",
+    "level": 285.2,
+    "dist_atr": 1.7,
+    "dist_pct": 5.2,
+    "structure": "bull put spread",
+    "strike": 259,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 2,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "BPS",
+     "size": "half",
+     "age": 2,
+     "flip_pos": "below",
+     "ema": 315.33,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": {
+     "level": 312.62,
+     "p1": 313.25,
+     "p2": 312.0,
+     "bars_ago": 9,
+     "gap": 6,
+     "d1": "2026-11-30",
+     "d2": "2026-12-08"
+    },
+    "db": {
+     "level": 292.05,
+     "p1": 293.2,
+     "p2": 290.9,
+     "bars_ago": 3,
+     "gap": 8,
+     "d1": "2026-12-04",
+     "d2": "2026-12-16"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -4.21,
+    "xc": {
+     "side": "below",
+     "age": 67,
+     "colour": "red",
+     "date": "2026-09-10"
+    },
+    "open": {
+     "cs": true,
+     "bps": false,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "NMDC",
+   "spot": 67.2,
+   "colour": "red",
+   "rsi": 38.4,
+   "basis": "Supertrend red",
+   "desired": "CALL",
+   "flip_date": "2026-11-25",
+   "flip_trading_days": 7,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 6750
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "NMDC",
+     "expiry": "2026-12-29",
+     "strike": 78.0,
+     "type": "CE",
+     "side": "SHORT",
+     "qty": 6750,
+     "avg": 0.29,
+     "ltp": 0.17,
+     "pnl_rs": 810,
+     "tradingsymbol": "NMDC26DEC78CE",
+     "stop_trigger": 0.42,
+     "spread": false,
+     "lot": 6750,
+     "lots": 1.0,
+     "dist_pct": 16.07,
+     "stop_at": 0.87,
+     "stop_hit": false,
+     "beyond_pct": -13.85,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 69.58,
+     "v2_level_src": "ha_res",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-03",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-13",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 27,
+   "iv": 28.1,
+   "ivr": 30,
+   "iv_tier": "C",
+   "iv_tier_rank": 91,
+   "st_colour": "red",
+   "st_line": 69.34,
+   "st_price": 65.8,
+   "st_dist_pct": 5.38,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 65.8,
+   "ha_high5": 66.95,
+   "ha_res": 69.58,
+   "ha_sup": 65.5,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": "held",
+   "v2": {
+    "side": "CS",
+    "score": 48,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 69.58,
+    "dist_atr": 1.89,
+    "dist_pct": 3.5,
+    "structure": "bear call spread",
+    "strike": 76.12,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 0,
+    "blocks": [
+     "same side already open",
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "full",
+     "age": 0,
+     "flip_pos": "below",
+     "ema": 69.86,
+     "blocks": [],
+     "open_same": true
+    }
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 66.47,
+     "p1": 66.28,
+     "p2": 66.66,
+     "bars_ago": 11,
+     "gap": 7,
+     "d1": "2026-11-25",
+     "d2": "2026-12-04"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -5.81,
+    "xc": {
+     "side": "below",
+     "age": 67,
+     "colour": "red",
+     "date": "2026-09-10"
+    },
+    "open": {
+     "cs": true,
+     "bps": false,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "ONGC",
+   "spot": 222.13,
+   "colour": "green",
+   "rsi": 39.4,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-02",
+   "flip_trading_days": 24,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 2250
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "ONGC",
+     "expiry": "2026-12-29",
+     "strike": 212.5,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 6750,
+     "avg": 1.34,
+     "ltp": 1,
+     "pnl_rs": -2295,
+     "tradingsymbol": "ONGC26DEC212.5PE",
+     "spread": false,
+     "lot": 2250,
+     "lots": 3.0,
+     "dist_pct": -4.34,
+     "beyond_pct": -4.53,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "ONGC",
+     "expiry": "2026-12-29",
+     "strike": 215.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 6750,
+     "avg": 1.72,
+     "ltp": 1.42,
+     "pnl_rs": 2025,
+     "tradingsymbol": "ONGC26DEC215PE",
+     "spread": true,
+     "lot": 2250,
+     "lots": 3.0,
+     "dist_pct": -3.21,
+     "stop_at": 5.16,
+     "stop_hit": false,
+     "beyond_pct": -3.32,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 219.6,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-11",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-18",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 9,
+   "iv": 17.6,
+   "ivr": 11,
+   "iv_tier": "E",
+   "iv_tier_rank": 168,
+   "st_colour": "red",
+   "st_line": 224.85,
+   "st_price": 216.87,
+   "st_dist_pct": 3.68,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 216.87,
+   "ha_high5": 219.75,
+   "ha_res": 226.2,
+   "ha_sup": 214.18,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": "held",
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double top",
+    "size": "none",
+    "level": 226.2,
+    "dist_atr": 1.24,
+    "dist_pct": 1.8,
+    "structure": "naked call",
+    "strike": 240,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 0,
+    "blocks": [
+     "IVP under 30"
+    ],
+    "cautions": [
+     "doji flip candle"
+    ],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": {
+     "level": 226.2,
+     "p1": 226.2,
+     "p2": 226.2,
+     "bars_ago": 9,
+     "gap": 5,
+     "d1": "2026-12-01",
+     "d2": "2026-12-08"
+    },
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -3.5,
+    "xc": {
+     "side": "below",
+     "age": 26,
+     "colour": "red",
+     "date": "2026-11-12"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "PETRONET",
+   "spot": 345.0,
+   "colour": "green",
+   "rsi": 51.2,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-08-20",
+   "flip_trading_days": 76,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1900
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "PETRONET",
+     "expiry": "2026-12-29",
+     "strike": 295.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 1900,
+     "avg": 1.05,
+     "ltp": 0.85,
+     "pnl_rs": 380,
+     "tradingsymbol": "PETRONET26DEC295PE",
+     "stop_trigger": 2.2,
+     "spread": false,
+     "lot": 1900,
+     "lots": 1.0,
+     "dist_pct": -14.49,
+     "stop_at": 3.15,
+     "stop_hit": false,
+     "beyond_pct": -16.95,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 321.3,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-11",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-06-12",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 25,
+   "iv": 23.1,
+   "ivr": 16,
+   "iv_tier": "D",
+   "iv_tier_rank": 144,
+   "st_colour": "green",
+   "st_line": 325.21,
+   "st_price": 332.5,
+   "st_dist_pct": 2.19,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 332.5,
+   "ha_high5": 340.05,
+   "ha_res": 353.4,
+   "ha_sup": 321.3,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 60,
+    "parts": {
+     "flip": 30,
+     "loc": 18,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 353.4,
+    "dist_atr": 0.97,
+    "dist_pct": 2.4,
+    "structure": "bear call spread",
+    "strike": 382,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [
+     "IVP under 30"
+    ],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 3.63,
+    "xc": {
+     "side": "above",
+     "age": 35,
+     "colour": "green",
+     "date": "2026-10-29"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "PFC",
+   "spot": 322.0,
+   "colour": "green",
+   "rsi": 36.4,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-11",
+   "flip_trading_days": 17,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1300
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "PFC",
+     "expiry": "2026-12-29",
+     "strike": 300.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 2600,
+     "avg": 1.5,
+     "ltp": 1.55,
+     "pnl_rs": 130,
+     "tradingsymbol": "PFC26DEC300PE",
+     "spread": false,
+     "lot": 1300,
+     "lots": 2.0,
+     "dist_pct": -6.83,
+     "beyond_pct": -7.33,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "PFC",
+     "expiry": "2026-12-29",
+     "strike": 310.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 2600,
+     "avg": 2.55,
+     "ltp": 3.35,
+     "pnl_rs": -2080,
+     "tradingsymbol": "PFC26DEC310PE",
+     "spread": true,
+     "lot": 1300,
+     "lots": 2.0,
+     "dist_pct": -3.73,
+     "stop_at": 7.65,
+     "stop_hit": false,
+     "beyond_pct": -3.87,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 326.8,
+     "v2_level_src": "ha_sup_breached",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-04",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-20",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 31,
+   "iv": 26.1,
+   "ivr": 30,
+   "iv_tier": "D",
+   "iv_tier_rank": 126,
+   "st_colour": "red",
+   "st_line": 330.35,
+   "st_price": 308.4,
+   "st_dist_pct": 7.12,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 308.4,
+   "ha_high5": 318.6,
+   "ha_res": 339.35,
+   "ha_sup": 308.05,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": "held",
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "stru": "lower high",
+    "size": "half",
+    "level": 339.35,
+    "dist_atr": 2.55,
+    "dist_pct": 5.4,
+    "structure": "bear call spread",
+    "strike": 362,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 319.12,
+     "p1": 319.8,
+     "p2": 318.45,
+     "bars_ago": 11,
+     "gap": 11,
+     "d1": "2026-11-18",
+     "d2": "2026-12-04"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": -6.12,
+    "xc": {
+     "side": "below",
+     "age": 14,
+     "colour": "red",
+     "date": "2026-12-01"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "POWERGRID",
+   "spot": 261.55,
+   "colour": "green",
+   "rsi": 52.4,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-10-30",
+   "flip_trading_days": 25,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1900
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-28",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-09",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 51,
+   "iv": 22.3,
+   "ivr": 39,
+   "iv_tier": "E",
+   "iv_tier_rank": 178,
+   "st_colour": "green",
+   "st_line": 253.11,
+   "st_price": 266.7,
+   "st_dist_pct": 5.1,
+   "st_bar": "2026-12-21",
+   "ha_colour": "green",
+   "ha_days": 1,
+   "ha_next_open": 266.7,
+   "ha_high5": 269.05,
+   "ha_res": 283.0,
+   "ha_sup": 257.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "BPS",
+    "score": 91,
+    "parts": {
+     "flip": 30,
+     "loc": 18,
+     "stru": 25
+    },
+    "stru": "double bottom",
+    "size": "full",
+    "level": 257.0,
+    "dist_atr": 0.8,
+    "dist_pct": 1.7,
+    "structure": "bull put spread",
+    "strike": 237,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [
+     "doji flip candle"
+    ],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": {
+     "level": 261.25,
+     "p1": 261.1,
+     "p2": 261.4,
+     "bars_ago": 4,
+     "gap": 6,
+     "d1": "2026-12-07",
+     "d2": "2026-12-15"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 1.02,
+    "xc": {
+     "side": "above",
+     "age": 3,
+     "colour": "green",
+     "date": "2026-12-16"
+    },
+    "open": {
+     "cs": false,
+     "bps": false,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "RECLTD",
+   "spot": 295.4,
+   "colour": "green",
+   "rsi": 36.6,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-11",
+   "flip_trading_days": 17,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 1575
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "RECLTD",
+     "expiry": "2026-12-29",
+     "strike": 260.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 4725,
+     "avg": 0.9,
+     "ltp": 0.5,
+     "pnl_rs": -1890,
+     "tradingsymbol": "RECLTD26DEC260PE",
+     "spread": false,
+     "lot": 1575,
+     "lots": 3.0,
+     "dist_pct": -11.98,
+     "beyond_pct": -13.62,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "RECLTD",
+     "expiry": "2026-12-29",
+     "strike": 270.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 4725,
+     "avg": 1.55,
+     "ltp": 0.95,
+     "pnl_rs": 2835,
+     "tradingsymbol": "RECLTD26DEC270PE",
+     "spread": true,
+     "lot": 1575,
+     "lots": 3.0,
+     "dist_pct": -8.6,
+     "stop_at": 4.65,
+     "stop_hit": false,
+     "beyond_pct": -9.41,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 295.05,
+     "v2_level_src": "ha_sup_breached",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-28",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-02-06",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 39,
+   "iv": 26.1,
+   "ivr": 28,
+   "iv_tier": "D",
+   "iv_tier_rank": 129,
+   "st_colour": "red",
+   "st_line": 298.05,
+   "st_price": 279.35,
+   "st_dist_pct": 6.69,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 279.35,
+   "ha_high5": 287.95,
+   "ha_res": 305.0,
+   "ha_sup": 276.35,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 8,
+     "stru": 25
+    },
+    "stru": "double top",
+    "size": "full",
+    "level": 305.0,
+    "dist_atr": 1.47,
+    "dist_pct": 3.2,
+    "structure": "naked call",
+    "strike": 332,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": true,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": {
+     "side": "CS",
+     "size": "full",
+     "age": 0,
+     "flip_pos": "below",
+     "ema": 297.09,
+     "blocks": [],
+     "open_same": false
+    }
+   },
+   "pat": {
+    "dt": {
+     "level": 304.45,
+     "p1": 305.0,
+     "p2": 303.9,
+     "bars_ago": 9,
+     "gap": 6,
+     "d1": "2026-11-30",
+     "d2": "2026-12-08"
+    },
+    "db": {
+     "level": 290.25,
+     "p1": 289.9,
+     "p2": 290.6,
+     "bars_ago": 11,
+     "gap": 11,
+     "d1": "2026-11-18",
+     "d2": "2026-12-04"
+    }
+   },
+   "v3": {
+    "entries": [],
+    "hedge": {
+     "side": "BPS",
+     "age": 0,
+     "prov": false,
+     "date": "2026-12-21",
+     "open_cs": false
+    },
+    "release": null,
+    "vs": -5.97,
+    "xc": {
+     "side": "below",
+     "age": 14,
+     "colour": "red",
+     "date": "2026-12-01"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "SBIN",
+   "spot": 1126.9,
+   "colour": "green",
+   "rsi": 46.1,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-11-05",
+   "flip_trading_days": 21,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 750
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "SBIN",
+     "expiry": "2026-12-29",
+     "strike": 1040.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 1500,
+     "avg": 3.8,
+     "ltp": 2.7,
+     "pnl_rs": -1650,
+     "tradingsymbol": "SBIN26DEC1040PE",
+     "spread": false,
+     "lot": 750,
+     "lots": 2.0,
+     "dist_pct": -7.71,
+     "beyond_pct": -8.36,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "SBIN",
+     "expiry": "2026-12-29",
+     "strike": 1060.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 1500,
+     "avg": 5.25,
+     "ltp": 4.4,
+     "pnl_rs": 1275,
+     "tradingsymbol": "SBIN26DEC1060PE",
+     "spread": true,
+     "lot": 750,
+     "lots": 2.0,
+     "dist_pct": -5.94,
+     "stop_at": 15.75,
+     "stop_hit": false,
+     "beyond_pct": -6.31,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 1123.05,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-02-04",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-05-15",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 50,
+   "iv": 22.6,
+   "ivr": 34,
+   "iv_tier": "E",
+   "iv_tier_rank": 180,
+   "st_colour": "red",
+   "st_line": 1155.46,
+   "st_price": 1083.0,
+   "st_dist_pct": 6.69,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 1083.0,
+   "ha_high5": 1128.9,
+   "ha_res": 1181.6,
+   "ha_sup": 1070.7,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "stru": "lower high",
+    "size": "half",
+    "level": 1181.6,
+    "dist_atr": 2.11,
+    "dist_pct": 4.9,
+    "structure": "bear call spread",
+    "strike": 1246,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 0.75,
+    "xc": {
+     "side": "above",
+     "age": 30,
+     "colour": "green",
+     "date": "2026-11-05"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  },
+  {
+   "symbol": "TCS",
+   "spot": 2546.0,
+   "colour": "green",
+   "rsi": 47.5,
+   "basis": "Supertrend green",
+   "desired": "PUT_SPREAD",
+   "flip_date": "2026-10-13",
+   "flip_trading_days": 38,
+   "expiries": [
+    {
+     "expiry": "2026-12-29",
+     "lot": 225
+    }
+   ],
+   "rsi_override": false,
+   "status": "HOLD",
+   "note": "Supertrend colour is not an option signal (v3 Heikin-Ashi rules are active).",
+   "hedge_call": false,
+   "legs": [
+    {
+     "symbol": "TCS",
+     "expiry": "2026-12-29",
+     "strike": 2080.0,
+     "type": "PE",
+     "side": "LONG",
+     "qty": 450,
+     "avg": 11.15,
+     "ltp": 2.2,
+     "pnl_rs": -4027.5,
+     "tradingsymbol": "TCS26DEC2080PE",
+     "spread": false,
+     "lot": 225,
+     "lots": 2.0,
+     "dist_pct": -18.3,
+     "beyond_pct": -22.4,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false
+    },
+    {
+     "symbol": "TCS",
+     "expiry": "2026-12-29",
+     "strike": 2280.0,
+     "type": "PE",
+     "side": "SHORT",
+     "qty": 225,
+     "avg": 12.25,
+     "ltp": 8.65,
+     "pnl_rs": 810,
+     "tradingsymbol": "TCS26DEC2280PE",
+     "spread": true,
+     "lot": 225,
+     "lots": 1.0,
+     "dist_pct": -10.45,
+     "stop_at": 36.75,
+     "stop_hit": false,
+     "beyond_pct": -11.67,
+     "intrinsic_rs": 0,
+     "touched": false,
+     "near": false,
+     "touched_h": false,
+     "v2_level": 2317.0,
+     "v2_level_src": "ha_sup",
+     "v2_first_seen": "2026-12-05"
+    }
+   ],
+   "events": [
+    {
+     "label": "Results",
+     "date": "2027-01-11",
+     "estimated": false,
+     "src": "the price feed calendar"
+    },
+    {
+     "label": "Ex-dividend",
+     "date": "2027-01-16",
+     "estimated": true,
+     "src": null
+    }
+   ],
+   "event_block": null,
+   "ivp": 75,
+   "iv": 29.6,
+   "ivr": 58,
+   "iv_tier": "E",
+   "iv_tier_rank": 155,
+   "st_colour": "green",
+   "st_line": 2461.94,
+   "st_price": 2513.7,
+   "st_dist_pct": 2.06,
+   "st_bar": "2026-12-21",
+   "ha_colour": "red",
+   "ha_days": 1,
+   "ha_next_open": 2513.7,
+   "ha_high5": 2671.8,
+   "ha_res": 2743.0,
+   "ha_sup": 2317.0,
+   "ha_bar": "2026-12-21",
+   "ha_res_state": null,
+   "ha_sup_state": null,
+   "v2": {
+    "side": "CS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
+    },
+    "stru": null,
+    "size": "none",
+    "level": 2743.0,
+    "dist_atr": 2.71,
+    "dist_pct": 7.7,
+    "structure": "bear call spread",
+    "strike": 2903,
+    "expiry": "2027-01-25",
+    "dte": 52,
+    "below_sma50": false,
+    "flip_age": 0,
+    "blocks": [],
+    "cautions": [],
+    "ema_x": null,
+    "ha_rule": null
+   },
+   "pat": {
+    "dt": null,
+    "db": null
+   },
+   "v3": {
+    "entries": [],
+    "hedge": null,
+    "release": null,
+    "vs": 1.34,
+    "xc": {
+     "side": "above",
+     "age": 20,
+     "colour": "green",
+     "date": "2026-11-20"
+    },
+    "open": {
+     "cs": false,
+     "bps": true,
+     "call_hedged": false,
+     "put_hedged": false
+    }
+   }
+  }
+ ],
+ "ivp_as_of": "2026-12-04",
+ "alerts": [
+  {
+   "level": "EXIT",
+   "type": "3\u00d7 premium",
+   "symbol": "HAL",
+   "expiry": "2026-12-29",
+   "strike": 5400.0,
+   "opt_type": "CE",
+   "text": "HAL 2026-12-29 5400CE: premium 208.1 >= 3x sold 20.4 - close it",
+   "concern": "Premium 208.1 is 10.2x the 20.4 sold",
+   "action": "Close now (3x stop hit)"
+  },
+  {
+   "expiry": "2026-12-29",
+   "strike": 5400.0,
+   "opt_type": "CE",
+   "qty": 150,
+   "spot": 5452.0,
+   "beyond_pct": 0.96,
+   "intrinsic_rs": 7800,
+   "level": "EXIT",
+   "type": "Through hedge",
+   "hedge_strike": 5450.0,
+   "symbol": "HAL",
+   "concern": "Price 1.0% past the short and through the 5450 hedge: max loss, Rs7,800 intrinsic",
+   "action": "Close or roll now",
+   "text": "HAL 2026-12-29: price 5452 is 1.0% above the short 5400CE (in the money, intrinsic Rs7,800 on 150 qty); it is also through the 5450CE hedge - the spread is at maximum loss, decide now"
+  },
+  {
+   "level": "WARN",
+   "type": "Partly hedged",
+   "symbol": "CDSL",
+   "expiry": "2026-12-29",
+   "strike": 1500.0,
+   "opt_type": "CE",
+   "concern": "475 of 950 qty uncovered (hedge 475)",
+   "action": "Buy a hedge",
+   "text": "CDSL 2026-12-29: short 1500/1600CE 950 qty, hedge 475 qty - 475 qty uncovered"
+  },
+  {
+   "level": "WARN",
+   "type": "Partly hedged",
+   "symbol": "HAL",
+   "expiry": "2026-12-29",
+   "strike": 5400.0,
+   "opt_type": "CE",
+   "concern": "150 of 300 qty uncovered (hedge 150)",
+   "action": "Buy a hedge",
+   "text": "HAL 2026-12-29: short 5400/5700CE 300 qty, hedge 150 qty - 150 qty uncovered"
+  },
+  {
+   "level": "WARN",
+   "type": "No hedge",
+   "symbol": "IOC",
+   "expiry": "2026-12-29",
+   "strike": 130.0,
+   "opt_type": "PE",
+   "concern": "4875 of 4875 qty uncovered (hedge 0)",
+   "action": "Buy a hedge",
+   "text": "IOC 2026-12-29: short 130PE 4875 qty, hedge 0 qty - 4875 qty uncovered"
+  },
+  {
+   "level": "WARN",
+   "type": "No hedge",
+   "symbol": "LICI",
+   "expiry": "2026-12-29",
+   "strike": 370.0,
+   "opt_type": "PE",
+   "concern": "1400 of 1400 qty uncovered (hedge 0)",
+   "action": "Buy a hedge",
+   "text": "LICI 2026-12-29: short 370PE 1400 qty, hedge 0 qty - 1400 qty uncovered"
+  },
+  {
+   "level": "WARN",
+   "type": "No hedge",
+   "symbol": "PETRONET",
+   "expiry": "2026-12-29",
+   "strike": 295.0,
+   "opt_type": "PE",
+   "concern": "1900 of 1900 qty uncovered (hedge 0)",
+   "action": "Buy a hedge",
+   "text": "PETRONET 2026-12-29: short 295PE 1900 qty, hedge 0 qty - 1900 qty uncovered"
+  },
+  {
+   "level": "PROFIT",
+   "type": "Profit Exit",
+   "symbol": "LICI",
+   "expiry": "2026-12-29",
+   "strike": 370.0,
+   "opt_type": "PE",
+   "concern": "Premium decayed 75% (sold 3.65, now 0.9)",
+   "action": "Book profit: buy back",
+   "text": "LICI 2026-12-29 370PE: premium decayed 75% (sold 3.65, now 0.9) - book the profit"
+  },
+  {
+   "level": "WARN",
+   "type": "Gap",
+   "symbol": "HAL",
+   "expiry": "2026-12-29",
+   "strike": 5400.0,
+   "opt_type": "CE",
+   "gap_pct": 2.96,
+   "gap_day": "2026-12-21",
+   "concern": "Gap up 3.0% on 2026-12-21 (open 5726 vs close 5561.5); short 5400CE is 1.0% from the price",
+   "action": "Review the short 5400CE: gap up 3.0%, 1.0% from the strike",
+   "text": "HAL: gap up 3.0% against the short 5400CE (1.0% from the price)"
+  },
+  {
+   "level": "WARN",
+   "type": "Gap",
+   "symbol": "PETRONET",
+   "expiry": "2026-12-29",
+   "strike": 295.0,
+   "opt_type": "PE",
+   "gap_pct": -1.53,
+   "gap_day": "2026-12-21",
+   "concern": "Gap down 1.5% on 2026-12-21 (open 334.85 vs close 340.05); short 295PE is 14.5% from the price",
+   "action": "Review the short 295PE: gap down 1.5%, 14.5% from the strike",
+   "text": "PETRONET: gap down 1.5% against the short 295PE (14.5% from the price)"
+  },
+  {
+   "level": "WARN",
+   "type": "Hedge signal",
+   "symbol": "RECLTD",
+   "expiry": "2026-12-29",
+   "strike": 270.0,
+   "opt_type": "PE",
+   "qty": 4725,
+   "concern": "HA clean red candle closed below its 50 EMA (bar 2026-12-21) while the put is unhedged",
+   "action": "Hedge the put: buy a put one strike above the short, and open a CS",
+   "text": "RECLTD 2026-12-29 270PE: HA clean red candle closed below its 50 EMA (bar 2026-12-21) while the put is unhedged - Hedge the put: buy a put one strike above the short, and open a CS"
+  }
+ ],
+ "events_file_at": "2026-12-05T08:19:22.000173+00:00",
+ "events_missing": [],
+ "no_data": [],
+ "no_options": [
+  "GOLDBEES",
+  "IRCON",
+  "MAHACOAL",
+  "NIFTYIETF",
+  "NSDL",
+  "PTC",
+  "TATAINVEST"
+ ],
+ "excluded": [],
+ "positions": {
+  "fetched_at": "2026-12-05T13:50:37+05:30",
+  "track_from": "2026-11-01",
+  "legs": 46,
+  "ignored_legs": 0
+ },
+ "counts": {
+  "call": 5,
+  "put_spread": 19,
+  "rsi_override": 0,
+  "enter": 0,
+  "hold": 24,
+  "flip": 0
+ }
+}

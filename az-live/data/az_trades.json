@@ -1,0 +1,298 @@
+{
+ "_note": "AZ trades after the baseline cut-off. closed[] feeds the dashboard's realised P&L and trade count; last_buy{} drives the weekly add cooldown; entry_dates{} = entry date of positions opened after the cut-off.",
+ "closed": [
+  {
+   "symbol": "BHARTIARTL",
+   "entry_date": "2026-07-31",
+   "exit_date": "2026-11-09",
+   "qty": 10,
+   "entry": 1967.1,
+   "exit": 2079.6,
+   "pl_rs": 1125.0,
+   "pl_pct": 5.72,
+   "hold_days": 101
+  },
+  {
+   "symbol": "PAGEIND",
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-11-16",
+   "qty": 1,
+   "entry": 36500.0,
+   "exit": 31857.95,
+   "pl_rs": -4642.05,
+   "pl_pct": -12.72,
+   "hold_days": 6
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "entry_date": "2026-08-27",
+   "exit_date": "2026-11-25",
+   "qty": 10,
+   "entry": 2176.03,
+   "exit": 1501.35,
+   "pl_rs": -6746.8,
+   "pl_pct": -31.01,
+   "hold_days": 90
+  },
+  {
+   "symbol": "COCHINSHIP",
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-11-25",
+   "qty": 17,
+   "entry": 1191.2941176470588,
+   "exit": 1085.0,
+   "pl_rs": -1807.0,
+   "pl_pct": -8.92,
+   "hold_days": 15
+  },
+  {
+   "symbol": "RVNL",
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-11-25",
+   "qty": 109,
+   "entry": 201.649541,
+   "exit": 187.0,
+   "pl_rs": -1596.8,
+   "pl_pct": -7.26,
+   "hold_days": 15
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "entry_date": "2026-08-03",
+   "exit_date": "2026-11-27",
+   "qty": 131,
+   "entry": 170.210381,
+   "exit": 156.5,
+   "pl_rs": -1796.06,
+   "pl_pct": -8.05,
+   "hold_days": 116
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "entry_date": "2026-08-03",
+   "exit_date": "2026-11-30",
+   "qty": 13,
+   "entry": 158.9,
+   "exit": 153.2,
+   "pl_rs": -74.1,
+   "pl_pct": -3.59,
+   "hold_days": 119
+  },
+  {
+   "symbol": "CROMPTON",
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-12-07",
+   "qty": 91,
+   "entry": 220.25,
+   "exit": 192.5,
+   "pl_rs": -2525.25,
+   "pl_pct": -12.6,
+   "hold_days": 27
+  },
+  {
+   "symbol": "CUB",
+   "entry_date": "2026-09-07",
+   "exit_date": "2026-12-07",
+   "qty": 125,
+   "entry": 239.2816,
+   "exit": 214.0,
+   "pl_rs": -3160.2,
+   "pl_pct": -10.57,
+   "hold_days": 91
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "entry_date": "2026-08-03",
+   "exit_date": "2026-12-08",
+   "qty": 11,
+   "entry": 1883.5,
+   "exit": 1716.9,
+   "pl_rs": -1832.6,
+   "pl_pct": -8.85,
+   "hold_days": 127
+  },
+  {
+   "symbol": "GAIL",
+   "entry_date": "2026-07-28",
+   "exit_date": "2026-12-16",
+   "qty": 113,
+   "entry": 176.5,
+   "exit": 184.95,
+   "pl_rs": 954.85,
+   "pl_pct": 4.79,
+   "hold_days": 141
+  },
+  {
+   "symbol": "GODFRYPHLP",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-17",
+   "qty": 10,
+   "entry": 1917.0,
+   "exit": 1668.9,
+   "pl_rs": -2481.0,
+   "pl_pct": -12.94,
+   "hold_days": 16
+  },
+  {
+   "symbol": "MAHABANK",
+   "entry_date": "2026-08-26",
+   "exit_date": "2026-12-17",
+   "qty": 243,
+   "entry": 83.24,
+   "exit": 94.8,
+   "pl_rs": 2809.08,
+   "pl_pct": 13.89,
+   "hold_days": 113
+  },
+  {
+   "symbol": "SBIN",
+   "entry_date": "2026-08-07",
+   "exit_date": "2026-12-17",
+   "qty": 19,
+   "entry": 1090.0,
+   "exit": 1074.0,
+   "pl_rs": -304.0,
+   "pl_pct": -1.47,
+   "hold_days": 132
+  },
+  {
+   "symbol": "UNIONBANK",
+   "entry_date": "2026-08-10",
+   "exit_date": "2026-12-17",
+   "qty": 111,
+   "entry": 184.99,
+   "exit": 196.5,
+   "pl_rs": 1277.61,
+   "pl_pct": 6.22,
+   "hold_days": 129
+  },
+  {
+   "symbol": "LICHSGFIN",
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-12-18",
+   "qty": 36,
+   "entry": 555.05,
+   "exit": 558.1,
+   "pl_rs": 109.8,
+   "pl_pct": 0.55,
+   "hold_days": 38
+  },
+  {
+   "symbol": "RADICO",
+   "entry_date": "2026-08-13",
+   "exit_date": "2026-12-21",
+   "qty": 4,
+   "entry": 4602.7,
+   "exit": 4290.0,
+   "pl_rs": -1250.8,
+   "pl_pct": -6.79,
+   "hold_days": 130
+  },
+  {
+   "symbol": "INDIANB",
+   "entry_date": "2026-08-07",
+   "exit_date": "2026-12-22",
+   "qty": 23,
+   "entry": 885.85,
+   "exit": 873.95,
+   "pl_rs": -273.7,
+   "pl_pct": -1.34,
+   "hold_days": 137
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "entry_date": "2026-08-10",
+   "exit_date": "2026-12-23",
+   "qty": 17,
+   "entry": 1166.2,
+   "exit": 1066.0,
+   "pl_rs": -1703.4,
+   "pl_pct": -8.59,
+   "hold_days": 135
+  },
+  {
+   "symbol": "INDIGO",
+   "entry_date": "2026-08-06",
+   "exit_date": "2026-12-24",
+   "qty": 4,
+   "entry": 5478.5,
+   "exit": 5435.5,
+   "pl_rs": -172.0,
+   "pl_pct": -0.78,
+   "hold_days": 140
+  },
+  {
+   "symbol": "SAGILITY",
+   "entry_date": "2026-11-27",
+   "exit_date": "2026-12-24",
+   "qty": 429,
+   "entry": 46.85,
+   "exit": 42.5,
+   "pl_rs": -1866.15,
+   "pl_pct": -9.28,
+   "hold_days": 27
+  }
+ ],
+ "last_buy": {
+  "ABB": "2026-11-16",
+  "POWERINDIA": "2026-11-26",
+  "POLICYBZR": "2026-11-23",
+  "TORNTPHARM": "2026-11-27",
+  "HAL": "2026-12-01",
+  "LUPIN": "2026-12-01",
+  "SOLARINDS": "2026-12-02",
+  "BHEL": "2026-12-02",
+  "NHPC": "2026-12-02",
+  "WIPRO": "2026-12-08",
+  "BHARATFORG": "2026-12-09",
+  "NAUKRI": "2026-12-11",
+  "SWIGGY": "2026-12-16",
+  "CROMPTON": "2026-12-21"
+ },
+ "entry_dates": {
+  "ABB": "2026-11-16",
+  "POWERINDIA": "2026-11-16",
+  "POLICYBZR": "2026-11-16",
+  "TORNTPHARM": "2026-11-27",
+  "HAL": "2026-12-01",
+  "LUPIN": "2026-12-01",
+  "SOLARINDS": "2026-12-02",
+  "BHEL": "2026-12-02",
+  "NHPC": "2026-12-02",
+  "WIPRO": "2026-12-08",
+  "BHARATFORG": "2026-12-09",
+  "NAUKRI": "2026-12-11",
+  "SWIGGY": "2026-12-16",
+  "CROMPTON": "2026-12-21"
+ },
+ "pending_exits": [
+  {
+   "symbol": "HCLTECH",
+   "qty": 15,
+   "avg_cost": 1374.9,
+   "placed": "2026-12-25",
+   "entry_date": "2026-08-04"
+  },
+  {
+   "symbol": "MPHASIS",
+   "qty": 8,
+   "avg_cost": 2499.9,
+   "placed": "2026-12-25",
+   "entry_date": "2026-08-10"
+  },
+  {
+   "symbol": "UNITDSPR",
+   "qty": 14,
+   "avg_cost": 1481.8,
+   "placed": "2026-12-25",
+   "entry_date": "2026-07-27"
+  },
+  {
+   "symbol": "WIPRO",
+   "qty": 99,
+   "avg_cost": 199.7,
+   "placed": "2026-12-25",
+   "entry_date": "2026-12-08"
+  }
+ ]
+}

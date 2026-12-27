@@ -1,0 +1,3393 @@
+{
+  "_comment": "Seeded 2026-11-08 from the real nd252 position export the user provided, after discovering compute_dh252_live_signals.py had incorrectly evaluated ALL 59 ND holdings instead of just real nd252 positions. These 48 symbols + their real entry dates ARE the authoritative scope - any other ND holding is out of scope for this strategy entirely, not just defaulted to cooldown-satisfied.",
+  "fills": [
+    {
+      "symbol": "KARURVYSYA",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 2,
+      "price": 383.35,
+      "value": 766.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "KRISHANA",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 4,
+      "price": 210.28,
+      "value": 841.12,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "KROSS",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 3,
+      "price": 284.3,
+      "value": 852.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "THELEELA",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 1,
+      "price": 604.75,
+      "value": 604.75,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "MUFIN",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 7,
+      "price": 138.93,
+      "value": 972.51,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "RATNAVEER",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 2,
+      "price": 344.5,
+      "value": 689.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SBC",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 15,
+      "price": 63.9,
+      "value": 958.5,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 3,
+      "price": 311.43,
+      "value": 934.29,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHYAMMETL",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1212.9,
+      "value": 1212.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SOUTHBANK",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 18,
+      "price": 55.85,
+      "value": 1005.3,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TIPSMUSIC",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 1,
+      "price": 753.2,
+      "value": 753.2,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TBZ",
+      "date": "2026-10-21",
+      "action": "BUY",
+      "qty": 1,
+      "price": 729.8,
+      "value": 729.8,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TECHM",
+      "date": "2026-10-22",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1834.7,
+      "value": 1834.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2228.3,
+      "value": 2228.3,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "CYIENT",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1227.2,
+      "value": 1227.2,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "IGIL",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 2,
+      "price": 376.35,
+      "value": 752.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "MAHASTEEL",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1500.0,
+      "value": 1500.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "PASHUPATI",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 9,
+      "price": 109.05,
+      "value": 981.45,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SSWL",
+      "date": "2026-10-26",
+      "action": "BUY",
+      "qty": 2,
+      "price": 485.95,
+      "value": 971.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ORIENTHOT",
+      "date": "2026-10-27",
+      "action": "BUY",
+      "qty": 6,
+      "price": 158.3,
+      "value": 949.8,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "INDHOTEL",
+      "date": "2026-10-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 795.15,
+      "value": 795.15,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ACUTAAS",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3892.7,
+      "value": 3892.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "GANDHAR",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 3,
+      "price": 283.7,
+      "value": 851.1,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "GCSL",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 755.15,
+      "value": 755.15,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2164.0,
+      "value": 2164.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ORIENTHOT",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 6,
+      "price": 158.24,
+      "value": 949.44,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "PVRINOX",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1440.6,
+      "value": 1440.6,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SONACOMS",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 861.1,
+      "value": 861.1,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "WESTLIFE",
+      "date": "2026-10-28",
+      "action": "BUY",
+      "qty": 1,
+      "price": 606.3,
+      "value": 606.3,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "GANDHAR",
+      "date": "2026-10-29",
+      "action": "SELL",
+      "qty": 3,
+      "price": 258.65,
+      "value": 775.95,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 354.35,
+      "value": 354.35,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "PPLPHARMA",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 4,
+      "price": 234.9,
+      "value": 939.6,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHREEJISPG",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 837.1,
+      "value": 837.1,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHREEPUSHK",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 567.9,
+      "value": 567.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 276.83,
+      "value": 276.83,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "STOVEKRAFT",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 846.15,
+      "value": 846.15,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TBZ",
+      "date": "2026-10-29",
+      "action": "BUY",
+      "qty": 1,
+      "price": 609.3,
+      "value": 609.3,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 2,
+      "price": 460.35,
+      "value": 920.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "MBAPL",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 5,
+      "price": 177.82,
+      "value": 889.1,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "NYKAA",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 2,
+      "price": 350.35,
+      "value": 700.7,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SGFIN",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 1,
+      "price": 714.95,
+      "value": 714.95,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SGMART",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 1,
+      "price": 854.45,
+      "value": 854.45,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SMSPHARMA",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 2,
+      "price": 497.0,
+      "value": 994.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SPECTRUM",
+      "date": "2026-10-30",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3894.4,
+      "value": 3894.4,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ATHERENERG",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1751.0,
+      "value": 1751.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "COFORGE",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2089.0,
+      "value": 2089.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 1,
+      "price": 9887.0,
+      "value": 9887.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ETERNAL",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 2,
+      "price": 345.7,
+      "value": 691.4,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "NINSYS",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 1,
+      "price": 946.45,
+      "value": 946.45,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHREEJISPG",
+      "date": "2026-11-02",
+      "action": "SELL",
+      "qty": 1,
+      "price": 845.65,
+      "value": 845.65,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TBZ",
+      "date": "2026-11-02",
+      "action": "SELL",
+      "qty": 2,
+      "price": 577.45,
+      "value": 1154.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "date": "2026-11-02",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1241.0,
+      "value": 1241.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "ALIVUS",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1474.1,
+      "value": 1474.1,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "INDGN",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 1,
+      "price": 625.0,
+      "value": 625.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "NITINSPIN",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 1,
+      "price": 678.9,
+      "value": 678.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "SHREEJISPG",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 1,
+      "price": 866.0,
+      "value": 866.0,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "TANLA",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 1,
+      "price": 637.9,
+      "value": 637.9,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "date": "2026-11-03",
+      "action": "BUY",
+      "qty": 4,
+      "price": 246.23,
+      "value": 984.92,
+      "source": "nd_global_transaction_report"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1812.9,
+      "value": 1812.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611087176"
+    },
+    {
+      "symbol": "ENTERO",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2059.7,
+      "value": 2059.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611087177"
+    },
+    {
+      "symbol": "MACPOWER",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2337.7,
+      "value": 2337.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611087178"
+    },
+    {
+      "symbol": "ROLEXRINGS",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 4,
+      "price": 208.72,
+      "value": 834.88,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611087179"
+    },
+    {
+      "symbol": "CORONA",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2524.5,
+      "value": 2524.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611087804"
+    },
+    {
+      "symbol": "GRWRHITECH",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 7859.0,
+      "value": 7859.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611087805"
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 6,
+      "price": 165.73,
+      "value": 994.38,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611087806"
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 9097.5,
+      "value": 9097.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611087807"
+    },
+    {
+      "symbol": "CYIENT",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1115.2,
+      "value": 1115.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611087808"
+    },
+    {
+      "symbol": "APLLTD",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1013.85,
+      "value": 1013.85,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810360"
+    },
+    {
+      "symbol": "EMCURE",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2268.4,
+      "value": 2268.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810361"
+    },
+    {
+      "symbol": "LENSKART",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 727.75,
+      "value": 727.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810362"
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1142.65,
+      "value": 1142.65,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810363"
+    },
+    {
+      "symbol": "PDSL",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 2,
+      "price": 411.95,
+      "value": 823.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810364"
+    },
+    {
+      "symbol": "STOVEKRAFT",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 799.5,
+      "value": 799.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526110810365"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1951.2,
+      "value": 1951.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526110810234"
+    },
+    {
+      "symbol": "KMEW",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 665.4,
+      "value": 665.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526110810235"
+    },
+    {
+      "symbol": "LUMAXTECH",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2359.2,
+      "value": 2359.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526110810236"
+    },
+    {
+      "symbol": "MATRIMONY",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 581.9,
+      "value": 581.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526110810237"
+    },
+    {
+      "symbol": "TFCILTD",
+      "date": "2026-11-09",
+      "action": "BUY",
+      "qty": 5,
+      "price": 167.34,
+      "value": 836.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526110810240"
+    },
+    {
+      "symbol": "ANTHEM",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 957.55,
+      "value": 957.55,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "DRREDDY",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1386.0,
+      "value": 1386.0,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "GAIL",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 5,
+      "price": 188.0,
+      "value": 940.0,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "GLAND",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3329.1,
+      "value": 3329.1,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "GLENMARK",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2679.8,
+      "value": 2679.8,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "GUFICBIO",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 2,
+      "price": 480.95,
+      "value": 961.9,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1592.0,
+      "value": 1592.0,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "KPL",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3887.2,
+      "value": 3887.2,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "LGEINDIA",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1803.6,
+      "value": 1803.6,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "MANKIND",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2679.1,
+      "value": 2679.1,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "MARICO",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 903.55,
+      "value": 903.55,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "RPEL",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1909.1,
+      "value": 1909.1,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "SAILIFE",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1859.0,
+      "value": 1859.0,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "SAREGAMA",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 641.25,
+      "value": 641.25,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "TEXINFRA",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 7,
+      "price": 131.18,
+      "value": 918.26,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4505.9,
+      "value": 4505.9,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "UNOMINDA",
+      "date": "2026-11-11",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1368.0,
+      "value": 1368.0,
+      "source": "nd_mcp_tradebook"
+    },
+    {
+      "symbol": "PASHUPATI",
+      "date": "2026-11-13",
+      "action": "SELL",
+      "qty": 8,
+      "price": 35.15,
+      "value": 281.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "211261113345008"
+    },
+    {
+      "symbol": "PASHUPATI",
+      "date": "2026-11-13",
+      "action": "SELL",
+      "qty": 1,
+      "price": 35.15,
+      "value": 35.15,
+      "source": "nd_mcp_tradebook",
+      "order_id": "351261113314108"
+    },
+    {
+      "symbol": "STOVEKRAFT",
+      "date": "2026-11-13",
+      "action": "SELL",
+      "qty": 2,
+      "price": 773.1,
+      "value": 1546.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "331261113339808"
+    },
+    {
+      "symbol": "ALICON",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 955.25,
+      "value": 955.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611139232"
+    },
+    {
+      "symbol": "AMANTA",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 4,
+      "price": 233.37,
+      "value": 933.48,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611139233"
+    },
+    {
+      "symbol": "ASAHIINDIA",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1114.8,
+      "value": 1114.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611139234"
+    },
+    {
+      "symbol": "NAZARA",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 428.45,
+      "value": 856.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611139237"
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 467.35,
+      "value": 934.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611139240"
+    },
+    {
+      "symbol": "APOLLO",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 470.9,
+      "value": 941.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139231"
+    },
+    {
+      "symbol": "DCBBANK",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 4,
+      "price": 235.56,
+      "value": 942.24,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139232"
+    },
+    {
+      "symbol": "ESAFSFB",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 21,
+      "price": 46.46,
+      "value": 975.66,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139233"
+    },
+    {
+      "symbol": "MMFL",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 694.0,
+      "value": 694.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139235"
+    },
+    {
+      "symbol": "NILKAMAL",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2239.2,
+      "value": 2239.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139236"
+    },
+    {
+      "symbol": "PAYTM",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1948.9,
+      "value": 1948.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139237"
+    },
+    {
+      "symbol": "SANSERA",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4655.4,
+      "value": 4655.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139238"
+    },
+    {
+      "symbol": "VRLLOG",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 338.0,
+      "value": 676.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611139240"
+    },
+    {
+      "symbol": "GROWW",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 4,
+      "price": 225.4,
+      "value": 901.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526111311739"
+    },
+    {
+      "symbol": "KOVAI",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 1,
+      "price": 6515.5,
+      "value": 6515.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526111311741"
+    },
+    {
+      "symbol": "MEESHO",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 3,
+      "price": 258.07,
+      "value": 774.21,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526111311742"
+    },
+    {
+      "symbol": "PNB",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 7,
+      "price": 144.68,
+      "value": 1012.76,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526111311746"
+    },
+    {
+      "symbol": "STEELCAS",
+      "date": "2026-11-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 365.9,
+      "value": 731.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526111311748"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2153.4,
+      "value": 2153.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611168782"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 9,
+      "price": 206.45,
+      "value": 1858.05,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611168783"
+    },
+    {
+      "symbol": "HINDOILEXP",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 9,
+      "price": 207.38,
+      "value": 1866.42,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611167151"
+    },
+    {
+      "symbol": "RKFORGE",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 2,
+      "price": 788.35,
+      "value": 1576.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611167152"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 3,
+      "price": 603.6,
+      "value": 1810.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611169515"
+    },
+    {
+      "symbol": "SHREEPUSHK",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 1,
+      "price": 539.35,
+      "value": 539.35,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611167152"
+    },
+    {
+      "symbol": "ABDL",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 2,
+      "price": 791.8,
+      "value": 1583.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611167153"
+    },
+    {
+      "symbol": "SANATHAN",
+      "date": "2026-11-17",
+      "action": "BUY",
+      "qty": 3,
+      "price": 607.55,
+      "value": 1822.65,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611167154"
+    },
+    {
+      "symbol": "MATRIMONY",
+      "date": "2026-11-17",
+      "action": "SELL",
+      "qty": 1,
+      "price": 529.55,
+      "value": 529.55,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611167150"
+    },
+    {
+      "symbol": "360ONE",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1204.75,
+      "value": 1204.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611179135"
+    },
+    {
+      "symbol": "AKCAPIT",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2001.1,
+      "value": 2001.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611179136"
+    },
+    {
+      "symbol": "KTKBANK",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 5,
+      "price": 366.4,
+      "value": 1832.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611179137"
+    },
+    {
+      "symbol": "CORONA",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2279.2,
+      "value": 2279.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611177158"
+    },
+    {
+      "symbol": "HONASA",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 3,
+      "price": 519.2,
+      "value": 1557.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611177161"
+    },
+    {
+      "symbol": "KDDL",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4438.3,
+      "value": 4438.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611177162"
+    },
+    {
+      "symbol": "MAHABANK",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 20,
+      "price": 95.86,
+      "value": 1917.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611177163"
+    },
+    {
+      "symbol": "TCPLPACK",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4597.1,
+      "value": 4597.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611177164"
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 282.9,
+      "value": 282.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611179083"
+    },
+    {
+      "symbol": "KPRMILL",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1230.9,
+      "value": 1230.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611179095"
+    },
+    {
+      "symbol": "CYIENT",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1075.1,
+      "value": 1075.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611177159"
+    },
+    {
+      "symbol": "AARTIPHARM",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1018.6,
+      "value": 1018.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611177162"
+    },
+    {
+      "symbol": "AVTNPL",
+      "date": "2026-11-18",
+      "action": "BUY",
+      "qty": 19,
+      "price": 101.15,
+      "value": 1921.85,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611177163"
+    },
+    {
+      "symbol": "TEXINFRA",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 1,
+      "price": 122.75,
+      "value": 122.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611189948"
+    },
+    {
+      "symbol": "SUNTV",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 2,
+      "price": 693.4,
+      "value": 1386.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611189957"
+    },
+    {
+      "symbol": "GREAVESCOT",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 7,
+      "price": 264.65,
+      "value": 1852.55,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611189952"
+    },
+    {
+      "symbol": "ICIL",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 3,
+      "price": 575.25,
+      "value": 1725.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611189953"
+    },
+    {
+      "symbol": "SHADOWFAX",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 6,
+      "price": 299.2,
+      "value": 1795.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611189955"
+    },
+    {
+      "symbol": "GUFICBIO",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 1,
+      "price": 424.1,
+      "value": 424.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611187876"
+    },
+    {
+      "symbol": "SANGAMIND",
+      "date": "2026-11-19",
+      "action": "BUY",
+      "qty": 2,
+      "price": 688.35,
+      "value": 1376.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611187878"
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "date": "2026-11-19",
+      "action": "SELL",
+      "qty": 4,
+      "price": 247.3875,
+      "value": 989.55,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611187870"
+    },
+    {
+      "symbol": "FLUOROCHEM",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4990.8,
+      "value": 4990.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611199544"
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 14,
+      "price": 143.2,
+      "value": 2004.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611197223"
+    },
+    {
+      "symbol": "NEOGEN",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2905.0,
+      "value": 2905.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611197230"
+    },
+    {
+      "symbol": "MINDACORP",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 2,
+      "price": 749.95,
+      "value": 1499.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611197224"
+    },
+    {
+      "symbol": "POONAWALLA",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 3,
+      "price": 494.85,
+      "value": 1484.55,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611199547"
+    },
+    {
+      "symbol": "MACPOWER",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2120.1,
+      "value": 2120.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611197229"
+    },
+    {
+      "symbol": "TECHM",
+      "date": "2026-11-20",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1717.8,
+      "value": 1717.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611197222"
+    },
+    {
+      "symbol": "CORONA",
+      "date": "2026-11-20",
+      "action": "SELL",
+      "qty": 2,
+      "price": 2235.1,
+      "value": 4470.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611197221"
+    },
+    {
+      "symbol": "PAYTM",
+      "date": "2026-11-20",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1730.0,
+      "value": 1730.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611199497"
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "date": "2026-11-20",
+      "action": "SELL",
+      "qty": 1,
+      "price": 242.5,
+      "value": 242.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611197228"
+    },
+    {
+      "symbol": "ENTERO",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1895.7,
+      "value": 1895.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611238057"
+    },
+    {
+      "symbol": "ROLEXRINGS",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 195.3,
+      "value": 195.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611237184"
+    },
+    {
+      "symbol": "PASHUPATI",
+      "date": "2026-11-23",
+      "action": "SELL",
+      "qty": 13,
+      "price": 27.16,
+      "value": 353.08,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611237706"
+    },
+    {
+      "symbol": "MMFL",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 647.65,
+      "value": 647.65,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611237743"
+    },
+    {
+      "symbol": "APOLLO",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 432.0,
+      "value": 432.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611237198"
+    },
+    {
+      "symbol": "HMAAGRO",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 58,
+      "price": 34.37,
+      "value": 1993.46,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22126112391908"
+    },
+    {
+      "symbol": "VIJAYA",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1578.3,
+      "value": 1578.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22126112392208"
+    },
+    {
+      "symbol": "MAHASTEEL",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1400.0,
+      "value": 1400.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22126112392508"
+    },
+    {
+      "symbol": "AXISBANK",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1440.2,
+      "value": 1440.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "23126112317108"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 5,
+      "price": 370.25,
+      "value": 1851.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "23126112317208"
+    },
+    {
+      "symbol": "DLF",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 2,
+      "price": 787.35,
+      "value": 1574.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32126112384008"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 12845.0,
+      "value": 12845.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32126112384408"
+    },
+    {
+      "symbol": "CUB",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 8,
+      "price": 250.47,
+      "value": 2003.76,
+      "source": "nd_mcp_tradebook",
+      "order_id": "34126112318008"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 8149.0,
+      "value": 8149.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "34126112318108"
+    },
+    {
+      "symbol": "NILKAMAL",
+      "date": "2026-11-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2091.3,
+      "value": 2091.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "34126112318208"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "date": "2026-11-25",
+      "action": "BUY",
+      "qty": 1,
+      "price": 9282.5,
+      "value": 9282.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611238681"
+    },
+    {
+      "symbol": "ESAFSFB",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 21,
+      "price": 40.36,
+      "value": 847.56,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611259963"
+    },
+    {
+      "symbol": "GUFICBIO",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 3,
+      "price": 413.4,
+      "value": 1240.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611259964"
+    },
+    {
+      "symbol": "KTKBANK",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 337.85,
+      "value": 337.85,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611259975"
+    },
+    {
+      "symbol": "SHARDAMOTR",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 2,
+      "price": 996.85,
+      "value": 1993.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611259978"
+    },
+    {
+      "symbol": "NILKAMAL",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1943.8,
+      "value": 3887.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611257701"
+    },
+    {
+      "symbol": "SSWL",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 2,
+      "price": 495.6,
+      "value": 991.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611257702"
+    },
+    {
+      "symbol": "SHREEPUSHK",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 515.85,
+      "value": 515.85,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611257703"
+    },
+    {
+      "symbol": "SHALPAINTS",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 18,
+      "price": 109.75,
+      "value": 1975.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611257704"
+    },
+    {
+      "symbol": "AMANTA",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 221.8,
+      "value": 221.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611259853"
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 153.67,
+      "value": 153.67,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611259856"
+    },
+    {
+      "symbol": "SANATHAN",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 566.65,
+      "value": 566.65,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611259858"
+    },
+    {
+      "symbol": "NAZARA",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 2,
+      "price": 383.95,
+      "value": 767.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611257696"
+    },
+    {
+      "symbol": "TCPLPACK",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4347.3,
+      "value": 4347.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611257700"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 3,
+      "price": 578.75,
+      "value": 1736.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611257701"
+    },
+    {
+      "symbol": "MEDANTA",
+      "date": "2026-11-26",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1533.2,
+      "value": 1533.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611257702"
+    },
+    {
+      "symbol": "SGMART",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 1,
+      "price": 829.45,
+      "value": 829.45,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611259966"
+    },
+    {
+      "symbol": "SGFIN",
+      "date": "2026-11-26",
+      "action": "SELL",
+      "qty": 1,
+      "price": 630.2,
+      "value": 630.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611257697"
+    },
+    {
+      "symbol": "SPECTRUM",
+      "date": "2026-11-27",
+      "action": "SELL",
+      "qty": 1,
+      "price": 3878.6,
+      "value": 3878.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611269637"
+    },
+    {
+      "symbol": "TANLA",
+      "date": "2026-11-27",
+      "action": "SELL",
+      "qty": 1,
+      "price": 624.7,
+      "value": 624.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611267589"
+    },
+    {
+      "symbol": "TEXINFRA",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 122.0,
+      "value": 122.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611269641"
+    },
+    {
+      "symbol": "ACE",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1295.0,
+      "value": 1295.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611269644"
+    },
+    {
+      "symbol": "ANGELONE",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 5,
+      "price": 361.05,
+      "value": 1805.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611269645"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 11876.0,
+      "value": 11876.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252611269646"
+    },
+    {
+      "symbol": "SCPL",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 2,
+      "price": 716.95,
+      "value": 1433.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611267590"
+    },
+    {
+      "symbol": "VRLLOG",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 315.95,
+      "value": 315.95,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252611269533"
+    },
+    {
+      "symbol": "PRESTIGE",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 1836.4,
+      "value": 1836.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611267584"
+    },
+    {
+      "symbol": "SUNTV",
+      "date": "2026-11-27",
+      "action": "BUY",
+      "qty": 1,
+      "price": 648.1,
+      "value": 648.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611267583"
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "date": "2026-12-01",
+      "action": "SELL",
+      "qty": 3,
+      "price": 355.1,
+      "value": 1065.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611308082"
+    },
+    {
+      "symbol": "KTKBANK",
+      "date": "2026-12-01",
+      "action": "SELL",
+      "qty": 6,
+      "price": 326.9,
+      "value": 1961.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010153"
+    },
+    {
+      "symbol": "SHREEPUSHK",
+      "date": "2026-12-01",
+      "action": "SELL",
+      "qty": 3,
+      "price": 477.0,
+      "value": 1431.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010154"
+    },
+    {
+      "symbol": "CUPID",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 11,
+      "price": 422.0,
+      "value": 4642.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611308083"
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1976.7,
+      "value": 3953.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611308084"
+    },
+    {
+      "symbol": "PGIL",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1512.0,
+      "value": 4536.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611308085"
+    },
+    {
+      "symbol": "RADICO",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4769.9,
+      "value": 4769.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352611308086"
+    },
+    {
+      "symbol": "DELTACORP",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 58,
+      "price": 83.89,
+      "value": 4865.62,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611308604"
+    },
+    {
+      "symbol": "FILATEX",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 44,
+      "price": 113.59,
+      "value": 4997.96,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611308605"
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 56,
+      "price": 88.61,
+      "value": 4962.16,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611308606"
+    },
+    {
+      "symbol": "PETRONET",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 14,
+      "price": 330.7,
+      "value": 4629.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611308607"
+    },
+    {
+      "symbol": "URBANCO",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 26,
+      "price": 186.84,
+      "value": 4857.84,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452611308608"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 11,
+      "price": 420.25,
+      "value": 4622.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010166"
+    },
+    {
+      "symbol": "BEML",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2353.8,
+      "value": 4707.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010167"
+    },
+    {
+      "symbol": "DBOL",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 32,
+      "price": 155.14,
+      "value": 4964.48,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010168"
+    },
+    {
+      "symbol": "MAXESTATES",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 8,
+      "price": 617.95,
+      "value": 4943.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526113010169"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 28,
+      "price": 171.45,
+      "value": 4800.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526113010137"
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2332.0,
+      "value": 4664.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526113010138"
+    },
+    {
+      "symbol": "SPORTKING",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 18,
+      "price": 263.4,
+      "value": 4741.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526113010141"
+    },
+    {
+      "symbol": "ZIMLAB",
+      "date": "2026-12-01",
+      "action": "BUY",
+      "qty": 32,
+      "price": 154.99,
+      "value": 4959.68,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526113010143"
+    },
+    {
+      "symbol": "RUBICON",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1951.8,
+      "value": 3903.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612018130"
+    },
+    {
+      "symbol": "SYNCOMF",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 180,
+      "price": 27.93,
+      "value": 5027.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612018131"
+    },
+    {
+      "symbol": "AETHER",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1830.0,
+      "value": 3660.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612018126"
+    },
+    {
+      "symbol": "KRISHNADEF",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1432.0,
+      "value": 4296.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120110592"
+    },
+    {
+      "symbol": "METROPOLIS",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 8,
+      "price": 611.06,
+      "value": 4888.48,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120110593"
+    },
+    {
+      "symbol": "RAYMOND",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1329.0,
+      "value": 3987.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120110594"
+    },
+    {
+      "symbol": "WOCKPHARMA",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2444.2,
+      "value": 4888.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120110595"
+    },
+    {
+      "symbol": "JYOTICNC",
+      "date": "2026-12-02",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1142.3,
+      "value": 4569.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120110738"
+    },
+    {
+      "symbol": "SUDEEPPHRM",
+      "date": "2026-12-03",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1361.0,
+      "value": 4083.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612028017"
+    },
+    {
+      "symbol": "TECHM",
+      "date": "2026-12-03",
+      "action": "SELL",
+      "qty": 4,
+      "price": 912.0,
+      "value": 3648.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612028026"
+    },
+    {
+      "symbol": "GMMPFAUDLR",
+      "date": "2026-12-03",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1499.2,
+      "value": 4497.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612028027"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "date": "2026-12-03",
+      "action": "BUY",
+      "qty": 7,
+      "price": 709.9,
+      "value": 4969.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120210893"
+    },
+    {
+      "symbol": "ARFIN",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 45,
+      "price": 109.96,
+      "value": 4948.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612038281"
+    },
+    {
+      "symbol": "ARVSMART",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 7,
+      "price": 699.95,
+      "value": 4899.65,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612038283"
+    },
+    {
+      "symbol": "SHAILY",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3451.9,
+      "value": 3451.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612038285"
+    },
+    {
+      "symbol": "ANURAS",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1379.7,
+      "value": 4139.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612038344"
+    },
+    {
+      "symbol": "QPOWER",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1727.9,
+      "value": 3455.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612038346"
+    },
+    {
+      "symbol": "KAJARIACER",
+      "date": "2026-12-04",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1246.4,
+      "value": 4985.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120311154"
+    },
+    {
+      "symbol": "SOUTHBANK",
+      "date": "2026-12-04",
+      "action": "SELL",
+      "qty": 18,
+      "price": 55.33,
+      "value": 995.94,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612038332"
+    },
+    {
+      "symbol": "WESTLIFE",
+      "date": "2026-12-04",
+      "action": "SELL",
+      "qty": 1,
+      "price": 609.4,
+      "value": 609.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612038334"
+    },
+    {
+      "symbol": "DCBBANK",
+      "date": "2026-12-04",
+      "action": "SELL",
+      "qty": 4,
+      "price": 205.05,
+      "value": 820.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120311045"
+    },
+    {
+      "symbol": "ROLEXRINGS",
+      "date": "2026-12-04",
+      "action": "SELL",
+      "qty": 5,
+      "price": 184.83,
+      "value": 924.15,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120311048"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "date": "2026-12-07",
+      "action": "SELL",
+      "qty": 1,
+      "price": 11907.0,
+      "value": 11907.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612048893"
+    },
+    {
+      "symbol": "CUB",
+      "date": "2026-12-07",
+      "action": "SELL",
+      "qty": 8,
+      "price": 215.2,
+      "value": 1721.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120410688"
+    },
+    {
+      "symbol": "MUFIN",
+      "date": "2026-12-07",
+      "action": "SELL",
+      "qty": 7,
+      "price": 129.66,
+      "value": 907.62,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120410663"
+    },
+    {
+      "symbol": "INOXINDIA",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2298.7,
+      "value": 4597.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612049004"
+    },
+    {
+      "symbol": "PARAS",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1553.4,
+      "value": 4660.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612049007"
+    },
+    {
+      "symbol": "DALMIASUG",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 9,
+      "price": 529.0,
+      "value": 4761.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612049007"
+    },
+    {
+      "symbol": "PARAGMILK",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 13,
+      "price": 363.15,
+      "value": 4720.95,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612049009"
+    },
+    {
+      "symbol": "SAMBHV",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 27,
+      "price": 180.0,
+      "value": 4860.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612049010"
+    },
+    {
+      "symbol": "AKUMS",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 5,
+      "price": 854.0,
+      "value": 4270.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120410796"
+    },
+    {
+      "symbol": "SBCL",
+      "date": "2026-12-07",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1195.0,
+      "value": 4780.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120410807"
+    },
+    {
+      "symbol": "PRIVISCL",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3902.0,
+      "value": 3902.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612079280"
+    },
+    {
+      "symbol": "TIMEX",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 6,
+      "price": 802.4,
+      "value": 4814.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612079281"
+    },
+    {
+      "symbol": "RACLGEAR",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1988.9,
+      "value": 3977.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612079274"
+    },
+    {
+      "symbol": "CARRARO",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 7,
+      "price": 626.75,
+      "value": 4387.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120711380"
+    },
+    {
+      "symbol": "CORONA",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 1,
+      "price": 2530.9,
+      "value": 2530.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120711381"
+    },
+    {
+      "symbol": "AARTIDRUGS",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 9,
+      "price": 521.9,
+      "value": 4697.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120711446"
+    },
+    {
+      "symbol": "GESHIP",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1725.0,
+      "value": 3450.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120711452"
+    },
+    {
+      "symbol": "ORCHPHARMA",
+      "date": "2026-12-08",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1154.75,
+      "value": 4619.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120711453"
+    },
+    {
+      "symbol": "MAHASTEEL",
+      "date": "2026-12-08",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1238.2,
+      "value": 2476.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612079084"
+    },
+    {
+      "symbol": "GRWRHITECH",
+      "date": "2026-12-08",
+      "action": "SELL",
+      "qty": 1,
+      "price": 6968.5,
+      "value": 6968.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120711224"
+    },
+    {
+      "symbol": "SAREGAMA",
+      "date": "2026-12-08",
+      "action": "SELL",
+      "qty": 1,
+      "price": 597.3,
+      "value": 597.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120711226"
+    },
+    {
+      "symbol": "COHANCE",
+      "date": "2026-12-09",
+      "action": "BUY",
+      "qty": 8,
+      "price": 572.15,
+      "value": 4577.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-COHANCE"
+    },
+    {
+      "symbol": "CPPLUS",
+      "date": "2026-12-09",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4528.5,
+      "value": 4528.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-CPPLUS"
+    },
+    {
+      "symbol": "ROSSTECH",
+      "date": "2026-12-09",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1692.7,
+      "value": 3385.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-ROSSTECH"
+    },
+    {
+      "symbol": "STARHEALTH",
+      "date": "2026-12-09",
+      "action": "BUY",
+      "qty": 7,
+      "price": 623.7,
+      "value": 4365.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-STARHEALTH"
+    },
+    {
+      "symbol": "HCLTECH",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 27,
+      "price": 1596.41,
+      "value": 43103.07,
+      "source": "moved_from_investment_shares_2026-12-10 (price = ND holdings average cost)",
+      "order_id": "move-HCLTECH"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 197,
+      "price": 167.65,
+      "value": 33027.05,
+      "source": "moved_from_investment_shares_2026-12-10 (price = ND holdings average cost)",
+      "order_id": "move-BANKINDIA"
+    },
+    {
+      "symbol": "ENGINERSIN",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 15,
+      "price": 318.95,
+      "value": 4784.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612097187"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1349.0,
+      "value": 4047.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612097188"
+    },
+    {
+      "symbol": "ONEPOINT",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 58,
+      "price": 86.9,
+      "value": 5040.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612097189"
+    },
+    {
+      "symbol": "DIACABS",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 12,
+      "price": 398.55,
+      "value": 4782.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612097212"
+    },
+    {
+      "symbol": "63MOONS",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1004.6,
+      "value": 4018.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120910486"
+    },
+    {
+      "symbol": "BBOX",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1140.0,
+      "value": 4560.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526120910488"
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2047.1,
+      "value": 4094.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120910498"
+    },
+    {
+      "symbol": "ZENTEC",
+      "date": "2026-12-10",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2046.5,
+      "value": 4093.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "32526120910499"
+    },
+    {
+      "symbol": "KAJARIACER",
+      "date": "2026-12-11",
+      "action": "SELL",
+      "qty": 4,
+      "price": 1143.3,
+      "value": 4573.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612107170"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "date": "2026-12-11",
+      "action": "SELL",
+      "qty": 1,
+      "price": 2000.0,
+      "value": 2000.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612107174"
+    },
+    {
+      "symbol": "CHEMPLASTS",
+      "date": "2026-12-11",
+      "action": "BUY",
+      "qty": 14,
+      "price": 344.75,
+      "value": 4826.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612109594"
+    },
+    {
+      "symbol": "NH",
+      "date": "2026-12-11",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2097.8,
+      "value": 4195.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612107175"
+    },
+    {
+      "symbol": "SUNTV",
+      "date": "2026-12-15",
+      "action": "SELL",
+      "qty": 3,
+      "price": 593.3,
+      "value": 1779.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612157631"
+    },
+    {
+      "symbol": "TFCILTD",
+      "date": "2026-12-15",
+      "action": "SELL",
+      "qty": 5,
+      "price": 166.36,
+      "value": 831.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157115"
+    },
+    {
+      "symbol": "AJAXENGG",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 7,
+      "price": 652.6,
+      "value": 4568.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612157653"
+    },
+    {
+      "symbol": "GOKEX",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 5,
+      "price": 937.0,
+      "value": 4685.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612157656"
+    },
+    {
+      "symbol": "SUNRAKSHAK",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 12,
+      "price": 403.0,
+      "value": 4836.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612157662"
+    },
+    {
+      "symbol": "IVALUE",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 15,
+      "price": 314.58,
+      "value": 4718.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157116"
+    },
+    {
+      "symbol": "JUBLPHARMA",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 4,
+      "price": 1139.8,
+      "value": 4559.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157117"
+    },
+    {
+      "symbol": "ROTO",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 59,
+      "price": 81.14,
+      "value": 4787.26,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157118"
+    },
+    {
+      "symbol": "VINYLINDIA",
+      "date": "2026-12-15",
+      "action": "BUY",
+      "qty": 15,
+      "price": 318.99,
+      "value": 4784.85,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157119"
+    },
+    {
+      "symbol": "GAIL",
+      "date": "2026-12-16",
+      "action": "SELL",
+      "qty": 5,
+      "price": 186.65,
+      "value": 933.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612159537"
+    },
+    {
+      "symbol": "CIPLA",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1528.5,
+      "value": 4585.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612159654"
+    },
+    {
+      "symbol": "SALSTEEL",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 49,
+      "price": 100.3,
+      "value": 4914.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612159628"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2034.9,
+      "value": 4069.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612159629"
+    },
+    {
+      "symbol": "BLSE",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 30,
+      "price": 165.3,
+      "value": 4959.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157245"
+    },
+    {
+      "symbol": "DIFFNKG",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 10,
+      "price": 497.5,
+      "value": 4975.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157246"
+    },
+    {
+      "symbol": "GALAPREC",
+      "date": "2026-12-16",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1387.8,
+      "value": 4163.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612157247"
+    },
+    {
+      "symbol": "BAJAJHCARE",
+      "date": "2026-12-17",
+      "action": "BUY",
+      "qty": 10,
+      "price": 468.15,
+      "value": 4681.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612169003"
+    },
+    {
+      "symbol": "QUICKHEAL",
+      "date": "2026-12-17",
+      "action": "BUY",
+      "qty": 16,
+      "price": 305.87,
+      "value": 4893.92,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612169004"
+    },
+    {
+      "symbol": "ASTERDM",
+      "date": "2026-12-17",
+      "action": "BUY",
+      "qty": 5,
+      "price": 870.65,
+      "value": 4353.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612167249"
+    },
+    {
+      "symbol": "HLEGLAS",
+      "date": "2026-12-17",
+      "action": "BUY",
+      "qty": 10,
+      "price": 497.35,
+      "value": 4973.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612167250"
+    },
+    {
+      "symbol": "ENTERO",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1700.8,
+      "value": 3401.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612168970"
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 56,
+      "price": 80.35,
+      "value": 4499.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612168971"
+    },
+    {
+      "symbol": "MAHABANK",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 20,
+      "price": 95.0,
+      "value": 1900.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612168972"
+    },
+    {
+      "symbol": "RAYMOND",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 3,
+      "price": 1087.3,
+      "value": 3261.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612167246"
+    },
+    {
+      "symbol": "STEELCAS",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 2,
+      "price": 335.0,
+      "value": 670.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612167247"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "date": "2026-12-17",
+      "action": "SELL",
+      "qty": 9,
+      "price": 197.1,
+      "value": 1773.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612167248"
+    },
+    {
+      "symbol": "GESHIP",
+      "date": "2026-12-18",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1549.3,
+      "value": 3098.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-GESHIP"
+    },
+    {
+      "symbol": "KROSS",
+      "date": "2026-12-18",
+      "action": "SELL",
+      "qty": 3,
+      "price": 252.6,
+      "value": 757.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-KROSS"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "date": "2026-12-18",
+      "action": "SELL",
+      "qty": 3,
+      "price": 558.1,
+      "value": 1674.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-LICHSGFIN"
+    },
+    {
+      "symbol": "FAZE3Q",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 7,
+      "price": 670.6,
+      "value": 4694.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-FAZE3Q"
+    },
+    {
+      "symbol": "HUBTOWN",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 18,
+      "price": 276.84,
+      "value": 4983.12,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-HUBTOWN"
+    },
+    {
+      "symbol": "ITCHOTELS",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 24,
+      "price": 203.82,
+      "value": 4891.68,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-ITCHOTELS"
+    },
+    {
+      "symbol": "SEDEMAC",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 1,
+      "price": 3620.0,
+      "value": 3620.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-SEDEMAC"
+    },
+    {
+      "symbol": "SOLARA",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 6,
+      "price": 765.45,
+      "value": 4592.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-SOLARA"
+    },
+    {
+      "symbol": "UNIVPHOTO",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 8,
+      "price": 617.0,
+      "value": 4936.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-UNIVPHOTO"
+    },
+    {
+      "symbol": "VSSL",
+      "date": "2026-12-18",
+      "action": "BUY",
+      "qty": 12,
+      "price": 416.72,
+      "value": 5000.64,
+      "source": "nd_mcp_tradebook",
+      "order_id": "recon-VSSL"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "date": "2026-12-21",
+      "action": "SELL",
+      "qty": 197,
+      "price": 163.96,
+      "value": 32300.12,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2152612207660"
+    },
+    {
+      "symbol": "RADICO",
+      "date": "2026-12-21",
+      "action": "SELL",
+      "qty": 1,
+      "price": 4277.8,
+      "value": 4277.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612207683"
+    },
+    {
+      "symbol": "RPEL",
+      "date": "2026-12-21",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1908.9,
+      "value": 1908.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612207684"
+    },
+    {
+      "symbol": "BLISSGVS",
+      "date": "2026-12-21",
+      "action": "BUY",
+      "qty": 6,
+      "price": 779.55,
+      "value": 4677.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612207151"
+    },
+    {
+      "symbol": "CHALET",
+      "date": "2026-12-21",
+      "action": "BUY",
+      "qty": 5,
+      "price": 911.88,
+      "value": 4559.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612207687"
+    },
+    {
+      "symbol": "GRAPHITE",
+      "date": "2026-12-21",
+      "action": "BUY",
+      "qty": 5,
+      "price": 864.98,
+      "value": 4324.9,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612207152"
+    },
+    {
+      "symbol": "UNIMECH",
+      "date": "2026-12-21",
+      "action": "BUY",
+      "qty": 2,
+      "price": 2047.0,
+      "value": 4094.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612207688"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 5,
+      "price": 336.8,
+      "value": 1684.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612217856"
+    },
+    {
+      "symbol": "PRESTIGE",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1644.2,
+      "value": 1644.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612217857"
+    },
+    {
+      "symbol": "HALDYNGL",
+      "date": "2026-12-22",
+      "action": "BUY",
+      "qty": 30,
+      "price": 166.88,
+      "value": 5006.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612217858"
+    },
+    {
+      "symbol": "ABDL",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 2,
+      "price": 787.3,
+      "value": 1574.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218200"
+    },
+    {
+      "symbol": "DRREDDY",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1332.3,
+      "value": 1332.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218201"
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 14,
+      "price": 141.06,
+      "value": 1974.84,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218202"
+    },
+    {
+      "symbol": "LGEINDIA",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1664.6,
+      "value": 1664.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218203"
+    },
+    {
+      "symbol": "NEOGEN",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 1,
+      "price": 2561.2,
+      "value": 2561.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218204"
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "date": "2026-12-22",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1803.0,
+      "value": 3606.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218205"
+    },
+    {
+      "symbol": "BELRISE",
+      "date": "2026-12-22",
+      "action": "BUY",
+      "qty": 17,
+      "price": 272.85,
+      "value": 4638.45,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612218206"
+    },
+    {
+      "symbol": "ANURAS",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 3,
+      "price": 1350.5,
+      "value": 4051.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612227312"
+    },
+    {
+      "symbol": "GCSL",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 1,
+      "price": 842.5,
+      "value": 842.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612227313"
+    },
+    {
+      "symbol": "TIMEX",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 6,
+      "price": 709.7,
+      "value": 4258.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612227315"
+    },
+    {
+      "symbol": "AMANTA",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 5,
+      "price": 187.87,
+      "value": 939.35,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227305"
+    },
+    {
+      "symbol": "CUPID",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 11,
+      "price": 408.4,
+      "value": 4492.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227306"
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 7,
+      "price": 133.12,
+      "value": 931.84,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227308"
+    },
+    {
+      "symbol": "SHALPAINTS",
+      "date": "2026-12-23",
+      "action": "SELL",
+      "qty": 18,
+      "price": 129.15,
+      "value": 2324.7,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227309"
+    },
+    {
+      "symbol": "LTTS",
+      "date": "2026-12-23",
+      "action": "BUY",
+      "qty": 1,
+      "price": 4732.0,
+      "value": 4732.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612227316"
+    },
+    {
+      "symbol": "HARSHA",
+      "date": "2026-12-23",
+      "action": "BUY",
+      "qty": 10,
+      "price": 500.65,
+      "value": 5006.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227310"
+    },
+    {
+      "symbol": "POLYMED",
+      "date": "2026-12-23",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1935.0,
+      "value": 3870.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612227311"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "date": "2026-12-24",
+      "action": "BUY",
+      "qty": 3,
+      "price": 1566.5,
+      "value": 4699.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612237249"
+    },
+    {
+      "symbol": "AEGISVOPAK",
+      "date": "2026-12-24",
+      "action": "BUY",
+      "qty": 15,
+      "price": 324.5,
+      "value": 4867.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612239044"
+    },
+    {
+      "symbol": "RACLGEAR",
+      "date": "2026-12-24",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1709.6,
+      "value": 3419.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612239035"
+    }
+  ],
+  "initial_capital": 5000000,
+  "initial_capital_note": "User decision 2026-11-08 (raised to Rs 50,00,000 on 2026-11-29, effective 2026-11-30): treat the nd252 capital base as a fixed Rs 50,00,000 and ignore later deposits; equity curve = this + realised + unrealised.",
+  "fills_note": "Real dated BUY/SELL fills imported from ND Global Transaction Report(s). Equity only; the option-hedge portfolio and pre-2026-10-21 investment-portfolio sells are excluded. Closed trades, realised P&L and counts are derived from these fills by compute_dh252_live_signals.py."
+}

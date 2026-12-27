@@ -1,0 +1,670 @@
+{
+ "_note": "One entry per refresh: what was recommended and the numbers at the time, so later insights can check whether earlier advice played out. Newest last.",
+ "entries": [
+  {
+   "date": "2026-11-18",
+   "headline": "An early ramp: 106 positions, about 9% of capital deployed, and no verdict possible yet.",
+   "recommendations": [
+    "Place today's exits, add-ons and entries through /nd-order. Make no rule change until 30 trades have closed."
+   ],
+   "metrics": {
+    "positions": 106,
+    "combined_pl_rs": 3729,
+    "invested_pct_of_base": 8.9,
+    "closed": 5,
+    "tier_rs": 2000
+   }
+  },
+  {
+   "date": "2026-11-18 (22:50 refresh)",
+   "headline": "The ramp is on schedule: today's orders were all placed, and the only real risk is an unhedged BSE put, not the shares.",
+   "recommendations": [
+    "Before the open, fix the BSE put hedge and close the two flipped calls in the ND app, and confirm the SHRINGARMS sell quantity (4 vs 5).",
+    "No rule change before 30 closed trades"
+   ],
+   "metrics": {
+    "positions": 106,
+    "combined_pl_rs": 3912,
+    "invested_pct_of_base": 10.2,
+    "profitable": 60,
+    "closed": 5,
+    "tier_rs": 2000,
+    "unhedged_bse_put_qty": 200
+   }
+  },
+  {
+   "date": "2026-11-19 (pre-open refresh)",
+   "headline": "The book is now 116 positions and 57% in profit. The unhedged BSE put is the one open risk, and all 12 AMO orders are waiting for the open.",
+   "recommendations": [
+    "Before the open, fix the BSE put hedge, check the SHRINGARMS sell quantity (4 vs 5), and close the two flipped calls in the ND app.",
+    "No rule change before 30 closed trades"
+   ],
+   "metrics": {
+    "positions": 116,
+    "combined_pl_rs": 3992,
+    "invested_pct_of_base": 10.1,
+    "profitable": 66,
+    "closed": 5,
+    "tier_rs": 2000,
+    "unhedged_bse_put_qty": 200
+   }
+  },
+  {
+   "date": "2026-11-19 (evening)",
+   "headline": "Swing book is mildly positive (+Rs4.2k) with 4 exits and 6 entries signalled tonight; the one real leak is the options side: BSE's flipped call and a half-hedged put.",
+   "recommendations": [
+    "Place the 4 exits (SHRINGARMS as 1 share), the 6 entries and 2 add-ons; cancel the orphaned SHRIRAMFIN stop legs; hedge or close the BSE structure."
+   ],
+   "metrics": {
+    "exits": 4,
+    "entries": 6,
+    "addons": 2,
+    "combined_pl_rs": 4152
+   }
+  },
+  {
+   "date": "2026-11-21 (Fri close)",
+   "headline": "Friday's orders mostly worked (3 exits, 5 entries, 2 add-ons filled), but PASHUPATI did not sell and the options book still has BSE mismatched.",
+   "recommendations": [
+    "On Monday after the close run /nd-order for PASHUPATI plus the new entries and add-ons, then close BSE 4200CE and hedge or close BSE 3200PE."
+   ],
+   "metrics": {
+    "exits": 1,
+    "entries": 11,
+    "addons": 3,
+    "combined_pl_rs": 3551
+   }
+  },
+  {
+   "date": "2026-11-23 (pre-open)",
+   "headline": "Nothing changed since Saturday: 1 exit, 6 add-ons and 11 entries are signalled, and today is the last day these 20 Nov signals are fresh enough to order.",
+   "recommendations": [
+    "Run /nd-order for the PASHUPATI exit, 6 add-ons and 11 entries, then close BSE 4200CE and hedge or close BSE 3200PE."
+   ],
+   "metrics": {
+    "exits": 1,
+    "entries": 11,
+    "addons": 6,
+    "combined_pl_rs": 3551
+   }
+  },
+  {
+   "date": "2026-11-23 (midday)",
+   "headline": "The morning orders all filled: PASHUPATI exited, 6 add-ons and 8 entries bought; nothing is left to order on the swing side, and BSE is the one off-rule option position.",
+   "recommendations": [
+    "Close BSE 4200CE and hedge or close BSE 3200PE in the ND app; nothing else is due until tomorrow's refresh brings the 24 Nov signals."
+   ],
+   "metrics": {
+    "exits": 0,
+    "entries": 0,
+    "addons": 0,
+    "combined_pl_rs": 3470
+   }
+  },
+  {
+   "date": "2026-11-23 (close)",
+   "headline": "Monday's close fires 2 exits, 4 add-ons and 7 entries; the options book is clean except BSE.",
+   "recommendations": [
+    "Run /nd-order for the 2 exits, 4 add-ons and 7 entries, then close BSE 4200CE and hedge or close BSE 3200PE."
+   ],
+   "metrics": {
+    "exits": 2,
+    "entries": 7,
+    "addons": 4,
+    "combined_pl_rs": 2449
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "headline": "Same signals as 23 Nov plus 2 add-ons off cooldown (SANATHAN, SHREEPUSHK); orders not yet placed.",
+   "recommendations": [
+    "Run /nd-order: 2 exits, 6 add-ons, 7 entries",
+    "Close BSE 4200CE, hedge or close BSE 3200PE"
+   ],
+   "metrics": {
+    "exits": 2,
+    "addons": 6,
+    "entries": 7,
+    "positions_in_scope": 130,
+    "shorts": 13,
+    "scan_findings": 0
+   }
+  },
+  {
+   "date": "2026-11-25 (14:40)",
+   "headline": "Two of your short-option targets hit and booked +Rs6.8k today, but the two replacement shorts (SHRIRAMFIN 900PE, CUMMINSIND 4650CE) have no stop and BSE is still the off-rule structure.",
+   "recommendations": [
+    "Place 2 exits, 8 add-ons, 7 entries after close",
+    "Stops for SHRIRAMFIN 900PE and CUMMINSIND 4650CE",
+    "BSE 4200CE and 3200PE"
+   ],
+   "metrics": {
+    "exits": 2,
+    "addons": 8,
+    "entries": 7,
+    "positions_in_scope": 131,
+    "shorts": 13,
+    "unstopped_shorts": 2
+   }
+  },
+  {
+   "date": "2026-11-25 (close)",
+   "headline": "Tonight's list is the biggest yet: 7 swing exits, 6 add-ons, 4 entries and 5 investment-share averaging buys, plus two shorts (SHRIRAMFIN 900PE, CUMMINSIND 4650CE) still without a stop.",
+   "recommendations": [
+    "Place 7 exits, 6 add-ons, 4 entries, 5 averaging buys",
+    "Check NILKAMAL and SHARDAMOTR cross-check flags",
+    "Stops for SHRIRAMFIN 900PE and CUMMINSIND 4650CE",
+    "BSE legs"
+   ],
+   "metrics": {
+    "exits": 7,
+    "addons": 6,
+    "entries": 4,
+    "averaging": 5,
+    "positions_in_scope": 131,
+    "unstopped_shorts": 2
+   }
+  },
+  {
+   "date": "2026-11-25 (21:50)",
+   "headline": "All 13 shorts now carry a stop and target and tonight's 22 stock orders are placed; the one structure still out of line is BSE (4200CE against green, 3200PE unhedged).",
+   "recommendations": [
+    "BSE 4200CE and 3200PE",
+    "Book the 22 orders tomorrow"
+   ],
+   "metrics": {
+    "unstopped_shorts": 0,
+    "super_orders": 16,
+    "scan_findings": 0,
+    "orders_placed": 22
+   }
+  },
+  {
+   "date": "2026-11-26 (pre-open refresh)",
+   "headline": "Last night's 22 orders are resting for the open and two new add-ons (SUNTV, TEXINFRA) cleared the data check; BSE is still the one structure out of line.",
+   "recommendations": [
+    "Place the SUNTV and TEXINFRA add-ons with /nd-order after the open; close the BSE 4200CE and hedge or close the BSE 3200PE in the ND app."
+   ],
+   "metrics": {
+    "positions": 116,
+    "open_pl_rs": 4043,
+    "closed": 9,
+    "pending_orders": 22,
+    "new_addons": 2
+   }
+  },
+  {
+   "date": "2026-11-26 (10:25 refresh)",
+   "headline": "The open filled 17 of the 22 queued orders; five swing exits and four entries are done, and the BSE structure plus an orphaned HCLTECH hedge are the open items.",
+   "recommendations": [
+    "Place the SUNTV and TEXINFRA add-ons and the DIXON averaging buy (rejected at the open) with /nd-order after the close; close the BSE 4200CE and fix the BSE hedge; sell or re-use the HCLTECH 1200PE."
+   ],
+   "metrics": {
+    "orders_filled": 17,
+    "pending": 4,
+    "rejected": 1,
+    "realised_options_rs": 2780
+   }
+  },
+  {
+   "date": "2026-11-26 (11:30 refresh)",
+   "headline": "Six of seven swing exits are done; the one new problem is the HCLTECH 1280PE you just sold, which has no stop, and BSE is still the structure out of line.",
+   "recommendations": [
+    "Protect the new HCLTECH 1280PE (close and re-enter as a super order, or place a daily stop at about 21); close the BSE 4200CE and fix the BSE hedge; place SUNTV, TEXINFRA and DIXON with /nd-order after the close."
+   ],
+   "metrics": {
+    "swing_exits_done": 6,
+    "pending": 3,
+    "new_short_no_stop": 1
+   }
+  },
+  {
+   "date": "2026-11-26 (15:08 refresh)",
+   "headline": "All seven swing exits are done and the BSE 3200PE is closed (+Rs2.8k); the open items are the BSE 4200CE short call (-Rs8.5k against a green stock) and the HCLTECH 1280PE with no stop.",
+   "recommendations": [
+    "After the close place SUNTV, TEXINFRA and the DIXON averaging with /nd-order; close the BSE 4200CE and protect or close the HCLTECH 1280PE in the ND app."
+   ],
+   "metrics": {
+    "positions": 122,
+    "open_pl_rs": 4956,
+    "closed": 16,
+    "options_realised_rs": 5600
+   }
+  },
+  {
+   "date": "2026-11-26 (19:37 refresh, post-close)",
+   "headline": "The 26 Nov close brings a full order set: 2 exits, 3 add-ons, 5 entries and 3 averaging buys; the BSE 4200CE (-Rs7.8k) and the unprotected HCLTECH 1280PE are still open.",
+   "recommendations": [
+    "After the close place the 2 exits, 5 entries, 3 add-ons and the DIXON, HCLTECH and INFY averaging with /nd-order; close the BSE 4200CE and protect or close the HCLTECH 1280PE in the ND app."
+   ],
+   "metrics": {
+    "positions": 119,
+    "open_pl_rs": 4307,
+    "closed": 16,
+    "exits": 2,
+    "addons": 3,
+    "entries": 5
+   }
+  },
+  {
+   "date": "2026-11-26 (20:13 protected)",
+   "headline": "HCLTECH 1280PE stop and target added; orders placed; BSE 4200CE still open.",
+   "recommendations": [
+    "Close the BSE 4200CE in the ND app; edit nothing else. Tomorrow after the open run /refresh-nd to record the fills."
+   ],
+   "metrics": {
+    "shorts_with_stop": 12
+   }
+  },
+  {
+   "date": "2026-11-26 (20:18 consistency)",
+   "headline": "Insights relabelled to the standard five and updated for the orders placed.",
+   "recommendations": [],
+   "metrics": {}
+  },
+  {
+   "date": "2026-11-26 (23:29 facts layer)",
+   "headline": "The process leaks at the open: entries that filled were 1.37% worse than the signal close (weak sample, n=9) against the backtest's 0.1% assumption, and the one structure out of line is the BSE 4200CE (-Rs7,840).",
+   "recommendations": [
+    "Close the BSE 4200CE in the ND app. Keep logging fills: the entry-slippage estimate needs about 30 samples before it can justify any change."
+   ],
+   "metrics": {
+    "note": "Insights rebuilt on the facts layer: adherence, stress test, matched bootstrap, edge test."
+   }
+  },
+  {
+   "date": "2026-11-27 (10:10 refresh)",
+   "headline": "BSE 4200CE short call is the urgent close; MCX 3400PE needs a stop; skip tonight's MACPOWER add-on (averaging off from 30 Nov).",
+   "recommendations": [
+    "Close the BSE 4200CE now, add a stop and target to the MCX 3400PE, skip the MACPOWER add-on."
+   ],
+   "metrics": {
+    "positions": 125,
+    "closed": 18,
+    "discipline_checks_passed": 4
+   }
+  },
+  {
+   "date": "2026-11-27 (14:25 refresh)",
+   "headline": "BSE short call still open against green (loss shrunk to Rs6,010); MCX 3400PE still has no stop.",
+   "recommendations": [
+    "Close the BSE 4200CE, place the MCX 3400PE stop and target, skip the MACPOWER add-on."
+   ],
+   "metrics": {
+    "positions": 125,
+    "closed": 18,
+    "discipline_checks_passed": 4
+   }
+  },
+  {
+   "date": "2026-11-30 (evening refresh)",
+   "headline": "Three swing exits and a long list of entries wait for tonight, and a TECHM split is holding that stock back until you confirm the share count.",
+   "recommendations": [
+    "Confirm TECHM share count, then record the split",
+    "Place the three exits and the entries",
+    "Protect or close BPCL 340CE, MCX 3400PE, SHRIRAMFIN 1100CE and the BSE 4200CE"
+   ],
+   "metrics": {
+    "positions": 127,
+    "closed": 18,
+    "discipline_checks_passed": 2
+   }
+  },
+  {
+   "date": "2026-11-30 (orders placed)",
+   "headline": "The three swing exits and 18 entries are ordered for tomorrow's open; TECHM and the unprotected shorts are what is left.",
+   "recommendations": [
+    "Confirm TECHM share count",
+    "Protect or close BPCL 340CE, MCX 3400PE, SHRIRAMFIN 1100CE, BSE 4200CE",
+    "Thumb rule applied: no entry above the 5,000 tier until capital grows"
+   ],
+   "metrics": {
+    "exits_ordered": 3,
+    "entries_ordered": 18,
+    "entries_held_back": 6
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "headline": "The three exits and the new entries filled at the open; the day's real cost was the BSE 4200 call, and eight shorts still have no stop.",
+   "recommendations": [
+    "Close the structures against the colour, protect the eight shorts with a stop, and tell me when TECHM shows four shares."
+   ],
+   "metrics": {}
+  },
+  {
+   "date": "2026-12-01",
+   "headline": "9 swing entries ordered (AMO) on provisional signals",
+   "recommendations": [
+    "Close the structures against the colour, protect the shorts with stops in the app, and tell me when TECHM shows four shares."
+   ],
+   "metrics": {}
+  },
+  {
+   "date": "2026-12-02",
+   "headline": "Eight entries filled at the open, but the TECHM exit signal looks like a split artifact and four option shorts have no stop.",
+   "recommendations": [
+    "Cancel the three orphaned BPCL stop orders, put stops on the four naked calls, and confirm TECHM before any order."
+   ],
+   "metrics": {
+    "checks_passed": 3,
+    "checks_total": 6,
+    "options_pnl_today_rs": -20332
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "headline": "Three orphaned BPCL stop pairs cancelled",
+   "recommendations": [
+    "Put stops on the four naked calls in the ND app and confirm TECHM before any order."
+   ],
+   "metrics": {
+    "orphaned_stops_cancelled": 3
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "headline": "Orders placed: TECHM exit and 4 swing entries",
+   "recommendations": [
+    "Put stops on the four naked calls in the ND app and check the TECHM fill at the open."
+   ],
+   "metrics": {
+    "checks_passed": 4,
+    "checks_total": 6,
+    "entries_ordered": 4,
+    "exits_ordered": 1
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "headline": "TECHM sold at 912 for +Rs96 and three entries filled; four exits and twelve entries wait for tomorrow, and four naked calls still have no stop.",
+   "recommendations": [
+    "Place tonight's swing orders, put Option B stops and targets on the four naked calls, and close the CGPOWER, BSE and CUMMINSIND structures."
+   ],
+   "metrics": {
+    "checks_passed": 3,
+    "checks_total": 6,
+    "options_pnl_today_rs": -7375
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "headline": "Orders placed: 4 swing exits, 7 swing entries, SHRIRAMFIN averaging",
+   "recommendations": [
+    "Put Option B stops and targets on the four naked calls in the ND app and close the CGPOWER, BSE and CUMMINSIND structures."
+   ],
+   "metrics": {
+    "exits_ordered": 4,
+    "entries_ordered": 7,
+    "averaging_ordered": 1
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "headline": "Friday's orders all filled; the next batch is 3 exits and 8 orderable entries, and four naked calls still have no stop.",
+   "recommendations": [
+    "Put the Option B stop and target on the four naked calls and review the five out-of-colour structures before Monday's open."
+   ],
+   "metrics": {
+    "checks_passed": 3,
+    "month_trades": 8
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "headline": "Monday's orders are in: 3 exits, 8 entries and 3 averaging buys; four naked calls still have no stop.",
+   "recommendations": [
+    "Put the Option B stop and target on the four naked calls and review the five out-of-colour structures before Monday's open."
+   ],
+   "metrics": {
+    "checks_passed": 4,
+    "orders_placed": 14
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "headline": "Early but fine: most open positions are green, and the closed-trade record looks poor only because the stop has cut the losers first.",
+   "recommendations": [
+    "Put the stop and target on the four naked calls before Monday's open; no change to the stock rules."
+   ],
+   "metrics": {
+    "note": "first box written from the strategy layers"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "headline": "Early but fine: the open book is mostly green and the poor closed-trade record is only the stop cutting losers first; four naked calls still have no stop.",
+   "recommendations": [
+    "Before the open, put the stop and target on BPCL's call and decide on the BSE, HCLTECH and INFY calls shown in the Exit tab."
+   ],
+   "metrics": {
+    "checks_passed": 4,
+    "checks_total": 5,
+    "open_positions": 154
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "headline": "Early but fine: the open book is mostly green and the poor closed-trade record is only the stop cutting losers first; three red exits still have no order and four short calls have no stop.",
+   "recommendations": [
+    "Place the three red exits (GRWRHITECH, MAHASTEEL, SAREGAMA) at tomorrow's open and put a stop on the four short calls."
+   ],
+   "metrics": {
+    "closed": 29,
+    "open": 151,
+    "green_pct": 75
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "headline": "Early but fine: the three red exits and nine entries all filled at the open as ordered, the open book is mostly green; one short call (HCLTECH 1600CE) is already past its 3x stop and four short calls still have no stop.",
+   "recommendations": [
+    "Close the HCLTECH 1600CE call at the open in the ND app and decide on stops for BPCL, BSE and INFY."
+   ],
+   "metrics": {
+    "closed_trades": 32,
+    "open_positions": 158,
+    "open_green_pct": 73
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "headline": "4 swing-share entries placed as AMO orders",
+   "recommendations": [
+    "Confirm fills after the 9 Dec open with /refresh-nd"
+   ],
+   "metrics": {
+    "orders_placed": 4
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "headline": "Eight entries filled at the open; two new exits (BHARTIARTL, KAJARIACER) and four entries wait for the next open, and HCLTECH 1600CE is still past its stop with nothing protecting it.",
+   "recommendations": [
+    "Close HCLTECH 1600CE at the open, decide stops for BPCL, BSE and INFY, and refresh after the backtester publishes before ordering."
+   ],
+   "metrics": {
+    "fills_recorded": 8,
+    "exits_signalled": 2
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "headline": "2 swing-share exits and 2 entries placed as AMO orders (nd-order)",
+   "recommendations": [
+    "Confirm fills after the 11 Dec open with /refresh-nd"
+   ],
+   "metrics": {
+    "orders_placed": 4
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "headline": "Today's four orders all filled and the book is quiet: no new exits or entries, but the short put on SOLARINDS has no hedge or stop, and HCLTECH 1600CE is still open with no stop.",
+   "recommendations": [
+    "Hedge or close the SOLARINDS short put, decide stops for BSE, HCLTECH and INFY, and run /refresh-nd after the next open."
+   ],
+   "metrics": {
+    "fills_recorded": 4,
+    "closed_trades": 34,
+    "open_positions": 178
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "headline": "Early but fine: the 34 closed trades sit inside the matched backtest range (17.1 percentile), and 67.4 percent of the 178 open positions are in profit.",
+   "recommendations": [
+    "Hedge or close the SOLARINDS put and place the SUNTV and TFCILTD exits before the 09:15 open."
+   ],
+   "metrics": {
+    "fills_recorded": 0,
+    "closed_trades": 34,
+    "open_positions": 178
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "headline": "Early but fine: the 36 closed trades sit inside the matched backtest range (16.5 percentile), and 66.5 percent of the 176 open positions are in profit.",
+   "recommendations": [
+    "Place the GAIL and RAYMOND exits, then protect or close the four shorts with no stop."
+   ],
+   "metrics": {
+    "fills_recorded": 9,
+    "closed_trades": 36,
+    "open_positions": 176
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "headline": "Early but fine: the 36 closed trades sit inside the matched backtest range (16.5 percentile), and 66.5 percent of the 176 open positions are in profit. (orders placed: 2 exits, 7 entries, DIXON averaging)",
+   "recommendations": [
+    "Place the GAIL and RAYMOND exits, then protect or close the four shorts with no stop."
+   ],
+   "metrics": {
+    "fills_recorded": 9,
+    "closed_trades": 36,
+    "open_positions": 176
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "headline": "Early but fine: 37 closed trades sit near the 17th percentile of the matched backtest, a fair sample, and 62 percent of the 178 open positions are green, about the same as yesterday.",
+   "recommendations": [
+    "Place the six exit orders at the next evening run, and put stops on the four unprotected shorts in the ND app."
+   ],
+   "metrics": {
+    "fills_recorded": 7,
+    "closed_trades": 37,
+    "open_positions": 178
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "headline": "Early but fine: 37 closed trades sit near the 17th percentile of the matched backtest, a fair sample, and 62 percent of the 178 open positions are green, about the same as yesterday. (orders placed: 6 exits, 4 entries)",
+   "recommendations": [
+    "Add stops on the four unprotected shorts in the ND app before the open, then refresh after it to record the fills and check RAYMOND."
+   ],
+   "metrics": {
+    "orders_placed": 10,
+    "closed_trades": 37,
+    "open_positions": 178
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Not working yet: 43 closed trades sit near the 10.5th percentile of the matched backtest, a fair sample, and lower than last night's 17th percentile, though every one of the 181 open positions is green. (orders placed: 3 exits, 7 entries)",
+   "recommendations": [
+    "Place the three exit orders and put stops on the six unprotected shorts before the open, then refresh after it to record the fills."
+   ],
+   "metrics": {
+    "closed_trades": 43,
+    "open_positions": 181,
+    "bootstrap_percentile": 10.5
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "headline": "Needs attention, not yet conclusive: 46 closed trades sit near the 7th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 129 of 190 open positions are in profit.",
+   "recommendations": [
+    "Decide on the BSE and INFY spreads and the SOLARINDS put, and place stops on the six unprotected shorts, before the open."
+   ],
+   "metrics": {}
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Needs attention, not yet conclusive: 49 closed trades sit near the 6th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 123 of 181 open positions are green.",
+   "recommendations": [
+    "Decide the BSE and INFY spreads, the SOLARINDS put and stops on the unprotected shorts before the open, then refresh after it to record the fills."
+   ],
+   "metrics": {
+    "closed_trades": 49,
+    "open_positions": 181,
+    "bootstrap_percentile": 6.0
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Needs attention, not yet conclusive: 57 closed trades sit near the 7th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 119 of 176 open positions are green.",
+   "recommendations": [
+    "Order the nine exits and three entries after the close, then close the BSE and INFY spreads and hedge or close the SOLARINDS put before the open."
+   ],
+   "metrics": {
+    "closed_trades": 57,
+    "open_positions": 176
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Needs attention, not yet conclusive: 57 closed trades sit near the 7th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 119 of 176 open positions are green.",
+   "recommendations": [
+    "Close the BSE and INFY spreads and hedge or close the SOLARINDS put before the open, then refresh after the open to record the fills."
+   ],
+   "metrics": {
+    "exit_orders_placed": 9,
+    "entry_orders_placed": 3
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Needs attention, not yet conclusive: 64 closed trades sit near the 8th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 126 of 177 open positions are green.",
+   "recommendations": [
+    "Close the BSE and INFY spreads and put stops on the six shorts, then refresh after the open to record the fills."
+   ],
+   "metrics": {
+    "closed_trades": 64,
+    "open_positions": 177
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "Needs attention, not yet conclusive: 65 closed trades sit near the 6th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 130 of 173 open positions are green.",
+   "recommendations": [
+    "Re-place the HUBTOWN and RATNAVEER exits for the open, hedge or close the unprotected put shorts, and settle the SBCL quantity after its price split."
+   ],
+   "metrics": {
+    "closed_trades": 65
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "Needs attention, not yet conclusive: 65 closed trades sit near the 6th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 130 of 173 open positions are green.",
+   "recommendations": [
+    "Decide whether to lower the ten exit limits so they fill at the open, hedge or close the unprotected put shorts, and settle the SBCL quantity after its price split."
+   ],
+   "metrics": {
+    "exits_ordered": 10
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "Needs attention, not yet conclusive: 65 closed trades sit near the 6th percentile of the matched backtest, but closed trades only hold what the stop has cut, and 130 of 173 open positions are green.",
+   "recommendations": [
+    "Decide whether to lower the ten exit limits so they fill at the open, hedge or close the unprotected put shorts, and settle the SBCL quantity after its price split."
+   ],
+   "metrics": {
+    "exits_ordered": 10,
+    "entries_ordered": 1
+   }
+  }
+ ]
+}

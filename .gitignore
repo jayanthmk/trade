@@ -1,0 +1,10 @@
+.claude/*
+!.claude/skills/
+!.claude/settings.json
+__pycache__/
+.playwright-mcp/
+nd-live/data/cache/
+az-live/data/cache/
+option-scan/cache/
+market-data/bhavcopy_cache/
+mc-live/data/cache/

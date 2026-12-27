@@ -1,0 +1,76 @@
+{
+ "generated_at": "2026-12-25T13:40:54.127435+00:00",
+ "market_data_date": "2026-12-24",
+ "feed_last_bars": [
+  "2026-12-24"
+ ],
+ "bars_after_signal_date_ignored": [],
+ "checked": 4,
+ "flagged": 0,
+ "results": [
+  {
+   "symbol": "HCLTECH",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-24",
+   "close": 1394.0,
+   "published_close": 1394.0,
+   "closing_high_252": 1729.6,
+   "intraday_high_252": 1780.1,
+   "flip_bars_ago": 50,
+   "pct_from_intraday_high": -21.69,
+   "flagged": false
+  },
+  {
+   "symbol": "MPHASIS",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-24",
+   "close": 2267.0,
+   "published_close": 2267.0,
+   "closing_high_252": 2938.4,
+   "intraday_high_252": 2975.0,
+   "flip_bars_ago": 50,
+   "pct_from_intraday_high": -23.8,
+   "flagged": false
+  },
+  {
+   "symbol": "UNITDSPR",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-24",
+   "close": 1335.8,
+   "published_close": 1335.8,
+   "closing_high_252": 1556.0,
+   "intraday_high_252": 1563.4,
+   "flip_bars_ago": 37,
+   "pct_from_intraday_high": -14.56,
+   "flagged": false
+  },
+  {
+   "symbol": "WIPRO",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-24",
+   "close": 182.13,
+   "published_close": 182.13,
+   "closing_high_252": 272.67,
+   "intraday_high_252": 273.1,
+   "flip_bars_ago": 20,
+   "pct_from_intraday_high": -33.31,
+   "flagged": false
+  }
+ ]
+}

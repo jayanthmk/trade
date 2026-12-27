@@ -1,0 +1,65 @@
+{
+  "workspace": "MC",
+  "label": "Microcap",
+  "universe": {
+    "mcap_min_cr": 100,
+    "mcap_max_cr": 10000,
+    "exchanges": [
+      "NSE",
+      "BSE"
+    ],
+    "nse_series": [
+      "EQ",
+      "BE"
+    ],
+    "exclude_series_note": "BZ (trade-to-trade, surveillance) and SME stocks are left out until the user decides",
+    "refetch_days": 7
+  },
+  "broker": "MC",
+  "strategy": {
+    "defined": "2026-12-27 (user, step by step)",
+    "style": "investment (hold months to years)",
+    "status": "RULES ONLY: no page, signal or order reads this block yet; MC is not wired",
+    "entry": {
+      "score": {
+        "near_monthly_support": 40,
+        "rsi_below_30": 40,
+        "closing_52w_low": 20
+      },
+      "buy_at_score": 80,
+      "near_monthly_support": "close inside, or at most 3% above the high of, a MAJOR monthly support band (mc_levels.py major(), tf M); a band's low is allowed 1% slack",
+      "rsi_below_30": "daily Wilder RSI(14) under 30",
+      "closing_52w_low": "today's close is at or below the lowest close of the previous 251 sessions (exact test, no band); needs 260+ sessions of candles",
+      "not_held": true,
+      "first_quantity": "max(1, floor(500 / price)); i.e. Rs 500, or one share if the price is above Rs 500"
+    },
+    "add": {
+      "trigger": "the close crossed above the 50 EMA within the last 7 days (and is above it), OR daily RSI(14) under 30",
+      "cooldown_days": 7,
+      "cooldown_note": "no trade (buy) taken in that stock in the last 7 days",
+      "quantity": "the same as the current position (doubles it)",
+      "cap": "none for now (user, 2026-12-27); revisit when the starting size is raised"
+    },
+    "exit": {
+      "rule": "sell the WHOLE position on a daily close below the 50 EMA while the close is above the average cost (average cost after all adds)",
+      "in_loss": "never sold while the price is at or below the average cost",
+      "rally_into_profit_below_ema": "sells at once (option A): both conditions hold"
+    },
+    "open_points": [
+      "stocks with under 260 sessions cannot be scored",
+      "BSE-only list is partial (needs a BSE CSV)",
+      "MC not wired"
+    ],
+    "liquidity_check": "none for now (user, 2026-12-27); revisit when the starting size is raised",
+    "held_stock": "once a stock is held only the add rule applies to it; the entry score is ignored"
+  },
+  "notes": "Universe plus the strategy rules defined step by step on 2026-12-27. The strategy block is information only until the user says otherwise.",
+  "signals": {
+    "rsi_period": 14,
+    "rsi_below": 30,
+    "ema_period": 50,
+    "cross_lookback_sessions": 3,
+    "chart_sessions": 126,
+    "note": "Dashboard lists only stocks with daily RSI below rsi_below, or whose close crossed above the 50 EMA within the last cross_lookback_sessions completed sessions and is still above it. Lookback 3 is an assumption (user, 2026-12-27 did not name one)."
+  }
+}
