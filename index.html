@@ -1124,7 +1124,9 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .ws-empty h2 { font-size:20px; margin: 8px 0 6px; letter-spacing: -.02em; }
 .ws-empty p { font-size:var(--fs-md); color: var(--text-muted); line-height: 1.6; }
 @media (max-width: 640px) {
-  .app-header .topbar { grid-template-columns: auto 1fr; height: auto; min-height: 50px; padding: 6px 10px; row-gap: 6px; }
+  .app-header .topbar { grid-template-columns: auto minmax(0, 1fr); height: auto; min-height: 50px; padding: 6px 10px; row-gap: 6px; }
+  .app-header .topbar .nav-right { min-width: 0; }
+  .ws-fresh { white-space: normal; min-width: 0; text-align: right; font-size: var(--fs-2xs); }   /* the two freshness lines wrap on a phone instead of widening the whole page */
   .app-header .topbar .ws-switch { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
   .app-header .topbar .nav-right { grid-column: 2; grid-row: 1; justify-content: flex-end; }
   .ws-btn { padding: 6px 12px; } .ws-status { display: none; }
@@ -4261,8 +4263,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/05-ic-mc-wheel.js?v=62bc9588"></script>
 <script src="js/06-options.js?v=aee69a0f"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
-<script src="js/08-sheet-pages.js?v=a7e7db95"></script>
+<script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=263b3600"></script>
+<script src="js/10-today.js?v=f14cf17d"></script>
 </body>
 </html>

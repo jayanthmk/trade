@@ -36,7 +36,7 @@ User picked this name themselves (not one of the suggested options) after being 
 - Added the app's **first-ever favicon** (previously none declared at all — confirmed 404 on `/favicon.ico`) via `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,...">` in `<head>`, reusing the same glyph geometry but as a self-contained variant: hardcoded accent hex `#4C86FF` (data URIs have no page CSS context, so `currentColor`/CSS vars can't resolve there) plus a solid `#0C0F16` backdrop square behind the glyph (justified here, unlike in the nav itself, because favicons render on uncontrolled/variable tab-chrome backgrounds where a bare thin-stroke glyph can disappear).
 
 ### Branch/workflow note
-All of the above was committed in small, separately-pushed commits directly to `claude/beautiful-hamilton-fwa55n` (the branch GitHub Pages serves from) as each change was verified — not batched into one giant commit. Continue that pattern for future sessions on this file: one focused change, visually verified live, then committed+pushed, rather than stacking multiple unverified changes before the first push.
+All of the above was committed in small, separately-pushed commits directly to `main` (the branch GitHub Pages serves from) as each change was verified — not batched into one giant commit. Continue that pattern for future sessions on this file: one focused change, visually verified live, then committed+pushed, rather than stacking multiple unverified changes before the first push.
 
 ---
 

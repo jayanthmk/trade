@@ -7,7 +7,7 @@ description: Option price refresh (user, 2026-12-11) - the light intraday refres
 
 Updates what the Options page reads for OPEN POSITIONS: option P&L, distance to strike, 3x stop, near / beyond strike, spread profit and the other price-driven alerts. It does NOT touch holdings, today's fills, the order book, swing signals, GTT / super-order lists, the projection or the insights box (the full `/az-refresh` / `/nd-refresh` do those). Heikin-Ashi and the 50 EMA stay on the last completed bar until the 15:45 IST close, so v3 entry / hedge signals do not move intraday (use `/option-scan` for a live read of those). IC has no broker feed and is not covered.
 
-**Scope.** Argument: `az`, `nd` or none = both. Single-broker request = single-broker answer (CLAUDE.md). Run from the repo root on branch `claude/beautiful-hamilton-fwa55n`; `git pull --ff-only` first (stop if the tree has unrelated uncommitted changes). Standing permission: this is a data refresh, so the data files below are committed and pushed without asking; never push while a guardrail BLOCK is open. Never stage `.playwright-mcp/`, code or skill files.
+**Scope.** Argument: `az`, `nd` or none = both. Single-broker request = single-broker answer (CLAUDE.md). Run from the repo root on branch `main`; `git pull --ff-only` first (stop if the tree has unrelated uncommitted changes). Standing permission: this is a data refresh, so the data files below are committed and pushed without asking; never push while a guardrail BLOCK is open. Never stage `.playwright-mcp/`, code or skill files.
 
 **Tool names.** AZ: `portfolio` / `market` (or `*`). ND: `*_agent_tool` (or `*`). Use whichever is connected; load schemas with ToolSearch if deferred.
 

@@ -3,11 +3,13 @@ F&O universe, 6 years of the price feed daily candles, bull put spread (1 sigma 
 Black-Scholes with 1.1x 20-day realised volatility (a proxy: no real IV or skew). Result in RESULTS.md. Information only.
 """
 import json, math, warnings, sys
+from pathlib import Path
+_ROOT = Path(__file__).resolve().parent.parent
 import numpy as np, yfinance as yf
 warnings.filterwarnings("ignore")
-sys.path.insert(0, "/home/user/trade/swing-backtest")
+sys.path.insert(0, str(_ROOT / "swing-backtest"))
 from indicators import compute_supertrend
-uni = json.load(open("/home/user/trade/az-live/data/fno_universe.json"))["symbols"]
+uni = json.load(open(_ROOT / "az-live/data/fno_universe.json"))["symbols"]
 N = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
 def bs(S, K, T, v, kind, r=0.07):
     if T <= 0: return max(S - K, 0) if kind == "c" else max(K - S, 0)

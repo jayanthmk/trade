@@ -11,7 +11,7 @@ function todayGoOpt(k) { d2Go('covcall', 'options-alerts'); setTimeout(() => { t
 // The Options tabs' own segment counts for the CURRENT workspace; the data is requested once (the view renders hidden until the tab is opened).
 function todayOpt() {
   const ws = WS.id;
-  if (window._ccSegsWs !== ws && !todayAsked[ws]) { todayAsked[ws] = 1; try { ccEnsure(); } catch (e) {} }
+  if (window._ccSegsWs !== ws && !todayAsked[ws]) { todayAsked[ws] = 1; try { ccEnsure(); } catch (e) {} }   // asked again after every workspace switch (the counts on hand belong to the last one rendered); one request at a time
   if (window._ccSegsWs !== ws) return { loaded: false, n: 0, html: todayNone('Loading options…'), st: '' };
   const N = window._ccSegN || {}, hit = TODAY_OPT.filter(([k]) => N[k] > 0), n = hit.reduce((a, [k]) => a + N[k], 0);
   return { loaded: true, n, html: hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : todayNone('Nothing flagged on the option legs'), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
@@ -32,7 +32,7 @@ function todayRefresh() {
   else if (WS.id === 'mc') mcToday();
 }
 function todayAfterCc() {
-  window._ccSegsWs = WS.id;
+  window._ccSegsWs = WS.id; delete todayAsked[WS.id];
   // a render done only for these counts (Options tab not showing) must not pin the tab choice: the first real open picks the first tab with rows, as before
   const pg = document.getElementById('page-covcall'); if (!(pg && pg.offsetParent)) window._ccSeg = null;
   todayRefresh();

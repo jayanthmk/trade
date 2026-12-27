@@ -65,6 +65,13 @@ jobs:
       - name: Unit tests
         run: python scripts/run_unit_tests.py
 
+      - name: Page lint (undefined names in js/)
+        run: |
+          mkdir -p /tmp/lint && cd /tmp/lint && npm init -y >/dev/null && npm i eslint@9 globals --no-audit --no-fund -s
+          cat "$GITHUB_WORKSPACE"/js/*.js > /tmp/lint/page_all.js
+          cp "$GITHUB_WORKSPACE"/tests/page/eslint.config.js /tmp/lint/
+          npx eslint page_all.js
+
       - name: Script stamps
         run: python scripts/stamp_assets.py --check
 

@@ -3579,6 +3579,7 @@ function renderProjections(open, closed) {
   const avgFinalLoss = closedLosers.length > 0 ? closedLosers.reduce((s,t)=>s+t.finalPlPct,0)/closedLosers.length : 0;
   const rMultiple = avgFinalLoss !== 0 ? Math.abs(avgFinalWin/avgFinalLoss) : 0;
   const rExpCombined = rMultiple > 0 ? (combinedWRFrac * rMultiple) - ((1-combinedWRFrac) * 1) : 0;
+  const currentTier = 1000 + Math.floor(closed.length / 100) * 500;   // the legacy Sheet tier ladder (was never defined here: a ReferenceError, caught and logged, whenever the edge was positive)
   const edgePerTradeRs = rExpCombined > 0 ? rExpCombined * currentTier : avgCombinedRsPerTrade;
 
   if (realisedDeficit <= 0) {
