@@ -162,8 +162,8 @@ def housekeeping():
 
 
 def main():
-    nd = broker("nd-live", "ND", "/refresh-nd", "/nd-order", "ND")
-    az = broker("az-live", "AZ", "/refresh-az", "/az-order", "AZ")
+    nd = broker("nd-live", "ND", "/nd-refresh", "/nd-order", "ND")
+    az = broker("az-live", "AZ", "/az-refresh", "/az-order", "AZ")
     hk = housekeeping()
     if "--json" in sys.argv:
         print(json.dumps({"as_of": NOW.isoformat(timespec="seconds"), "ND": nd, "AZ": az, "housekeeping": hk}, indent=1))

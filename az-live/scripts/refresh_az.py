@@ -6,7 +6,7 @@ Steps (run from anywhere; paths are resolved relative to this repo):
   3. rebuild az_live_signals.json from the holdings snapshot + frozen sheet baseline + trades since the cut-off
   4. cross-check every signal against complete the price feed history (data/signal_crosscheck.json)
 
-The MCP-fed inputs must already be current before this runs (the refresh-az skill does that):
+The MCP-fed inputs must already be current before this runs (the az-refresh skill does that):
   data/holdings_snapshot.json   <- AZ MCP get_holdings (quantity + t1_quantity, average_price)
   data/az_trades.json      <- trades since the cut-off (az_trades.py)
 

@@ -1,6 +1,6 @@
 ---
-name: refresh-az
-description: Refresh the TradeIQ AZ workspace (Nifty F&O stocks, Supertrend strategy) - pull holdings, orders and today's trades from the AZ MCP, rebuild the signals, verify, and (after confirmation) commit and push. Use when the user says "refresh az", "/refresh-az", or wants the AZ pages updated with the latest data.
+name: az-refresh
+description: Refresh the TradeIQ AZ workspace (Nifty F&O stocks, Supertrend strategy) - pull holdings, orders and today's trades from the AZ MCP, rebuild the signals, verify, and (after confirmation) commit and push. Use when the user says "refresh az", "/az-refresh", or wants the AZ pages updated with the latest data.
 ---
 
 # Refresh AZ (Nifty F&O Supertrend strategy)

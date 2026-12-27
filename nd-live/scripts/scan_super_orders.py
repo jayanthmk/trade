@@ -1,7 +1,7 @@
 """Scan the ND super order book for invalid or missing protective stop legs on the open option positions.
 
 Usage: python nd-live/scripts/scan_super_orders.py
-Inputs (raw MCP text, saved verbatim by the nd-superorder skill / refresh-nd; both must be from TODAY):
+Inputs (raw MCP text, saved verbatim by the nd-superorder skill / nd-refresh; both must be from TODAY):
   data/cc_raw/positions.txt        portfolio_agent_tool  action positions
   data/cc_raw/super_orders.txt     orderbook_agent_tool  action super_list
 Writes data/super_scan.json {fetched_at, findings[...]} and prints a table.

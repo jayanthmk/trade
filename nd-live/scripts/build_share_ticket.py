@@ -82,7 +82,7 @@ def main():
     md = cc.get("market_data_date")
     age = (date.today() - datetime.strptime(md, "%Y-%m-%d").date()).days if md else None
     if age is None or age > MAX_STALE_DAYS:
-        print(f"REFUSED: covered-call data is {age} days old (market data {md}); run /refresh-nd first.")
+        print(f"REFUSED: covered-call data is {age} days old (market data {md}); run /nd-refresh first.")
         sys.exit(2)
 
     nd_sig = json.loads((ROOT / "nd_live_signals.json").read_text())

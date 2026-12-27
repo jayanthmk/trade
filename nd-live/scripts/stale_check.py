@@ -1,4 +1,4 @@
-"""Is /refresh-nd overdue? Prints nothing when everything is fresh.
+"""Is /nd-refresh overdue? Prints nothing when everything is fresh.
 (2026-11-09: also overdue when the market is open and the last refresh is more than 60 minutes old; changed to 120 minutes on 2026-11-30 (user: no warning unless the gap is over 2 hours).)
 
 Run by the project's SessionStart hook so Claude Code can tell the user at the start of a session. The same rules as the
@@ -61,7 +61,7 @@ def load(p):
 
 
 def last_refresh():
-    """Latest of: holdings pull, signals computed, live prices pulled (all done by /refresh-nd)."""
+    """Latest of: holdings pull, signals computed, live prices pulled (all done by /nd-refresh)."""
     ts = []
     for path, key in (("data/holdings_snapshot.json", "fetched_at"), ("nd_live_signals.json", "generated_at"), ("data/cc_live_prices.json", "fetched_at")):
         d = load(path)
@@ -81,7 +81,7 @@ def alerts(now):
     last = last_refresh()
     if last and is_td(today) and 9 * 60 + 15 <= mins <= 15 * 60 + 30 and now - last > timedelta(minutes=120):
         m = int((now - last).total_seconds() // 60)
-        out.append(f"the market is open and the last refresh was {m // 60}h {m % 60}m ago ({last.strftime('%H:%M')} IST): prices, positions and the strike alerts are out of date - run /refresh-nd")
+        out.append(f"the market is open and the last refresh was {m // 60}h {m % 60}m ago ({last.strftime('%H:%M')} IST): prices, positions and the strike alerts are out of date - run /nd-refresh")
     sig = load("nd_live_signals.json")
     hold = load("data/holdings_snapshot.json")
     orders = load("data/orders_snapshot.json")
@@ -102,13 +102,13 @@ def alerts(now):
                 continue
             k = len(by_day[placed])
             if today == n:
-                out.append(f"{k} after-market orders placed {placed} have probably executed at today's open; the ND tradebook is today-only, so /refresh-nd must run TODAY or the fills are not recorded")
+                out.append(f"{k} after-market orders placed {placed} have probably executed at today's open; the ND tradebook is today-only, so /nd-refresh must run TODAY or the fills are not recorded")
             else:
                 out.append(f"{k} orders placed {placed} filled at the {n} open and were NOT recorded (the tradebook only covers the current day); rebuild nd252 fills from a Global Transaction Report and ask the user for investment-share buy/sell dates and prices")
     cao = load("data/ha_chart_asof.json")
     need = today if (is_td(today) and mins >= 17 * 60) else prev_weekday(today)
     if not cao or not cao.get("as_of") or date.fromisoformat(cao["as_of"]) < need:
-        out.append(f"the Heikin-Ashi hover-chart data is {'from ' + cao['as_of'] if cao and cao.get('as_of') else 'not built yet'} but should hold {need}'s close (due by 5 pm IST): run /refresh-nd after 15:45 IST")
+        out.append(f"the Heikin-Ashi hover-chart data is {'from ' + cao['as_of'] if cao and cao.get('as_of') else 'not built yet'} but should hold {need}'s close (due by 5 pm IST): run /nd-refresh after 15:45 IST")
     return out
 
 
@@ -116,7 +116,7 @@ def main():
     a = alerts(now_ist())
     if not a:
         return
-    print("ND DATA IS STALE - tell the user this in your first reply, before anything else, and offer to run /refresh-nd now:")
+    print("ND DATA IS STALE - tell the user this in your first reply, before anything else, and offer to run /nd-refresh now:")
     for x in a:
         print(f"  - {x}")
 

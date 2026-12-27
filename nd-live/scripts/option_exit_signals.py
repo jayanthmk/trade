@@ -57,7 +57,7 @@ def main():
     if str(cc.get("live_prices_at", ""))[:10] != today:
         notes.append(f"live prices are not from today (last {str(cc.get('live_prices_at'))[:16]}): near / beyond / 3x alerts may use the last close")
     if str(cc.get("generated_at", ""))[:10] != today:
-        notes.append(f"the covered-call signals were built {str(cc.get('generated_at'))[:10]}, not today: open legs and alerts may be out of date (run /refresh-nd)")
+        notes.append(f"the covered-call signals were built {str(cc.get('generated_at'))[:10]}, not today: open legs and alerts may be out of date (run /nd-refresh)")
     pos_file = ROOT / "data" / "cc_raw" / "positions.txt"
     if not pos_file.exists() or datetime.fromtimestamp(pos_file.stat().st_mtime, IST).date().isoformat() != today:
         notes.append("the raw positions file is not from today: a leg closed or opened since is not reflected")

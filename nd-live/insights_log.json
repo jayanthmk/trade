@@ -250,7 +250,7 @@
    "date": "2026-11-26 (20:13 protected)",
    "headline": "HCLTECH 1280PE stop and target added; orders placed; BSE 4200CE still open.",
    "recommendations": [
-    "Close the BSE 4200CE in the ND app; edit nothing else. Tomorrow after the open run /refresh-nd to record the fills."
+    "Close the BSE 4200CE in the ND app; edit nothing else. Tomorrow after the open run /nd-refresh to record the fills."
    ],
    "metrics": {
     "shorts_with_stop": 12
@@ -471,7 +471,7 @@
    "date": "2026-12-08",
    "headline": "4 swing-share entries placed as AMO orders",
    "recommendations": [
-    "Confirm fills after the 9 Dec open with /refresh-nd"
+    "Confirm fills after the 9 Dec open with /nd-refresh"
    ],
    "metrics": {
     "orders_placed": 4
@@ -492,7 +492,7 @@
    "date": "2026-12-10",
    "headline": "2 swing-share exits and 2 entries placed as AMO orders (nd-order)",
    "recommendations": [
-    "Confirm fills after the 11 Dec open with /refresh-nd"
+    "Confirm fills after the 11 Dec open with /nd-refresh"
    ],
    "metrics": {
     "orders_placed": 4
@@ -502,7 +502,7 @@
    "date": "2026-12-11",
    "headline": "Today's four orders all filled and the book is quiet: no new exits or entries, but the short put on SOLARINDS has no hedge or stop, and HCLTECH 1600CE is still open with no stop.",
    "recommendations": [
-    "Hedge or close the SOLARINDS short put, decide stops for BSE, HCLTECH and INFY, and run /refresh-nd after the next open."
+    "Hedge or close the SOLARINDS short put, decide stops for BSE, HCLTECH and INFY, and run /nd-refresh after the next open."
    ],
    "metrics": {
     "fills_recorded": 4,

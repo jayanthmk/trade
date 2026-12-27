@@ -134,7 +134,7 @@ def universe():
 def cmd_list(a):
     sig = load(ROOT / "covered_call_signals.json")
     if not sig:
-        refuse("no covered_call_signals.json - run /refresh-az first.")
+        refuse("no covered_call_signals.json - run /az-refresh first.")
     uni, _ = universe()
     rows = [s for s in sig["stocks"] if s.get("status") in ("ENTER", "FLIP") and s.get("desired") in ("CALL", "PUT_SPREAD") and s["symbol"] in uni and s.get("expiries")]
     want = {x.strip().upper() for x in a.symbols.split(",") if x.strip()}

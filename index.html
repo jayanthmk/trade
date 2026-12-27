@@ -9014,7 +9014,7 @@ const WORKSPACES = {
   nd:    { id: 'nd',    label: 'ND',      strategy: 'nd252', source: 'MCP snapshot',  status: 'live',
              snapshotUrl: 'nd-live/nd_live_signals.json', insightsUrl: 'nd-live/insights.json', banUrl: 'nd-live/data/fno_ban.json',
              ordersUrl: 'nd-live/data/orders_snapshot.json', swingChartUrl: 'nd-live/data/swing_chart.json', exitNotesUrl: 'nd-live/data/exit_notes.json', projectionUrl: 'nd-live/data/projection.json', optLedgerUrl: 'nd-live/data/option_ledger.json', niftyUrl: 'nd-live/data/nifty_trend.json', metalsUrl: 'nd-live/data/metals_trend.json', crosscheckUrl: 'nd-live/data/signal_crosscheck.json', guardUrl: 'nd-live/data/guardrails.json',
-             copy: { refreshCmd: '/refresh-nd', hasCC: true, strat: 'nd252', liveTitle: 'ND Live · nd252',
+             copy: { refreshCmd: '/nd-refresh', hasCC: true, strat: 'nd252', liveTitle: 'ND Live · nd252',
                      liveSub: "Live ND positions vs. backtester's daily Supertrend / 52-week-high signals", logoA: 'dh', logoB: '252', logoSub: '52-week-high swing',
                      entryShort: '52-week high, trend green', addShort: 'Down 6%+, trend green',
                      entryHint: 'Close at 52-week high + Supertrend green · not already a nd252 position · 🔥 = top-3 sector by 52WH breakouts or Supertrend turnarounds',
@@ -9033,7 +9033,7 @@ const WORKSPACES = {
              ccUrl: 'az-live/covered_call_signals.json',
              cfg: { staleDays: 3, addTriggerPct: -6, addCooldownDays: 7, addFraction: 0.1,
                     bt: { label: '10-yr backtest · Rs30L start · Rs20k + Rs5k ladder · flip-today entry · 6% on idle cash', cagr: 20.21, maxDd: -21.32, winRate: 41.2, pf: 1.75, avgWin: 21.0, avgLoss: -6.8, holdWin: 106, holdLoss: 36, maxPos: 136, trades: 3656 } },
-             copy: { refreshCmd: '/refresh-az', hasCC: false, optCol: true, strat: 'F&O Supertrend', liveTitle: 'AZ Live · Nifty F&O',
+             copy: { refreshCmd: '/az-refresh', hasCC: false, optCol: true, strat: 'F&O Supertrend', liveTitle: 'AZ Live · Nifty F&O',
                      liveSub: "AZ holdings in Nifty F&O stocks vs. the backtester's daily Supertrend signals", logoA: 'F&O', logoB: '', logoSub: 'Supertrend swing',
                      entryShort: 'Supertrend flipped to green in the last 3 trading days', addShort: 'Down 6% or more, trend green',
                      entryHint: 'Supertrend flipped to green in the last 3 trading days · no open position in the stock · Nifty F&O stocks only · 🔥 = top-3 sector by Supertrend turnarounds',
@@ -9046,11 +9046,11 @@ const WORKSPACES = {
              pages: { sheet: false, live: true, covcall: true, wheel: true, dashboard: 'v2', performance: 'v2', analysis: 'v2' } },
   ic:   { id: 'ic',   label: 'IC',      strategy: 'Dividend · 52-week-low averaging', source: 'the price feed + uploads', status: 'live',
              snapshotUrl: 'ic-live/ic_live_signals.json', holdingsUrl: 'ic-live/data/holdings_income.json', ccUrl: 'ic-live/covered_call_signals.json', banUrl: 'ic-live/data/fno_ban.json',
-             copy: { refreshCmd: '/refresh-ic' },
+             copy: { refreshCmd: '/ic-refresh' },
              alt: { dashboard: { el: 'page-dashboard-ic', fn: 'icEnsure' } },   // IC has its own Dashboard (universe, dividends, entry signals)
              pages: { dashboard: 'v2', icuniverse: true, covcall: true } },     // no Swing Trading / Performance / Analysis: a dividend-only portfolio
   mc:      { id: 'mc',       label: 'MC',      strategy: 'Microcap (rules not defined yet)', source: 'NSE + the price feed', status: 'live',
-             snapshotUrl: 'mc-live/data/mc_universe.json', signalsUrl: 'mc-live/data/mc_signals.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/refresh-mc' },
+             snapshotUrl: 'mc-live/data/mc_universe.json', signalsUrl: 'mc-live/data/mc_signals.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/mc-refresh' },
              alt: { dashboard: { el: 'page-dashboard-mc', fn: 'mcEnsure' } },   // MC has its own Dashboard (the microcap universe); no other tabs yet (user, 2026-12-27)
              pages: { dashboard: 'v2', mcpos: true } },
 };
@@ -9833,7 +9833,7 @@ function ndOrderState(ex, sym, side, qty) {
 }
 const ndOrdPill = o => !o || !o.st ? ndDash : o.st === 'ok' ? '<span class="ord-pill ok">Ordered</span>' : o.st === 'blk' ? `<span class="ord-pill blk" title="${ndEsc(o.why)}">Blocked</span>` : '<span class="ord-pill none">Not ordered</span>';
 
-// ── Staleness alerts: tell the user when /refresh-nd is overdue ─────────────────────────────────────
+// ── Staleness alerts: tell the user when /nd-refresh is overdue ─────────────────────────────────────
 // IST clock; ?ndnow=2026-11-10T10:00 simulates a time for testing. Trading days = Mon-Fri minus market-data/nse_holidays.json.
 function ndNowIst() {
   let q = null; try { q = new URLSearchParams(location.search).get('ndnow'); } catch (e) {}
@@ -10006,7 +10006,7 @@ function ndGuardHtml(g, d, alerts) {
   if (!bl.length && !wa.length && !stale && !alerts.length) return '';
   // short phrases: issue + what to do (the full engine message stays in the tooltip)
   // each action says what resolves the row (user, 2026-11-16: "how can I resolve these")
-  const rc = ndCopy().refreshCmd || '/refresh-nd', fixOpt = WS.id === 'az' ? '/az-gtt-order' : '/nd-superorder';
+  const rc = ndCopy().refreshCmd || '/nd-refresh', fixOpt = WS.id === 'az' ? '/az-gtt-order' : '/nd-superorder';
   const SHORT = { F5: ['Price mismatch', 'Not ordered. Clears when the next refresh agrees, or ask Claude to override a stock by name'],
     I8: ['Split not recorded', 'A split / bonus came after your buys: tell Claude what happened so it can be added to corporate_actions.json'],
     I3: ['Log vs holdings differ', 'Settlement lag: clears after ' + rc + ' next session (holdings are used meanwhile)'],
@@ -10027,7 +10027,7 @@ function ndGuardHtml(g, d, alerts) {
   const all = bl.concat(wa), rows = all.slice(0, 40).map(x => { const s = SHORT[x.id] || [GUARD_TYPES[x.id] || 'Check ' + x.id, 'Review'], isB = x.level === 'BLOCK';
     const go = GUARD_GO[x.id];
     return `<tr title="${ndEsc(x.msg + (go ? ' — click to open ' + go.label : ''))}"${go ? ` style="cursor:pointer" onclick="ndGuardGo('${x.id}')"` : ''}><td><span class="${isB ? 'pnl-neg' : ''}" style="font-weight:700;${isB ? '' : 'color:var(--amber)'}">${isB ? 'Blocked' : 'Check'}</span></td><td><b>${ndEsc(stocksOf(x))}</b></td><td>${ndEsc(s[0])}</td><td>${ndEsc(isB ? 'No order for this stock' : s[1])}</td></tr>`; }).join('');
-  const cmd = ndCopy().refreshCmd || '/refresh-nd';
+  const cmd = ndCopy().refreshCmd || '/nd-refresh';
   const high = bl.length || stale || alerts.some(x => x.sev === 'high');
   const guardTxt = (stale ? 'Check older than signals · ' : '') + (g && g.global_block ? 'ALL ORDERS BLOCKED · ' : '')
     + (bl.length || wa.length ? `Guardrails: ${bl.length} blocked · ${wa.length} to check` : (g ? 'Guardrails: all clear' : ''));
@@ -10474,7 +10474,7 @@ function mcHoldBlock(g, withOther) {
       : below ? ['var(--amber)', 'Hold: below the EMA but in loss, no exit'] : ['inherit', 'Hold'];
     return '<tr><td><b class="stk">' + ndEsc(h.symbol) + '</b></td><td style="text-align:right">' + h.qty + '</td><td style="text-align:right">' + h.avg_cost.toLocaleString('en-IN') + '</td><td style="text-align:right">' + x.cmp.toLocaleString('en-IN') + '</td><td style="text-align:right">' + money(inv) + '</td><td style="text-align:right">' + money(val) + '</td><td style="text-align:right;color:' + (pl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pl >= 0 ? '+' : '−') + money(Math.abs(pl)) + '</td><td style="text-align:right;color:' + (pl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pc >= 0 ? '+' : '−') + Math.abs(pc).toFixed(1) + '%</td><td style="text-align:right">' + x.ema50.toLocaleString('en-IN') + '</td><td style="text-align:right">' + x.rsi.toFixed(1) + '</td>' + fcell(h.symbol) + '<td class="txt" style="color:' + st[0] + ';font-weight:600">' + st[1] + '</td></tr>'; }).join('');
   const holdBlock = '<div style="margin:14px 0 6px;font-weight:600">Your MC holdings' + (H ? ' <span style="font-weight:400;opacity:.65;font-size:12px">Pulled ' + (wsFmtT(H.fetched_at, true) || '') + ' IST · ' + wsAgo(H.fetched_at) + '</span>' : '') + '</div>'
-    + (!H ? '<div style="font-size:12px;opacity:.7">No holdings pulled yet: run /refresh-mc.</div>'
+    + (!H ? '<div style="font-size:12px;opacity:.7">No holdings pulled yet: run /mc-refresh.</div>'
       : !mine.length ? '<div style="font-size:12px;opacity:.7">You hold no MC stock right now' + (other ? ' (' + other + ' other holding' + (other > 1 ? 's' : '') + ' ignored)' : '') + '. Buy at a score of ' + (R.buy_at_score || 80) + ' or more.</div>'
       : '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th style="text-align:right">Qty</th><th style="text-align:right">Avg cost</th><th style="text-align:right">CMP</th><th style="text-align:right">Invested</th><th style="text-align:right">Value</th><th style="text-align:right">P&amp;L</th><th style="text-align:right">P&amp;L %</th><th style="text-align:right">' + R.ema_period + ' EMA</th><th style="text-align:right">RSI</th><th class="txt">Fundamentals</th><th class="txt">Rule</th></tr></thead><tbody>' + hrows + '</tbody></table></div><div style="font-size:11px;opacity:.6;margin-top:4px">Add = same quantity as the current position. The 7-day no-buy check is yours to confirm (buy dates are not available). Information only: nothing is placed.</div>');
   if (!withOther || !H) return holdBlock;
@@ -10568,7 +10568,7 @@ function mcChartSvg(sym, b) {
   document.addEventListener('scroll', hide, true);
 })();
 function icEnsure() {
-  icLoad(false).then(icRender).catch(e => { const r = document.getElementById('ic-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load IC data.</b><br>${ndEsc(e.message)} — run /refresh-ic to generate ic-live/ic_live_signals.json.</div>`; console.error('IC load error:', e); });
+  icLoad(false).then(icRender).catch(e => { const r = document.getElementById('ic-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load IC data.</b><br>${ndEsc(e.message)} — run /ic-refresh to generate ic-live/ic_live_signals.json.</div>`; console.error('IC load error:', e); });
 }
 // ── WHEEL tab (user, 2026-12-13; AZ only; spec WHEEL_STRATEGY.md). Reads az-live/data/wheel_state.json (scripts/wheel.py). Information only: nothing here places an order. ──
 async function whLoad(force) {
@@ -10581,7 +10581,7 @@ async function whLoad(force) {
   return window._wh;
 }
 function whEnsure() {
-  whLoad(false).then(whRender).catch(e => { const r = document.getElementById('wh-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load the wheel data.</b><br>${ndEsc(e.message)}. Run /refresh-az (or /opr az) to build az-live/data/wheel_state.json.</div>`; console.error('Wheel load error:', e); });
+  whLoad(false).then(whRender).catch(e => { const r = document.getElementById('wh-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load the wheel data.</b><br>${ndEsc(e.message)}. Run /az-refresh (or /opr az) to build az-live/data/wheel_state.json.</div>`; console.error('Wheel load error:', e); });
 }
 const whPill = (t, k) => `<span class="wh-pill ${k || ''}">${t}</span>`;
 const whRs = v => v == null ? '—' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${ndFmtRs(v)}</span>`;
@@ -10676,10 +10676,10 @@ const icStCell = (colour, flip, asof) => {
 const icL = v => { v = v || 0; return v >= 1e7 ? (v / 1e7).toFixed(1) + ' Cr' : v >= 1e5 ? (v / 1e5) + 'L' : (v / 1e3) + 'k'; };   // ₹1,00,000 -> 1L
 function icHoldingsBlock(H) {
   const panel = (t, h) => `<div class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">${t}</div><div class="d2-hint">${h}</div></div></div></div>`;
-  if (!H || !(H.rows || []).length) return panel('Your dividend holdings', 'No holdings on file yet. Paste your IC holdings screen into the chat and run /refresh-ic.');
+  if (!H || !(H.rows || []).length) return panel('Your dividend holdings', 'No holdings on file yet. Paste your IC holdings screen into the chat and run /ic-refresh.');
   const T = H.totals || {}, rows = H.rows, tgtL = (T.target_annual_dividend || 0) / 1e5, r0 = { target_dividend_per_stock: T.target_dividend_per_stock };
   const due = H.holdings_due ? `<div class="d2-panel" style="border:2px solid var(--amber);margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title" style="color:var(--amber)">Time to upload your latest holdings</div>`
-    + `<div class="d2-hint">Last pasted ${H.holdings_as_of ? ndFmtDate(H.holdings_as_of) : 'never'}${H.holdings_age_days != null ? ' (' + H.holdings_age_days + ' days ago)' : ''}. Run /refresh-ic and paste the current IC holdings: every dividend figure below uses that paste.</div></div></div></div>` : '';
+    + `<div class="d2-hint">Last pasted ${H.holdings_as_of ? ndFmtDate(H.holdings_as_of) : 'never'}${H.holdings_age_days != null ? ' (' + H.holdings_age_days + ' days ago)' : ''}. Run /ic-refresh and paste the current IC holdings: every dividend figure below uses that paste.</div></div></div></div>` : '';
   const nonPay = T.value ? (T.non_paying_value / T.value * 100) : 0;
   const kpis = a2Metrics([
     ['Portfolio value', '₹' + icNum(T.value, 0), 'Cost ₹' + icNum(T.cost, 0) + ' · ' + (T.unrealised >= 0 ? 'gain ' : 'loss ') + '₹' + icNum(Math.abs(T.unrealised), 0), T.unrealised >= 0 ? 'pos' : 'neg'],
@@ -10801,7 +10801,7 @@ function icRender(d) {
   root.innerHTML = '<div id="ic-chart-alert"></div>' + icHoldingsBlock(window._icH) + (entries.length ? banner : '');   // Dashboard: holdings and dividends, plus the green entry banner when there is a signal
   const uroot = document.getElementById('ic-uni-root');
   if (uroot) uroot.innerHTML = (entries.length ? '' : banner) + kpis + tbl + cal + foot;   // Universe tab
-  fetch('ic-live/data/ha_chart_asof.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const a = ccChartAlert(j && j.as_of), el = document.getElementById('ic-chart-alert'); if (el && a) el.innerHTML = `<div class="nd-stale" role="alert" style="padding:8px 14px;margin-bottom:10px;font-size:12.5px"><b>⚠ ${ndEsc(a.title)}</b> <span style="color:var(--text-secondary)">${ndEsc(a.text)} Run <code>/refresh-ic</code> after the close.</span></div>`; });
+  fetch('ic-live/data/ha_chart_asof.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const a = ccChartAlert(j && j.as_of), el = document.getElementById('ic-chart-alert'); if (el && a) el.innerHTML = `<div class="nd-stale" role="alert" style="padding:8px 14px;margin-bottom:10px;font-size:12.5px"><b>⚠ ${ndEsc(a.title)}</b> <span style="color:var(--text-secondary)">${ndEsc(a.text)} Run <code>/ic-refresh</code> after the close.</span></div>`; });
   if (CC_T.ic_hold) ccTblApply('ic_hold');
   ccTblApply('ic_uni');
 }
@@ -10881,7 +10881,7 @@ async function ccRefresh(spin) {
     ccRender(window._cc);
   } catch (e) {
     if (asof) asof.textContent = 'Could not load';
-    if (root) root.innerHTML = `<div class="a2-pending"><b>Could not load options data.</b><br>${ndEsc(e.message)} — run ${ndEsc(ndCopy().refreshCmd || '/refresh-nd')} to generate ${ccUrl()}.</div>`;
+    if (root) root.innerHTML = `<div class="a2-pending"><b>Could not load options data.</b><br>${ndEsc(e.message)} — run ${ndEsc(ndCopy().refreshCmd || '/nd-refresh')} to generate ${ccUrl()}.</div>`;
     console.error('Covered call load error:', e);
   }
 }
@@ -10889,7 +10889,7 @@ function ccEnsure() { const c = ccAlias(); if (c) { ccBanLoad(WS.id).then(() => 
 
 function ccSuggest(g, lot) {
   const x = ndFmtDate(g.expiry), tag = `<b>${x}</b>${g.expiry_week ? ' <span class="neg">expiry week</span>' : ''} · `;
-  if (g.missing_chain) return `${tag}<span style="color:var(--text-muted)">no option chain loaded — run /refresh-nd</span>`;
+  if (g.missing_chain) return `${tag}<span style="color:var(--text-muted)">no option chain loaded — run /nd-refresh</span>`;
   if (g.no_strike) return `${tag}<span style="color:var(--text-muted)">no strike with usable IV near the target delta</span>`;
   const sh = g.short;
   let t = `${tag}Sell ${ccStrike(sh.strike)}${sh.type} @ ${ccP(sh.ltp)} <span style="color:var(--text-muted)">(Δ ${Math.abs(sh.delta).toFixed(2)}, ${g.strike_distance_pct > 0 ? '+' : ''}${g.strike_distance_pct}%)</span>`;
@@ -12420,7 +12420,7 @@ function ccSharesView(d) {
       { h: 'Last add', v: r => r.last_add || '', c: lastAdd },
       { h: 'Add', v: r => r.add_qty, c: r => `${r.add_qty} sh · ${ndFmtRs(r.add_value_rs)}`, num: true },
     ],
-  }) + (addon.length && waitTxt ? `<div class="ndm-foot">${ndEsc(waitTxt)}</div>` : '') + '<div class="ndm-foot">“Last add” comes from data/cc_adds.json, which /refresh-nd updates from the tradebook; “none recorded” means no add has been recorded, not that none happened.</div>';
+  }) + (addon.length && waitTxt ? `<div class="ndm-foot">${ndEsc(waitTxt)}</div>` : '') + '<div class="ndm-foot">“Last add” comes from data/cc_adds.json, which /nd-refresh updates from the tradebook; “none recorded” means no add has been recorded, not that none happened.</div>';
   const exitSet = new Set(exits.map(e => e.symbol)), sig = r => exitSet.has(r.symbol) ? 'EXIT' : r.avg_status === 'ADD' ? 'ADD' : 'HOLD';
   const posT = ccTbl('pos', {
     title: 'Open positions', hint: 'The investment-portfolio holdings from ND',
@@ -12504,7 +12504,7 @@ function ccCoverView(d) {
 }
 function ccAzView(d) {
   const S = d.stocks || [], R = d.rules || {}, C = d.counts || {};
-  const ic = WS.id === 'ic', nd = WS.id === 'nd', rcmd = ic ? '/refresh-ic' : nd ? '/refresh-nd' : '/refresh-az', dir = ic ? 'ic-live' : nd ? 'nd-live' : 'az-live', who = ic ? 'IC' : nd ? 'ND' : 'AZ';
+  const ic = WS.id === 'ic', nd = WS.id === 'nd', rcmd = ic ? '/ic-refresh' : nd ? '/nd-refresh' : '/az-refresh', dir = ic ? 'ic-live' : nd ? 'nd-live' : 'az-live', who = ic ? 'IC' : nd ? 'ND' : 'AZ';
   const PO = d.positions || { fetched_at: d.positions_fetched, legs: d.legs_count || 0, track_from: (d.rules || {}).track_from || '2026-11-01', ignored_legs: 0 };
   const zLegs = S.flatMap(s => (s.legs || []).map(l => ({ ...l, symbol: l.symbol || s.symbol })));
   const zMtm = zLegs.reduce((a, l) => a + (l.pnl_rs || 0), 0);

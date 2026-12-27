@@ -28,9 +28,9 @@ flowchart LR
     N["NSE lists, F&O ban"]
   end
   subgraph SK["Skills · Claude executes"]
-    R1["/refresh-nd"]
-    R2["/refresh-az"]
-    R3["/refresh-ic"]
+    R1["/nd-refresh"]
+    R2["/az-refresh"]
+    R3["/ic-refresh"]
     P["/market-direction<br/>/check-connectors"]
   end
   subgraph ST["State · JSON per broker"]
@@ -114,7 +114,7 @@ flowchart TB
   end
   subgraph M2["After the close · from 16:30 IST"]
     direction LR
-    C1["/refresh-nd, /refresh-az<br/>delta mode"] --> C2["Plan first<br/>one complete list"] --> C3["/nd-order, /az-order<br/>stage by stage, yes per batch"] --> C4["/nd-superorder, /az-gtt-order<br/>stop clean-up"]
+    C1["/nd-refresh, /az-refresh<br/>delta mode"] --> C2["Plan first<br/>one complete list"] --> C3["/nd-order, /az-order<br/>stage by stage, yes per batch"] --> C4["/nd-superorder, /az-gtt-order<br/>stop clean-up"]
   end
   subgraph M3["Next morning · after the open"]
     direction LR
@@ -125,7 +125,7 @@ flowchart TB
 
 1. **Before the open:** `/check-connectors` confirms AZ and ND are signed in; `/market-direction` reads GIFT Nifty (from the AZ MCP, `NSEIX:GIFT NIFTY`) and global cues. Informational only.
 2. **Market hours:** options only. Close legs that are past their 3x stop in the broker app (no skill closes them). ND new options go through `/nd-superorder` Part 3. `/az-option-order` is **ON HOLD** (see `.claude/skills/_shared/holds.md`).
-3. **After 16:30 IST:** run `/refresh-nd` and `/refresh-az`. A refresh runs its read-only builders and scans first, then shows **one** complete plan, then walks you through it one step at a time (plan first, then walk).
+3. **After 16:30 IST:** run `/nd-refresh` and `/az-refresh`. A refresh runs its read-only builders and scans first, then shows **one** complete plan, then walks you through it one step at a time (plan first, then walk).
 4. **Orders:** `/nd-order` and `/az-order` take one group at a time (exits, add-ons, entries; ND adds the investment shares). Each group is listed, you exclude or confirm, then "yes, place these"; orders are placed after-market and **verified in the order book before the next group is listed**. Empty groups are announced, not skipped.
 5. **Clean-up:** `/nd-superorder` and `/az-gtt-order` remove stale or wrong stops and add protective stops on new shorts.
 6. **Next morning:** refresh again to book fills (both tradebooks are today-only), then run the option scans.
@@ -160,9 +160,9 @@ Eighteen skills; only those marked "places orders" can touch money, and each is 
 | `/check-connectors` | Both | Read-only: is AZ and ND signed in, or does one need re-authentication | No |
 | `/market-direction` | Both | Pre-open bias from GIFT Nifty (AZ MCP) plus global cues, Nifty regime and VIX; informational only | No |
 | `/action-items` | Both | One prioritized list of everything pending | No |
-| `/refresh-nd` | ND | Pull, rebuild, guardrails, scans, plan, insights, push of data files | No |
-| `/refresh-az` | AZ | Same, plus GTT scan | No |
-| `/refresh-ic` | IC | the price feed-based build, IC entry signals, calculated option levels | No |
+| `/nd-refresh` | ND | Pull, rebuild, guardrails, scans, plan, insights, push of data files | No |
+| `/az-refresh` | AZ | Same, plus GTT scan | No |
+| `/ic-refresh` | IC | the price feed-based build, IC entry signals, calculated option levels | No |
 | `/nd-order` | ND | Six stages: swing exits, add-ons, entries; investment-share exits, averaging, entries | Yes, after-market |
 | `/az-order` | AZ | Three stages: exits, add-ons, entries | Yes, after-market |
 | `/nd-superorder` | ND | Scan and fix option stops (your yes per cancel); new option as a super order | Yes |
@@ -247,7 +247,7 @@ A win rate near 41% is normal for these systems. Tables of record: `swing-backte
 
 | Open item (26 Nov 2026) | Status |
 |---|---|
-| ND AMO orders (22) and AZ AMO orders (ASHOKLEY, POWERINDIA, TORNTPHARM) placed 25 Nov | Run `/refresh-nd` and `/refresh-az` after the open to book the fills |
+| ND AMO orders (22) and AZ AMO orders (ASHOKLEY, POWERINDIA, TORNTPHARM) placed 25 Nov | Run `/nd-refresh` and `/az-refresh` after the open to book the fills |
 | BSE 4200CE against a green colour; BSE 3200PE unhedged (ND) | Close or hedge in the ND app |
 | NATIONALUM and NMDC put spreads, APLAPOLLO 1920CE (F&O ban), CUMMINSIND GTT swap (AZ) | Close the spreads and APLAPOLLO in AZ; the CUMMINSIND trailing stop (50) to a 59.95 / 8.70 two-leg GTT waits for the user's yes |
 | IC: NATIONALUM and NMDC spreads, CDSL 1500CE, TCS spread (profit), IOC and LICI unhedged puts, GOLDBEES buy (recorded 26 Nov) | Manual in IC |

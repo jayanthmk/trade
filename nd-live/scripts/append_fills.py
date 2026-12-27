@@ -3,7 +3,7 @@
 The MCP tradebook only returns *today's* trades, so run the refresh each trading day (or the day's
 fills are lost and you must fall back to a Global Transaction Report CSV + import_nd_transactions.py).
 
-Input is a JSON list the refresh-nd skill builds from the tradebook output:
+Input is a JSON list the nd-refresh skill builds from the tradebook output:
   [{"symbol": "TBZ", "date": "2026-11-09", "action": "BUY", "qty": 1, "price": 211.5,
     "order_id": "1234"}]            # "value" may be given instead of "price"; order_id is optional
 Rules: equity only (no options), hedge-portfolio symbols are skipped, exact duplicates are skipped

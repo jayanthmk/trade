@@ -58,7 +58,7 @@ entry filter is the one place they could otherwise leak back in).
 
 ## Refreshing (ND)
 
-Run the `refresh-nd` skill (`.claude/skills/refresh-nd/SKILL.md`, in this repo so it works on any
+Run the `nd-refresh` skill (`.claude/skills/nd-refresh/SKILL.md`, in this repo so it works on any
 clone) in a Claude Code session with the ND MCP connected. It pulls holdings + today's fills over MCP,
 then runs `python nd-live/scripts/refresh_nd.py`, which downloads backtester's published
 `market_screens_full.json` / `supertrend_full.json`, derives entry signals with the vendored

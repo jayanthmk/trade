@@ -1,6 +1,6 @@
 ---
-name: refresh-nd
-description: Refresh the TradeIQ ND (nd252) workspace - pull holdings and today's fills from the ND MCP, rebuild closes/SMAs/signals, verify, and (after confirmation) commit and push. Use when the user says "refresh nd", "/refresh-nd", or wants the ND pages updated with latest data.
+name: nd-refresh
+description: Refresh the TradeIQ ND (nd252) workspace - pull holdings and today's fills from the ND MCP, rebuild closes/SMAs/signals, verify, and (after confirmation) commit and push. Use when the user says "refresh nd", "/nd-refresh", or wants the ND pages updated with latest data.
 ---
 
 # Refresh ND (nd252)
@@ -30,7 +30,7 @@ Run from the repo root on `main`. Needs Python 3.10+ with pandas and the price l
 14. **Delta save.** At the end of a good run `python nd-live/scripts/refresh_delta.py --save` (never after a failed or half-done run).
 
 ## Focus rule (user, 2026-12-25)
-After the refresh the ONLY to-do items (checklist, `Your actions`, `Next step:`) are swing and investment share exits, then entries (counts and names), and the one command `/nd-order`. Option closes, hedges, stop clean-up, new option trades and 'run again tomorrow' are facts in the report, not steps, until the stock orders are placed and verified (or the user says done / skipped); then offer them ONE at a time (`/nd-superorder` clean-up, new option trades via `/nd-option-v2-signal` then `/nd-superorder` Part 3, `/refresh-nd` tomorrow after the open). Carve-out: a guardrail BLOCK or an option short past its 3x stop with no stop order is one `Urgent:` line above the list. Never during market hours, never while a BLOCK or `trading_halt` is open.
+After the refresh the ONLY to-do items (checklist, `Your actions`, `Next step:`) are swing and investment share exits, then entries (counts and names), and the one command `/nd-order`. Option closes, hedges, stop clean-up, new option trades and 'run again tomorrow' are facts in the report, not steps, until the stock orders are placed and verified (or the user says done / skipped); then offer them ONE at a time (`/nd-superorder` clean-up, new option trades via `/nd-option-v2-signal` then `/nd-superorder` Part 3, `/nd-refresh` tomorrow after the open). Carve-out: a guardrail BLOCK or an option short past its 3x stop with no stop order is one `Urgent:` line above the list. Never during market hours, never while a BLOCK or `trading_halt` is open.
 
 ## Delta mode
 `python nd-live/scripts/refresh_delta.py` fingerprints holdings, orders, positions, super orders, the F&O ban list and the market date and compares with `data/last_run.json`. Run it after the input pulls (the pulls are never skipped; show its CHANGED / same column in the run table). Never skipped: login, fills, live prices, covered-call engine + guardrails, ban fetch; a new market date means all CHANGED. When a group is `same` and it is the same IST day: skip the super-order re-pull, chains, the price-library rebuild (re-run only `compute_covered_call.py` and `guardrails.py`) and the insights rewrite (reuse the last box, refresh `as_of`; rewrite if any alert type or count changed); no file diff = no commit ("nothing to push"). Report only the delta (`Since last run (HH:MM): ...`, new / cleared alerts, new orders or fills; unchanged sections collapse to `unchanged`). Doubt, "force", "full refresh" or a hand edit since the last run: full run.

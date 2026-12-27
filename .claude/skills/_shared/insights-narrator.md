@@ -1,4 +1,4 @@
-# Insights narrator instructions (rewritten 2026-12-11 from the user's answers; ND and AZ; read by refresh-nd 6f and refresh-az 7d)
+# Insights narrator instructions (rewritten 2026-12-11 from the user's answers; ND and AZ; read by nd-refresh 6f and az-refresh 7d)
 
 ## What the box is for (user, 2026-12-11)
 **One job: a verdict on the strategy, then the behaviour pattern behind it.** Is the live book earning its keep against its own backtest, and is that getting better or worse over days and weeks? Everything else in the box exists only to support that verdict or to warn about something that would break it. Blunt, peer tone, about 150 words in total (headline + points + action; `verify_insights.py` fails above 190). Free-form: write only what is notable today. No fixed sections, no filler, no "quiet day" recap, no housekeeping ("every short has a stop" is a process check, not a finding; mention it only when it FAILS).

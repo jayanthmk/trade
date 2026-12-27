@@ -90,7 +90,7 @@ def main():
     exp = next((e for e in cfg["expiries"] if (date.fromisoformat(e) - today).days >= MIN_DAYS), None)
     notes = []
     if str(cc.get("generated_at", ""))[:10] != today.isoformat():
-        notes.append(f"the covered-call signals were built {str(cc.get('generated_at'))[:10]}, not today: open legs and flips may be out of date (run /refresh-nd)")
+        notes.append(f"the covered-call signals were built {str(cc.get('generated_at'))[:10]}, not today: open legs and flips may be out of date (run /nd-refresh)")
     if exp is None:
         notes.append("no expiry in cc_config.json is at least 15 days away: add the next series to `expiries` before placing")
 

@@ -38,13 +38,13 @@ Real money, opens a short. Do it only when the user names the contract(s) in thi
 - Leftover LONG legs (hedges whose short is gone) are not an order problem: the Covered Call page raises the `Leftover hedge` alert for them (sell or let expire).
 
 ## After any change
-Re-run Part 1 steps 1-3 so the alerts clear. **Then refresh the insights box (user, 2026-11-25):** the dashboard's "Strategy insights" box is a snapshot, so after ANY cancel, modify or placement here, update `nd-live/insights.json` (the points that mention stops, orphaned stop legs, unprotected shorts and the `action` line, plus `as_of` / `written_at`) and append a short entry to `nd-live/insights_log.json` (what changed and the new coverage). State only what the files now show; never leave the box describing a problem you just fixed. These two data files and the refreshed scan data may be committed and pushed without asking (standing data-refresh permission); code and skill edits still wait for "push". Record fills the next trading day through `/refresh-nd` as usual (the ND tradebook is today-only).
+Re-run Part 1 steps 1-3 so the alerts clear. **Then refresh the insights box (user, 2026-11-25):** the dashboard's "Strategy insights" box is a snapshot, so after ANY cancel, modify or placement here, update `nd-live/insights.json` (the points that mention stops, orphaned stop legs, unprotected shorts and the `action` line, plus `as_of` / `written_at`) and append a short entry to `nd-live/insights_log.json` (what changed and the new coverage). State only what the files now show; never leave the box describing a problem you just fixed. These two data files and the refreshed scan data may be committed and pushed without asking (standing data-refresh permission); code and skill edits still wait for "push". Record fills the next trading day through `/nd-refresh` as usual (the ND tradebook is today-only).
 
 ## Reporting
 Plain: scanned / cancelled / modified / placed / failed (with the verbatim error). A pending order is not a fill; an unconfirmed leg field name is reported, not guessed.
 
 ## Next-step nudge (user, 2026-11-16)
-When done, say what is left on tonight's checklist and the next command: close any flagged leg in the ND app, `/nd-order` if it has not been run tonight, and tomorrow's `/refresh-nd`. If the refresh checklist is not in this conversation, run `python scripts/action_items.py` to rebuild it.
+When done, say what is left on tonight's checklist and the next command: close any flagged leg in the ND app, `/nd-order` if it has not been run tonight, and tomorrow's `/nd-refresh`. If the refresh checklist is not in this conversation, run `python scripts/action_items.py` to rebuild it.
 
 **Format (user, 2026-11-17):** end with two separate parts: **A. Run a skill (I take the action)** - the exact next command(s); **B. Manual steps (only you, in the broker app)** - the legs to close or decide. Never mix them. **Then end with one line `Next step: ...` naming the single thing to do now.**
 

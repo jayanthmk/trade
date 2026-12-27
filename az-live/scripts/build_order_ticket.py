@@ -74,18 +74,18 @@ def main():
     md = sig.get("market_data_date")
     age = (date.today() - datetime.strptime(md, "%Y-%m-%d").date()).days if md else None
     if age is None or age > MAX_STALE_DAYS:
-        print(f"REFUSED: signal data is {age} days old (market data {md}); run /refresh-az first.")
+        print(f"REFUSED: signal data is {age} days old (market data {md}); run /az-refresh first.")
         sys.exit(2)
 
     gate_blocks, gate_cfg = load_gate(sig)   # guardrails: halt / stale data / mass exit ... refuse everything; per-stock blocks below
 
     cc_path = Path(args.crosscheck)
     if not cc_path.exists():
-        print("REFUSED: no signal cross-check found - run /refresh-az (it runs crosscheck_signals.py --mode flip) first.")
+        print("REFUSED: no signal cross-check found - run /az-refresh (it runs crosscheck_signals.py --mode flip) first.")
         sys.exit(2)
     cc = json.loads(cc_path.read_text(encoding="utf-8"))
     if cc.get("market_data_date") != md:
-        print(f"REFUSED: the cross-check is for market data {cc.get('market_data_date')} but the signals are {md}; re-run /refresh-az.")
+        print(f"REFUSED: the cross-check is for market data {cc.get('market_data_date')} but the signals are {md}; re-run /az-refresh.")
         sys.exit(2)
     flagged = {(x["kind"], x["symbol"]): x["reasons"] for x in cc["results"] if not x["ok"]}
     covered = {(x["kind"], x["symbol"]) for x in cc["results"]}

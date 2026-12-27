@@ -2,7 +2,7 @@
 
 Source: https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv - one row per F&O underlying. Index underlyings (NIFTY,
 BANKNIFTY, ...) are dropped; what is left is the stock universe for the AZ entry / exit signals. The list changes when
-NSE adds or removes stocks, so /refresh-az re-downloads it whenever the stored list is from a previous month.
+NSE adds or removes stocks, so /az-refresh re-downloads it whenever the stored list is from a previous month.
 Best effort: if the download fails the existing file stays in use and a warning is printed.
 
 Usage: python az-live/scripts/update_fno_universe.py [--force]

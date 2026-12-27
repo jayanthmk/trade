@@ -11,7 +11,7 @@ This works on REAL GTT orders on the user's AZ account through the AZ MCP. A GTT
 
 ## Part 1 - scan the existing GTTs (always first)
 1. **Login.** `get_positions` with `limit: 1`; if it asks to log in, call `login`, show the warning and link, wait for the user.
-1b. **Order-permission preflight (user, 2026-11-30).** Before any delete, modify or place, run the harmless test write described in `refresh-az` step 2b (SAIL, 1 share, price about 50% below LTP, tag `TESTGTT`, `approval_method: "auto"`): a circuit-limit reply = permission OK; `Insufficient permission`, `Failed to place/delete` or `approval_required` = resend it with `approval_method: "browser"` and give the user the approval link at once (the recovery below). A permission error means this preflight, never another variant of the real order.
+1b. **Order-permission preflight (user, 2026-11-30).** Before any delete, modify or place, run the harmless test write described in `az-refresh` step 2b (SAIL, 1 share, price about 50% below LTP, tag `TESTGTT`, `approval_method: "auto"`): a circuit-limit reply = permission OK; `Insufficient permission`, `Failed to place/delete` or `approval_required` = resend it with `approval_method: "browser"` and give the user the approval link at once (the recovery below). A permission error means this preflight, never another variant of the real order.
 2. **Fresh inputs (both from today; the scripts refuse stale ones).**
    - `get_positions` (no limit; saved to a file) -> `python az-live/scripts/cc_positions.py <file>`.
    - `get_gtts` (no limit; saved to a file) -> `python az-live/scripts/cc_gtts.py <file>`.
@@ -52,7 +52,7 @@ This works on REAL GTT orders on the user's AZ account through the AZ MCP. A GTT
 Plain: scanned / placed / deleted / modified / failed (with the verbatim error). A GTT is active, not triggered or filled: never say a buy-back happened unless `get_gtts` shows it triggered and the position changed.
 
 ## Next-step nudge (user, 2026-11-16)
-When done, say what is left on tonight's checklist and the next command: close any leg still past its 3x stop in AZ, `/az-option-entry-signal` for the new-trade list (`/az-option-order` is ON HOLD, never suggest it), and tomorrow's `/refresh-az`. If the refresh checklist is not in this conversation, run `python scripts/action_items.py` to rebuild it.
+When done, say what is left on tonight's checklist and the next command: close any leg still past its 3x stop in AZ, `/az-option-entry-signal` for the new-trade list (`/az-option-order` is ON HOLD, never suggest it), and tomorrow's `/az-refresh`. If the refresh checklist is not in this conversation, run `python scripts/action_items.py` to rebuild it.
 
 **Format (user, 2026-11-17):** end with two separate parts: **A. Run a skill (I take the action)** - the exact next command(s); **B. Manual steps (only you, in the broker app)** - the legs to close or decide. Never mix them. **Then end with one line `Next step: ...` naming the single thing to do now.**
 

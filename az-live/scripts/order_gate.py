@@ -19,7 +19,7 @@ CAP_DEFAULTS = {"max_orders_per_batch": 40, "max_batch_notional_pct_of_base": 25
 def load_gate(signals):
     gp = DATA / "guardrails.json"
     if not gp.exists():
-        print("REFUSED: no guardrails result - run /refresh-az (it runs scripts/guardrails.py) or `python az-live/scripts/guardrails.py` first.")
+        print("REFUSED: no guardrails result - run /az-refresh (it runs scripts/guardrails.py) or `python az-live/scripts/guardrails.py` first.")
         sys.exit(2)
     g = json.loads(gp.read_text(encoding="utf-8"))
     if g.get("market_data_date") != signals.get("market_data_date") or str(g.get("signals_generated_at"))[:19] != str(signals.get("generated_at"))[:19]:

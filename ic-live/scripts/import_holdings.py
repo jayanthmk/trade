@@ -38,7 +38,7 @@ def main(path):
     if not rows:
         sys.exit("no holdings rows found in " + str(path))
     ist = timezone(timedelta(hours=5, minutes=30))
-    out = {"_note": "IC share holdings pasted from the IC holdings screen by the user (no feed). Re-paste about every 2 weeks (/refresh-ic asks).",
+    out = {"_note": "IC share holdings pasted from the IC holdings screen by the user (no feed). Re-paste about every 2 weeks (/ic-refresh asks).",
            "as_of": datetime.now(ist).strftime("%Y-%m-%d"), "rows": rows}
     (DATA / "holdings_manual.json").write_text(json.dumps(out, indent=1))
     print(f"holdings_manual.json: {len(rows)} holdings as of {out['as_of']}" + (f" (ignored, not part of IC: {', '.join(skipped)})" if skipped else ""))

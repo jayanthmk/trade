@@ -16,7 +16,7 @@ Rules (user, 2026-11-08):
            (3) end-of-day Supertrend colour change vs the colour at entry -> FLIP (close the structure,
                open the opposite). Needs an entry colour, so it only fires for stocks tagged in data/cc_tags.json.
 
-Inputs are the RAW text the ND MCP returns (the refresh-nd skill saves them verbatim, nothing is retyped):
+Inputs are the RAW text the ND MCP returns (the nd-refresh skill saves them verbatim, nothing is retyped):
   data/cc_raw/positions.txt                      portfolio_agent_tool "positions"
   data/cc_raw/chains/<SYMBOL>_<YYYY-MM-DD>.txt   market_data_agent_tool "optionchain" (only for stocks with a signal)
 plus holdings_snapshot.json and backtester's supertrend_full.json. Deltas are not provided by ND; they are

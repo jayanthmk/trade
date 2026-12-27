@@ -9,7 +9,7 @@ Steps (run from anywhere; paths are resolved relative to this repo):
 It also runs crosscheck_signals.py (data/signal_crosscheck.json): Supertrend + closing high recomputed from complete the price feed
 history for every signal stock; build_order_ticket.py refuses to order a flagged signal.
 
-The MCP-fed inputs must already be current before this runs (the refresh-nd skill does that):
+The MCP-fed inputs must already be current before this runs (the nd-refresh skill does that):
   data/holdings_snapshot.json   <- ND MCP holdings
   data/nd252_trade_log.json     <- fills (append_fills.py from MCP tradebook, or import_nd_transactions.py from a CSV)
 

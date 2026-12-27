@@ -1,7 +1,7 @@
 """IC 52-week-low entry nudge (user, 2026-11-30: 'alert me to add position when any dividend stock reaches 52 week low, position size around 1 lakh every week').
 
 Usage: python ic-live/scripts/entry_nudge.py     (runs in the SessionStart hook, .claude/settings.json; prints NOTHING unless there is something to say)
-Reads ic_live_signals.json (written by /refresh-ic): every stock whose close is a new 252-session closing low is an ENTRY (buy about Rs1,00,000, whole shares, at most once a week per stock);
+Reads ic_live_signals.json (written by /ic-refresh): every stock whose close is a new 252-session closing low is an ENTRY (buy about Rs1,00,000, whole shares, at most once a week per stock);
 a stock inside the 7-day cooldown is listed but not to be bought. When the data is more than 4 days old it also says the check is stale. Offline and instant: it never calls the price feed or a broker.
 """
 import json
@@ -29,13 +29,13 @@ def main():
         out.append(f"IC 52-WEEK-LOW SIGNAL (data {md}): {len(entries)} dividend stock(s) closed at a new 52-week low - tell the user in the first reply and ask whether to add a ~Rs{tier:,.0f} position (once a week per stock):")
         for s in entries:
             out.append(f"  - {s['symbol']}: buy {s.get('qty_to_buy')} shares at about Rs{s.get('price')} = Rs{(s.get('cost_at_signal') or 0):,.0f} (yield {s.get('div_yield_pct')}%)")
-        out.append(f"  total about Rs{total:,.0f}. Run /refresh-ic first if the data is not today's. The user buys in IC; then record the date in data/ic_trades.json last_buy.")
+        out.append(f"  total about Rs{total:,.0f}. Run /ic-refresh first if the data is not today's. The user buys in IC; then record the date in data/ic_trades.json last_buy.")
     if cool:
         out.append("  in cooldown (bought in the last 7 days, no new buy): " + ", ".join(s["symbol"] for s in cool))
     if entries and datetime.now(IST).weekday() < 5:
-        out.append("  NOTE: today is a weekday. IC trades are placed on weekends only: treat this as a heads-up and use the weekend /refresh-ic for the weekly signal.")
+        out.append("  NOTE: today is a weekday. IC trades are placed on weekends only: treat this as a heads-up and use the weekend /ic-refresh for the weekly signal.")
     if entries and age is not None and age > 4:
-        out.append(f"  NOTE: the IC data is {age} days old, so confirm with /refresh-ic before buying.")
+        out.append(f"  NOTE: the IC data is {age} days old, so confirm with /ic-refresh before buying.")
     if out:
         print("\n".join(out))
 

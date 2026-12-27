@@ -1,6 +1,6 @@
 ---
-name: refresh-ic
-description: Refresh the TradeIQ IC workspace - the dividend portfolio's universe, 52-week-low ENTRY signals, dividend data and covered-call option signals - from the price feed and the public options list, verify, and (after confirmation) commit and push. Use when the user says "refresh ic", "/refresh-ic", "refresh IC", or wants the IC Dashboard / Covered Call pages updated.
+name: ic-refresh
+description: Refresh the TradeIQ IC workspace - the dividend portfolio's universe, 52-week-low ENTRY signals, dividend data and covered-call option signals - from the price feed and the public options list, verify, and (after confirmation) commit and push. Use when the user says "refresh ic", "/ic-refresh", "refresh IC", or wants the IC Dashboard / Covered Call pages updated.
 ---
 
 # Refresh IC
@@ -16,7 +16,7 @@ Run from the repo root of trade on branch `claude/beautiful-hamilton-fwa55n`. Ne
 - Pages: Dashboard (universe, dividend yield, ex-dividend dates, entry signals highlighted) and Covered Call. Swing Trading, Performance and Analysis are not available for IC.
 
 ## Weekend-only trading (user, 2026-12-05)
-The user places IC trades on **weekends only**, from the latest snapshot (Friday's close), so there is one fresh signal per weekend refresh and no cooldown (`cooldown_days` 0). **If this refresh runs Monday to Friday (IST), say so first and bold in the first line of the reply and in the status table** ('WEEKDAY REFRESH: IC trades are placed on weekends; run /refresh-ic again on Saturday or Sunday for the weekly signal'): `refresh_ic.py` prints the same warning at the start and the end. Still do the refresh and the report (holdings, option legs and alerts are useful any day), but never present a weekday share-entry row as an order to place.
+The user places IC trades on **weekends only**, from the latest snapshot (Friday's close), so there is one fresh signal per weekend refresh and no cooldown (`cooldown_days` 0). **If this refresh runs Monday to Friday (IST), say so first and bold in the first line of the reply and in the status table** ('WEEKDAY REFRESH: IC trades are placed on weekends; run /ic-refresh again on Saturday or Sunday for the weekly signal'): `refresh_ic.py` prints the same warning at the start and the end. Still do the refresh and the report (holdings, option legs and alerts are useful any day), but never present a weekday share-entry row as an order to place.
 
 ## Steps
 
@@ -40,7 +40,7 @@ The user places IC trades on **weekends only**, from the latest snapshot (Friday
    - **5 Orphaned long legs** (a long that hedges nothing): Stock | Leg | P&L | Action.
    - **Re-sell PE (user, 2026-11-23):** an orphaned long PE on a green-Supertrend stock (not in the F&O ban) is also an entry signal - the Entry tab shows a `Re-sell PE` row; mark it `green: re-sell PE` here.
    - **6 Watch list** (HOLD structures near the strike or inside 7 days of expiry) and **Position changes** since the last paste (new / closed legs, only when a new upload was made) plus the untracked NIFTY P&L.
-   - **7 Skills:** one row per skill: `/refresh-ic` (Done / run again after the next close); no IC order skill (Nothing to run).
+   - **7 Skills:** one row per skill: `/ic-refresh` (Done / run again after the next close); no IC order skill (Nothing to run).
    - **8 Your steps in IC (manual):** numbered table of every close, hedge and share buy.
    - Never repeat a leg in two sections (point to the section that covers it). End with ONE numbered `Next step:` list of every remaining step, skills (A) and manual (B) never mixed.
 **Hover-chart file, one commit per trading day (user, 2026-11-30).** `data/ha_chart.json` (the Options page's Heikin-Ashi hover chart, written by the engine) has no timestamp, so it changes only when a new session closes, i.e. on the first refresh after 15:45 IST. Stage it ONLY when `git diff --stat` shows it changed AND its `as_of` is later than the committed copy; otherwise drop the change with `git checkout -- <broker>-live/data/ha_chart.json` so it is committed once per trading day.
@@ -65,7 +65,7 @@ After the options book check After the options book check add one line: the stoc
 1. **At the very start**, before any tool call, print ONE table of every step this run will take: `# | Step | What I do | Tool | Status` with every Status = ⏳. Steps for this skill: 1 Prep (git) | 2 Positions question (upload new or use existing) | 3 Re-key positions (only if uploading) | 3b Holdings check (ask for a fresh paste every 2 weeks) | 4 Rebuild (prices, 52-week lows, holdings income, signals, covered call) | 5 Scans (entries, option alerts, entry tiers) | 6 Push.
 2. **Run the steps** in that order. A step that fails shows ❌ with the reason and the run stops there (no silent skips); a step with nothing new still gets its line.
 3. **At the very end**, print the SAME table again with the final Status (✅ / ⚠ / ❌ / ⏭ skipped) and a **Comments** column (one short phrase per step: what it found, for example "no changes since last refresh", "2 stopped-out spreads", "GTT scan 0 findings", "prices pulled 08:35 IST") so the user sees at a glance whether the run went well.
-4. **Right after the end table, prompt the next steps** as a numbered "Do these in order" table: `Step | Do | Command or app | Deadline`, most urgent first, each with the exact command to type (no IC order skill: the next steps are manual in IC, then `/refresh-ic`) or the broker-app action; mark finished items ✓. The closing `Next step:` line names the first one. Everything else in the one-screen report below follows after, in its short form.
+4. **Right after the end table, prompt the next steps** as a numbered "Do these in order" table: `Step | Do | Command or app | Deadline`, most urgent first, each with the exact command to type (no IC order skill: the next steps are manual in IC, then `/ic-refresh`) or the broker-app action; mark finished items ✓. The closing `Next step:` line names the first one. Everything else in the one-screen report below follows after, in its short form.
 
 ## One-screen report (user, 2026-11-19; overrides every longer report layout in this skill)
 The final report must fit one screen with no scrolling (about 35 lines). Working notes (verify details, scans, data fixes) are NOT printed; only what needs a decision.

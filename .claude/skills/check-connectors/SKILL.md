@@ -1,6 +1,6 @@
 ---
 name: check-connectors
-description: Read-only check of whether the AZ and ND broker connectors are signed in and working, or need re-authentication, before a refresh or an order run. Makes one cheap read call per broker, places and changes nothing, and tells the user exactly what to do for each. Use when the user says "check MCP", "check connectors", "/check-connectors", "do I need to re-login", or before /refresh-az, /refresh-nd, /nd-order or /az-order.
+description: Read-only check of whether the AZ and ND broker connectors are signed in and working, or need re-authentication, before a refresh or an order run. Makes one cheap read call per broker, places and changes nothing, and tells the user exactly what to do for each. Use when the user says "check MCP", "check connectors", "/check-connectors", "do I need to re-login", or before /az-refresh, /nd-refresh, /nd-order or /az-order.
 ---
 
 # check-connectors - are the broker connectors signed in? (read-only)
@@ -23,7 +23,7 @@ This skill only READS. It never places, modifies or cancels anything, never logs
    | AZ | OK / NEEDS LOGIN / ERROR | one short phrase |
    | ND | OK / NEEDS RE-AUTH / ERROR | one short phrase |
 
-   Add the IST time of the check. If both are OK, say so in one line and name the next command (`/refresh-az`, `/refresh-nd`). If one needs action, say which command is blocked until it is fixed.
+   Add the IST time of the check. If both are OK, say so in one line and name the next command (`/az-refresh`, `/nd-refresh`). If one needs action, say which command is blocked until it is fixed.
 4. Plugin servers that fail to connect (GitHub, Slack, Figma and similar) are NOT part of this check; do not report them unless the user asks.
 
 ## Rules

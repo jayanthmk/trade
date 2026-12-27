@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 _now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
 WEEKDAY_RUN = _now.weekday() < 5
 if WEEKDAY_RUN:
-    print("\n*** WEEKDAY REFRESH (" + _now.strftime("%a %d %b %H:%M") + " IST): IC trades are placed on weekends only. Use this run for information; run /refresh-ic again on Saturday or Sunday for the weekly signal. ***")
+    print("\n*** WEEKDAY REFRESH (" + _now.strftime("%a %d %b %H:%M") + " IST): IC trades are placed on weekends only. Use this run for information; run /ic-refresh again on Saturday or Sunday for the weekly signal. ***")
 STEPS = ["update_options_master.py", "build_ic_data.py", "build_holdings_income.py", "fetch_option_events.py", "fetch_fno_ban.py", "compute_covered_call.py"]
 for s in STEPS:
     print(f"\n$ python {s}")
