@@ -99,14 +99,14 @@ function ccTbl(id, def) {
   if (!st.open) st.open = {};                                                                         // expanded detail rows
   CC_T[id] = { def, st };
   if (st.f2 == null) st.f2 = 'all';
-  const filt = (def.filters ? `<select onchange="ccTblSet('${id}','f',this.value)">${def.filters.map(([v, l]) => `<option value="${v}"${v === st.f ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '')
-    + (def.filters2 ? `<select onchange="ccTblSet('${id}','f2',this.value)" title="Filter on the Supertrend / candle colour and flips, open BPS / CS">${def.filters2.map(([v, l]) => `<option value="${v}"${v === st.f2 ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '');
+  const filt = (def.filters ? `<select aria-label="Filter rows" onchange="ccTblSet('${id}','f',this.value)">${def.filters.map(([v, l]) => `<option value="${v}"${v === st.f ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '')
+    + (def.filters2 ? `<select aria-label="Second filter" onchange="ccTblSet('${id}','f2',this.value)" title="Filter on the Supertrend / candle colour and flips, open BPS / CS">${def.filters2.map(([v, l]) => `<option value="${v}"${v === st.f2 ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '');
   // small tables without filters (10 rows or fewer) need no search / export / row-count line; header click still sorts
   const small = def.rows.length <= 10 && !def.filters && !def.filters2;
   return `<div class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">${def.title}</div></div>`
     + (small ? '' : `<div class="ndm-controls"><input type="search" placeholder="Search stock…" value="${ccTblEsc(st.q)}" oninput="ccTblSet('${id}','q',this.value)">${filt}`
     + `</div>`) + `</div>`
-    + `<div class="p2-scroll"><table class="p2-table a2-t${def.fixed ? ' cc-fixed' : ''}"><thead id="cc-th-${id}"></thead><tbody id="cc-tb-${id}"></tbody></table></div>`
+    + `<div class="p2-scroll" tabindex="0"><table class="p2-table a2-t${def.fixed ? ' cc-fixed' : ''}"><thead id="cc-th-${id}"></thead><tbody id="cc-tb-${id}"></tbody></table></div>`
     + `<div class="d2-edge-foot" id="cc-ft-${id}"${small ? ' style="display:none"' : ''}></div></div>`;
 }
 function ccTblRows(id) {
@@ -1576,7 +1576,7 @@ function teAttach(t) {
   const host = t.closest('.table-wrap, .p2-scroll') || t;
   const sortOnly = t.classList.contains('nd-blotter');   // Swing Trading tables already have their own search / filter / export
   const bar = document.createElement('div'); bar.className = 'te-bar';
-  bar.innerHTML = '<input type="search" placeholder="Search…"><select style="display:none"></select><span class="te-count"></span>';
+  bar.innerHTML = '<input type="search" placeholder="Search…"><select aria-label="Filter column" style="display:none"></select><span class="te-count"></span>';
   if (!sortOnly) host.parentNode.insertBefore(bar, host);
   const st = t._te = { q: '', f: '', fc: 0, col: null, dir: 1, sortOnly, sel: bar.querySelector('select'), count: bar.querySelector('.te-count') };
   if (!sortOnly) bar.querySelector('input').addEventListener('input', e => { st.q = e.target.value; teApply(t); });
