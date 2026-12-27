@@ -99,6 +99,7 @@ function mcRender() {
     + '<input id="mcf-v2" type="text" title="Distance from the 50 EMA, at most (%)" aria-label="Distance from the 50 EMA, at most (%)" inputmode="decimal" placeholder="vs EMA % to" value="' + ndEsc(mcSt.vsMax) + '" oninput="mcSt.vsMax=this.value;mcRender()" style="padding:6px 8px;width:110px"> '
     + ' <span style="align-self:center;opacity:.7;font-size:12px">' + rows.length.toLocaleString('en-IN') + ' shown</span></div>'
     + '<div style="overflow-x:auto"><table class="a2-t"><thead><tr>' + th('symbol', 'Stock') + th('name', 'Name') + th('exchange', 'Exchange') + th('cmp', 'CMP (Rs)', 1) + th('rsi', 'RSI (14)', 1) + th('ema50', '50 EMA', 1) + th('vs_ema_pct', 'vs 50 EMA', 1) + th('score', 'Score', 1) + '<th class="txt">Fundamentals</th><th class="txt">Signal</th>' + th('mcap_cr', 'Market cap (Rs Cr)', 1) + '</tr></thead><tbody>' + (body || '<tr><td colspan="11">No stock matches right now.</td></tr>') + '</tbody></table></div>';
+  mcToday();   // the Today queue (js/10-today.js)
   if (fid) { const i = document.getElementById(fid); if (i) { i.focus(); try { const n = i.value.length; i.setSelectionRange(n, n); } catch (e) {} } }
 }
 function mcSort(k) { if (mcSt.sort === k) mcSt.dir = -mcSt.dir; else { mcSt.sort = k; mcSt.dir = (k === 'symbol' || k === 'name' || k === 'exchange' || k === 'rsi') ? 1 : -1; } mcRender(); }
@@ -373,6 +374,7 @@ function icRender(d) {
   fetch('ic-live/data/ha_chart_asof.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const a = ccChartAlert(j && j.as_of), el = document.getElementById('ic-chart-alert'); if (el && a) el.innerHTML = `<div class="nd-stale" role="alert" style="padding:8px 14px;margin-bottom:10px;font-size:12.5px"><b>⚠ ${ndEsc(a.title)}</b> <span style="color:var(--text-secondary)">${ndEsc(a.text)} Run <code>/ic-refresh</code> after the close.</span></div>`; });
   if (CC_T.ic_hold) ccTblApply('ic_hold');
   ccTblApply('ic_uni');
+  icToday();   // the Today queue (js/10-today.js)
 }
 
 // Header ↻ — refresh whatever the active workspace/page is showing

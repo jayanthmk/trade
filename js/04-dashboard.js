@@ -441,7 +441,7 @@ function d2RenderActions(d) {
   const cp = ndCopy();
   set('d2-lab-entry', ndEsc(cp.entryShort || '')); set('d2-lab-addon', ndEsc(cp.addShort || ''));
   { const sw = document.getElementById('d2-shares-wrap'); if (sw && !cp.hasCC) sw.style.display = 'none'; }   // the investment-shares panel is ND only
-  ['d2-r-opt', 'd2-r-shx', 'd2-r-shr'].forEach(id => { const row = document.getElementById(id) && document.getElementById(id).closest('.d2-act-row'); if (row) row.style.display = cp.hasCC ? '' : 'none'; });
+  ['d2-r-shx', 'd2-r-shr'].forEach(id => { const row = document.getElementById(id) && document.getElementById(id).closest('.d2-act-row'); if (row) row.style.display = cp.hasCC ? '' : 'none'; });
   const chip = (cls, label, tip, go) => `<button class="d2-ch ${cls}" onclick="${go}" title="${ndEsc(tip || '')}">${ndEsc(label)}</button>`;
   const none = t => `<span class="d2-none-chip">${t}</span>`;
   const rank = { none: 0, blk: 1, ok: 2, '': 3 };
@@ -468,11 +468,8 @@ function d2RenderActions(d) {
   };
   const drawCc = cc => {
     const al = cc.alerts || [], rows = (cc.shares || {}).rows || [];
-    const enter = al.filter(a => a.level === 'ENTER'), risk = al.filter(a => ['EXIT', 'FLIP', 'WARN'].includes(a.level) && !CC_HA_TYPES.includes(a.type)), haN = al.filter(a => CC_HA_TYPES.includes(a.type)).length, avg = rows.filter(r => r.avg_status === 'ADD');
+    const avg = rows.filter(r => r.avg_status === 'ADD');
     const shEnt = (cc.shares || {}).entries || [];
-    set('d2-r-opt', enter.length + risk.length ? enter.map(a => chip('', a.symbol, a.text, "d2Go('covcall','options-alerts')")).join('') + risk.map(a => chip('blk', a.symbol + ' ' + a.level.toLowerCase(), a.text, "d2Go('covcall','options-alerts')")).join('') : none('No option actions'));
-    set('d2-r-opt-s', `${enter.length} to open${risk.length ? ' · ' + risk.length + ' exit, flip or warning' : ' · no exit or warning'}${haN ? ' · ' + haN + ' Candle prompts (Options)' : ''}`);
-    Object.assign(window._d2Sum, { opt: enter.length + risk.length, optNote: enter.length + risk.length ? `${enter.length} to open, ${risk.length} to watch` : '' }); d2ActSummary();
     const shx = (cc.shares || {}).exits || [];
     const shDraw = ex => {
       const stOf = (sym, side, qty) => ndOrderState(ex, sym, side, qty);
@@ -489,6 +486,7 @@ function d2RenderActions(d) {
   };
   draw(null);
   ndExtras(true).then(draw);
+  todayRefresh();   // the Options row (Exit / Fix / Hedge / Entry counts), AZ and ND
   if (!cp.hasCC) return;
   if (ccAlias()) drawCc(window._cc);
   else { const ws0 = WS.id; fetch(ccUrl() + '?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).then(j => { ccPut(ws0, j); if (ws0 !== WS.id) return; drawCc(j); })   // this workspace's own file, stamped with the workspace it was fetched for (was ND's file stamped as whichever broker was open: AZ then showed ND option data)

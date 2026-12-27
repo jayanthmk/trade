@@ -227,7 +227,7 @@ const CC_SEG_LABEL = { exit: 'Exit', fix: 'Fix', entry: 'Entry', hedge: 'Hedge',
 const CC_SEG_KEY = 'tj_cc_seg';
 window._ccSeg = window._ccSeg || null;
 function ccSegShow(k) {
-  window._ccSeg = k; try { localStorage.setItem(CC_SEG_KEY, k); } catch (e) {}
+  window._ccSeg = k; try { const pg = document.getElementById('page-covcall'); if (pg && pg.offsetParent) localStorage.setItem(CC_SEG_KEY, k); } catch (e) {}   // only a tab the user can see is a choice; the hidden render for the Today counts must not pin it
   document.querySelectorAll('.cc-asub').forEach(v => { v.style.display = v.dataset.k === k ? '' : 'none'; });
 }
 // Flat top bar (user, 2026-11-26): Exit / Fix / Entry / All sit on the SAME level as Open positions and Rules (the old 'Actions' tab with a second row of sub-tabs is gone).
@@ -1514,6 +1514,7 @@ function ccRender(d) {
     Object.keys(CC_T).forEach(ccTblApply);
     let zt = null; try { zt = localStorage.getItem('tj_ccz_tab'); } catch (e) {}
     ccZTab(zt && zt !== 'signals' ? zt : 'alerts');
+    todayAfterCc();
     return;
   }
   document.getElementById('cc-root').innerHTML =
@@ -1522,6 +1523,7 @@ function ccRender(d) {
   let t = 'options', ot = 'alerts', st = 'entry';
   try { t = localStorage.getItem(CC_TAB_KEY) || t; ot = localStorage.getItem(CC_OTAB_KEY) || ot; st = localStorage.getItem(CC_STAB_KEY) || st; } catch (e) {}
   ccTab(t); ccOTab(ot); ccSTab(st);
+  todayAfterCc();
 }
 
 // ── Generic table controls: search + filter + click-to-sort + CSV export + row count, same behaviour as the Covered Call tables ──

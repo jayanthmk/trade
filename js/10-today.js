@@ -1,0 +1,62 @@
+// ── TODAY (Phase 4d, user 2026-12-28): one decision queue per workspace ──
+// Each workspace's Dashboard opens with a 'Today' panel built ONLY from that workspace's own loaded data (no cross-broker view, per the separation rule):
+//   ND / AZ: swing exits, entries, add-ons (existing d2RenderActions rows, now first on the page) + the Options tabs' own counts (Exit, Fix, Hedge, Entry); ND also shares sell / buy.
+//   IC: new 52-week-low entries + the Options counts.   MC: Score 80+ buys, exits (below the 50 EMA in profit) and adds on the MC holdings.
+// Counts come from the same functions the tabs use (window._ccSegs, mcHoldBlock's rules), so the queue and the tabs cannot disagree. Information only: nothing is placed.
+const TODAY_OPT = [['exit', 'Exit'], ['fix', 'Fix'], ['hedge', 'Hedge'], ['entry', 'Entry']];
+const todayAsked = {};
+const todayChip = (cls, label, tip, go) => `<button class="d2-ch ${cls}" onclick="${go}" title="${ndEsc(tip || '')}">${ndEsc(label)}</button>`;
+const todayNone = t => `<span class="d2-none-chip">${t}</span>`;
+function todayGoOpt(k) { d2Go('covcall', 'options-alerts'); setTimeout(() => { try { ccTop(k); } catch (e) {} }, 160); }
+// The Options tabs' own segment counts for the CURRENT workspace; the data is requested once (the view renders hidden until the tab is opened).
+function todayOpt() {
+  const ws = WS.id;
+  if (window._ccSegsWs !== ws && !todayAsked[ws]) { todayAsked[ws] = 1; try { ccEnsure(); } catch (e) {} }
+  if (window._ccSegsWs !== ws) return { loaded: false, n: 0, html: todayNone('Loading options…'), st: '' };
+  const N = window._ccSegN || {}, hit = TODAY_OPT.filter(([k]) => N[k] > 0), n = hit.reduce((a, [k]) => a + N[k], 0);
+  return { loaded: true, n, html: hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : todayNone('Nothing flagged on the option legs'), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
+}
+const todayRow = (lab, sub, chips, st) => `<div class="d2-act-row"><div class="d2-act-lab"><b>${lab}</b><span>${sub}</span></div><div class="d2-act-chips">${chips}</div><div class="d2-act-st">${st || ''}</div></div>`;
+function todayPanel(id, rows, total, extra) {
+  const el = document.getElementById(id); if (!el) return;
+  el.style.display = '';
+  el.innerHTML = `<div class="d2-panel-head"><div><div class="d2-title">Today</div><div class="d2-hint">${total ? total + ' to act on' : 'Nothing to act on'}${extra ? ' · ' + extra : ''}</div></div><span class="d2-pill">${total ? total + ' open' : 'clear'}</span></div>` + rows.join('');
+}
+// ND and AZ: the Options row of the existing panel (its other rows are drawn by d2RenderActions)
+function todayRefresh() {
+  if (WS.id === 'nd' || WS.id === 'az') {
+    const o = todayOpt(), set = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
+    set('d2-r-opt', o.html); set('d2-r-opt-s', o.st);
+    if (window._d2Sum) { window._d2Sum.opt = o.loaded ? o.n : null; window._d2Sum.optNote = ''; try { d2ActSummary(); } catch (e) {} }
+  } else if (WS.id === 'ic') icToday();
+  else if (WS.id === 'mc') mcToday();
+}
+function todayAfterCc() {
+  window._ccSegsWs = WS.id;
+  // a render done only for these counts (Options tab not showing) must not pin the tab choice: the first real open picks the first tab with rows, as before
+  const pg = document.getElementById('page-covcall'); if (!(pg && pg.offsetParent)) window._ccSeg = null;
+  todayRefresh();
+}
+function icToday() {
+  const S = (window._ic && window._ic.stocks) || [];
+  const entries = S.filter(s => s.signal === 'ENTRY'), o = todayOpt();
+  const chips = entries.length ? entries.map(s => todayChip('', `${s.symbol} ×${s.qty_to_buy}`, `New 52-week closing low: about ₹${icNum(s.cost_at_signal, 0)}`, "document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})")).join('') : todayNone('No stock closed at a new 52-week low');
+  todayPanel('ic-today', [
+    todayRow('Buy: 52-week lows', 'Once a week per stock', chips, entries.length ? `₹${icNum(entries.reduce((a, s) => a + (s.cost_at_signal || 0), 0), 0)} to deploy` : ''),
+    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], entries.length + o.n, o.loaded ? '' : 'options loading');
+}
+// MC: the holdings rules of mcHoldBlock (exit: below the EMA and in profit; add: RSI under 30 or a fresh 50 EMA cross) and the Score 80+ buys
+function mcToday() {
+  const g = window._mcSig, H = window._mcH; if (!g) return;
+  const R = g.rules || {}, buyAt = R.buy_at_score || 80, sigBy = {}; (g.stocks || []).forEach(x => sigBy[x.symbol] = x);
+  const held = new Set(H ? (H.holdings || []).map(h => h.symbol) : []), mine = H ? (H.holdings || []).filter(h => h.in_mc_universe) : [];
+  const exits = [], adds = [];
+  mine.forEach(h => { const x = sigBy[h.symbol]; if (!x || x.cmp == null || x.ema50 == null) return;
+    if (x.cmp < x.ema50 && x.cmp > h.avg_cost) exits.push(h); else if (x.rsi_low || x.cross7) adds.push({ h, why: x.rsi_low ? 'RSI under ' + R.rsi_below : 'crossed above the ' + R.ema_period + ' EMA' }); });
+  const buys = (g.stocks || []).filter(s => s.score != null && s.score >= buyAt && !held.has(s.symbol)).sort((a, b) => b.score - a.score), cap = 12;
+  const go = "mcSt.score='buy';mcRender();document.getElementById('mc-root').scrollIntoView({behavior:'smooth'})", goPos = "showPage('mcpos',document.querySelector('.app-header .nav-tab[data-page=mcpos]'))";
+  todayPanel('mc-today', [
+    todayRow('Sell', 'Closed below the ' + (R.ema_period || 50) + ' EMA, in profit', exits.length ? exits.map(h => todayChip('sell', `${h.symbol} ×${h.qty}`, 'Sell the whole position', goPos)).join('') : todayNone(H ? 'No exits' : 'No holdings pulled yet: run /mc-refresh'), exits.length ? `${exits.length} to sell` : ''),
+    todayRow('Buy: score ' + buyAt + '+', 'Not held, first quantity max(1, Rs500 / price)', buys.length ? buys.slice(0, cap).map(s => todayChip('', `${s.symbol} ${s.score}`, 'Score ' + s.score, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('No stock at a buy score'), buys.length ? `${buys.length} to buy` : ''),
+    todayRow('Add', 'Double the position, no trade in the last 7 days', adds.length ? adds.map(a => todayChip('', `${a.h.symbol} ×${a.h.qty}`, a.why, goPos)).join('') : todayNone(H ? 'No adds' : ''), adds.length ? `${adds.length} to add` : '')], exits.length + buys.length + adds.length);
+}

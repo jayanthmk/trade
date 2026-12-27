@@ -1413,6 +1413,7 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
     </div>
   </div>
 
+  <section class="d2-panel" id="ic-today" style="margin-bottom:13px;display:none"></section>
   <div id="ic-root"><div class="a2-pending">Loading IC data…</div></div>
 </div>
 
@@ -1429,6 +1430,7 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
       <button class="d2-chip d2-chip-btn" onclick="wsRefresh()">↻ Refresh</button>
     </div>
   </div>
+  <section class="d2-panel" id="mc-today" style="margin-bottom:13px;display:none"></section>
   <div id="mc-root"><div class="a2-pending">Loading MC universe…</div></div>
 </div>
 
@@ -1492,6 +1494,19 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
   </div>
 
   <div class="nd-stale-slot"></div>
+  <section class="d2-panel" id="d2-actions" style="margin-bottom:13px">
+    <div class="d2-panel-head" style="cursor:pointer" onclick="d2ToggleActions()"><div><div class="d2-title"><span id="d2-act-chev" style="display:inline-block;width:14px;color:var(--text-muted)">▾</span>Today</div><div class="d2-hint" id="d2-act-sum">…</div></div><span class="d2-pill" id="d2-act-pill">…</span></div>
+    <div id="d2-act-body">
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Sell</b><span>Supertrend turned red</span></div><div class="d2-act-chips" id="d2-r-exit"></div><div class="d2-act-st" id="d2-r-exit-s"></div></div>
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: new entries</b><span id="d2-lab-entry">52-week high, trend green</span></div><div class="d2-act-chips" id="d2-r-entry"></div><div class="d2-act-st" id="d2-r-entry-s"></div></div>
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: add-ons</b><span id="d2-lab-addon">Down 6%+, trend green</span></div><div class="d2-act-chips" id="d2-r-addon"></div><div class="d2-act-st" id="d2-r-addon-s"></div></div>
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Options</b><span>Open the tab, work top to bottom</span></div><div class="d2-act-chips" id="d2-r-opt"></div><div class="d2-act-st" id="d2-r-opt-s"></div></div>
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: sell</b><span>Red and in profit</span></div><div class="d2-act-chips" id="d2-r-shx"></div><div class="d2-act-st" id="d2-r-shx-s"></div></div>
+    <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: buy</b><span>Flip to green, averaging</span></div><div class="d2-act-chips" id="d2-r-shr"></div><div class="d2-act-st" id="d2-r-shr-s"></div></div>
+    <div class="d2-legend2"><span><i style="background:var(--green)"></i>Order placed</span><span><i style="border:1.5px solid var(--text-muted)"></i>No order yet</span><span><i style="background:var(--amber)"></i>Blocked by the price cross-check</span><span id="d2-ord-sync"></span></div>
+    </div>
+  </section>
+
   <section class="d2-kpis d2-kpis8" aria-label="Financial snapshot">
     <div class="d2-kpi"><div class="d2-label">Portfolio value</div><div class="d2-value" id="d2-k-value">—</div><div class="d2-note" title="Later deposits are deliberately ignored">Start <span id="d2-k-deployed">—</span> + P&amp;L<span id="d2-k-deployed-n" style="display:none"></span></div></div>
     <div class="d2-kpi"><div class="d2-label">FY return</div><div class="d2-value" id="d2-k-ret">—</div><div class="d2-note">On starting capital</div></div>
@@ -1517,19 +1532,6 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
   <section class="d2-panel" id="d2-insights" style="display:none;margin-bottom:13px">
     <div class="d2-panel-head"><div><div class="d2-title">Strategy insights</div><div class="d2-hint" id="d2-ins-sub">Written by Claude at each end-of-day refresh</div></div><span class="d2-pill muted" id="d2-ins-pill">—</span></div>
     <div class="d2-ins-body" id="d2-ins-body"></div>
-  </section>
-
-  <section class="d2-panel" id="d2-actions" style="margin-bottom:13px">
-    <div class="d2-panel-head" style="cursor:pointer" onclick="d2ToggleActions()"><div><div class="d2-title"><span id="d2-act-chev" style="display:inline-block;width:14px;color:var(--text-muted)">▸</span>At the next open</div><div class="d2-hint" id="d2-act-sum">…</div></div><span class="d2-pill" id="d2-act-pill">…</span></div>
-    <div id="d2-act-body" style="display:none">
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Sell</b><span>Supertrend turned red</span></div><div class="d2-act-chips" id="d2-r-exit"></div><div class="d2-act-st" id="d2-r-exit-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: new entries</b><span id="d2-lab-entry">52-week high, trend green</span></div><div class="d2-act-chips" id="d2-r-entry"></div><div class="d2-act-st" id="d2-r-entry-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: add-ons</b><span id="d2-lab-addon">Down 6%+, trend green</span></div><div class="d2-act-chips" id="d2-r-addon"></div><div class="d2-act-st" id="d2-r-addon-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Options</b><span>Spreads and calls</span></div><div class="d2-act-chips" id="d2-r-opt"></div><div class="d2-act-st" id="d2-r-opt-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: sell</b><span>Red and in profit</span></div><div class="d2-act-chips" id="d2-r-shx"></div><div class="d2-act-st" id="d2-r-shx-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: buy</b><span>Flip to green, averaging</span></div><div class="d2-act-chips" id="d2-r-shr"></div><div class="d2-act-st" id="d2-r-shr-s"></div></div>
-    <div class="d2-legend2"><span><i style="background:var(--green)"></i>Order placed</span><span><i style="border:1.5px solid var(--text-muted)"></i>No order yet</span><span><i style="background:var(--amber)"></i>Blocked by the price cross-check</span><span id="d2-ord-sync"></span></div>
-    </div>
   </section>
 
   <div class="d2-layout" style="grid-template-columns:1fr">
@@ -4248,11 +4250,12 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=36ddf494"></script>
 <script src="js/03-swing.js?v=545389ec"></script>
-<script src="js/04-dashboard.js?v=2b09c3e3"></script>
-<script src="js/05-ic-mc-wheel.js?v=a2fb7dca"></script>
-<script src="js/06-options.js?v=65c966e5"></script>
+<script src="js/04-dashboard.js?v=21a46c67"></script>
+<script src="js/05-ic-mc-wheel.js?v=5a5b4140"></script>
+<script src="js/06-options.js?v=8d834508"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
 <script src="js/08-sheet-pages.js?v=a7e7db95"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
+<script src="js/10-today.js?v=263b3600"></script>
 </body>
 </html>
