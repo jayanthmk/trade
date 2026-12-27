@@ -5,7 +5,7 @@ ND data. No legacy sheet anywhere in this chain.
 
 ## Files
 
-- `scripts/compute_dh252_live_signals.py` - the comparison engine. Pure
+- `scripts/compute_nd252_live_signals.py` - the comparison engine. Pure
   Python, no MCP dependency itself - takes a holdings snapshot + backtester's
   published signals + this folder's own trade log, produces
   `nd_live_signals.json`.
@@ -51,7 +51,7 @@ These 11 symbols are a separate, unrelated portfolio sharing the same
 ND account - never a nd252 position, never a nd252 entry candidate,
 even if one of them later meets the 52-week-high + Supertrend-green
 condition. Hardcoded as `ND_OPTION_HEDGE_PORTFOLIO` in
-`compute_dh252_live_signals.py` and filtered out of entry signals
+`compute_nd252_live_signals.py` and filtered out of entry signals
 explicitly (exit/add-on are already scoped to `nd252_trade_log.json`'s
 own positions, so these 11 never appear there by construction - the
 entry filter is the one place they could otherwise leak back in).

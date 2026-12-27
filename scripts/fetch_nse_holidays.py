@@ -3,8 +3,8 @@
 Run once a year when NSE publishes the next calendar (usually December), or when a holiday is added.
 Needs www.nseindia.com and www.nseindia.in (NSE redirects to .in) in the network allow-list.
 Keeps earlier years already in the file (including holidays observed from bhavcopy gaps) and merges the new list.
-Years NSE has not published yet are filled from AZ's market holiday page (https://az.com/marketintel/holiday-calendar/,
-needs az.com allowed): only rows marked for NSE, labelled as 'az' in the file until NSE's own list replaces them.
+Years NSE has not published yet are filled from AZ's market holiday page (https://zerodha.com/marketintel/holiday-calendar/,
+needs zerodha.com allowed): only rows marked for NSE, labelled as 'az' in the file until NSE's own list replaces them.
 Usage: python scripts/fetch_nse_holidays.py [--dry]
 """
 import html, json, re, subprocess, sys, tempfile, os
@@ -28,7 +28,7 @@ def fetch():
 
 def az_page():
     """NSE trading holidays (weekday rows with an 'nse' mark, plus the weekend section) from AZ's page: {iso: name}."""
-    r = subprocess.run(["curl", "-s", "-L", "-m", "30", "-A", UA, "https://az.com/marketintel/holiday-calendar/"], capture_output=True, text=True, check=True)
+    r = subprocess.run(["curl", "-s", "-L", "-m", "30", "-A", UA, "https://zerodha.com/marketintel/holiday-calendar/"], capture_output=True, text=True, check=True)
     t = re.sub(r"<script.*?</script>|<style.*?</style>", "", r.stdout, flags=re.S)
     t = html.unescape(re.sub(r"<[^>]+>", "\n", t))
     t = re.sub(r"[ \t]+", " ", t)

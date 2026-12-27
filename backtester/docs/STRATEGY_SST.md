@@ -38,25 +38,25 @@ A **different, simpler, harder-exit** variant — real trades, logged by hand, r
 | **Universe filter** | **None** — no EMA filter, unlike the original SST |
 | **Entry signal** | Close at/above the prior 52-week high (252 trading days), universe-wide, excludes already-held symbols |
 | **Exit** | **Full exit on Supertrend(10,3) turning red, regardless of P&L** — this is a hard rule, not "hold in loss" like the original. Deliberately the variant tested against the backtest engine (see `docs/SPEC.md` §7). |
-| **Add-on** | Close ≤6% below weighted-average cost (`DH252_ADD_TRIGGER_PCT = -6`), Supertrend green, ≥7 calendar days since last fill on that position. Add 10% of qty (`DH252_ADD_FRACTION`). |
-| **Position sizing** | ₹1,000 base (`DH252_POSITION_SIZE_RS`), +₹1,000 every 100 closed trades (`DH252_POSITION_INCREMENT_RS`/`_TRADES`) — note the increment is ₹1k not ₹5k, a different tier shape than the original |
-| **Initial capital** | ₹20,00,000 (`DH252_INITIAL_CAPITAL_RS`) |
+| **Add-on** | Close ≤6% below weighted-average cost (`ND252_ADD_TRIGGER_PCT = -6`), Supertrend green, ≥7 calendar days since last fill on that position. Add 10% of qty (`ND252_ADD_FRACTION`). |
+| **Position sizing** | ₹1,000 base (`ND252_POSITION_SIZE_RS`), +₹1,000 every 100 closed trades (`ND252_POSITION_INCREMENT_RS`/`_TRADES`) — note the increment is ₹1k not ₹5k, a different tier shape than the original |
+| **Initial capital** | ₹20,00,000 (`ND252_INITIAL_CAPITAL_RS`) |
 
-**Backtest reference numbers** (for comparing live performance against, not a target): avg P&L 8.45%, win rate 42.05%, 5,203 closed trades, CAGR 34.29% over the full 10yr window (`DH252_BACKTEST_*` constants). Note per `docs/SPEC.md` §7: under this exit rule, a closed trade can structurally never show a loss (the only exit path is the profit mechanism) — a 100% win rate on closed trades here is guaranteed by construction, not a performance signal. The real signal is combined realised + open-position MTM.
+**Backtest reference numbers** (for comparing live performance against, not a target): avg P&L 8.45%, win rate 42.05%, 5,203 closed trades, CAGR 34.29% over the full 10yr window (`ND252_BACKTEST_*` constants). Note per `docs/SPEC.md` §7: under this exit rule, a closed trade can structurally never show a loss (the only exit path is the profit mechanism) — a 100% win rate on closed trades here is guaranteed by construction, not a performance signal. The real signal is combined realised + open-position MTM.
 
-## Variant 3 — ND Covered Call, equity leg (`backtester`, `#page-dhcc`)
+## Variant 3 — ND Covered Call, equity leg (`backtester`, `#page-ndcc`)
 
-Fixed 10-stock universe (`DHCC_UNIVERSE`: CGPOWER, MCX, BSE, SHRIRAMFIN, DIXON, CUMMINSIND, HCLTECH, INFY, BANKINDIA, BPCL). Combines an equity leg (below) with an options leg — see `docs/STRATEGY_OPTIONS.md` for the options side.
+Fixed 10-stock universe (`NDCC_UNIVERSE`: CGPOWER, MCX, BSE, SHRIRAMFIN, DIXON, CUMMINSIND, HCLTECH, INFY, BANKINDIA, BPCL). Combines an equity leg (below) with an options leg — see `docs/STRATEGY_OPTIONS.md` for the options side.
 
 | | |
 |---|---|
 | **Entry signal** | Supertrend(10,3) daily green, not already held |
 | **Exit** | Supertrend red **only if in profit** — red while still in loss = hold (closer to the original SST's "never exit on pure loss" than Variant 2's hard exit) |
-| **Add-on** | Supertrend green while in loss → add 10% of qty, max once/week (`DHCC_ADD_FRACTION`, `DHCC_ADD_COOLDOWN_DAYS`) |
+| **Add-on** | Supertrend green while in loss → add 10% of qty, max once/week (`NDCC_ADD_FRACTION`, `NDCC_ADD_COOLDOWN_DAYS`) |
 | **Position sizing** | No auto-sizing constant in code — entered manually per trade |
 | **Options leg stoploss** | 3× premium collected, via the user's own broker GTT — outside this app entirely |
 
-## Shared Supertrend+RSI options-signal heuristic (dhcc, dividend, IVP pages)
+## Shared Supertrend+RSI options-signal heuristic (ndcc, dividend, IVP pages)
 
 All three of these pages also show a **SELL CALL / SELL PUT** column that is a lightweight screening heuristic, not the real options entry rule (that's in `docs/STRATEGY_OPTIONS.md`): `SELL CALL when Supertrend red OR RSI14>70`, `SELL PUT when Supertrend green OR RSI14<30`. Informational only — strike/expiry/qty/stoploss execution is manual, via the user's own broker GTT.
 

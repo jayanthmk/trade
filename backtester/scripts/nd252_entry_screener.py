@@ -42,7 +42,7 @@ EQ_LONGTERM_EXCLUDE = {
     "JUNIORBEES", "MASPTOP50", "MON100", "BANKBEES", "NIFTYBEES",
 }
 
-DH252_BASE_POSITION_RS = 1000
+ND252_BASE_POSITION_RS = 1000
 
 
 def strip_suffix(symbol):
@@ -81,7 +81,7 @@ def build_entry_signals(market_screens_path, supertrend_path):
         st = stmap.get(symbol)
         if not st or not st.get("color") or st["color"].lower() != "green":
             continue
-        qty_at_base_tier = max(1, int(DH252_BASE_POSITION_RS // w["close"]))
+        qty_at_base_tier = max(1, int(ND252_BASE_POSITION_RS // w["close"]))
         entries.append({
             "symbol": symbol,
             "close": w["close"],
@@ -102,12 +102,12 @@ def build_entry_signals(market_screens_path, supertrend_path):
         "latest_market_date": latest_market_date,
         "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, "
                 "excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat "
-                f"Rs{DH252_BASE_POSITION_RS} base tier only — NOT the real effective "
+                f"Rs{ND252_BASE_POSITION_RS} base tier only — NOT the real effective "
                 "tier, which depends on live closed-trade count and the "
                 "100-positions/positive-combined-P&L doubling milestone. Does NOT "
                 "exclude symbols you already hold — join against your own positions "
                 "for that.",
-        "base_position_rs": DH252_BASE_POSITION_RS,
+        "base_position_rs": ND252_BASE_POSITION_RS,
         "universe_size": len(week52),
         "entry_count": len(entries),
         "entries": entries,

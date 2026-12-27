@@ -1,7 +1,7 @@
 """Download AZ's public NFO instrument list and keep what the covered-call engine needs for the Nifty F&O stocks:
 lot size and the listed strikes (calls and puts) per monthly expiry -> data/nfo_options.json.
 
-Source: https://api.az.trade/instruments/NFO (public, no login). Option tradingsymbols are
+Source: https://api.kite.trade/instruments/NFO (public, no login). Option tradingsymbols are
 <SYMBOL><YY><MON><STRIKE><CE|PE>, e.g. HCLTECH26NOV1440CE, so prices can be requested for exact contracts.
 Usage: python az-live/scripts/update_options_master.py
 """
@@ -14,12 +14,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-URL = "https://api.az.trade/instruments/NFO"
+URL = "https://api.kite.trade/instruments/NFO"
 
 
 def main():
     uni = set(json.loads((DATA / "fno_universe.json").read_text())["symbols"])
-    req = urllib.request.Request(URL, headers={"X-AZ-Version": "3", "User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(URL, headers={"X-Kite-Version": "3", "User-Agent": "Mozilla/5.0"})
     text = urllib.request.urlopen(req, timeout=90).read().decode("utf-8")
     out = {}
     for r in csv.DictReader(io.StringIO(text)):

@@ -1,5 +1,5 @@
 {
-  "_comment": "Seeded 2026-11-08 from the real nd252 position export the user provided, after discovering compute_dh252_live_signals.py had incorrectly evaluated ALL 59 ND holdings instead of just real nd252 positions. These 48 symbols + their real entry dates ARE the authoritative scope - any other ND holding is out of scope for this strategy entirely, not just defaulted to cooldown-satisfied.",
+  "_comment": "Seeded 2026-11-08 from the real nd252 position export the user provided, after discovering compute_nd252_live_signals.py had incorrectly evaluated ALL 59 ND holdings instead of just real nd252 positions. These 48 symbols + their real entry dates ARE the authoritative scope - any other ND holding is out of scope for this strategy entirely, not just defaulted to cooldown-satisfied.",
   "fills": [
     {
       "symbol": "KARURVYSYA",
@@ -3389,5 +3389,5 @@
   ],
   "initial_capital": 5000000,
   "initial_capital_note": "User decision 2026-11-08 (raised to Rs 50,00,000 on 2026-11-29, effective 2026-11-30): treat the nd252 capital base as a fixed Rs 50,00,000 and ignore later deposits; equity curve = this + realised + unrealised.",
-  "fills_note": "Real dated BUY/SELL fills imported from ND Global Transaction Report(s). Equity only; the option-hedge portfolio and pre-2026-10-21 investment-portfolio sells are excluded. Closed trades, realised P&L and counts are derived from these fills by compute_dh252_live_signals.py."
+  "fills_note": "Real dated BUY/SELL fills imported from ND Global Transaction Report(s). Equity only; the option-hedge portfolio and pre-2026-10-21 investment-portfolio sells are excluded. Closed trades, realised P&L and counts are derived from these fills by compute_nd252_live_signals.py."
 }

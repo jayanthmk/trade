@@ -1,4 +1,4 @@
-"""Helpers used by the AZ engine. Vendored from nd-live/scripts/compute_dh252_live_signals.py so the AZ and ND
+"""Helpers used by the AZ engine. Vendored from nd-live/scripts/compute_nd252_live_signals.py so the AZ and ND
 workspaces share NO code: a change to the ND engine can never alter a AZ signal (and vice versa)."""
 import json
 from datetime import datetime

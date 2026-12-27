@@ -3,8 +3,8 @@
 Steps (run from anywhere; paths are resolved relative to this repo):
   1. download backtester's latest market_screens_full / supertrend_full, then derive entry signals
      with the vendored copy of backtester's scripts/nd252_entry_screener.py
-  2. rebuild daily closes + SMA50/200 from fresh yfinance history   (build_dh252_daily_closes.py)
-  3. rebuild nd_live_signals.json from holdings + trade log + the above (compute_dh252_live_signals.py)
+  2. rebuild daily closes + SMA50/200 from fresh yfinance history   (build_nd252_daily_closes.py)
+  3. rebuild nd_live_signals.json from holdings + trade log + the above (compute_nd252_live_signals.py)
 
 It also runs crosscheck_signals.py (data/signal_crosscheck.json): Supertrend + closing high recomputed from complete the price feed
 history for every signal stock; build_order_ticket.py refuses to order a flagged signal.
@@ -77,10 +77,10 @@ def main():
     run([py, SCRIPTS / "nd252_entry_screener.py", "--market-screens", tmp / "market_screens_full.json",
          "--supertrend", tmp / "supertrend_full.json", "--out", tmp / "nd252_entry_signals.json"])
     if not args.skip_closes:
-        run([py, SCRIPTS / "build_dh252_daily_closes.py",
+        run([py, SCRIPTS / "build_nd252_daily_closes.py",
              "--trade-log", DATA / "nd252_trade_log.json", "--out", DATA / "nd252_daily_closes.json"])
     run([py, SCRIPTS / "check_splits.py"])      # splits / bonus issues after your buys that are not in data/corporate_actions.json (guardrail I8)
-    run([py, SCRIPTS / "compute_dh252_live_signals.py",
+    run([py, SCRIPTS / "compute_nd252_live_signals.py",
          "--holdings", DATA / "holdings_snapshot.json",
          "--market-screens", tmp / "market_screens_full.json",
          "--supertrend", tmp / "supertrend_full.json",

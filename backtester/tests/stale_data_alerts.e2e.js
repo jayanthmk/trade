@@ -10,7 +10,7 @@ async function banner(p,pg){await p.evaluate(pg=>document.querySelector(`.nav bu
  return p.evaluate(pg=>{const e=document.querySelector(`#page-${pg} > .stale-banner`);return e?{shown:!e.hidden,text:e.innerText}:{shown:false,text:''}},pg);}
 for(const [label,clock,expectStale] of [['SUNDAY noon (feed Fri 30 Oct = latest close)','2026-11-01T06:30:00Z',false],['FRIDAY 20:00 IST (before the 9pm cutoff; expected Thu 29)','2026-10-30T14:30:00Z',false],['TUESDAY 10:00 IST (expected Mon 2 Nov)','2026-11-03T04:30:00Z',true],['MONDAY 22:00 IST (expected Mon 2 Nov)','2026-11-02T16:30:00Z',true]]){
  const p=await open(clock);console.log('\n==',label);
- for(const pg of ['dashboard','nd252','dhcc','dividend']){const r=await banner(p,pg);ok(r.shown===expectStale,`${pg}: banner ${r.shown?'SHOWN':'hidden'} (expected ${expectStale?'shown':'hidden'})`);}
+ for(const pg of ['dashboard','nd252','ndcc','dividend']){const r=await banner(p,pg);ok(r.shown===expectStale,`${pg}: banner ${r.shown?'SHOWN':'hidden'} (expected ${expectStale?'shown':'hidden'})`);}
  // IVP also has hand-uploaded sources (options feed snapshot 15 days old, no positions upload) which are legitimately stale: check only the PRICE line
  const iv=await banner(p,'ivp');ok(/Price \/ Supertrend/.test(iv.text)===expectStale,`ivp: price-feed alert ${/Price \/ Supertrend/.test(iv.text)?'SHOWN':'absent'} (expected ${expectStale?'shown':'absent'}); upload alerts present: ${/options feed/.test(iv.text)}`);
  const side=await p.evaluate(()=>document.getElementById('sidebar-status').classList.contains('stale'));ok(side===true,`sidebar flag ${side} (IVP uploads stale in every scenario, so always on)`);

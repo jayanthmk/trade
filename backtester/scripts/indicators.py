@@ -1,7 +1,7 @@
 """Shared technical indicators — the single definition of each formula.
 
 Previously copy-pasted across supertrend.py, market_snapshot.py, market_screens.py,
-strangle_screen.py, backtest_engine.py and backtest_252dh_supertrend.py (SPEC requires
+strangle_screen.py, backtest_engine.py and backtest_252nd_supertrend.py (SPEC requires
 formula parity everywhere, but 3-4 hand-synced copies drift). All are plain-list,
 pure functions; outputs are byte-identical to the former copies (golden-tested).
 

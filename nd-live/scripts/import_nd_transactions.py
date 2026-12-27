@@ -14,7 +14,7 @@ map - it never guesses.
 
 Output replaces `fills` in the trade log with real dated BUY/SELL fills (exact add-on dates, real
 exits). Closed trades, realised P&L, counts and the equity curve are all derived from these fills by
-compute_dh252_live_signals.py, so there is a single source of truth.
+compute_nd252_live_signals.py, so there is a single source of truth.
 
 Usage:
   python scripts/import_nd_transactions.py --csv <report.csv> [--csv <older.csv> ...] \
@@ -28,7 +28,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 # CSV scrip names of the investment / option-hedge portfolio (not nd252). Mirrors the symbol list in
-# compute_dh252_live_signals.ND_OPTION_HEDGE_PORTFOLIO plus the liquid ETF behind it.
+# compute_nd252_live_signals.ND_OPTION_HEDGE_PORTFOLIO plus the liquid ETF behind it.
 PORTFOLIO_NAMES = {
     "MCX", "Shriram Finance", "CG Power & Industrial Solutions", "BSE", "Dixon Technologies",
     "AZ Nifty 1D Rate Liquid ETF", "Infosys",
@@ -126,7 +126,7 @@ def main():
     log["fills"] = out_fills
     log["fills_note"] = ("Real dated BUY/SELL fills imported from ND Global Transaction Report(s). Equity only; the option-hedge "
                          "portfolio and pre-" + args.start + " investment-portfolio sells are excluded. Closed trades, realised P&L "
-                         "and counts are derived from these fills by compute_dh252_live_signals.py.")
+                         "and counts are derived from these fills by compute_nd252_live_signals.py.")
     for k in ("closed_trades_count", "total_positions_ever_opened", "realized_pl_rs"):
         log.pop(k, None)  # derived from fills now
     log_path.write_text(json.dumps(log, indent=2, ensure_ascii=False))

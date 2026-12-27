@@ -5,7 +5,7 @@ A split or bonus changes the share count and the price without changing what you
 data/corporate_actions.json lists the events:  {"actions": [{"symbol": "PASHUPATI", "ex_date": "2026-11-13", "ratio": 2.5, "type": "split"}]}
 (ratio = new shares per old share: a 2.5-for-1 split is 2.5, a 1:1 bonus is 2). adjust_fills() rewrites every fill dated BEFORE the ex-date
 (quantity x ratio, price / ratio, value unchanged) so quantities and prices are in post-event units; fills on or after the ex-date are already post-event.
-Used by compute_dh252_live_signals.py (ledger, closed trades, equity curve) and guardrails.py (fill ledger vs holdings). check_splits.py finds
+Used by compute_nd252_live_signals.py (ledger, closed trades, equity curve) and guardrails.py (fill ledger vs holdings). check_splits.py finds
 splits that are not recorded here yet. Imports nothing from the other brokers.
 """
 import json

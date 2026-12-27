@@ -31,8 +31,8 @@ than imported, to keep this script's own dependency surface self-
 contained (same formula, verified to match on import-free comparison).
 
 Usage:
-  python scripts/backtest_252dh_supertrend.py --out results_252dh.json
-  python scripts/backtest_252dh_supertrend.py --capital 500000 --out results_252dh.json
+  python scripts/backtest_252nd_supertrend.py --out results_252dh.json
+  python scripts/backtest_252nd_supertrend.py --capital 500000 --out results_252dh.json
 """
 
 import argparse

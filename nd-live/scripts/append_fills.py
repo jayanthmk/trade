@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from compute_dh252_live_signals import ND_OPTION_HEDGE_PORTFOLIO  # noqa: E402
+from compute_nd252_live_signals import ND_OPTION_HEDGE_PORTFOLIO  # noqa: E402
 
 DEFAULT_LOG = Path(__file__).resolve().parent.parent / "data" / "nd252_trade_log.json"
 

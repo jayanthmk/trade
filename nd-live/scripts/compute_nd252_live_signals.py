@@ -35,7 +35,7 @@ symbol, qty, WAC, CMP, Supertrend color, Supertrend flip/streak label, %
 away from 52-week high, notional P&L (Rs and %), add-on count, age (days).
 
 Usage:
-  python compute_dh252_live_signals.py \
+  python compute_nd252_live_signals.py \
     --holdings data/holdings_snapshot.json \
     --market-screens market_screens_full.json \
     --supertrend supertrend_full.json \
@@ -443,7 +443,7 @@ def main():
     parser.add_argument("--ohlc-dir", default=None,
                         help="dir of <SYMBOL>_NS.parquet daily OHLC (backtester checkpoints/raw) for SMA50/200")
     parser.add_argument("--daily-closes", default=str(Path(__file__).parent.parent / "data" / "nd252_daily_closes.json"),
-                        help="output of build_dh252_daily_closes.py (equity curve); skipped if absent")
+                        help="output of build_nd252_daily_closes.py (equity curve); skipped if absent")
     parser.add_argument("--as-of", default=None, help="Override today's date (YYYY-MM-DD), for testing against historical data")
     args = parser.parse_args()
 

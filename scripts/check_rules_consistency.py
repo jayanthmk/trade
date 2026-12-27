@@ -46,7 +46,7 @@ def check_equal(label, got, want):
 def broker_checks(broker, tag):
     r = rules(broker)
     sig_file = {"nd-live": "nd_live_signals.json", "az-live": "az_live_signals.json"}[broker]
-    engine = {"nd-live": "compute_dh252_live_signals", "az-live": "compute_az_live_signals"}[broker]
+    engine = {"nd-live": "compute_nd252_live_signals", "az-live": "compute_az_live_signals"}[broker]
     eng = load_mod(broker, engine, f"{tag}_engine")
     for const, key in [("ADD_TRIGGER_PCT", "add_trigger_pct"), ("ADD_FRACTION", "add_fraction"), ("ADD_COOLDOWN_DAYS", "add_cooldown_days"), ("BASE_POSITION_RS", "base_position_rs"),
                        ("POSITION_INCREMENT_RS", "position_increment_rs"), ("POSITION_INCREMENT_TRADES", "position_increment_trades")]:

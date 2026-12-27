@@ -482,7 +482,7 @@
     <div class="nav-section-label">Swing / Equity</div>
     <button data-page="zswing" id="nav-zswing"><span class="nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11l3-4 3 2 5-6"/><path d="M10 3h3v3"/></svg></span>AZ Swing</button>
     <button data-page="nd252" id="nav-nd252"><span class="nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l5 9H3z"/><path d="M2 14h12"/></svg></span>ND ST 52wk High Swing</button>
-    <button data-page="dhcc" id="nav-dhcc"><span class="nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6 7h3a1 1 0 010 2H6"/></svg></span>ND Options &amp; Covered Call</button>
+    <button data-page="ndcc" id="nav-ndcc"><span class="nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6 7h3a1 1 0 010 2H6"/></svg></span>ND Options &amp; Covered Call</button>
     <button data-page="dividend" id="nav-dividend"><span class="nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/></svg></span>IC Dividend Longterm</button>
 
     <div class="nav-section-label">Setup</div>
@@ -2146,21 +2146,21 @@
 
 </div>
 
-<div class="page" id="page-dhcc">
+<div class="page" id="page-ndcc">
 
   <div class="panel">
     <div class="dash-header">
       <div class="dash-title">ND options &amp; covered call</div>
-      <div class="dash-meta">Fixed 10-stock universe. Equity leg: enter on Supertrend(10,3) daily green, exit on Supertrend red only if in profit, add 10% on Supertrend green while in loss (max once/week). Options leg: sell Call when Supertrend red OR RSI14&gt;70, sell Put when Supertrend green OR RSI14&lt;30, across the whole list regardless of holding — this app only signals, it doesn't size or track option trades. Stoploss (3&times; premium) is handled by your own GTT in the broker, outside this app. Shares the 52-Week Journal's spreadsheet via its own tab (DHCC_TRADES) — same URL, no separate setup needed.</div>
+      <div class="dash-meta">Fixed 10-stock universe. Equity leg: enter on Supertrend(10,3) daily green, exit on Supertrend red only if in profit, add 10% on Supertrend green while in loss (max once/week). Options leg: sell Call when Supertrend red OR RSI14&gt;70, sell Put when Supertrend green OR RSI14&lt;30, across the whole list regardless of holding — this app only signals, it doesn't size or track option trades. Stoploss (3&times; premium) is handled by your own GTT in the broker, outside this app. Shares the 52-Week Journal's spreadsheet via its own tab (NDCC_TRADES) — same URL, no separate setup needed.</div>
     </div>
-    <div id="dhcc-data-asof-header" style="padding:0 18px 14px;">—</div>
+    <div id="ndcc-data-asof-header" style="padding:0 18px 14px;">—</div>
     <div style="padding:0 18px 18px;">
       <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">legacy sheet sheet script URL</label>
-      <input type="text" id="dhcc-sheet-url" placeholder="<sheet-script-url>" style="width:100%;max-width:520px;padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;">
+      <input type="text" id="ndcc-sheet-url" placeholder="<sheet-script-url>" style="width:100%;max-width:520px;padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;">
     </div>
   </div>
 
-  <div class="subnav" id="subnav-dhcc">
+  <div class="subnav" id="subnav-ndcc">
     <button data-subtab="performance">Performance</button>
     <button data-subtab="signals">Signals</button>
     <button data-subtab="positions">Positions</button>
@@ -2171,7 +2171,7 @@
   <div class="panel">
     <div class="panel-head"><div class="panel-title">Equity curve</div></div>
     <div style="padding:10px 18px;">
-      <div id="chart-dhcc-equity" style="min-height:300px;"></div>
+      <div id="chart-ndcc-equity" style="min-height:300px;"></div>
     </div>
     <div class="dash-footnote">Solid green: cumulative realised P&amp;L from closed trades. Dashed amber: realised + today's open notional P&amp;L — the true all-in picture. No capital-size baseline here (this page doesn't track capital), so the line starts at ₹0.</div>
   </div>
@@ -2179,31 +2179,31 @@
 
   <div class="subtab-panel" data-subtab="performance">
   <div class="panel">
-    <div class="panel-head"><div class="panel-title">Snapshot <span class="panel-meta" id="dhcc-cap-meta">—</span></div>
-      <button class="refresh-btn" id="dhcc-refresh-btn" title="Refresh from sheet">↻</button>
+    <div class="panel-head"><div class="panel-title">Snapshot <span class="panel-meta" id="ndcc-cap-meta">—</span></div>
+      <button class="refresh-btn" id="ndcc-refresh-btn" title="Refresh from sheet">↻</button>
     </div>
-    <div class="stat-row" id="dhcc-cap-row" style="padding:18px;display:flex;gap:24px;flex-wrap:wrap;">
-      <div class="stat"><div class="stat-label">Open positions</div><div class="stat-value" id="dhcc-open-count">—</div></div>
-      <div class="stat"><div class="stat-label">Realized p&amp;L</div><div class="stat-value" id="dhcc-realized">—</div></div>
-      <div class="stat"><div class="stat-label">Notional p&amp;L (open)</div><div class="stat-value" id="dhcc-notional">—</div></div>
-      <div class="stat"><div class="stat-label">Notional p&amp;L% (open)</div><div class="stat-value" id="dhcc-notional-pct">—</div></div>
-      <div class="stat"><div class="stat-label">Combined p&amp;L</div><div class="stat-value" id="dhcc-combined-pl">—</div></div>
-      <div class="stat"><div class="stat-label">Closed positions</div><div class="stat-value" id="dhcc-closed-stat">—</div></div>
-      <div class="stat"><div class="stat-label">Avg p&amp;L % (closed)</div><div class="stat-value" id="dhcc-avg-plpct">—</div></div>
-      <div class="stat"><div class="stat-label">Win rate (closed)</div><div class="stat-value" id="dhcc-winrate">—</div></div>
+    <div class="stat-row" id="ndcc-cap-row" style="padding:18px;display:flex;gap:24px;flex-wrap:wrap;">
+      <div class="stat"><div class="stat-label">Open positions</div><div class="stat-value" id="ndcc-open-count">—</div></div>
+      <div class="stat"><div class="stat-label">Realized p&amp;L</div><div class="stat-value" id="ndcc-realized">—</div></div>
+      <div class="stat"><div class="stat-label">Notional p&amp;L (open)</div><div class="stat-value" id="ndcc-notional">—</div></div>
+      <div class="stat"><div class="stat-label">Notional p&amp;L% (open)</div><div class="stat-value" id="ndcc-notional-pct">—</div></div>
+      <div class="stat"><div class="stat-label">Combined p&amp;L</div><div class="stat-value" id="ndcc-combined-pl">—</div></div>
+      <div class="stat"><div class="stat-label">Closed positions</div><div class="stat-value" id="ndcc-closed-stat">—</div></div>
+      <div class="stat"><div class="stat-label">Avg p&amp;L % (closed)</div><div class="stat-value" id="ndcc-avg-plpct">—</div></div>
+      <div class="stat"><div class="stat-label">Win rate (closed)</div><div class="stat-value" id="ndcc-winrate">—</div></div>
     </div>
-    <div id="dhcc-skipped-warning" style="display:none;margin:0 18px 18px;padding:12px 14px;background:var(--red-dim);border:1px solid var(--red);border-radius:6px;"></div>
+    <div id="ndcc-skipped-warning" style="display:none;margin:0 18px 18px;padding:12px 14px;background:var(--red-dim);border:1px solid var(--red);border-radius:6px;"></div>
   </div>
   </div><!-- /subtab-panel -->
 
 
   <div class="subtab-panel" data-subtab="signals">
   <div class="panel" style="border-color:var(--red);">
-    <div class="panel-head"><div class="panel-title">🔴 Equity exit signal <span class="panel-meta" id="dhcc-exit-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">🔴 Equity exit signal <span class="panel-meta" id="ndcc-exit-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-exit-table">
+      <table class="list-table" id="ndcc-exit-table">
         <thead><tr><th>ENTRY DATE</th><th>STOCK</th><th>QTY</th><th>WAC ₹</th><th>CMP ₹</th><th>SUPERTREND</th><th>FLIP</th><th>NOTIONAL P&amp;L ₹</th><th>NOTIONAL P&amp;L%</th><th>ADDS</th><th>AGE (DAYS)</th></tr></thead>
-        <tbody id="dhcc-exit-tbody"></tbody>
+        <tbody id="ndcc-exit-tbody"></tbody>
       </table>
     </div>
     <div class="dash-footnote">Supertrend red AND the position is in profit — exit the whole position. If Supertrend is red but the position is still in loss, hold — this rule doesn't fire until profit shows up.</div>
@@ -2213,25 +2213,25 @@
 
   <div class="subtab-panel" data-subtab="signals">
   <div class="panel" style="border-color:var(--green);">
-    <div class="panel-head"><div class="panel-title">Equity entry signal <span class="panel-meta" id="dhcc-entry-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">Equity entry signal <span class="panel-meta" id="ndcc-entry-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-entry-table">
+      <table class="list-table" id="ndcc-entry-table">
         <thead><tr><th>STOCK</th><th>NAME</th><th>CMP ₹</th><th>SUPERTREND</th><th>FLIP</th><th>RSI14</th></tr></thead>
-        <tbody id="dhcc-entry-tbody"></tbody>
+        <tbody id="ndcc-entry-tbody"></tbody>
       </table>
     </div>
-    <div class="dash-footnote">Supertrend(10,3) daily is green and you don't already hold it. Log a BUY below if you take one. <span id="dhcc-entry-asof" style="color:var(--muted);"></span></div>
+    <div class="dash-footnote">Supertrend(10,3) daily is green and you don't already hold it. Log a BUY below if you take one. <span id="ndcc-entry-asof" style="color:var(--muted);"></span></div>
   </div>
   </div><!-- /subtab-panel -->
 
 
   <div class="subtab-panel" data-subtab="signals">
   <div class="panel">
-    <div class="panel-head"><div class="panel-title">🟢 Add-on eligible <span class="panel-meta" id="dhcc-add-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">🟢 Add-on eligible <span class="panel-meta" id="ndcc-add-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-add-table">
+      <table class="list-table" id="ndcc-add-table">
         <thead><tr><th>STOCK</th><th>QTY</th><th>WAC ₹</th><th>CMP ₹</th><th>P&amp;L%</th><th>ADD QTY</th><th>DAYS SINCE LAST FILL</th><th>SUPERTREND</th><th>FLIP</th><th>RSI14</th></tr></thead>
-        <tbody id="dhcc-add-tbody"></tbody>
+        <tbody id="ndcc-add-tbody"></tbody>
       </table>
     </div>
     <div class="dash-footnote">Supertrend green, position in loss, ≥7 calendar days since the last fill on that position (max one add per week). Add qty = 10% of current qty, rounded up.</div>
@@ -2241,11 +2241,11 @@
 
   <div class="subtab-panel" data-subtab="signals">
   <div class="panel" style="border-color:var(--amber-dim);">
-    <div class="panel-head"><div class="panel-title">Options signal · sell call / sell put <span class="panel-meta" id="dhcc-opt-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">Options signal · sell call / sell put <span class="panel-meta" id="ndcc-opt-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-opt-table">
+      <table class="list-table" id="ndcc-opt-table">
         <thead><tr><th>STOCK</th><th>NAME</th><th>CMP ₹</th><th>SUPERTREND</th><th>FLIP</th><th>RSI14</th><th>EARNINGS</th><th>SELL CALL</th><th>SELL PUT</th></tr></thead>
-        <tbody id="dhcc-opt-tbody"></tbody>
+        <tbody id="ndcc-opt-tbody"></tbody>
       </table>
     </div>
     <div class="dash-footnote">Whole 10-stock universe, regardless of whether you hold the equity. SELL CALL when Supertrend is red OR RSI14 &gt; 70. SELL PUT when Supertrend is green OR RSI14 &lt; 30. A results date within 7 days flags the EARNINGS column (red ⚠), the stock name, AND tints the whole row red — think twice before selling into that window. A stock flagged SELL CALL whose RSI14 is also &lt;30 (oversold — contradicts a fresh short call) gets an extra "⚠ OVERSOLD" next to its name. Informational only — strike/expiry/qty and the 3&times; premium stoploss are yours to execute via GTT; nothing here is logged or tracked.</div>
@@ -2257,43 +2257,43 @@
   <div class="panel">
     <div class="panel-head"><div class="panel-title">Log a real trade</div>
       <div style="display:flex;gap:6px;">
-        <button class="refresh-btn" id="dhcc-tab-quick-btn">QUICK ENTRY</button>
-        <button class="refresh-btn" id="dhcc-tab-bulk-btn">BULK ENTRY (15 ROWS)</button>
+        <button class="refresh-btn" id="ndcc-tab-quick-btn">QUICK ENTRY</button>
+        <button class="refresh-btn" id="ndcc-tab-bulk-btn">BULK ENTRY (15 ROWS)</button>
       </div>
     </div>
 
-    <div id="dhcc-log-tab-quick">
+    <div id="ndcc-log-tab-quick">
       <div style="padding:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
-        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Symbol</label><select id="dhcc-f-symbol" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:220px;"></select></div>
+        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Symbol</label><select id="ndcc-f-symbol" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:220px;"></select></div>
         <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Action</label>
-          <select id="dhcc-f-action" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;">
+          <select id="ndcc-f-action" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;">
             <option value="BUY">BUY</option>
             <option value="SELL">SELL (exit)</option>
           </select>
         </div>
-        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Date</label><input type="date" id="dhcc-f-date" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
-        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Qty</label><input type="number" id="dhcc-f-qty" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:90px;"></div>
-        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Price ₹</label><input type="number" step="0.01" id="dhcc-f-price" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:110px;"></div>
-        <button class="refresh-btn" id="dhcc-log-btn" style="padding:9px 18px;background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;">LOG TRADE</button>
+        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Date</label><input type="date" id="ndcc-f-date" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
+        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Qty</label><input type="number" id="ndcc-f-qty" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:90px;"></div>
+        <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Price ₹</label><input type="number" step="0.01" id="ndcc-f-price" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;width:110px;"></div>
+        <button class="refresh-btn" id="ndcc-log-btn" style="padding:9px 18px;background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;">LOG TRADE</button>
       </div>
-      <div id="dhcc-log-status" style="display:none;margin:0 18px 14px;padding:8px 10px;border-radius:6px;font-size:12px;"></div>
+      <div id="ndcc-log-status" style="display:none;margin:0 18px 14px;padding:8px 10px;border-radius:6px;font-size:12px;"></div>
       <div style="padding:0 18px 10px;font-size:11px;color:var(--muted);">BUY always works — if the stock already has an open position, it's logged as an add-on (qty blended into WAC, original entry date kept) automatically. No need to check first.</div>
     </div>
 
-    <div id="dhcc-log-tab-bulk" style="display:none;">
+    <div id="ndcc-log-tab-bulk" style="display:none;">
       <div style="padding:14px 18px 6px;font-size:11.5px;color:var(--muted);">Fill in whichever rows you need — fully blank rows are skipped. Each filled row posts as its own trade log entry, same as Quick Entry. BUY auto-resolves to an add-on if the stock's already open (including a stock you BUY earlier in this same batch) — no need to pick ADD yourself.</div>
       <div class="table-scroll">
-        <table class="list-table" id="dhcc-bulk-table">
+        <table class="list-table" id="ndcc-bulk-table">
           <thead><tr><th style="width:1%;">#</th><th>SYMBOL</th><th>ACTION</th><th>DATE</th><th>QTY</th><th>PRICE ₹</th><th>STATUS</th></tr></thead>
-          <tbody id="dhcc-bulk-tbody"></tbody>
+          <tbody id="ndcc-bulk-tbody"></tbody>
         </table>
       </div>
       <div style="padding:10px 18px 18px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="refresh-btn" id="dhcc-bulk-addrows-btn">+ 15 MORE ROWS</button>
-        <button class="refresh-btn" id="dhcc-bulk-clear-btn">CLEAR ALL</button>
-        <button class="refresh-btn" id="dhcc-bulk-log-btn" style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;margin-left:auto;">LOG ALL FILLED ROWS</button>
+        <button class="refresh-btn" id="ndcc-bulk-addrows-btn">+ 15 MORE ROWS</button>
+        <button class="refresh-btn" id="ndcc-bulk-clear-btn">CLEAR ALL</button>
+        <button class="refresh-btn" id="ndcc-bulk-log-btn" style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;margin-left:auto;">LOG ALL FILLED ROWS</button>
       </div>
-      <div id="dhcc-bulk-status" style="display:none;margin:0 18px 14px;padding:8px 10px;border-radius:6px;font-size:12px;"></div>
+      <div id="ndcc-bulk-status" style="display:none;margin:0 18px 14px;padding:8px 10px;border-radius:6px;font-size:12px;"></div>
     </div>
   </div>
   </div><!-- /subtab-panel -->
@@ -2303,14 +2303,14 @@
   <div class="panel" style="border-color:var(--amber-dim);">
     <div class="panel-head"><div class="panel-title">Weekly reconciliation</div></div>
     <div style="padding:14px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
-      <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">From</label><input type="date" id="dhcc-recon-from" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
-      <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">To</label><input type="date" id="dhcc-recon-to" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
-      <button class="refresh-btn" id="dhcc-recon-check-btn">CHECK WEEK</button>
+      <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">From</label><input type="date" id="ndcc-recon-from" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
+      <div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">To</label><input type="date" id="ndcc-recon-to" style="padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;"></div>
+      <button class="refresh-btn" id="ndcc-recon-check-btn">CHECK WEEK</button>
     </div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-recon-table">
+      <table class="list-table" id="ndcc-recon-table">
         <thead><tr><th>DATE</th><th>DAY</th><th>TRADES LOGGED</th><th></th></tr></thead>
-        <tbody id="dhcc-recon-tbody"><tr><td colspan="4" class="loading">Pick a range and click Check Week.</td></tr></tbody>
+        <tbody id="ndcc-recon-tbody"><tr><td colspan="4" class="loading">Pick a range and click Check Week.</td></tr></tbody>
       </table>
     </div>
     <div class="dash-footnote">Shows what's actually in the trade log for each weekday in range — can't know what signals existed on a day you forgot to check. For a flagged day, cross-check your broker's contract note, then click Backfill to jump to Bulk Entry with the date pre-filled.</div>
@@ -2320,21 +2320,21 @@
 
   <div class="subtab-panel" data-subtab="log">
   <div class="panel">
-    <div class="panel-head" id="dhcc-log-table-header" style="cursor:pointer;user-select:none;">
-      <div class="panel-title">Full trade log · edit or delete <span class="panel-meta" id="dhcc-log-table-meta">—</span></div>
-      <span id="dhcc-log-table-chevron" style="color:var(--muted);font-size:12px;padding-right:4px;">▸</span>
+    <div class="panel-head" id="ndcc-log-table-header" style="cursor:pointer;user-select:none;">
+      <div class="panel-title">Full trade log · edit or delete <span class="panel-meta" id="ndcc-log-table-meta">—</span></div>
+      <span id="ndcc-log-table-chevron" style="color:var(--muted);font-size:12px;padding-right:4px;">▸</span>
     </div>
-    <div id="dhcc-log-table-body" style="display:none;">
+    <div id="ndcc-log-table-body" style="display:none;">
       <div style="padding:12px 18px 0;">
-        <input type="text" id="dhcc-log-filter" placeholder="Filter by symbol…" style="padding:6px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;width:160px;">
+        <input type="text" id="ndcc-log-filter" placeholder="Filter by symbol…" style="padding:6px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;width:160px;">
       </div>
       <div class="table-scroll">
-        <table class="list-table" id="dhcc-log-table">
+        <table class="list-table" id="ndcc-log-table">
           <thead><tr><th>SYMBOL</th><th>ACTION</th><th>DATE</th><th>QTY</th><th>PRICE</th><th>LOGGED AT</th><th></th></tr></thead>
-          <tbody id="dhcc-log-table-tbody"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody>
+          <tbody id="ndcc-log-table-tbody"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody>
         </table>
       </div>
-      <div class="dash-footnote" id="dhcc-log-table-footnote">Every row ever logged, any date. Edit fixes a wrong qty/price/date in place; Delete removes the row entirely (confirms first).</div>
+      <div class="dash-footnote" id="ndcc-log-table-footnote">Every row ever logged, any date. Edit fixes a wrong qty/price/date in place; Delete removes the row entirely (confirms first).</div>
     </div>
   </div>
   </div><!-- /subtab-panel -->
@@ -2342,11 +2342,11 @@
 
   <div class="subtab-panel" data-subtab="positions">
   <div class="panel">
-    <div class="panel-head"><div class="panel-title">Open positions <span class="panel-meta" id="dhcc-pos-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">Open positions <span class="panel-meta" id="ndcc-pos-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-pos-table">
+      <table class="list-table" id="ndcc-pos-table">
         <thead><tr><th>ENTRY DATE</th><th>STOCK</th><th>QTY</th><th>WAC ₹</th><th>CMP ₹</th><th>SUPERTREND</th><th>FLIP</th><th>NOTIONAL P&amp;L ₹</th><th>NOTIONAL P&amp;L%</th><th>ADDS</th><th>AGE (DAYS)</th></tr></thead>
-        <tbody id="dhcc-pos-tbody"></tbody>
+        <tbody id="ndcc-pos-tbody"></tbody>
       </table>
     </div>
   </div>
@@ -2355,11 +2355,11 @@
 
   <div class="subtab-panel" data-subtab="positions">
   <div class="panel">
-    <div class="panel-head"><div class="panel-title">Closed trades <span class="panel-meta" id="dhcc-closed-count">—</span></div></div>
+    <div class="panel-head"><div class="panel-title">Closed trades <span class="panel-meta" id="ndcc-closed-count">—</span></div></div>
     <div class="table-scroll">
-      <table class="list-table" id="dhcc-closed-table">
+      <table class="list-table" id="ndcc-closed-table">
         <thead><tr><th>STOCK</th><th>ENTRY DATE</th><th>EXIT DATE</th><th>QTY</th><th>WAC ₹</th><th>EXIT ₹</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>ADDS</th></tr></thead>
-        <tbody id="dhcc-closed-tbody"></tbody>
+        <tbody id="ndcc-closed-tbody"></tbody>
       </table>
     </div>
   </div>
@@ -2516,7 +2516,7 @@ function switchPage(page){
   if(page === 'opttrades' && !otInitialized) otInit();
   if(page === 'zswing' && !zswingInitialized) zswingInit();
   if(page === 'nd252' && !nd252Initialized) nd252Init();
-  if(page === 'dhcc' && !dhccInitialized) dhccInit();
+  if(page === 'ndcc' && !ndccInitialized) ndccInit();
   if(page === 'dividend' && !divInitialized) divInit();
 }
 
@@ -2550,7 +2550,7 @@ document.getElementById('nav-strategy').onclick = () => switchPage('strategy');
 document.getElementById('nav-opttrades').onclick = () => switchPage('opttrades');
 document.getElementById('nav-zswing').onclick = () => switchPage('zswing');
 document.getElementById('nav-nd252').onclick = () => switchPage('nd252');
-document.getElementById('nav-dhcc').onclick = () => switchPage('dhcc');
+document.getElementById('nav-ndcc').onclick = () => switchPage('ndcc');
 document.getElementById('nav-dividend').onclick = () => switchPage('dividend');
 
 // ============================================================
@@ -4344,7 +4344,7 @@ let ivpData = null;     // options_snapshot.json (or a locally-uploaded override
 let ivpRsiBySymbol = {}; // symbol -> rsi14, joined from market_screens.json
 let ivpStBySymbol = {}; // symbol -> {close, color}, joined from supertrend.json (F&O-scoped)
 let ivpOptUniverse = []; // bare symbols, from supertrend.json's own entries — the Options Signal panel's universe
-// Local copies rather than reusing DHCC_RSI_OVERBOUGHT/OVERSOLD (defined
+// Local copies rather than reusing NDCC_RSI_OVERBOUGHT/OVERSOLD (defined
 // much later in the file, in the ND Covered Call section) — this page's
 // init runs at script-parse time, before those consts further down have
 // executed, so referencing them here would hit the temporal dead zone.
@@ -8195,15 +8195,15 @@ document.getElementById('cfg-ot-sheet-url').addEventListener('change', async (e)
 // append-only trade log (every real fill is its own row, never replaced)
 // — current state (open positions, WAC, cash)
 // is always derived by replaying that log, never stored directly.
-const DH252_SHEET_URL_DEFAULT = '<sheet-script-url>';
-const DH252_SHEET_URL_KEY = 'nd252_sheet_url';
+const ND252_SHEET_URL_DEFAULT = '<sheet-script-url>';
+const ND252_SHEET_URL_KEY = 'nd252_sheet_url';
 let nd252EquityChart = null;
-const DH252_INITIAL_CAPITAL_RS = 2000000;
-const DH252_POSITION_SIZE_RS = 1000; // base size — tiers up via nd252TierSize(), never used directly for sizing a new entry
-const DH252_POSITION_INCREMENT_RS = 1000;
-const DH252_POSITION_INCREMENT_TRADES = 100;
+const ND252_INITIAL_CAPITAL_RS = 2000000;
+const ND252_POSITION_SIZE_RS = 1000; // base size — tiers up via nd252TierSize(), never used directly for sizing a new entry
+const ND252_POSITION_INCREMENT_RS = 1000;
+const ND252_POSITION_INCREMENT_TRADES = 100;
 function nd252TierSize(closedCount){
-  return DH252_POSITION_SIZE_RS + Math.floor(closedCount / DH252_POSITION_INCREMENT_TRADES) * DH252_POSITION_INCREMENT_RS;
+  return ND252_POSITION_SIZE_RS + Math.floor(closedCount / ND252_POSITION_INCREMENT_TRADES) * ND252_POSITION_INCREMENT_RS;
 }
 // User's own milestone rule, separate from the automatic per-100-closed-
 // trades tiering above: once total positions EVER opened (open + closed)
@@ -8211,13 +8211,13 @@ function nd252TierSize(closedCount){
 // actually double the size used for new entries — not just an advisory.
 // Re-evaluated on every render, so if combined P&L later turns negative
 // the doubling backs off again (don't double size while bleeding).
-const DH252_SIZE_DOUBLE_POSITIONS_THRESHOLD = 100;
+const ND252_SIZE_DOUBLE_POSITIONS_THRESHOLD = 100;
 function nd252EffectiveTierSize(baseSize, totalPositionsOpened, combinedPl){
-  return (totalPositionsOpened >= DH252_SIZE_DOUBLE_POSITIONS_THRESHOLD && combinedPl >= 0) ? baseSize * 2 : baseSize;
+  return (totalPositionsOpened >= ND252_SIZE_DOUBLE_POSITIONS_THRESHOLD && combinedPl >= 0) ? baseSize * 2 : baseSize;
 }
-const DH252_ADD_TRIGGER_PCT = -6;
-const DH252_ADD_FRACTION = 0.10;
-const DH252_ADD_COOLDOWN_DAYS = 7;
+const ND252_ADD_TRIGGER_PCT = -6;
+const ND252_ADD_FRACTION = 0.10;
+const ND252_ADD_COOLDOWN_DAYS = 7;
 // Reference numbers from the full-universe 10yr backtest at the exact
 // params this live journal runs (252d window, Rs1,000 base position size
 // tiering +Rs1,000 every 100 closed trades uncapped, Rs5L capital, qty
@@ -8229,17 +8229,17 @@ const DH252_ADD_COOLDOWN_DAYS = 7;
 // the backtested average — not a target or a guarantee, just a sanity
 // check. Early on, with only a handful of closed trades, a large
 // deviation is expected noise, not a red flag.
-const DH252_BACKTEST_AVG_PLPCT = 8.45;
-const DH252_BACKTEST_WIN_RATE = 42.05;
-const DH252_BACKTEST_CLOSED_TRADES = 5203;
-const DH252_BACKTEST_CAGR = 34.29; // full 10yr equity curve: (final combined value / initial capital)^(1/years) - 1
+const ND252_BACKTEST_AVG_PLPCT = 8.45;
+const ND252_BACKTEST_WIN_RATE = 42.05;
+const ND252_BACKTEST_CLOSED_TRADES = 5203;
+const ND252_BACKTEST_CAGR = 34.29; // full 10yr equity curve: (final combined value / initial capital)^(1/years) - 1
 
-function nd252GetSheetUrl(){ return (localStorage.getItem(DH252_SHEET_URL_KEY) || DH252_SHEET_URL_DEFAULT).trim(); }
-function nd252SaveSheetUrl(url){ localStorage.setItem(DH252_SHEET_URL_KEY, url.trim()); }
+function nd252GetSheetUrl(){ return (localStorage.getItem(ND252_SHEET_URL_KEY) || ND252_SHEET_URL_DEFAULT).trim(); }
+function nd252SaveSheetUrl(url){ localStorage.setItem(ND252_SHEET_URL_KEY, url.trim()); }
 document.getElementById('cfg-nd252-sheet-url').value = nd252GetSheetUrl();
 document.getElementById('cfg-nd252-sheet-url').addEventListener('change', async (e) => {
   nd252SaveSheetUrl(e.target.value);
-  window._dh252Trades = null;
+  window._nd252Trades = null;
   if(nd252Initialized) await nd252Refresh();
 });
 
@@ -8302,7 +8302,7 @@ function nd252BuildPositions(trades){
   const open = {};
   const closed = [];
   const skipped = [];
-  let cash = DH252_INITIAL_CAPITAL_RS;
+  let cash = ND252_INITIAL_CAPITAL_RS;
   let firstTradeDate = null;
 
   trades.forEach(t => {
@@ -8355,7 +8355,7 @@ let nd252LogEditRow = null; // _row currently open for inline edit, or null
 let nd252LogFilter = '';
 
 function nd252RenderTradeLog(){
-  const trades = (window._dh252Trades || []).slice()
+  const trades = (window._nd252Trades || []).slice()
     .sort((a, b) => new Date(b.Date) - new Date(a.Date) || new Date(b.LoggedAt) - new Date(a.LoggedAt));
   const filtered = nd252LogFilter ? trades.filter(t => String(t.Symbol || '').toUpperCase().includes(nd252LogFilter)) : trades;
   document.getElementById('nd252-log-table-meta').textContent = `${filtered.length} of ${trades.length} row${trades.length === 1 ? '' : 's'}`;
@@ -8437,7 +8437,7 @@ async function nd252LogSaveEdit(row){
 }
 
 async function nd252LogDeleteRow(row){
-  const t = (window._dh252Trades || []).find(x => x._row === row);
+  const t = (window._nd252Trades || []).find(x => x._row === row);
   const label = t ? `${t.Action} ${t.Qty} ${t.Symbol} @ ₹${t.Price} on ${t.Date}` : `row ${row}`;
   if(!confirm(`Delete this logged trade?\n\n${label}\n\nThis can't be undone.`)) return;
   try{
@@ -8479,8 +8479,8 @@ function nd252RenderEquityChart(state, openMtm){
     const el = document.getElementById('chart-nd252-equity');
     if(!el) return;
     const closedSorted = state.closed.slice().sort((a, b) => new Date(a.exitDate) - new Date(b.exitDate));
-    const points = [{date: state.firstTradeDate || new Date().toISOString().slice(0, 10), value: DH252_INITIAL_CAPITAL_RS}];
-    let running = DH252_INITIAL_CAPITAL_RS;
+    const points = [{date: state.firstTradeDate || new Date().toISOString().slice(0, 10), value: ND252_INITIAL_CAPITAL_RS}];
+    let running = ND252_INITIAL_CAPITAL_RS;
     closedSorted.forEach(t => {
       running += t.plRs;
       points.push({date: t.exitDate, value: running});
@@ -8533,7 +8533,7 @@ function nd252RenderPositions(state){
   // already fetched for signals, so "combined" matches the backtest's own
   // realized+open_mtm definition rather than understating return by
   // ignoring unrealized P&L on what's still open.
-  const week52ForMtm = window._dh252Week52 || {};
+  const week52ForMtm = window._nd252Week52 || {};
   let openMtmPriced = 0;
   let openInvestedPriced = 0; // cost basis of only the positions that got priced — the correct denominator for %, not all invested capital
   const openMtm = openList.reduce((s, p) => {
@@ -8582,7 +8582,7 @@ function nd252RenderPositions(state){
       notionalPctEl.style.color = '';
     }
   }
-  const combinedValue = DH252_INITIAL_CAPITAL_RS + realized + openMtm;
+  const combinedValue = ND252_INITIAL_CAPITAL_RS + realized + openMtm;
   // Current capital = what the account is worth now: initial + realized + open (marked-to-market).
   // Same figure the equity curve ends on and the CAGR below is computed from.
   const currentCapEl = document.getElementById('nd252-current-capital');
@@ -8602,7 +8602,7 @@ function nd252RenderPositions(state){
   const combinedPlPctEl = document.getElementById('nd252-combined-plpct');
   combinedPlEl.textContent = nd252FmtRs(combinedPl);
   combinedPlEl.style.color = combinedPl >= 0 ? 'var(--green)' : 'var(--red)';
-  const combinedPlPct = combinedPl / DH252_INITIAL_CAPITAL_RS * 100;
+  const combinedPlPct = combinedPl / ND252_INITIAL_CAPITAL_RS * 100;
   combinedPlPctEl.textContent = nd252FmtPct(combinedPlPct);
   combinedPlPctEl.style.color = combinedPlPct >= 0 ? 'var(--green)' : 'var(--red)';
 
@@ -8616,7 +8616,7 @@ function nd252RenderPositions(state){
   const totalPositionsOpened = openList.length + state.closed.length;
   const effectiveTierSize = nd252EffectiveTierSize(currentTierSize, totalPositionsOpened, combinedPl);
   const sizeDoubled = effectiveTierSize !== currentTierSize;
-  window._dh252EffectiveTierSize = effectiveTierSize;
+  window._nd252EffectiveTierSize = effectiveTierSize;
   document.getElementById('nd252-tier-size').textContent = nd252FmtRs(effectiveTierSize) + (sizeDoubled ? ' (2×)' : '');
   document.getElementById('nd252-afford').innerHTML = `${Math.max(0, Math.floor(state.cash / effectiveTierSize))} <span style="font-size:11px;color:var(--muted);">(at ${nd252FmtRs(effectiveTierSize)})</span>`;
 
@@ -8641,9 +8641,9 @@ function nd252RenderPositions(state){
     cagrEl.style.color = '';
   } else {
     const years = daysElapsed / 365.25;
-    liveCagr = (Math.pow(combinedValue / DH252_INITIAL_CAPITAL_RS, 1 / years) - 1) * 100;
+    liveCagr = (Math.pow(combinedValue / ND252_INITIAL_CAPITAL_RS, 1 / years) - 1) * 100;
     cagrEl.textContent = liveCagr.toFixed(1) + '%';
-    cagrEl.style.color = liveCagr >= DH252_BACKTEST_CAGR ? 'var(--green)' : 'var(--amber)';
+    cagrEl.style.color = liveCagr >= ND252_BACKTEST_CAGR ? 'var(--green)' : 'var(--amber)';
     cagrEl.title = years < 0.5 ? 'Under 6 months of live history — this annualized number is highly noisy, treat it as illustrative only.' : '';
   }
 
@@ -8664,23 +8664,23 @@ function nd252RenderPositions(state){
     winRateEl.style.color = '';
   } else {
     winRateEl.textContent = winRate.toFixed(1) + '%';
-    winRateEl.style.color = winRate >= DH252_BACKTEST_WIN_RATE ? 'var(--green)' : 'var(--amber)';
+    winRateEl.style.color = winRate >= ND252_BACKTEST_WIN_RATE ? 'var(--green)' : 'var(--amber)';
   }
 
   const vsBacktestEl = document.getElementById('nd252-vs-backtest');
   if(avgPlPct === null){
-    vsBacktestEl.textContent = `Backtest reference (252d, ₹1,000 base tiered, 10yr): ${DH252_BACKTEST_CLOSED_TRADES} closed trades, ${DH252_BACKTEST_WIN_RATE}% win rate, ${DH252_BACKTEST_AVG_PLPCT}% avg P&L, ${DH252_BACKTEST_CAGR}% CAGR — no closed trades yet to compare.`;
+    vsBacktestEl.textContent = `Backtest reference (252d, ₹1,000 base tiered, 10yr): ${ND252_BACKTEST_CLOSED_TRADES} closed trades, ${ND252_BACKTEST_WIN_RATE}% win rate, ${ND252_BACKTEST_AVG_PLPCT}% avg P&L, ${ND252_BACKTEST_CAGR}% CAGR — no closed trades yet to compare.`;
   } else {
-    const plDeviation = avgPlPct - DH252_BACKTEST_AVG_PLPCT;
-    const wrDeviation = winRate - DH252_BACKTEST_WIN_RATE;
-    const cagrDeviation = liveCagr === null ? null : liveCagr - DH252_BACKTEST_CAGR;
+    const plDeviation = avgPlPct - ND252_BACKTEST_AVG_PLPCT;
+    const wrDeviation = winRate - ND252_BACKTEST_WIN_RATE;
+    const cagrDeviation = liveCagr === null ? null : liveCagr - ND252_BACKTEST_CAGR;
     const cagrText = cagrDeviation === null ? '' : `, CAGR ${cagrDeviation >= 0 ? '+' : ''}${cagrDeviation.toFixed(1)}pp`;
     const sampleNote = state.closed.length < 20 ? ` — only ${state.closed.length} trade${state.closed.length === 1 ? '' : 's'} so far, this deviation is expected noise at this sample size, not a signal.` : '';
-    vsBacktestEl.textContent = `Backtest reference (252d, ₹1,000 base tiered, 10yr): ${DH252_BACKTEST_AVG_PLPCT}% avg P&L, ${DH252_BACKTEST_WIN_RATE}% win rate, ${DH252_BACKTEST_CAGR}% CAGR. ` +
+    vsBacktestEl.textContent = `Backtest reference (252d, ₹1,000 base tiered, 10yr): ${ND252_BACKTEST_AVG_PLPCT}% avg P&L, ${ND252_BACKTEST_WIN_RATE}% win rate, ${ND252_BACKTEST_CAGR}% CAGR. ` +
       `Live vs backtest: avg P&L ${plDeviation >= 0 ? '+' : ''}${plDeviation.toFixed(2)}pp, win rate ${wrDeviation >= 0 ? '+' : ''}${wrDeviation.toFixed(1)}pp${cagrText}.${sampleNote}`;
   }
 
-  const stMapForPos = window._dh252Supertrend || {};
+  const stMapForPos = window._nd252Supertrend || {};
   document.getElementById('nd252-pos-count').textContent = openList.length;
   document.getElementById('nd252-pos-tbody').innerHTML = openList.length ? openList.map(p => {
     const w = week52ForMtm[p.symbol] || week52ForMtm[p.symbol + '.NS'];
@@ -8713,13 +8713,13 @@ function nd252RenderPositions(state){
 
 function nd252RenderSignals(open, closedCount){
   const heldSymbols = new Set(Object.keys(open));
-  const week52 = window._dh252Week52 || {};
-  const stMap = window._dh252Supertrend || {};
-  // window._dh252EffectiveTierSize (set in nd252RenderPositions, which
+  const week52 = window._nd252Week52 || {};
+  const stMap = window._nd252Supertrend || {};
+  // window._nd252EffectiveTierSize (set in nd252RenderPositions, which
   // always runs first in the refresh flow) already accounts for the
   // 100-positions/positive-combined-P&L doubling rule — falls back to
   // the plain per-100-closed-trades tier if that hasn't run yet.
-  const tierSizeForEntry = window._dh252EffectiveTierSize ?? nd252TierSize(closedCount);
+  const tierSizeForEntry = window._nd252EffectiveTierSize ?? nd252TierSize(closedCount);
   const sizeNoteEl = document.getElementById('nd252-entry-size-note');
   if(sizeNoteEl){
     sizeNoteEl.textContent = tierSizeForEntry !== nd252TierSize(closedCount)
@@ -8803,8 +8803,8 @@ function nd252RenderSignals(open, closedCount){
       return; // exit takes priority over an add signal the same day
     }
     const daysSinceFill = Math.floor((new Date() - new Date(pos.lastFillDate)) / 86400000);
-    if(plPct <= DH252_ADD_TRIGGER_PCT && st.color === 'green' && daysSinceFill >= DH252_ADD_COOLDOWN_DAYS){
-      addRows.push({pos, cmp, plPct, addQty: Math.max(1, Math.round(pos.qty * DH252_ADD_FRACTION)), daysSinceFill, stColor: st.color, rsi: (window._eqRsiMap || {})[pos.symbol], st});
+    if(plPct <= ND252_ADD_TRIGGER_PCT && st.color === 'green' && daysSinceFill >= ND252_ADD_COOLDOWN_DAYS){
+      addRows.push({pos, cmp, plPct, addQty: Math.max(1, Math.round(pos.qty * ND252_ADD_FRACTION)), daysSinceFill, stColor: st.color, rsi: (window._eqRsiMap || {})[pos.symbol], st});
     }
   });
 
@@ -9008,7 +9008,7 @@ function nd252LastLoggedText(trades){
 }
 
 // Shared by both journal pages — a skipped row (nd252BuildPositions /
-// dhccBuildPositions) previously only surfaced as a bare count in the
+// ndccBuildPositions) previously only surfaced as a bare count in the
 // header meta line plus a console.warn, so the single most common mistake
 // (logging BUY again on a stock you meant to ADD to — already-open
 // positions silently reject a second BUY rather than erroring loudly)
@@ -9057,9 +9057,9 @@ async function nd252Refresh(){
       eqFetchWeek52(),
       eqFetchSectors(),
     ]);
-    window._dh252Trades = trades; // cached for Weekly Reconciliation — avoids a second sheet round-trip
-    window._dh252Supertrend = stMap || {};
-    window._dh252Week52 = week52 || {};
+    window._nd252Trades = trades; // cached for Weekly Reconciliation — avoids a second sheet round-trip
+    window._nd252Supertrend = stMap || {};
+    window._nd252Week52 = week52 || {};
     // eqSectorFor() reads window._eqSectors globally (shared with Equity
     // Alerts/Dashboard) — populate it here too, since this page can be
     // opened standalone without visiting those first.
@@ -9088,10 +9088,10 @@ async function nd252Refresh(){
 // full validated universe.
 function nd252BuildUniverse(){
   const set = new Set();
-  [window._dh252Week52 || {}, window._dh252Supertrend || {}, window._eqSectors || {}].forEach(obj => {
+  [window._nd252Week52 || {}, window._nd252Supertrend || {}, window._eqSectors || {}].forEach(obj => {
     Object.keys(obj).forEach(k => set.add(eqStripNs(k).toUpperCase()));
   });
-  window._dh252Universe = Array.from(set).sort();
+  window._nd252Universe = Array.from(set).sort();
 }
 
 let nd252AcDropdown = null;
@@ -9103,7 +9103,7 @@ function nd252AttachAutocomplete(input){
     nd252AcHide();
     const q = input.value.trim().toUpperCase();
     if(!q) return;
-    const matches = (window._dh252Universe || []).filter(s => s.startsWith(q)).slice(0, 12);
+    const matches = (window._nd252Universe || []).filter(s => s.startsWith(q)).slice(0, 12);
     if(!matches.length) return;
     const rect = input.getBoundingClientRect();
     const dd = document.createElement('div');
@@ -9182,7 +9182,7 @@ async function nd252LogBulk(){
   // Running open-symbol set, seeded from the server's last-known state and
   // kept in sync locally as rows post — a BUY on a symbol just BUY'd two
   // rows earlier in this same batch still needs to resolve to ADD, and
-  // window._dh252Trades only gets refreshed once, after the whole loop.
+  // window._nd252Trades only gets refreshed once, after the whole loop.
   const openSymbols = nd252OpenSymbolSet();
   const rows = Array.from(document.querySelectorAll('#nd252-bulk-tbody tr'));
   for(const row of rows){
@@ -9258,9 +9258,9 @@ async function nd252ReconCheck(){
     const d = nd252DefaultReconRange();
     fromEl.value = d.from; toEl.value = d.to;
   }
-  let trades = window._dh252Trades;
+  let trades = window._nd252Trades;
   if(!trades){
-    try{ trades = await nd252FetchTrades(); window._dh252Trades = trades; }
+    try{ trades = await nd252FetchTrades(); window._nd252Trades = trades; }
     catch(err){ trades = []; }
   }
   const byDate = {};
@@ -9307,7 +9307,7 @@ function nd252BackfillDate(date){
 // branch already never overwrites entryDate — only lastFillDate/qty/wac).
 // SELL is never resolved — it's unambiguous on its own.
 function nd252OpenSymbolSet(){
-  const state = nd252BuildPositions(window._dh252Trades || []);
+  const state = nd252BuildPositions(window._nd252Trades || []);
   return new Set(Object.keys(state.open));
 }
 function nd252ResolveAction(openSymbols, symbol, requestedAction){
@@ -9407,36 +9407,36 @@ function nd252Init(){
 // nothing nd252-specific in them) rather than duplicating them.
 // Shares the 52-Week Journal's own spreadsheet + sheet script deployment
 // (one URL, one script) rather than a separate Sheet — this page just
-// reads/writes a different TAB in it (DHCC_SHEET_TAB_NAME) via the "sheet"
-// param the v4 doGet/doPost script added. DHCC_SHEET_URL_KEY lets this
+// reads/writes a different TAB in it (NDCC_SHEET_TAB_NAME) via the "sheet"
+// param the v4 doGet/doPost script added. NDCC_SHEET_URL_KEY lets this
 // page override the URL independently if it's ever redeployed separately,
-// but dhccGetSheetUrl() falls back to nd252's own saved/default URL first,
+// but ndccGetSheetUrl() falls back to nd252's own saved/default URL first,
 // so no separate setup is needed by default.
-const DHCC_SHEET_URL_KEY = 'dhcc_sheet_url';
-let dhccEquityChart = null;
-const DHCC_SHEET_TAB_NAME = 'DHCC_TRADES';
-const DHCC_UNIVERSE = ['CGPOWER', 'MCX', 'BSE', 'SHRIRAMFIN', 'DIXON', 'CUMMINSIND', 'HCLTECH', 'INFY', 'BANKINDIA', 'BPCL'];
-const DHCC_COMPANY_NAMES = {
+const NDCC_SHEET_URL_KEY = 'ndcc_sheet_url';
+let ndccEquityChart = null;
+const NDCC_SHEET_TAB_NAME = 'NDCC_TRADES';
+const NDCC_UNIVERSE = ['CGPOWER', 'MCX', 'BSE', 'SHRIRAMFIN', 'DIXON', 'CUMMINSIND', 'HCLTECH', 'INFY', 'BANKINDIA', 'BPCL'];
+const NDCC_COMPANY_NAMES = {
   CGPOWER: 'CG Power & Industrial Solutions', MCX: 'MCX', BSE: 'BSE',
   SHRIRAMFIN: 'Shriram Finance', DIXON: 'Dixon Technologies', CUMMINSIND: 'Cummins',
   HCLTECH: 'HCL Technologies', INFY: 'Infosys', BANKINDIA: 'Bank of India', BPCL: 'Bharat Petroleum',
 };
-const DHCC_ADD_FRACTION = 0.10;
-const DHCC_ADD_COOLDOWN_DAYS = 7;
-const DHCC_RSI_OVERBOUGHT = 70;
-const DHCC_RSI_OVERSOLD = 30;
+const NDCC_ADD_FRACTION = 0.10;
+const NDCC_ADD_COOLDOWN_DAYS = 7;
+const NDCC_RSI_OVERBOUGHT = 70;
+const NDCC_RSI_OVERSOLD = 30;
 
-function dhccGetSheetUrl(){
-  const own = (localStorage.getItem(DHCC_SHEET_URL_KEY) || '').trim();
+function ndccGetSheetUrl(){
+  const own = (localStorage.getItem(NDCC_SHEET_URL_KEY) || '').trim();
   return own || nd252GetSheetUrl(); // same spreadsheet/deployment by default, different tab
 }
-function dhccSaveSheetUrl(url){ localStorage.setItem(DHCC_SHEET_URL_KEY, url.trim()); }
+function ndccSaveSheetUrl(url){ localStorage.setItem(NDCC_SHEET_URL_KEY, url.trim()); }
 
-async function dhccFetchTrades(){
-  const url = dhccGetSheetUrl();
+async function ndccFetchTrades(){
+  const url = ndccGetSheetUrl();
   if(!url) return [];
   const sep = url.includes('?') ? '&' : '?';
-  const res = await fetch(url + sep + 'sheet=' + encodeURIComponent(DHCC_SHEET_TAB_NAME));
+  const res = await fetch(url + sep + 'sheet=' + encodeURIComponent(NDCC_SHEET_TAB_NAME));
   if(!res.ok) throw new Error(`Sheet request failed (HTTP ${res.status}).`);
   const data = await res.json();
   if(!data.success) throw new Error(data.error || 'Sheet returned an error.');
@@ -9445,25 +9445,25 @@ async function dhccFetchTrades(){
     .sort((a, b) => new Date(a.Date) - new Date(b.Date) || new Date(a.LoggedAt) - new Date(b.LoggedAt));
 }
 
-async function dhccPostOp(payload){
-  const url = dhccGetSheetUrl();
+async function ndccPostOp(payload){
+  const url = ndccGetSheetUrl();
   if(!url) throw new Error('No legacy sheet URL configured yet — paste it above.');
   const res = await fetch(url, {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=utf-8'},
-    body: JSON.stringify({sheet: DHCC_SHEET_TAB_NAME, ...payload}),
+    body: JSON.stringify({sheet: NDCC_SHEET_TAB_NAME, ...payload}),
   });
   if(!res.ok) throw new Error(`Sheet request failed (HTTP ${res.status}).`);
   const data = await res.json();
   if(!data.success) throw new Error(data.error || 'Sheet returned an error.');
   return data;
 }
-async function dhccPostTrade(trade){ return dhccPostOp({op: 'append', ...trade}); }
+async function ndccPostTrade(trade){ return ndccPostOp({op: 'append', ...trade}); }
 
 // Same replay logic as nd252BuildPositions, minus cash/capital tracking
 // (this page never simulates position sizing — "I'll give you my trade
 // details, you just give me the signals").
-function dhccBuildPositions(trades){
+function ndccBuildPositions(trades){
   const open = {};
   const closed = [];
   const skipped = [];
@@ -9508,11 +9508,11 @@ function dhccBuildPositions(trades){
 // Same pattern as nd252RenderEquityChart, minus the initial-capital
 // baseline — this page never tracks capital/sizing, so the line starts
 // at ₹0 and shows pure cumulative P&L, not a portfolio value.
-function dhccRenderEquityChart(state, openMtm){
+function ndccRenderEquityChart(state, openMtm){
   try{
-    const el = document.getElementById('chart-dhcc-equity');
+    const el = document.getElementById('chart-ndcc-equity');
     if(!el) return;
-    const trades = window._dhccTrades || [];
+    const trades = window._ndccTrades || [];
     const firstDate = trades.length ? trades[0].Date : new Date().toISOString().slice(0, 10);
     const closedSorted = state.closed.slice().sort((a, b) => new Date(a.exitDate) - new Date(b.exitDate));
     const points = [{date: firstDate, value: 0}];
@@ -9530,8 +9530,8 @@ function dhccRenderEquityChart(state, openMtm){
   const realizedSeries = points.map(p => [new Date(p.date).getTime(), Math.round(p.today ? points[points.length - 2].value : p.value)]);
     const withOpenSeries = points.map((p, i) => [new Date(p.date).getTime(), (p.today || i === points.length - 2) ? Math.round(p.value) : null]);
 
-    if(dhccEquityChart){ dhccEquityChart.destroy(); dhccEquityChart = null; }
-    dhccEquityChart = new ApexCharts(el, {
+    if(ndccEquityChart){ ndccEquityChart.destroy(); ndccEquityChart = null; }
+    ndccEquityChart = new ApexCharts(el, {
       chart: {type: 'line', height: 300, background: 'transparent', toolbar: {show: true}},
       theme: {mode: 'dark'},
       series: [
@@ -9546,17 +9546,17 @@ function dhccRenderEquityChart(state, openMtm){
       grid: {borderColor: '#1e1e23'},
       legend: {labels: {colors: '#e9e9ec'}},
     });
-    dhccEquityChart.render();
+    ndccEquityChart.render();
   }catch(err){
-    console.error('dhccRenderEquityChart failed:', err);
+    console.error('ndccRenderEquityChart failed:', err);
   }
 }
 
-function dhccRenderPositions(state){
+function ndccRenderPositions(state){
   const openList = Object.values(state.open);
-  document.getElementById('dhcc-open-count').textContent = openList.length;
+  document.getElementById('ndcc-open-count').textContent = openList.length;
   const realized = state.closed.reduce((s, t) => s + t.plRs, 0);
-  const realizedEl = document.getElementById('dhcc-realized');
+  const realizedEl = document.getElementById('ndcc-realized');
   realizedEl.textContent = nd252FmtRs(realized);
   realizedEl.style.color = realized >= 0 ? 'var(--green)' : 'var(--red)';
 
@@ -9570,8 +9570,8 @@ function dhccRenderPositions(state){
     openInvestedPriced += p.wac * p.qty;
     return s + (w.close - p.wac) * p.qty;
   }, 0);
-  const notionalEl = document.getElementById('dhcc-notional');
-  const notionalPctEl = document.getElementById('dhcc-notional-pct');
+  const notionalEl = document.getElementById('ndcc-notional');
+  const notionalPctEl = document.getElementById('ndcc-notional-pct');
   if(!openList.length){
     notionalEl.textContent = '—'; notionalEl.style.color = '';
     notionalPctEl.textContent = '—'; notionalPctEl.style.color = '';
@@ -9589,24 +9589,24 @@ function dhccRenderPositions(state){
   }
 
   const combinedPl = realized + openMtm;
-  const combinedPlEl = document.getElementById('dhcc-combined-pl');
+  const combinedPlEl = document.getElementById('ndcc-combined-pl');
   combinedPlEl.textContent = nd252FmtRs(combinedPl);
   combinedPlEl.style.color = combinedPl >= 0 ? 'var(--green)' : 'var(--red)';
-  dhccRenderEquityChart(state, openMtm);
+  ndccRenderEquityChart(state, openMtm);
 
-  document.getElementById('dhcc-closed-stat').textContent = state.closed.length;
+  document.getElementById('ndcc-closed-stat').textContent = state.closed.length;
   const avgPlPct = state.closed.length ? state.closed.reduce((s, t) => s + t.plPct, 0) / state.closed.length : null;
-  const avgPlPctEl = document.getElementById('dhcc-avg-plpct');
+  const avgPlPctEl = document.getElementById('ndcc-avg-plpct');
   if(avgPlPct === null){ avgPlPctEl.textContent = '—'; avgPlPctEl.style.color = ''; }
   else { avgPlPctEl.textContent = nd252FmtPct(avgPlPct); avgPlPctEl.style.color = avgPlPct >= 0 ? 'var(--green)' : 'var(--red)'; }
   const winRate = state.closed.length ? state.closed.filter(t => t.plPct > 0).length / state.closed.length * 100 : null;
-  const winRateEl = document.getElementById('dhcc-winrate');
+  const winRateEl = document.getElementById('ndcc-winrate');
   if(winRate === null){ winRateEl.textContent = '—'; winRateEl.style.color = ''; }
   else { winRateEl.textContent = winRate.toFixed(1) + '%'; winRateEl.style.color = winRate >= 50 ? 'var(--green)' : 'var(--amber)'; }
 
   const stMap = window._eqSupertrend || {};
-  document.getElementById('dhcc-pos-count').textContent = openList.length;
-  document.getElementById('dhcc-pos-tbody').innerHTML = openList.length ? openList.map(p => {
+  document.getElementById('ndcc-pos-count').textContent = openList.length;
+  document.getElementById('ndcc-pos-tbody').innerHTML = openList.length ? openList.map(p => {
     const w = week52ForMtm[p.symbol] || week52ForMtm[p.symbol + '.NS'];
     const cmp = w ? w.close : null;
     const notionalPl = cmp !== null ? (cmp - p.wac) * p.qty : null;
@@ -9625,42 +9625,42 @@ function dhccRenderPositions(state){
     </tr>`;
   }).join('') : '<tr><td colspan="11" class="loading">No open positions yet — log your first BUY above.</td></tr>';
 
-  document.getElementById('dhcc-closed-count').textContent = state.closed.length;
-  document.getElementById('dhcc-closed-tbody').innerHTML = state.closed.length ? state.closed.slice().reverse().map(t => `<tr>
+  document.getElementById('ndcc-closed-count').textContent = state.closed.length;
+  document.getElementById('ndcc-closed-tbody').innerHTML = state.closed.length ? state.closed.slice().reverse().map(t => `<tr>
     <td>${t.symbol}</td><td>${t.entryDate}</td><td>${t.exitDate}</td><td>${t.qty}</td><td>${nd252FmtRs(t.wac)}</td><td>${nd252FmtRs(t.exitPrice)}</td>
     <td style="color:${t.plRs >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:700">${nd252FmtRs(t.plRs)}</td>
     <td style="color:${t.plRs >= 0 ? 'var(--green)' : 'var(--red)'}">${nd252FmtPct(t.plPct)}</td><td>${t.numAdds}</td>
   </tr>`).join('') : '<tr><td colspan="9" class="loading">No closed trades yet.</td></tr>';
 }
 
-function dhccRenderDataAsOf(){
+function ndccRenderDataAsOf(){
   const iso = window._eqWeek52GeneratedAt || window._eqSupertrendGeneratedAt;
   const fmt = nd252FmtDataAsOf(iso);
-  renderFreshnessStat('dhcc-data-asof-header', iso, 'Price / Supertrend / RSI14 data as of', null, {kind: 'session', dataDate: window._eqLatestMarketDate});
-  const entryEl = document.getElementById('dhcc-entry-asof');
+  renderFreshnessStat('ndcc-data-asof-header', iso, 'Price / Supertrend / RSI14 data as of', null, {kind: 'session', dataDate: window._eqLatestMarketDate});
+  const entryEl = document.getElementById('ndcc-entry-asof');
   if(entryEl){
     entryEl.textContent = fmt ? `Data as of ${fmt.text}.` : '';
     entryEl.style.color = fmt && fmt.hoursAgo > 30 ? 'var(--amber)' : 'var(--muted)';
   }
 }
 
-function dhccRenderSignals(open){
+function ndccRenderSignals(open){
   const heldSymbols = new Set(Object.keys(open));
   const week52 = window._eqWeek52 || {};
   const stMap = window._eqSupertrend || {};
   const rsiMap = window._eqRsiMap || {};
 
   // Equity Entry — fixed universe, Supertrend green, not already held.
-  const entries = DHCC_UNIVERSE.filter(sym => {
+  const entries = NDCC_UNIVERSE.filter(sym => {
     const st = stMap[sym] || stMap[sym + '.NS'];
     return st && st.color === 'green' && !heldSymbols.has(sym);
   });
-  document.getElementById('dhcc-entry-count').textContent = entries.length;
-  document.getElementById('dhcc-entry-tbody').innerHTML = entries.length ? entries.map(sym => {
+  document.getElementById('ndcc-entry-count').textContent = entries.length;
+  document.getElementById('ndcc-entry-tbody').innerHTML = entries.length ? entries.map(sym => {
     const w = week52[sym] || week52[sym + '.NS'];
     const rsi = rsiMap[sym];
     const st = stMap[sym] || stMap[sym + '.NS'];
-    return `<tr><td>${sym}</td><td>${DHCC_COMPANY_NAMES[sym] || ''}</td><td>${w ? nd252FmtRs(w.close) : '—'}</td>
+    return `<tr><td>${sym}</td><td>${NDCC_COMPANY_NAMES[sym] || ''}</td><td>${w ? nd252FmtRs(w.close) : '—'}</td>
       <td style="color:var(--green);font-weight:700">GREEN</td><td data-sort-value="${stFlipSortValue(st)}">${stFlipLabel(st)}</td><td>${rsi != null ? rsi.toFixed(1) : '—'}</td></tr>`;
   }).join('') : '<tr><td colspan="6" class="loading">No Supertrend-green entries right now.</td></tr>';
 
@@ -9677,23 +9677,23 @@ function dhccRenderSignals(open){
       return; // exit takes priority over an add signal the same day
     }
     const daysSinceFill = Math.floor((new Date() - new Date(pos.lastFillDate)) / 86400000);
-    if(st.color === 'green' && plPct < 0 && daysSinceFill >= DHCC_ADD_COOLDOWN_DAYS){
-      addRows.push({pos, cmp, plPct, addQty: Math.max(1, Math.round(pos.qty * DHCC_ADD_FRACTION)), daysSinceFill, stColor: st.color, rsi: rsiMap[pos.symbol], st});
+    if(st.color === 'green' && plPct < 0 && daysSinceFill >= NDCC_ADD_COOLDOWN_DAYS){
+      addRows.push({pos, cmp, plPct, addQty: Math.max(1, Math.round(pos.qty * NDCC_ADD_FRACTION)), daysSinceFill, stColor: st.color, rsi: rsiMap[pos.symbol], st});
     }
     // st.color === 'red' && plPct <= 0 (red while still in loss), or
     // st.color === 'green' && plPct >= 0 (green while in profit): neither
     // rule covers this — intentionally no signal, just hold.
   });
 
-  document.getElementById('dhcc-add-count').textContent = addRows.length;
-  document.getElementById('dhcc-add-tbody').innerHTML = addRows.length ? addRows.map(r => `<tr>
+  document.getElementById('ndcc-add-count').textContent = addRows.length;
+  document.getElementById('ndcc-add-tbody').innerHTML = addRows.length ? addRows.map(r => `<tr>
     <td>${r.pos.symbol}</td><td>${r.pos.qty}</td><td>${nd252FmtRs(r.pos.wac)}</td><td>${nd252FmtRs(r.cmp)}</td>
     <td style="color:var(--red)">${nd252FmtPct(r.plPct)}</td><td>${r.addQty}</td><td>${r.daysSinceFill}d</td>
     <td style="color:var(--green);font-weight:700">${r.stColor.toUpperCase()}</td><td data-sort-value="${stFlipSortValue(r.st)}">${stFlipLabel(r.st)}</td><td>${r.rsi != null ? r.rsi.toFixed(1) : '—'}</td>
   </tr>`).join('') : '<tr><td colspan="10" class="loading">No add-on signals right now.</td></tr>';
 
-  document.getElementById('dhcc-exit-count').textContent = exitRows.length;
-  document.getElementById('dhcc-exit-tbody').innerHTML = exitRows.length ? exitRows.map(r => {
+  document.getElementById('ndcc-exit-count').textContent = exitRows.length;
+  document.getElementById('ndcc-exit-tbody').innerHTML = exitRows.length ? exitRows.map(r => {
     const notionalPl = (r.cmp - r.pos.wac) * r.pos.qty;
     const ageDays = nd252AgeDays(r.pos.entryDate);
     return `<tr>
@@ -9708,14 +9708,14 @@ function dhccRenderSignals(open){
 
   // Options Signal — whole universe, regardless of holding.
   const earningsBySymbol = window._earningsBySymbol || {};
-  document.getElementById('dhcc-opt-count').textContent = DHCC_UNIVERSE.length;
-  document.getElementById('dhcc-opt-tbody').innerHTML = DHCC_UNIVERSE.map(sym => {
+  document.getElementById('ndcc-opt-count').textContent = NDCC_UNIVERSE.length;
+  document.getElementById('ndcc-opt-tbody').innerHTML = NDCC_UNIVERSE.map(sym => {
     const w = week52[sym] || week52[sym + '.NS'];
     const st = stMap[sym] || stMap[sym + '.NS'];
     const rsi = rsiMap[sym];
     const stColor = st && st.color ? st.color : null;
-    const sellCall = stColor === 'red' || (rsi != null && rsi > DHCC_RSI_OVERBOUGHT);
-    const sellPut = stColor === 'green' || (rsi != null && rsi < DHCC_RSI_OVERSOLD);
+    const sellCall = stColor === 'red' || (rsi != null && rsi > NDCC_RSI_OVERBOUGHT);
+    const sellPut = stColor === 'green' || (rsi != null && rsi < NDCC_RSI_OVERSOLD);
     // Same EARNINGS/OVERSOLD warning pattern as the IVP Screener Signals
     // tab and IC Dividend Longterm's Options Signal table.
     const days = ivpDaysToEarnings(earningsBySymbol[sym]);
@@ -9726,13 +9726,13 @@ function dhccRenderSignals(open){
     const earningsNameBadge = nearEarnings
       ? ` <span style="color:var(--amber);font-weight:700;" title="Results ${days === 0 ? 'today' : 'in ' + days + ' day' + (days === 1 ? '' : 's')}">⚠ EARNINGS ${days === 0 ? 'TODAY' : days + 'd'}</span>`
       : '';
-    const oversold = sellCall && rsi != null && rsi < DHCC_RSI_OVERSOLD;
+    const oversold = sellCall && rsi != null && rsi < NDCC_RSI_OVERSOLD;
     const oversoldBadge = oversold
       ? ` <span style="color:var(--amber);font-weight:700;" title="RSI14 ${rsi.toFixed(1)} — oversold; a bounce here would work against a fresh short call">⚠ OVERSOLD</span>`
       : '';
     const rowAttr = nearEarnings ? ` style="background:rgba(255,59,48,0.45);border-left:3px solid var(--red);"` : '';
     return `<tr${rowAttr}>
-      <td>${sym}${earningsNameBadge}${oversoldBadge}</td><td>${DHCC_COMPANY_NAMES[sym] || ''}</td><td>${w ? nd252FmtRs(w.close) : '—'}</td>
+      <td>${sym}${earningsNameBadge}${oversoldBadge}</td><td>${NDCC_COMPANY_NAMES[sym] || ''}</td><td>${w ? nd252FmtRs(w.close) : '—'}</td>
       <td style="color:${stColor === 'green' ? 'var(--green)' : stColor === 'red' ? 'var(--red)' : ''};font-weight:700">${stColor ? stColor.toUpperCase() : '—'}</td>
       <td data-sort-value="${stFlipSortValue(st)}">${stFlipLabel(st)}</td>
       <td>${rsi != null ? rsi.toFixed(1) : '—'}</td>
@@ -9743,58 +9743,58 @@ function dhccRenderSignals(open){
   }).join('');
 }
 
-async function dhccRefresh(){
-  const url = dhccGetSheetUrl();
+async function ndccRefresh(){
+  const url = ndccGetSheetUrl();
   if(!url){
-    document.getElementById('dhcc-cap-meta').textContent = 'Paste your sheet script URL above first.';
+    document.getElementById('ndcc-cap-meta').textContent = 'Paste your sheet script URL above first.';
     return;
   }
-  document.getElementById('dhcc-cap-meta').innerHTML = '<span class="eq-spinner"></span> Loading…';
+  document.getElementById('ndcc-cap-meta').innerHTML = '<span class="eq-spinner"></span> Loading…';
   try{
     const [trades, stMap, week52, sectors, earningsBySymbol] = await Promise.all([
-      dhccFetchTrades(),
+      ndccFetchTrades(),
       eqFetchSupertrend(),
       eqFetchWeek52(),
       eqFetchSectors(),
       eqFetchEarningsBySymbol(),
     ]);
-    window._dhccTrades = trades;
+    window._ndccTrades = trades;
     window._eqSupertrend = stMap || {};
     window._eqWeek52 = week52 || {};
     window._eqSectors = sectors || {};
     window._earningsBySymbol = earningsBySymbol || {};
-    dhccRenderDataAsOf();
-    const state = dhccBuildPositions(trades);
-    dhccRenderPositions(state);
-    dhccRenderSignals(state.open);
-    dhccRenderTradeLog();
-    document.getElementById('dhcc-cap-meta').textContent = `${trades.length} trade${trades.length === 1 ? '' : 's'} logged` +
+    ndccRenderDataAsOf();
+    const state = ndccBuildPositions(trades);
+    ndccRenderPositions(state);
+    ndccRenderSignals(state.open);
+    ndccRenderTradeLog();
+    document.getElementById('ndcc-cap-meta').textContent = `${trades.length} trade${trades.length === 1 ? '' : 's'} logged` +
       nd252LastLoggedText(trades) +
       (state.skipped.length ? ` · ⚠ ${state.skipped.length} row(s) skipped — see below` : '');
-    renderSkippedTradesWarning('dhcc-skipped-warning', state.skipped);
+    renderSkippedTradesWarning('ndcc-skipped-warning', state.skipped);
     if(state.skipped.length) console.warn('ND Covered Call journal: skipped rows', state.skipped);
   }catch(err){
-    document.getElementById('dhcc-cap-meta').textContent = 'Could not load: ' + err.message;
+    document.getElementById('ndcc-cap-meta').textContent = 'Could not load: ' + err.message;
     console.error(err);
   }
 }
 
-function dhccOpenSymbolSet(){
-  const state = dhccBuildPositions(window._dhccTrades || []);
+function ndccOpenSymbolSet(){
+  const state = ndccBuildPositions(window._ndccTrades || []);
   return new Set(Object.keys(state.open));
 }
-function dhccResolveAction(openSymbols, symbol, requestedAction){
+function ndccResolveAction(openSymbols, symbol, requestedAction){
   if(requestedAction !== 'BUY') return requestedAction;
   return openSymbols.has(symbol) ? 'ADD' : 'BUY';
 }
 
-async function dhccLogTrade(){
-  const symbol = document.getElementById('dhcc-f-symbol').value;
-  const requestedAction = document.getElementById('dhcc-f-action').value;
-  const date = document.getElementById('dhcc-f-date').value;
-  const qty = document.getElementById('dhcc-f-qty').value;
-  const price = document.getElementById('dhcc-f-price').value;
-  const statusEl = document.getElementById('dhcc-log-status');
+async function ndccLogTrade(){
+  const symbol = document.getElementById('ndcc-f-symbol').value;
+  const requestedAction = document.getElementById('ndcc-f-action').value;
+  const date = document.getElementById('ndcc-f-date').value;
+  const qty = document.getElementById('ndcc-f-qty').value;
+  const price = document.getElementById('ndcc-f-price').value;
+  const statusEl = document.getElementById('ndcc-log-status');
   const show = (msg, isError) => {
     statusEl.style.display = 'block';
     statusEl.textContent = msg;
@@ -9802,18 +9802,18 @@ async function dhccLogTrade(){
     statusEl.style.color = isError ? 'var(--red)' : 'var(--green)';
   };
   if(!symbol || !date || !qty || !price){ show('Fill in symbol, date, qty and price.', true); return; }
-  if(!dhccGetSheetUrl()){ show('Paste your legacy sheet URL above first.', true); return; }
+  if(!ndccGetSheetUrl()){ show('Paste your legacy sheet URL above first.', true); return; }
 
-  const btn = document.getElementById('dhcc-log-btn');
+  const btn = document.getElementById('ndcc-log-btn');
   btn.disabled = true; btn.textContent = 'LOGGING...';
   try{
-    const action = dhccResolveAction(dhccOpenSymbolSet(), symbol, requestedAction);
-    await dhccPostTrade({Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
+    const action = ndccResolveAction(ndccOpenSymbolSet(), symbol, requestedAction);
+    await ndccPostTrade({Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
     const context = action === 'ADD' ? ' (added to existing open position, entry date unchanged)' : action === 'BUY' ? ' (new position)' : '';
     show(`Logged: ${action} ${qty} ${symbol} @ ₹${price} on ${date}${context}`, false);
-    document.getElementById('dhcc-f-qty').value = '';
-    document.getElementById('dhcc-f-price').value = '';
-    await dhccRefresh();
+    document.getElementById('ndcc-f-qty').value = '';
+    document.getElementById('ndcc-f-price').value = '';
+    await ndccRefresh();
   }catch(err){
     show('Failed to log: ' + err.message, true);
   }finally{
@@ -9822,61 +9822,61 @@ async function dhccLogTrade(){
 }
 
 // --- Bulk Entry (15-row grid) ----------------------------------------------
-let dhccBulkRowSeq = 0;
-function dhccSymbolOptionsHtml(){
-  return DHCC_UNIVERSE.map(sym => `<option value="${sym}">${sym} — ${DHCC_COMPANY_NAMES[sym]}</option>`).join('');
+let ndccBulkRowSeq = 0;
+function ndccSymbolOptionsHtml(){
+  return NDCC_UNIVERSE.map(sym => `<option value="${sym}">${sym} — ${NDCC_COMPANY_NAMES[sym]}</option>`).join('');
 }
-function dhccBulkRowHtml(){
-  dhccBulkRowSeq++;
+function ndccBulkRowHtml(){
+  ndccBulkRowSeq++;
   const todayIso = new Date().toISOString().slice(0, 10);
   return `<tr>
-    <td style="color:var(--muted);">${dhccBulkRowSeq}</td>
-    <td><select class="dhcc-bulk-symbol" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"><option value="">—</option>${dhccSymbolOptionsHtml()}</select></td>
-    <td><select class="dhcc-bulk-action" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">
+    <td style="color:var(--muted);">${ndccBulkRowSeq}</td>
+    <td><select class="ndcc-bulk-symbol" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"><option value="">—</option>${ndccSymbolOptionsHtml()}</select></td>
+    <td><select class="ndcc-bulk-action" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">
       <option value="BUY">BUY</option><option value="SELL">SELL</option>
     </select></td>
-    <td><input type="date" class="dhcc-bulk-date" value="${todayIso}" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
-    <td><input type="number" class="dhcc-bulk-qty" style="width:70px;padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
-    <td><input type="number" step="0.01" class="dhcc-bulk-price" style="width:95px;padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
-    <td class="dhcc-bulk-rowstatus" style="font-size:11px;color:var(--muted);">—</td>
+    <td><input type="date" class="ndcc-bulk-date" value="${todayIso}" style="padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+    <td><input type="number" class="ndcc-bulk-qty" style="width:70px;padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+    <td><input type="number" step="0.01" class="ndcc-bulk-price" style="width:95px;padding:6px 8px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+    <td class="ndcc-bulk-rowstatus" style="font-size:11px;color:var(--muted);">—</td>
   </tr>`;
 }
-function dhccBulkAddRows(count){
-  const tbody = document.getElementById('dhcc-bulk-tbody');
+function ndccBulkAddRows(count){
+  const tbody = document.getElementById('ndcc-bulk-tbody');
   let html = '';
-  for(let i = 0; i < count; i++) html += dhccBulkRowHtml();
+  for(let i = 0; i < count; i++) html += ndccBulkRowHtml();
   tbody.insertAdjacentHTML('beforeend', html);
 }
-function dhccBulkClear(){
-  dhccBulkRowSeq = 0;
-  document.getElementById('dhcc-bulk-tbody').innerHTML = '';
-  dhccBulkAddRows(15);
+function ndccBulkClear(){
+  ndccBulkRowSeq = 0;
+  document.getElementById('ndcc-bulk-tbody').innerHTML = '';
+  ndccBulkAddRows(15);
 }
 
-async function dhccLogBulk(){
-  const statusEl = document.getElementById('dhcc-bulk-status');
+async function ndccLogBulk(){
+  const statusEl = document.getElementById('ndcc-bulk-status');
   const show = (msg, isError) => {
     statusEl.style.display = 'block';
     statusEl.textContent = msg;
     statusEl.style.background = isError ? 'var(--red-dim)' : 'var(--green-dim, rgba(0,210,106,0.12))';
     statusEl.style.color = isError ? 'var(--red)' : 'var(--green)';
   };
-  if(!dhccGetSheetUrl()){ show('Paste your legacy sheet URL above first.', true); return; }
+  if(!ndccGetSheetUrl()){ show('Paste your legacy sheet URL above first.', true); return; }
 
-  const btn = document.getElementById('dhcc-bulk-log-btn');
+  const btn = document.getElementById('ndcc-bulk-log-btn');
   btn.disabled = true; btn.textContent = 'LOGGING...';
   let ok = 0, fail = 0, attempted = 0;
-  const rows = Array.from(document.querySelectorAll('#dhcc-bulk-tbody tr'));
+  const rows = Array.from(document.querySelectorAll('#ndcc-bulk-tbody tr'));
   // Seeded once from the last-fetched trades, then kept in sync locally as rows post —
-  // window._dhccTrades only gets refreshed once, after the whole loop.
-  const openSymbols = dhccOpenSymbolSet();
+  // window._ndccTrades only gets refreshed once, after the whole loop.
+  const openSymbols = ndccOpenSymbolSet();
   for(const row of rows){
-    const symbolEl = row.querySelector('.dhcc-bulk-symbol');
-    const actionEl = row.querySelector('.dhcc-bulk-action');
-    const dateEl = row.querySelector('.dhcc-bulk-date');
-    const qtyEl = row.querySelector('.dhcc-bulk-qty');
-    const priceEl = row.querySelector('.dhcc-bulk-price');
-    const statusCell = row.querySelector('.dhcc-bulk-rowstatus');
+    const symbolEl = row.querySelector('.ndcc-bulk-symbol');
+    const actionEl = row.querySelector('.ndcc-bulk-action');
+    const dateEl = row.querySelector('.ndcc-bulk-date');
+    const qtyEl = row.querySelector('.ndcc-bulk-qty');
+    const priceEl = row.querySelector('.ndcc-bulk-price');
+    const statusCell = row.querySelector('.ndcc-bulk-rowstatus');
     const symbol = symbolEl.value;
     const qty = qtyEl.value, price = priceEl.value, date = dateEl.value;
     if(!symbol && !qty && !price) continue;
@@ -9886,8 +9886,8 @@ async function dhccLogBulk(){
       fail++; continue;
     }
     try{
-      const action = dhccResolveAction(openSymbols, symbol, actionEl.value);
-      await dhccPostTrade({Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
+      const action = ndccResolveAction(openSymbols, symbol, actionEl.value);
+      await ndccPostTrade({Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
       statusCell.textContent = action !== actionEl.value ? `✓ logged (as ${action})` : '✓ logged';
       statusCell.style.color = 'var(--green)';
       if(action === 'BUY' || action === 'ADD') openSymbols.add(symbol); else if(action === 'SELL') openSymbols.delete(symbol);
@@ -9901,14 +9901,14 @@ async function dhccLogBulk(){
   if(attempted === 0){ show('No rows filled in — nothing to log.', true); }
   else{ show(`Logged ${ok} of ${attempted} row${attempted === 1 ? '' : 's'}${fail ? `, ${fail} failed — see STATUS column` : ''}.`, fail > 0 && ok === 0); }
   btn.disabled = false; btn.textContent = 'LOG ALL FILLED ROWS';
-  if(ok > 0) await dhccRefresh();
+  if(ok > 0) await ndccRefresh();
 }
 
-function dhccSwitchLogTab(tab){
-  document.getElementById('dhcc-log-tab-quick').style.display = tab === 'quick' ? '' : 'none';
-  document.getElementById('dhcc-log-tab-bulk').style.display = tab === 'bulk' ? '' : 'none';
-  const quickBtn = document.getElementById('dhcc-tab-quick-btn');
-  const bulkBtn = document.getElementById('dhcc-tab-bulk-btn');
+function ndccSwitchLogTab(tab){
+  document.getElementById('ndcc-log-tab-quick').style.display = tab === 'quick' ? '' : 'none';
+  document.getElementById('ndcc-log-tab-bulk').style.display = tab === 'bulk' ? '' : 'none';
+  const quickBtn = document.getElementById('ndcc-tab-quick-btn');
+  const bulkBtn = document.getElementById('ndcc-tab-bulk-btn');
   quickBtn.style.background = tab === 'quick' ? 'var(--amber)' : '';
   quickBtn.style.color = tab === 'quick' ? '#000' : '';
   bulkBtn.style.background = tab === 'bulk' ? 'var(--amber)' : '';
@@ -9916,16 +9916,16 @@ function dhccSwitchLogTab(tab){
 }
 
 // --- Weekly Reconciliation --------------------------------------------------
-async function dhccReconCheck(){
-  const fromEl = document.getElementById('dhcc-recon-from');
-  const toEl = document.getElementById('dhcc-recon-to');
+async function ndccReconCheck(){
+  const fromEl = document.getElementById('ndcc-recon-from');
+  const toEl = document.getElementById('ndcc-recon-to');
   if(!fromEl.value || !toEl.value){
     const d = nd252DefaultReconRange();
     fromEl.value = d.from; toEl.value = d.to;
   }
-  let trades = window._dhccTrades;
+  let trades = window._ndccTrades;
   if(!trades){
-    try{ trades = await dhccFetchTrades(); window._dhccTrades = trades; }
+    try{ trades = await ndccFetchTrades(); window._ndccTrades = trades; }
     catch(err){ trades = []; }
   }
   const byDate = {};
@@ -9941,37 +9941,37 @@ async function dhccReconCheck(){
     cur.setDate(cur.getDate() + 1);
   }
 
-  const tbody = document.getElementById('dhcc-recon-tbody');
+  const tbody = document.getElementById('ndcc-recon-tbody');
   tbody.innerHTML = days.length ? days.map(d => {
     const rows = byDate[d] || [];
     const dayName = new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {weekday: 'short'});
     const list = rows.length
       ? rows.map(r => `${r.Action} ${r.Qty} ${r.Symbol} @ ₹${r.Price}`).join('<br>')
       : '<span style="color:var(--amber);">⚠ No trades logged</span>';
-    const btn = rows.length ? '' : `<button class="refresh-btn dhcc-recon-backfill-btn" data-date="${d}">BACKFILL →</button>`;
+    const btn = rows.length ? '' : `<button class="refresh-btn ndcc-recon-backfill-btn" data-date="${d}">BACKFILL →</button>`;
     return `<tr><td>${d}</td><td>${dayName}</td><td>${list}</td><td>${btn}</td></tr>`;
   }).join('') : '<tr><td colspan="4" class="loading">No weekdays in that range.</td></tr>';
 
-  tbody.querySelectorAll('.dhcc-recon-backfill-btn').forEach(btn => {
-    btn.onclick = () => dhccBackfillDate(btn.dataset.date);
+  tbody.querySelectorAll('.ndcc-recon-backfill-btn').forEach(btn => {
+    btn.onclick = () => ndccBackfillDate(btn.dataset.date);
   });
 }
-function dhccBackfillDate(date){
-  dhccSwitchLogTab('bulk');
-  document.querySelectorAll('#dhcc-bulk-tbody .dhcc-bulk-date').forEach(inp => { inp.value = date; });
+function ndccBackfillDate(date){
+  ndccSwitchLogTab('bulk');
+  document.querySelectorAll('#ndcc-bulk-tbody .ndcc-bulk-date').forEach(inp => { inp.value = date; });
 }
 
 // --- Full Trade Log: edit/delete any logged row, any date ------------------
-let dhccLogEditRow = null;
-let dhccLogFilter = '';
+let ndccLogEditRow = null;
+let ndccLogFilter = '';
 
-function dhccRenderTradeLog(){
-  const trades = (window._dhccTrades || []).slice()
+function ndccRenderTradeLog(){
+  const trades = (window._ndccTrades || []).slice()
     .sort((a, b) => new Date(b.Date) - new Date(a.Date) || new Date(b.LoggedAt) - new Date(a.LoggedAt));
-  const filtered = dhccLogFilter ? trades.filter(t => String(t.Symbol || '').toUpperCase().includes(dhccLogFilter)) : trades;
-  document.getElementById('dhcc-log-table-meta').textContent = `${filtered.length} of ${trades.length} row${trades.length === 1 ? '' : 's'}`;
-  const tbody = document.getElementById('dhcc-log-table-tbody');
-  const footnote = document.getElementById('dhcc-log-table-footnote');
+  const filtered = ndccLogFilter ? trades.filter(t => String(t.Symbol || '').toUpperCase().includes(ndccLogFilter)) : trades;
+  document.getElementById('ndcc-log-table-meta').textContent = `${filtered.length} of ${trades.length} row${trades.length === 1 ? '' : 's'}`;
+  const tbody = document.getElementById('ndcc-log-table-tbody');
+  const footnote = document.getElementById('ndcc-log-table-footnote');
 
   if(trades.length && trades[0]._row == null){
     footnote.innerHTML = '⚠ Your sheet script deployment doesn\'t return a row number yet, so Edit/Delete can\'t target a specific row. Use the v4 doGet/doPost script (same deployment as the 52-Week Journal, with multi-sheet support added) — Deploy → Manage deployments → <b>New version</b>, not just Save.';
@@ -9987,19 +9987,19 @@ function dhccRenderTradeLog(){
   }
   tbody.innerHTML = filtered.map(t => {
     const row = t._row;
-    if(dhccLogEditRow != null && row === dhccLogEditRow){
+    if(ndccLogEditRow != null && row === ndccLogEditRow){
       return `<tr data-row="${row}">
-        <td><select class="dhcc-edit-symbol" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">${DHCC_UNIVERSE.map(s => `<option value="${s}" ${s === t.Symbol ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
-        <td><select class="dhcc-edit-action" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">
+        <td><select class="ndcc-edit-symbol" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">${NDCC_UNIVERSE.map(s => `<option value="${s}" ${s === t.Symbol ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+        <td><select class="ndcc-edit-action" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;">
           ${['BUY', 'ADD', 'SELL'].map(a => `<option value="${a}" ${a === t.Action ? 'selected' : ''}>${a}</option>`).join('')}
         </select></td>
-        <td><input type="date" class="dhcc-edit-date" value="${t.Date}" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
-        <td><input type="number" class="dhcc-edit-qty" value="${t.Qty}" style="width:70px;padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
-        <td><input type="number" step="0.01" class="dhcc-edit-price" value="${t.Price}" style="width:90px;padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+        <td><input type="date" class="ndcc-edit-date" value="${t.Date}" style="padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+        <td><input type="number" class="ndcc-edit-qty" value="${t.Qty}" style="width:70px;padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
+        <td><input type="number" step="0.01" class="ndcc-edit-price" value="${t.Price}" style="width:90px;padding:5px 7px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--fg);font-size:12px;"></td>
         <td style="font-size:11px;color:var(--muted);">${t.LoggedAt ? new Date(t.LoggedAt).toLocaleString('en-IN') : '—'}</td>
         <td style="white-space:nowrap;">
-          <button class="refresh-btn dhcc-log-save-btn" data-row="${row}" style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;">SAVE</button>
-          <button class="refresh-btn dhcc-log-cancel-btn">CANCEL</button>
+          <button class="refresh-btn ndcc-log-save-btn" data-row="${row}" style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:700;">SAVE</button>
+          <button class="refresh-btn ndcc-log-cancel-btn">CANCEL</button>
         </td>
       </tr>`;
     }
@@ -10007,101 +10007,101 @@ function dhccRenderTradeLog(){
       <td>${t.Symbol}</td><td>${t.Action}</td><td>${t.Date}</td><td>${t.Qty}</td><td>${nd252FmtRs(Number(t.Price))}</td>
       <td style="font-size:11px;color:var(--muted);">${t.LoggedAt ? new Date(t.LoggedAt).toLocaleString('en-IN') : '—'}</td>
       <td style="white-space:nowrap;">
-        <button class="refresh-btn dhcc-log-edit-btn" data-row="${row}">✎ EDIT</button>
-        <button class="refresh-btn dhcc-log-delete-btn" data-row="${row}" style="border-color:var(--red);color:var(--red);">🗑 DELETE</button>
+        <button class="refresh-btn ndcc-log-edit-btn" data-row="${row}">✎ EDIT</button>
+        <button class="refresh-btn ndcc-log-delete-btn" data-row="${row}" style="border-color:var(--red);color:var(--red);">🗑 DELETE</button>
       </td>
     </tr>`;
   }).join('');
 
-  tbody.querySelectorAll('.dhcc-log-edit-btn').forEach(btn => {
-    btn.onclick = () => { dhccLogEditRow = Number(btn.dataset.row); dhccRenderTradeLog(); };
+  tbody.querySelectorAll('.ndcc-log-edit-btn').forEach(btn => {
+    btn.onclick = () => { ndccLogEditRow = Number(btn.dataset.row); ndccRenderTradeLog(); };
   });
-  tbody.querySelectorAll('.dhcc-log-cancel-btn').forEach(btn => {
-    btn.onclick = () => { dhccLogEditRow = null; dhccRenderTradeLog(); };
+  tbody.querySelectorAll('.ndcc-log-cancel-btn').forEach(btn => {
+    btn.onclick = () => { ndccLogEditRow = null; ndccRenderTradeLog(); };
   });
-  tbody.querySelectorAll('.dhcc-log-save-btn').forEach(btn => {
-    btn.onclick = () => dhccLogSaveEdit(Number(btn.dataset.row));
+  tbody.querySelectorAll('.ndcc-log-save-btn').forEach(btn => {
+    btn.onclick = () => ndccLogSaveEdit(Number(btn.dataset.row));
   });
-  tbody.querySelectorAll('.dhcc-log-delete-btn').forEach(btn => {
-    btn.onclick = () => dhccLogDeleteRow(Number(btn.dataset.row));
+  tbody.querySelectorAll('.ndcc-log-delete-btn').forEach(btn => {
+    btn.onclick = () => ndccLogDeleteRow(Number(btn.dataset.row));
   });
 }
 
-async function dhccLogSaveEdit(row){
-  const tr = document.querySelector(`#dhcc-log-table-tbody tr[data-row="${row}"]`);
-  const symbol = tr.querySelector('.dhcc-edit-symbol').value;
-  const action = tr.querySelector('.dhcc-edit-action').value;
-  const date = tr.querySelector('.dhcc-edit-date').value;
-  const qty = tr.querySelector('.dhcc-edit-qty').value;
-  const price = tr.querySelector('.dhcc-edit-price').value;
+async function ndccLogSaveEdit(row){
+  const tr = document.querySelector(`#ndcc-log-table-tbody tr[data-row="${row}"]`);
+  const symbol = tr.querySelector('.ndcc-edit-symbol').value;
+  const action = tr.querySelector('.ndcc-edit-action').value;
+  const date = tr.querySelector('.ndcc-edit-date').value;
+  const qty = tr.querySelector('.ndcc-edit-qty').value;
+  const price = tr.querySelector('.ndcc-edit-price').value;
   if(!symbol || !date || !qty || !price){ alert('Fill in symbol, date, qty and price.'); return; }
-  const btn = tr.querySelector('.dhcc-log-save-btn');
+  const btn = tr.querySelector('.ndcc-log-save-btn');
   btn.disabled = true; btn.textContent = 'SAVING...';
   try{
-    await dhccPostOp({op: 'update', rowIndex: row, Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
-    dhccLogEditRow = null;
-    await dhccRefresh();
+    await ndccPostOp({op: 'update', rowIndex: row, Symbol: symbol, Action: action, Date: date, Qty: Number(qty), Price: Number(price)});
+    ndccLogEditRow = null;
+    await ndccRefresh();
   }catch(err){
     alert('Failed to save: ' + err.message);
     btn.disabled = false; btn.textContent = 'SAVE';
   }
 }
 
-async function dhccLogDeleteRow(row){
-  const t = (window._dhccTrades || []).find(x => x._row === row);
+async function ndccLogDeleteRow(row){
+  const t = (window._ndccTrades || []).find(x => x._row === row);
   const label = t ? `${t.Action} ${t.Qty} ${t.Symbol} @ ₹${t.Price} on ${t.Date}` : `row ${row}`;
   if(!confirm(`Delete this logged trade?\n\n${label}\n\nThis can't be undone.`)) return;
   try{
-    await dhccPostOp({op: 'delete', rowIndex: row});
-    await dhccRefresh();
+    await ndccPostOp({op: 'delete', rowIndex: row});
+    await ndccRefresh();
   }catch(err){
     alert('Failed to delete: ' + err.message);
   }
 }
 
-let dhccInitialized = false;
-function dhccInit(){
-  dhccInitialized = true;
-  eqFetchSupertrend().then(() => staleCheckPrices('page-dhcc', 'Prices (Supertrend, RSI)'));
-  subTabInit('dhcc', ['performance', 'signals', 'positions', 'log']);
+let ndccInitialized = false;
+function ndccInit(){
+  ndccInitialized = true;
+  eqFetchSupertrend().then(() => staleCheckPrices('page-ndcc', 'Prices (Supertrend, RSI)'));
+  subTabInit('ndcc', ['performance', 'signals', 'positions', 'log']);
   const todayIso = new Date().toISOString().slice(0, 10);
-  document.getElementById('dhcc-f-date').value = todayIso;
-  document.getElementById('dhcc-f-symbol').innerHTML = dhccSymbolOptionsHtml();
-  document.getElementById('dhcc-sheet-url').value = dhccGetSheetUrl();
-  document.getElementById('dhcc-sheet-url').addEventListener('change', async (e) => {
-    dhccSaveSheetUrl(e.target.value);
-    window._dhccTrades = null;
-    await dhccRefresh();
+  document.getElementById('ndcc-f-date').value = todayIso;
+  document.getElementById('ndcc-f-symbol').innerHTML = ndccSymbolOptionsHtml();
+  document.getElementById('ndcc-sheet-url').value = ndccGetSheetUrl();
+  document.getElementById('ndcc-sheet-url').addEventListener('change', async (e) => {
+    ndccSaveSheetUrl(e.target.value);
+    window._ndccTrades = null;
+    await ndccRefresh();
   });
-  document.getElementById('dhcc-log-btn').onclick = dhccLogTrade;
-  document.getElementById('dhcc-refresh-btn').onclick = dhccRefresh;
+  document.getElementById('ndcc-log-btn').onclick = ndccLogTrade;
+  document.getElementById('ndcc-refresh-btn').onclick = ndccRefresh;
 
-  dhccBulkAddRows(15);
-  document.getElementById('dhcc-tab-quick-btn').onclick = () => dhccSwitchLogTab('quick');
-  document.getElementById('dhcc-tab-bulk-btn').onclick = () => dhccSwitchLogTab('bulk');
-  dhccSwitchLogTab('quick');
-  document.getElementById('dhcc-bulk-addrows-btn').onclick = () => dhccBulkAddRows(15);
-  document.getElementById('dhcc-bulk-clear-btn').onclick = dhccBulkClear;
-  document.getElementById('dhcc-bulk-log-btn').onclick = dhccLogBulk;
+  ndccBulkAddRows(15);
+  document.getElementById('ndcc-tab-quick-btn').onclick = () => ndccSwitchLogTab('quick');
+  document.getElementById('ndcc-tab-bulk-btn').onclick = () => ndccSwitchLogTab('bulk');
+  ndccSwitchLogTab('quick');
+  document.getElementById('ndcc-bulk-addrows-btn').onclick = () => ndccBulkAddRows(15);
+  document.getElementById('ndcc-bulk-clear-btn').onclick = ndccBulkClear;
+  document.getElementById('ndcc-bulk-log-btn').onclick = ndccLogBulk;
 
   const reconDefault = nd252DefaultReconRange();
-  document.getElementById('dhcc-recon-from').value = reconDefault.from;
-  document.getElementById('dhcc-recon-to').value = reconDefault.to;
-  document.getElementById('dhcc-recon-check-btn').onclick = dhccReconCheck;
+  document.getElementById('ndcc-recon-from').value = reconDefault.from;
+  document.getElementById('ndcc-recon-to').value = reconDefault.to;
+  document.getElementById('ndcc-recon-check-btn').onclick = ndccReconCheck;
 
-  document.getElementById('dhcc-log-filter').addEventListener('input', (e) => {
-    dhccLogFilter = e.target.value.trim().toUpperCase();
-    dhccRenderTradeLog();
+  document.getElementById('ndcc-log-filter').addEventListener('input', (e) => {
+    ndccLogFilter = e.target.value.trim().toUpperCase();
+    ndccRenderTradeLog();
   });
-  document.getElementById('dhcc-log-table-header').onclick = () => {
-    const body = document.getElementById('dhcc-log-table-body');
-    const chevron = document.getElementById('dhcc-log-table-chevron');
+  document.getElementById('ndcc-log-table-header').onclick = () => {
+    const body = document.getElementById('ndcc-log-table-body');
+    const chevron = document.getElementById('ndcc-log-table-chevron');
     const collapsed = body.style.display === 'none';
     body.style.display = collapsed ? '' : 'none';
     chevron.textContent = collapsed ? '▾' : '▸';
   };
 
-  dhccRefresh();
+  ndccRefresh();
 }
 
 // ============================================================

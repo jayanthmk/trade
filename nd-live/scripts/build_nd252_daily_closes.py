@@ -7,7 +7,7 @@ Source is the price feed (the same source the backtester's own price cache is bu
 symbols are fetched as <SYMBOL>.NS. Output is a small committed file the engine reads offline.
 
 Usage:
-  python scripts/build_dh252_daily_closes.py \
+  python scripts/build_nd252_daily_closes.py \
     --trade-log data/nd252_trade_log.json --out data/nd252_daily_closes.json
 """
 

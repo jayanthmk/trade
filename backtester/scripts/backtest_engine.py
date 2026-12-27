@@ -225,7 +225,7 @@ def run_backtest(params=None, symbols=None):
 
     # One {date: (O, H, L, C, ema_fast, ema_slow, rolling_high)} dict per symbol: the hot loop
     # below does O(1) dict lookups instead of pandas `date in df.index` + `df.loc[date]`
-    # (~1.9M lookups on the full universe; same approach as backtest_252dh_supertrend.py).
+    # (~1.9M lookups on the full universe; same approach as backtest_252nd_supertrend.py).
     data = {}
     for sym, df in raw_data.items():
         pdf = prep_symbol_df(df, params)

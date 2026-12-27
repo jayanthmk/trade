@@ -229,7 +229,7 @@ A win rate near 41% is normal for these systems. Tables of record: `swing-backte
 | ND session | Signs out unpredictably; reauthorise in the claude.ai connector settings (this session cannot start the sign-in). `/check-connectors` finds it |
 | MCP pagination | The AZ MCP returns 100 rows per call; merge pages (use `limit` 500) before the scripts |
 | GIFT Nifty | Not on the price feed. AZ MCP `market quote` on `NSEIX:GIFT NIFTY` gives the live level; ND lists it (`IDX_I` 5024) but returned no live level |
-| Allowed hosts | the price feed, `api.az.trade`, `nsearchives.nseindia.com`, plus research source, research source, research source, research source, research source and research source (added 2026-11-25; the web-fetch tool still fails DNS on most, `curl` works for research source) |
+| Allowed hosts | the price feed, `api.kite.trade`, `nsearchives.nseindia.com`, plus research source, research source, research source, research source, research source and research source (added 2026-11-25; the web-fetch tool still fails DNS on most, `curl` works for research source) |
 | Plugin servers | GitHub, Slack and similar plugin servers fail through the proxy; none of the skills use them |
 
 ## 11. Known gotchas and open items

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 import backtest_engine as e
-import backtest_252dh_supertrend as d252
+import backtest_252nd_supertrend as d252
 
 
 def series(n=260, start=100.0, step=0.3):
@@ -184,7 +184,7 @@ def test_sst_ranking_matches_random_priority_when_cap_does_not_bind():
     assert core(run_sst(frames, entry_priority="breakout_strength")) == core(run_sst(frames, entry_priority="random"))
 
 
-def test_252dh_symbol_order_ranks_buys_by_strength_after_sells():
+def test_252nd_symbol_order_ranks_buys_by_strength_after_sells():
     syms = list("ABCDEFG")
     day = pd.Timestamp("2026-03-02")
     strengths = {"C": 0.01, "E": 0.09, "G": 0.05}
@@ -195,7 +195,7 @@ def test_252dh_symbol_order_ranks_buys_by_strength_after_sells():
     assert d252.symbol_order(syms, day, "random", 1, first=["B"], strengths=strengths)[0] == "B"
 
 
-def test_252dh_biggest_breakout_gets_the_only_cash():
+def test_252nd_biggest_breakout_gets_the_only_cash():
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
         raw.mkdir()
@@ -246,7 +246,7 @@ def test_entry_order_is_unbiased_over_many_dates():
         assert 60 < firsts.count(s) < 140, (s, firsts.count(s))  # ~100 each
 
 
-def test_252dh_symbol_order():
+def test_252nd_symbol_order():
     syms = list("ABCD")
     day = pd.Timestamp("2026-03-02")
     assert d252.symbol_order(syms, day, "symbol") == syms
@@ -255,7 +255,7 @@ def test_252dh_symbol_order():
     assert all(40 < firsts.count(s) < 160 for s in syms)
 
 
-def test_252dh_sells_are_served_before_buys():
+def test_252nd_sells_are_served_before_buys():
     syms = list("ABCDEF")
     day = pd.Timestamp("2026-03-02")
     for seed in range(20):
@@ -264,7 +264,7 @@ def test_252dh_sells_are_served_before_buys():
     assert d252.symbol_order(syms, day, "symbol", first=["E", "C"]) == syms  # legacy mode is exact manifest order
 
 
-def test_252dh_cash_goes_to_random_not_first_symbol():
+def test_252nd_cash_goes_to_random_not_first_symbol():
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
         raw.mkdir()

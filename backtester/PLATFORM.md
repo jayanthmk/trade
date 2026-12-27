@@ -13,7 +13,7 @@
 | SST Equity Swing | Live (also on legacy trade) | Equity Trading Journal, Equity Alerts, Equity Dashboard | AZ Tradebook/Holdings upload (manual), `supertrend_full.json`, `market_screens_full.json` | Equity Trade Analysis DB (sheet script) |
 | Options Selling (strangles) | Live, 3 brokers | Open Positions, AZ Option Trade Analysis | AZ/ND/IC position dumps (manual paste → parsed), `supertrend.json`, `market_screens.json` | Option Trade Analysis DB (sheet script) |
 | Dividend/Longterm | Live, signal-only | IC Dividend Longterm | Fixed 29-stock universe, `supertrend_full.json`/`market_screens_full.json` | None (no logging, no sheet) |
-| ND Covered Call | Live, signal + log | ND Options & Covered Call | Fixed 10-stock universe, same Supertrend/RSI feed | DHCC_TRADES tab (shares 52DH Forward Journal's sheet) |
+| ND Covered Call | Live, signal + log | ND Options & Covered Call | Fixed 10-stock universe, same Supertrend/RSI feed | NDCC_TRADES tab (shares 52DH Forward Journal's sheet) |
 | 52-Week High Forward Journal | Live | 52 Week High Forward Journal | `market_screens_full.json`, same Supertrend feed | 252DH Forward Journal sheet script |
 | IVP Options Screener | Live, entry-screening only | IVP Screener | `options_snapshot.json`, `supertrend.json`, `market_screens.json`, IVP legacy sheet | IVP Screener DB (sheet script) |
 | Backtesting Engine | Live | Strategy Builder, Results, Universe, Backfill, Stock Detail, Stock Threshold Analysis | Historical OHLC parquet (`checkpoints/`) | None — local compute, GitHub Actions |
