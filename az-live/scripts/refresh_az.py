@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent          # az-live/
 SCRIPTS = ROOT / "scripts"
 DATA = ROOT / "data"
-RAW = "https://raw.githubusercontent.com/jayanthmk/trade/{branch}/{name}"
+RAW = "https://raw.githubusercontent.com/jayanthmk/trade/{branch}/backtester/{name}"
 FILES = ["market_screens_full.json", "supertrend_full.json"]
 
 
