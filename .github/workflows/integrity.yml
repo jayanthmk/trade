@@ -4,7 +4,8 @@ name: Integrity checks
 #  1. scripts/check_separation.py   no cross-broker imports or paths, core/ imports no broker code, page registry entries stay in their own folder
 #  2. tests/parity/parity.py check  every engine output equals the frozen baseline (offline, frozen clock and bars)
 #  3. scripts/run_unit_tests.py     the broker / tool unit tests
-#  4. scripts/check_rules_consistency.py and scripts/sync_skill_blocks.py --check
+#  4. scripts/stamp_assets.py --check  the js/ cache-busting stamps in index.html are current
+#  5. scripts/check_rules_consistency.py and scripts/sync_skill_blocks.py --check
 # Runs only when code, rules, skills or the page change, not on the daily data-refresh commits.
 
 on:
@@ -21,6 +22,7 @@ on:
       - "tests/parity/**"
       - "scripts/**"
       - "index.html"
+      - "js/**"
       - "CLAUDE.md"
       - ".claude/skills/**"
       - ".github/workflows/integrity.yml"
@@ -31,6 +33,7 @@ on:
       - "tests/parity/**"
       - "scripts/**"
       - "index.html"
+      - "js/**"
       - "CLAUDE.md"
       - ".claude/skills/**"
   workflow_dispatch: {}
@@ -61,6 +64,9 @@ jobs:
 
       - name: Unit tests
         run: python scripts/run_unit_tests.py
+
+      - name: Script stamps
+        run: python scripts/stamp_assets.py --check
 
       - name: Rules and skills consistency
         run: |

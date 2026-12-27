@@ -72,7 +72,7 @@ Read left to right: connectors and public data feed the refresh skills; each ref
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The whole website (single file, GitHub Pages from branch `claude/beautiful-hamilton-fwa55n`). Workspaces ND/AZ/IC, contract-driven pages, Covered Call page, Options book check panel |
+| `index.html` + `js/*.js` | The whole website (markup and styles in `index.html`, code in nine ordered scripts under `js/`, GitHub Pages from branch `claude/beautiful-hamilton-fwa55n`). Workspaces ND/AZ/IC, contract-driven pages, Covered Call page, Options book check panel |
 | `nd-live/` (ND) | ND snapshot, fills ledger, engine, guardrails, order and option scripts, `data/` (rules, config, raw MCP text under `cc_raw/`) |
 | `az-live/` (AZ) | Same shape for AZ plus GTT scripts, move-from-sheet baseline, `scan_gtts.py` |
 | `ic-live/` (IC) | Dividend universe, 52-week-low entry, covered call, `build_gtt_levels.py` (calculated stop/target), manual positions import |

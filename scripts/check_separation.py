@@ -3,7 +3,7 @@
 Fails (exit 1) when
   1. a Python file in `<broker>-live/` names another broker's folder in code (imports, sys.path, file paths; docstrings and comments are ignored),
   2. a file in `core/` imports a module that only exists inside a broker's scripts folder, or names any `<broker>-live` folder in code,
-  3. the page's `WORKSPACES` registry entry of one broker reads another broker's `<broker>-live/` files.
+  3. the page's `WORKSPACES` registry entry (js/02-workspaces.js) of one broker reads another broker's `<broker>-live/` files.
 Run: python scripts/check_separation.py [--root DIR]
 """
 import ast
@@ -76,7 +76,7 @@ def main(root: Path):
         for ln, s in code_strings(tree):
             if re.search(r"\b(nd|az|ic|mc)-live\b", s):
                 errs.append(f"{rel}:{ln} names a broker folder in code ({s[:60]!r})")
-    page = root / "index.html"
+    page = next((f for f in sorted((root / "js").glob("*.js")) if "const WORKSPACES = {" in f.read_text()), root / "index.html")
     if page.is_file():
         h = page.read_text()
         i = h.find("const WORKSPACES = {")
@@ -91,7 +91,7 @@ def main(root: Path):
                 if cur:
                     for o in BROKERS:
                         if o != cur and f"{o}-live/" in line:
-                            errs.append(f"index.html:{n} WORKSPACES.{cur} reads {o}-live/")
+                            errs.append(f"{page.relative_to(root).as_posix()}:{n} WORKSPACES.{cur} reads {o}-live/")
     if errs:
         print("SEPARATION FAILED:")
         for e in errs:

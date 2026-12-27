@@ -78,14 +78,14 @@ def broker_checks(broker, tag):
 
 
 def doc_checks(nd, az):
-    html = (ROOT / "index.html").read_text()
+    html = (ROOT / "index.html").read_text() + "".join(f.read_text() for f in sorted((ROOT / "js").glob("*.js")))   # the page is index.html + js/*.js
     for m in re.finditer(r"(?:flipped to green in|within) the last (\d+) trading days", html):
         if int(m.group(1)) != az["entry_window_trading_days"]:
-            bad(f"index.html page copy says 'last {m.group(1)} trading days' but AZ rules.json entry_window_trading_days = {az['entry_window_trading_days']}")
+            bad(f"page copy (index.html / js) says 'last {m.group(1)} trading days' but AZ rules.json entry_window_trading_days = {az['entry_window_trading_days']}")
     for m in re.finditer(r"addTriggerPct: *(-?\d+(?:\.\d+)?)", html):
         v = float(m.group(1))
         if v not in (nd["add_trigger_pct"], az["add_trigger_pct"]):
-            bad(f"index.html fallback addTriggerPct {v} matches neither rules.json")
+            bad(f"page fallback addTriggerPct {v} matches neither rules.json")
     md = (ROOT / "CLAUDE.md").read_text()
     row = next((l for l in md.splitlines() if l.startswith("| Entry |")), "")
     m = re.search(r"within the last (\d+) trading days", row)
