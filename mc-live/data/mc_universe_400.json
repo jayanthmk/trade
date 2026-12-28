@@ -1,0 +1,1992 @@
+{
+ "_note": "MC universe v3: the 400 stocks of the 200/50 EMA playbook, typed from the user's screen recording 2026-12-28 (section 8, Final 400-Stock Universe). MID = Bucket A (1-200), MICRO = Bucket B (201-400; -20% floor applies). Symbols are as printed; verify against the NSE list before use. Edited 2026-12-28 on the user's word: DISA->DISAQ, ICICIPRULI->ICICILIFE, SUVENPHAR->COHANCE; dropped ADCINDIA, DANISH, HIGHENE, JBCHEPHARM (not on NSE). Original list numbers kept in 'n'.",
+ "stocks": [
+  {
+   "n": 1,
+   "symbol": "CUMMINSIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 2,
+   "symbol": "CGPOWER",
+   "bucket": "MID"
+  },
+  {
+   "n": 3,
+   "symbol": "GVT&D",
+   "bucket": "MID"
+  },
+  {
+   "n": 4,
+   "symbol": "THERMAX",
+   "bucket": "MID"
+  },
+  {
+   "n": 5,
+   "symbol": "APARINDS",
+   "bucket": "MID"
+  },
+  {
+   "n": 6,
+   "symbol": "POLYCAB",
+   "bucket": "MID"
+  },
+  {
+   "n": 7,
+   "symbol": "KEI",
+   "bucket": "MID"
+  },
+  {
+   "n": 8,
+   "symbol": "SUPREMEIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 9,
+   "symbol": "ASTRAL",
+   "bucket": "MID"
+  },
+  {
+   "n": 10,
+   "symbol": "TIINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 11,
+   "symbol": "BHARATFORG",
+   "bucket": "MID"
+  },
+  {
+   "n": 12,
+   "symbol": "ASHOKLEY",
+   "bucket": "MID"
+  },
+  {
+   "n": 13,
+   "symbol": "SCHAEFFLER",
+   "bucket": "MID"
+  },
+  {
+   "n": 14,
+   "symbol": "SKFINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 15,
+   "symbol": "TIMKEN",
+   "bucket": "MID"
+  },
+  {
+   "n": 16,
+   "symbol": "AIAENG",
+   "bucket": "MID"
+  },
+  {
+   "n": 17,
+   "symbol": "CARBORUNIV",
+   "bucket": "MID"
+  },
+  {
+   "n": 18,
+   "symbol": "LINDEINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 19,
+   "symbol": "HONAUT",
+   "bucket": "MID"
+  },
+  {
+   "n": 20,
+   "symbol": "3MINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 21,
+   "symbol": "BDL",
+   "bucket": "MID"
+  },
+  {
+   "n": 22,
+   "symbol": "MAZDOCK",
+   "bucket": "MID"
+  },
+  {
+   "n": 23,
+   "symbol": "ABBOTINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 24,
+   "symbol": "ALKEM",
+   "bucket": "MID"
+  },
+  {
+   "n": 25,
+   "symbol": "LUPIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 26,
+   "symbol": "AUROPHARMA",
+   "bucket": "MID"
+  },
+  {
+   "n": 27,
+   "symbol": "AJANTPHARM",
+   "bucket": "MID"
+  },
+  {
+   "n": 28,
+   "symbol": "IPCALAB",
+   "bucket": "MID"
+  },
+  {
+   "n": 29,
+   "symbol": "GLAXO",
+   "bucket": "MID"
+  },
+  {
+   "n": 30,
+   "symbol": "GLENMARK",
+   "bucket": "MID"
+  },
+  {
+   "n": 31,
+   "symbol": "BIOCON",
+   "bucket": "MID"
+  },
+  {
+   "n": 32,
+   "symbol": "SYNGENE",
+   "bucket": "MID"
+  },
+  {
+   "n": 33,
+   "symbol": "LAURUSLABS",
+   "bucket": "MID"
+  },
+  {
+   "n": 34,
+   "symbol": "MAXHEALTH",
+   "bucket": "MID"
+  },
+  {
+   "n": 35,
+   "symbol": "FORTIS",
+   "bucket": "MID"
+  },
+  {
+   "n": 36,
+   "symbol": "ASTERDM",
+   "bucket": "MID"
+  },
+  {
+   "n": 37,
+   "symbol": "NH",
+   "bucket": "MID"
+  },
+  {
+   "n": 38,
+   "symbol": "SRF",
+   "bucket": "MID"
+  },
+  {
+   "n": 39,
+   "symbol": "PIIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 40,
+   "symbol": "COROMANDEL",
+   "bucket": "MID"
+  },
+  {
+   "n": 41,
+   "symbol": "DEEPAKNTR",
+   "bucket": "MID"
+  },
+  {
+   "n": 42,
+   "symbol": "NAVINFLUOR",
+   "bucket": "MID"
+  },
+  {
+   "n": 43,
+   "symbol": "FLUOROCHEM",
+   "bucket": "MID"
+  },
+  {
+   "n": 44,
+   "symbol": "BAYERCROP",
+   "bucket": "MID"
+  },
+  {
+   "n": 45,
+   "symbol": "PERSISTENT",
+   "bucket": "MID"
+  },
+  {
+   "n": 46,
+   "symbol": "COFORGE",
+   "bucket": "MID"
+  },
+  {
+   "n": 47,
+   "symbol": "MPHASIS",
+   "bucket": "MID"
+  },
+  {
+   "n": 48,
+   "symbol": "LTTS",
+   "bucket": "MID"
+  },
+  {
+   "n": 49,
+   "symbol": "KPITTECH",
+   "bucket": "MID"
+  },
+  {
+   "n": 50,
+   "symbol": "TATAELXSI",
+   "bucket": "MID"
+  },
+  {
+   "n": 51,
+   "symbol": "OFSS",
+   "bucket": "MID"
+  },
+  {
+   "n": 52,
+   "symbol": "TATACOMM",
+   "bucket": "MID"
+  },
+  {
+   "n": 53,
+   "symbol": "NAUKRI",
+   "bucket": "MID"
+  },
+  {
+   "n": 54,
+   "symbol": "POLICYBZR",
+   "bucket": "MID"
+  },
+  {
+   "n": 55,
+   "symbol": "NYKAA",
+   "bucket": "MID"
+  },
+  {
+   "n": 56,
+   "symbol": "INDIAMART",
+   "bucket": "MID"
+  },
+  {
+   "n": 57,
+   "symbol": "AFFLE",
+   "bucket": "MID"
+  },
+  {
+   "n": 58,
+   "symbol": "MCX",
+   "bucket": "MID"
+  },
+  {
+   "n": 59,
+   "symbol": "FEDERALBNK",
+   "bucket": "MID"
+  },
+  {
+   "n": 60,
+   "symbol": "AUBANK",
+   "bucket": "MID"
+  },
+  {
+   "n": 61,
+   "symbol": "IDFCFIRSTB",
+   "bucket": "MID"
+  },
+  {
+   "n": 62,
+   "symbol": "MAHABANK",
+   "bucket": "MID"
+  },
+  {
+   "n": 63,
+   "symbol": "SUNDARMFIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 64,
+   "symbol": "MUTHOOTFIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 65,
+   "symbol": "M&MFIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 66,
+   "symbol": "LTF",
+   "bucket": "MID"
+  },
+  {
+   "n": 67,
+   "symbol": "POONAWALLA",
+   "bucket": "MID"
+  },
+  {
+   "n": 68,
+   "symbol": "LICHSGFIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 69,
+   "symbol": "MFSL",
+   "bucket": "MID"
+  },
+  {
+   "n": 70,
+   "symbol": "ICICILIFE",
+   "bucket": "MID",
+   "symbol_as_printed": "ICICIPRULI"
+  },
+  {
+   "n": 71,
+   "symbol": "ICICIGI",
+   "bucket": "MID"
+  },
+  {
+   "n": 72,
+   "symbol": "SBICARD",
+   "bucket": "MID"
+  },
+  {
+   "n": 73,
+   "symbol": "HDFCAMC",
+   "bucket": "MID"
+  },
+  {
+   "n": 74,
+   "symbol": "NAM-INDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 75,
+   "symbol": "CDSL",
+   "bucket": "MID"
+  },
+  {
+   "n": 76,
+   "symbol": "CRISIL",
+   "bucket": "MID"
+  },
+  {
+   "n": 77,
+   "symbol": "MARICO",
+   "bucket": "MID"
+  },
+  {
+   "n": 78,
+   "symbol": "COLPAL",
+   "bucket": "MID"
+  },
+  {
+   "n": 79,
+   "symbol": "DABUR",
+   "bucket": "MID"
+  },
+  {
+   "n": 80,
+   "symbol": "PGHH",
+   "bucket": "MID"
+  },
+  {
+   "n": 81,
+   "symbol": "UNITDSPR",
+   "bucket": "MID"
+  },
+  {
+   "n": 82,
+   "symbol": "UBL",
+   "bucket": "MID"
+  },
+  {
+   "n": 83,
+   "symbol": "PAGEIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 84,
+   "symbol": "KALYANKJIL",
+   "bucket": "MID"
+  },
+  {
+   "n": 85,
+   "symbol": "INDHOTEL",
+   "bucket": "MID"
+  },
+  {
+   "n": 86,
+   "symbol": "JUBLFOOD",
+   "bucket": "MID"
+  },
+  {
+   "n": 87,
+   "symbol": "DIXON",
+   "bucket": "MID"
+  },
+  {
+   "n": 88,
+   "symbol": "VOLTAS",
+   "bucket": "MID"
+  },
+  {
+   "n": 89,
+   "symbol": "UNOMINDA",
+   "bucket": "MID"
+  },
+  {
+   "n": 90,
+   "symbol": "ENDURANCE",
+   "bucket": "MID"
+  },
+  {
+   "n": 91,
+   "symbol": "BALKRISIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 92,
+   "symbol": "ESCORTS",
+   "bucket": "MID"
+  },
+  {
+   "n": 93,
+   "symbol": "EXIDEIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 94,
+   "symbol": "BOSCHLTD",
+   "bucket": "MID"
+  },
+  {
+   "n": 95,
+   "symbol": "GODREJPROP",
+   "bucket": "MID"
+  },
+  {
+   "n": 96,
+   "symbol": "OBEROIRLTY",
+   "bucket": "MID"
+  },
+  {
+   "n": 97,
+   "symbol": "PRESTIGE",
+   "bucket": "MID"
+  },
+  {
+   "n": 98,
+   "symbol": "PHOENIXLTD",
+   "bucket": "MID"
+  },
+  {
+   "n": 99,
+   "symbol": "JKCEMENT",
+   "bucket": "MID"
+  },
+  {
+   "n": 100,
+   "symbol": "BERGEPAINT",
+   "bucket": "MID"
+  },
+  {
+   "n": 101,
+   "symbol": "TRITURBINE",
+   "bucket": "MID"
+  },
+  {
+   "n": 102,
+   "symbol": "TDPOWERSYS",
+   "bucket": "MID"
+  },
+  {
+   "n": 103,
+   "symbol": "ACE",
+   "bucket": "MID"
+  },
+  {
+   "n": 104,
+   "symbol": "ELECON",
+   "bucket": "MID"
+  },
+  {
+   "n": 105,
+   "symbol": "VOLTAMP",
+   "bucket": "MID"
+  },
+  {
+   "n": 106,
+   "symbol": "KIRLOSBROS",
+   "bucket": "MID"
+  },
+  {
+   "n": 107,
+   "symbol": "KIRLPNU",
+   "bucket": "MID"
+  },
+  {
+   "n": 108,
+   "symbol": "KIRLOSENG",
+   "bucket": "MID"
+  },
+  {
+   "n": 109,
+   "symbol": "KEC",
+   "bucket": "MID"
+  },
+  {
+   "n": 110,
+   "symbol": "KPIL",
+   "bucket": "MID"
+  },
+  {
+   "n": 111,
+   "symbol": "TIIL",
+   "bucket": "MID"
+  },
+  {
+   "n": 112,
+   "symbol": "PRAJIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 113,
+   "symbol": "ISGEC",
+   "bucket": "MID"
+  },
+  {
+   "n": 114,
+   "symbol": "INGERRAND",
+   "bucket": "MID"
+  },
+  {
+   "n": 115,
+   "symbol": "VESUVIUS",
+   "bucket": "MID"
+  },
+  {
+   "n": 116,
+   "symbol": "GRINDWELL",
+   "bucket": "MID"
+  },
+  {
+   "n": 117,
+   "symbol": "RHIM",
+   "bucket": "MID"
+  },
+  {
+   "n": 118,
+   "symbol": "FINCABLES",
+   "bucket": "MID"
+  },
+  {
+   "n": 119,
+   "symbol": "FINPIPE",
+   "bucket": "MID"
+  },
+  {
+   "n": 120,
+   "symbol": "DATAPATTNS",
+   "bucket": "MID"
+  },
+  {
+   "n": 121,
+   "symbol": "ASTRAMICRO",
+   "bucket": "MID"
+  },
+  {
+   "n": 122,
+   "symbol": "GRSE",
+   "bucket": "MID"
+  },
+  {
+   "n": 123,
+   "symbol": "NATCOPHARM",
+   "bucket": "MID"
+  },
+  {
+   "n": 124,
+   "symbol": "CAPLIPOINT",
+   "bucket": "MID"
+  },
+  {
+   "n": 125,
+   "symbol": "ERIS",
+   "bucket": "MID"
+  },
+  {
+   "n": 127,
+   "symbol": "APLLTD",
+   "bucket": "MID"
+  },
+  {
+   "n": 128,
+   "symbol": "GRANULES",
+   "bucket": "MID"
+  },
+  {
+   "n": 129,
+   "symbol": "CONCORDBIO",
+   "bucket": "MID"
+  },
+  {
+   "n": 130,
+   "symbol": "NEULANDLAB",
+   "bucket": "MID"
+  },
+  {
+   "n": 131,
+   "symbol": "COHANCE",
+   "bucket": "MID",
+   "symbol_as_printed": "SUVENPHAR"
+  },
+  {
+   "n": 132,
+   "symbol": "GLAND",
+   "bucket": "MID"
+  },
+  {
+   "n": 133,
+   "symbol": "EMCURE",
+   "bucket": "MID"
+  },
+  {
+   "n": 134,
+   "symbol": "KIMS",
+   "bucket": "MID"
+  },
+  {
+   "n": 135,
+   "symbol": "RAINBOW",
+   "bucket": "MID"
+  },
+  {
+   "n": 136,
+   "symbol": "METROPOLIS",
+   "bucket": "MID"
+  },
+  {
+   "n": 137,
+   "symbol": "LALPATHLAB",
+   "bucket": "MID"
+  },
+  {
+   "n": 138,
+   "symbol": "FINEORG",
+   "bucket": "MID"
+  },
+  {
+   "n": 139,
+   "symbol": "CLEAN",
+   "bucket": "MID"
+  },
+  {
+   "n": 140,
+   "symbol": "VINATIORGA",
+   "bucket": "MID"
+  },
+  {
+   "n": 141,
+   "symbol": "GALAXYSURF",
+   "bucket": "MID"
+  },
+  {
+   "n": 142,
+   "symbol": "AETHER",
+   "bucket": "MID"
+  },
+  {
+   "n": 143,
+   "symbol": "PCBL",
+   "bucket": "MID"
+  },
+  {
+   "n": 144,
+   "symbol": "SUMICHEM",
+   "bucket": "MID"
+  },
+  {
+   "n": 145,
+   "symbol": "CYIENT",
+   "bucket": "MID"
+  },
+  {
+   "n": 146,
+   "symbol": "BSOFT",
+   "bucket": "MID"
+  },
+  {
+   "n": 147,
+   "symbol": "ZENSARTECH",
+   "bucket": "MID"
+  },
+  {
+   "n": 148,
+   "symbol": "SONATSOFTW",
+   "bucket": "MID"
+  },
+  {
+   "n": 149,
+   "symbol": "FSL",
+   "bucket": "MID"
+  },
+  {
+   "n": 150,
+   "symbol": "ECLERX",
+   "bucket": "MID"
+  },
+  {
+   "n": 151,
+   "symbol": "NEWGEN",
+   "bucket": "MID"
+  },
+  {
+   "n": 152,
+   "symbol": "INTELLECT",
+   "bucket": "MID"
+  },
+  {
+   "n": 153,
+   "symbol": "MASTEK",
+   "bucket": "MID"
+  },
+  {
+   "n": 154,
+   "symbol": "HAPPSTMNDS",
+   "bucket": "MID"
+  },
+  {
+   "n": 155,
+   "symbol": "LATENTVIEW",
+   "bucket": "MID"
+  },
+  {
+   "n": 156,
+   "symbol": "RATEGAIN",
+   "bucket": "MID"
+  },
+  {
+   "n": 157,
+   "symbol": "TANLA",
+   "bucket": "MID"
+  },
+  {
+   "n": 158,
+   "symbol": "ROUTE",
+   "bucket": "MID"
+  },
+  {
+   "n": 159,
+   "symbol": "CMSINFO",
+   "bucket": "MID"
+  },
+  {
+   "n": 160,
+   "symbol": "REDINGTON",
+   "bucket": "MID"
+  },
+  {
+   "n": 161,
+   "symbol": "KARURVYSYA",
+   "bucket": "MID"
+  },
+  {
+   "n": 162,
+   "symbol": "CUB",
+   "bucket": "MID"
+  },
+  {
+   "n": 163,
+   "symbol": "RBLBANK",
+   "bucket": "MID"
+  },
+  {
+   "n": 164,
+   "symbol": "EQUITASBNK",
+   "bucket": "MID"
+  },
+  {
+   "n": 165,
+   "symbol": "UJJIVANSFB",
+   "bucket": "MID"
+  },
+  {
+   "n": 166,
+   "symbol": "CANFINHOME",
+   "bucket": "MID"
+  },
+  {
+   "n": 167,
+   "symbol": "HOMEFIRST",
+   "bucket": "MID"
+  },
+  {
+   "n": 168,
+   "symbol": "APTUS",
+   "bucket": "MID"
+  },
+  {
+   "n": 169,
+   "symbol": "FIVESTAR",
+   "bucket": "MID"
+  },
+  {
+   "n": 170,
+   "symbol": "CREDITACC",
+   "bucket": "MID"
+  },
+  {
+   "n": 171,
+   "symbol": "MANAPPURAM",
+   "bucket": "MID"
+  },
+  {
+   "n": 172,
+   "symbol": "CAMS",
+   "bucket": "MID"
+  },
+  {
+   "n": 173,
+   "symbol": "KFINTECH",
+   "bucket": "MID"
+  },
+  {
+   "n": 174,
+   "symbol": "ANGELONE",
+   "bucket": "MID"
+  },
+  {
+   "n": 175,
+   "symbol": "MOTILALOFS",
+   "bucket": "MID"
+  },
+  {
+   "n": 176,
+   "symbol": "ANANDRATHI",
+   "bucket": "MID"
+  },
+  {
+   "n": 177,
+   "symbol": "360ONE",
+   "bucket": "MID"
+  },
+  {
+   "n": 178,
+   "symbol": "NUVAMA",
+   "bucket": "MID"
+  },
+  {
+   "n": 179,
+   "symbol": "BLUESTARCO",
+   "bucket": "MID"
+  },
+  {
+   "n": 180,
+   "symbol": "AMBER",
+   "bucket": "MID"
+  },
+  {
+   "n": 181,
+   "symbol": "KAYNES",
+   "bucket": "MID"
+  },
+  {
+   "n": 182,
+   "symbol": "SYRMA",
+   "bucket": "MID"
+  },
+  {
+   "n": 183,
+   "symbol": "KAJARIACER",
+   "bucket": "MID"
+  },
+  {
+   "n": 184,
+   "symbol": "CERA",
+   "bucket": "MID"
+  },
+  {
+   "n": 185,
+   "symbol": "CENTURYPLY",
+   "bucket": "MID"
+  },
+  {
+   "n": 186,
+   "symbol": "SAFARI",
+   "bucket": "MID"
+  },
+  {
+   "n": 187,
+   "symbol": "VIPIND",
+   "bucket": "MID"
+  },
+  {
+   "n": 188,
+   "symbol": "RELAXO",
+   "bucket": "MID"
+  },
+  {
+   "n": 189,
+   "symbol": "BATAINDIA",
+   "bucket": "MID"
+  },
+  {
+   "n": 190,
+   "symbol": "JYOTHYLAB",
+   "bucket": "MID"
+  },
+  {
+   "n": 191,
+   "symbol": "BIKAJI",
+   "bucket": "MID"
+  },
+  {
+   "n": 192,
+   "symbol": "BECTORFOOD",
+   "bucket": "MID"
+  },
+  {
+   "n": 193,
+   "symbol": "CCL",
+   "bucket": "MID"
+  },
+  {
+   "n": 194,
+   "symbol": "CRAFTSMAN",
+   "bucket": "MID"
+  },
+  {
+   "n": 195,
+   "symbol": "SONACOMS",
+   "bucket": "MID"
+  },
+  {
+   "n": 196,
+   "symbol": "GABRIEL",
+   "bucket": "MID"
+  },
+  {
+   "n": 197,
+   "symbol": "JAMNAAUTO",
+   "bucket": "MID"
+  },
+  {
+   "n": 198,
+   "symbol": "SUPRAJIT",
+   "bucket": "MID"
+  },
+  {
+   "n": 199,
+   "symbol": "GRAVITA",
+   "bucket": "MID"
+  },
+  {
+   "n": 200,
+   "symbol": "WELCORP",
+   "bucket": "MID"
+  },
+  {
+   "n": 201,
+   "symbol": "SHAKTIPUMP",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 202,
+   "symbol": "ROTO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 203,
+   "symbol": "WPIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 204,
+   "symbol": "INDOTECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 205,
+   "symbol": "SHILCTECH",
+   "bucket": "MICRO",
+   "symbol_as_printed": "SHILCHTECH"
+  },
+  {
+   "n": 206,
+   "symbol": "TARIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 208,
+   "symbol": "CORDSCABLE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 209,
+   "symbol": "BIRLACABLE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 210,
+   "symbol": "UNIVCABLES",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 211,
+   "symbol": "PARACABLES",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 212,
+   "symbol": "DIACABS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 213,
+   "symbol": "SALZERELEC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 214,
+   "symbol": "HPL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 215,
+   "symbol": "PRECWIRE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 216,
+   "symbol": "RAMRAT",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 217,
+   "symbol": "WINDMACHIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 218,
+   "symbol": "DISAQ",
+   "bucket": "MICRO",
+   "symbol_as_printed": "DISA"
+  },
+  {
+   "n": 219,
+   "symbol": "MAZDA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 220,
+   "symbol": "KIRLOSIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 221,
+   "symbol": "LOKESHMACH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 222,
+   "symbol": "MACPOWER",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 223,
+   "symbol": "JYOTICNC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 224,
+   "symbol": "CONTROLPR",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 225,
+   "symbol": "HARSHA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 226,
+   "symbol": "MENONBE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 227,
+   "symbol": "BIMETAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 228,
+   "symbol": "NRBBEARING",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 229,
+   "symbol": "GNA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 230,
+   "symbol": "ROLEXRINGS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 231,
+   "symbol": "MMFL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 232,
+   "symbol": "RKFORGE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 233,
+   "symbol": "STEELCAS",
+   "bucket": "MICRO",
+   "symbol_as_printed": "STEELCAST"
+  },
+  {
+   "n": 234,
+   "symbol": "NELCAST",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 235,
+   "symbol": "GOODLUCK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 236,
+   "symbol": "HITECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 237,
+   "symbol": "HARIOMPIPE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 238,
+   "symbol": "GANDHITUBE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 239,
+   "symbol": "SURYAROSNI",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 240,
+   "symbol": "PENIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 241,
+   "symbol": "LGBBROSLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 242,
+   "symbol": "JAYBARMARU",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 243,
+   "symbol": "ACGL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 244,
+   "symbol": "PRECAM",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 245,
+   "symbol": "TALBROAUTO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 246,
+   "symbol": "LUMAXTECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 247,
+   "symbol": "LUMAXIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 248,
+   "symbol": "FIEMIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 249,
+   "symbol": "MINDACORP",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 250,
+   "symbol": "SANDHAR",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 251,
+   "symbol": "RANEHOLDIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 252,
+   "symbol": "RICOAUTO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 253,
+   "symbol": "APOLLO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 254,
+   "symbol": "IDEAFORGE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 255,
+   "symbol": "PARAS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 256,
+   "symbol": "SIKA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 257,
+   "symbol": "AVANTEL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 259,
+   "symbol": "TEXRAIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 260,
+   "symbol": "TITAGARH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 261,
+   "symbol": "ORIENTALTL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 262,
+   "symbol": "MANINDS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 263,
+   "symbol": "AHLUCONT",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 264,
+   "symbol": "PSPPROJECT",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 265,
+   "symbol": "HGINFRA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 266,
+   "symbol": "ASHOKA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 267,
+   "symbol": "CAPACITE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 268,
+   "symbol": "POWERMECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 269,
+   "symbol": "VPRPL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 270,
+   "symbol": "CEIGALL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 271,
+   "symbol": "AARTIDRUGS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 272,
+   "symbol": "MARKSANS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 273,
+   "symbol": "HIKAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 274,
+   "symbol": "DCAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 275,
+   "symbol": "SOLARA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 276,
+   "symbol": "SUPRIYA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 277,
+   "symbol": "WINDLAS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 278,
+   "symbol": "BETA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 279,
+   "symbol": "SENORES",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 280,
+   "symbol": "GUJTHEM",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 281,
+   "symbol": "FDC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 282,
+   "symbol": "INDOCO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 283,
+   "symbol": "SHILPAMED",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 284,
+   "symbol": "MOREPENLAB",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 285,
+   "symbol": "BLSE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 286,
+   "symbol": "GPTHEALTH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 287,
+   "symbol": "YATHARTH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 288,
+   "symbol": "KMCSHIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 289,
+   "symbol": "HCG",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 290,
+   "symbol": "SHALBY",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 291,
+   "symbol": "THYROCARE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 292,
+   "symbol": "LAXMIDENTL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 293,
+   "symbol": "POLYMED",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 294,
+   "symbol": "TARSONS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 295,
+   "symbol": "DHANUKA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 296,
+   "symbol": "HERANBA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 297,
+   "symbol": "ASTEC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 298,
+   "symbol": "BHAGERIA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 299,
+   "symbol": "TIRUMALCHM",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 300,
+   "symbol": "IGPL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 301,
+   "symbol": "SOTL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 302,
+   "symbol": "PANAMAPET",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 303,
+   "symbol": "TINNARUBR",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 304,
+   "symbol": "MODISONLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 305,
+   "symbol": "OAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 306,
+   "symbol": "YASHO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 307,
+   "symbol": "VIDHIING",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 308,
+   "symbol": "VISHNU",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 309,
+   "symbol": "EMUDHRA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 310,
+   "symbol": "INFOBEAN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 311,
+   "symbol": "SILVERTUC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 312,
+   "symbol": "AURIONPRO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 313,
+   "symbol": "NUCLEUS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 314,
+   "symbol": "SAKSOFT",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 315,
+   "symbol": "SASKEN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 316,
+   "symbol": "KELLTONTEC",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 317,
+   "symbol": "EXPLEOSOL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 318,
+   "symbol": "GENESYS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 319,
+   "symbol": "CEINSYS",
+   "bucket": "MICRO",
+   "symbol_as_printed": "CEINSYSTECH"
+  },
+  {
+   "n": 320,
+   "symbol": "XCHANGING",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 321,
+   "symbol": "DATAMATICS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 322,
+   "symbol": "RSYSTEMS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 323,
+   "symbol": "PROTEAN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 324,
+   "symbol": "MAPMYINDIA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 325,
+   "symbol": "NETWEB",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 326,
+   "symbol": "BBOX",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 327,
+   "symbol": "ONMOBILE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 328,
+   "symbol": "SUBEXLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 330,
+   "symbol": "NELCO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 331,
+   "symbol": "VALIANTLAB",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 332,
+   "symbol": "DYNAMATECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 333,
+   "symbol": "ECORECO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 334,
+   "symbol": "GLOBAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 335,
+   "symbol": "SCHAND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 336,
+   "symbol": "NAVNETEDUL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 337,
+   "symbol": "MONARCH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 338,
+   "symbol": "DAMCAPITAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 339,
+   "symbol": "SHAREINDIA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 340,
+   "symbol": "DOLATALGO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 341,
+   "symbol": "GEOJITFSL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 342,
+   "symbol": "SMCGLOBAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 343,
+   "symbol": "CHOICEIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 344,
+   "symbol": "ARYAMAN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 345,
+   "symbol": "IIFLCAPS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 346,
+   "symbol": "CSBBANK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 347,
+   "symbol": "TMB",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 348,
+   "symbol": "KTKBANK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 349,
+   "symbol": "SOUTHBANK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 350,
+   "symbol": "DCBBANK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 351,
+   "symbol": "FEDFINA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 352,
+   "symbol": "REPCOHOME",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 353,
+   "symbol": "PAISALO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 354,
+   "symbol": "ARMANFIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 355,
+   "symbol": "SATIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 356,
+   "symbol": "SPANDANA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 357,
+   "symbol": "MASFIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 358,
+   "symbol": "SGFIN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 359,
+   "symbol": "CREST",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 360,
+   "symbol": "UYFINCORP",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 361,
+   "symbol": "MSTCLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 362,
+   "symbol": "SIS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 363,
+   "symbol": "HAWKINCOOK",
+   "bucket": "MICRO",
+   "symbol_as_printed": "HAWKINS"
+  },
+  {
+   "n": 364,
+   "symbol": "IFBIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 365,
+   "symbol": "BUTTERFLY",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 366,
+   "symbol": "STOVEKRAFT",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 367,
+   "symbol": "CARYSIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 368,
+   "symbol": "LAOPALA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 369,
+   "symbol": "BOROLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 370,
+   "symbol": "EMIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 371,
+   "symbol": "AVL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 372,
+   "symbol": "ETHOSLTD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 373,
+   "symbol": "SENCO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 374,
+   "symbol": "DPABHUSHAN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 375,
+   "symbol": "KHAZANCHI",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 376,
+   "symbol": "CANTABIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 377,
+   "symbol": "GOCOLORS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 378,
+   "symbol": "KALAMANDIR",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 379,
+   "symbol": "ARVINDFASN",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 380,
+   "symbol": "V2RETAIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 381,
+   "symbol": "KKCL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 382,
+   "symbol": "SIYSIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 383,
+   "symbol": "GOKEX",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 384,
+   "symbol": "SPAL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 385,
+   "symbol": "KITEX",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 386,
+   "symbol": "AMBIKCO",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 387,
+   "symbol": "PARAGMILK",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 388,
+   "symbol": "DODLA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 389,
+   "symbol": "HERITGFOOD",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 390,
+   "symbol": "TASTYBITE",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 391,
+   "symbol": "CLSEL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 392,
+   "symbol": "LTFOODS",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 393,
+   "symbol": "KRBL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 394,
+   "symbol": "SOMANYCERA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 395,
+   "symbol": "GREENPLY",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 396,
+   "symbol": "STYLAMIND",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 397,
+   "symbol": "POKARNA",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 398,
+   "symbol": "GRWRHITECH",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 399,
+   "symbol": "EFCIL",
+   "bucket": "MICRO"
+  },
+  {
+   "n": 400,
+   "symbol": "EUROPRATIK",
+   "bucket": "MICRO"
+  }
+ ]
+}
