@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:50:03.261677+00:00",
+  "generated_at": "2026-12-28T21:06:38.758754+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
   "skipped": [],
@@ -12023,12 +12023,12 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12777.0,
+      "close": 12678.0,
       "high_52w": 14064.87,
-      "pct_from_high": -9.16,
+      "pct_from_high": -9.86,
       "low_52w": 10926.34,
-      "pct_from_low": 16.94,
-      "date": "2026-12-24"
+      "pct_from_low": 16.03,
+      "date": "2026-12-28"
     },
     {
       "symbol": "MAHSEAMLES.NS",
@@ -32011,9 +32011,9 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12777.0,
-      "rsi14": 56.8,
-      "date": "2026-12-24"
+      "close": 12678.0,
+      "rsi14": 51.0,
+      "date": "2026-12-28"
     },
     {
       "symbol": "MAHSEAMLES.NS",
@@ -33176,7 +33176,7 @@
     {
       "symbol": "NIFTYIETF.NS",
       "close": 287.53,
-      "rsi14": 48.4,
+      "rsi14": 48.1,
       "date": "2026-12-28"
     },
     {
