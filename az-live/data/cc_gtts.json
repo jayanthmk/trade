@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T19:10:00+05:30",
+ "fetched_at": "2026-12-28T10:58:43+05:30",
  "active": {
   "ADANIENT27JAN2900CE": [
    {
@@ -121,26 +121,6 @@
     "qty": 1550
    }
   ],
-  "KEI27JAN4400CE": [
-   {
-    "id": 349884861,
-    "type": "two-leg",
-    "trigger_values": [
-     6.85,
-     68.4
-    ],
-    "qty": 350
-   },
-   {
-    "id": 349884861,
-    "type": "two-leg",
-    "trigger_values": [
-     6.85,
-     68.4
-    ],
-    "qty": 350
-   }
-  ],
   "WAAREEENER27JAN2600CE": [
    {
     "id": 349878366,
@@ -221,26 +201,6 @@
     "qty": 2325
    }
   ],
-  "TVSMOTOR27JAN5200CE": [
-   {
-    "id": 349812206,
-    "type": "two-leg",
-    "trigger_values": [
-     3.3,
-     33.15
-    ],
-    "qty": 175
-   },
-   {
-    "id": 349812206,
-    "type": "two-leg",
-    "trigger_values": [
-     3.3,
-     33.15
-    ],
-    "qty": 175
-   }
-  ],
   "TITAN27JAN5400CE": [
    {
     "id": 349812203,
@@ -289,26 +249,6 @@
      1.65
     ],
     "qty": 2500
-   }
-  ],
-  "CAMS27JAN840CE": [
-   {
-    "id": 349586451,
-    "type": "two-leg",
-    "trigger_values": [
-     2.5,
-     24.75
-    ],
-    "qty": 825
-   },
-   {
-    "id": 349586451,
-    "type": "two-leg",
-    "trigger_values": [
-     2.5,
-     24.75
-    ],
-    "qty": 825
    }
   ],
   "BHEL26DEC420PE": [
@@ -381,16 +321,6 @@
     "qty": 1650
    }
   ],
-  "MAHABANK26DEC83PE": [
-   {
-    "id": 349369543,
-    "type": "single",
-    "trigger_values": [
-     1.7
-    ],
-    "qty": 6500
-   }
-  ],
   "IDFCFIRSTB26DEC85CE": [
    {
     "id": 349369537,
@@ -399,26 +329,6 @@
      1.9
     ],
     "qty": 9275
-   }
-  ],
-  "BAJFINANCE26DEC1010PE": [
-   {
-    "id": 348765693,
-    "type": "single",
-    "trigger_values": [
-     8.85
-    ],
-    "qty": 1500
-   }
-  ],
-  "HINDZINC26DEC500PE": [
-   {
-    "id": 349191124,
-    "type": "single",
-    "trigger_values": [
-     6.45
-    ],
-    "qty": 1225
    }
   ],
   "CAMS27JAN700PE": [
@@ -511,36 +421,6 @@
     "qty": 1000
    }
   ],
-  "NATIONALUM27JAN350CE": [
-   {
-    "id": 348765747,
-    "type": "two-leg",
-    "trigger_values": [
-     0.65,
-     6.6
-    ],
-    "qty": 3750
-   },
-   {
-    "id": 348765747,
-    "type": "two-leg",
-    "trigger_values": [
-     0.65,
-     6.6
-    ],
-    "qty": 3750
-   }
-  ],
-  "MFSL26DEC1480CE": [
-   {
-    "id": 348765741,
-    "type": "single",
-    "trigger_values": [
-     35.7
-    ],
-    "qty": 800
-   }
-  ],
   "CUMMINSIND26DEC4500CE": [
    {
     "id": 348765714,
@@ -549,26 +429,6 @@
      111.4
     ],
     "qty": 200
-   }
-  ],
-  "COALINDIA27JAN410CE": [
-   {
-    "id": 348765713,
-    "type": "two-leg",
-    "trigger_values": [
-     1.35,
-     13.65
-    ],
-    "qty": 1350
-   },
-   {
-    "id": 348765713,
-    "type": "two-leg",
-    "trigger_values": [
-     1.35,
-     13.65
-    ],
-    "qty": 1350
    }
   ],
   "CGPOWER26DEC840CE": [
@@ -611,16 +471,6 @@
     "qty": 50
    }
   ],
-  "VBL26DEC450CE": [
-   {
-    "id": 348584808,
-    "type": "single",
-    "trigger_values": [
-     10.9
-    ],
-    "qty": 2550
-   }
-  ],
   "PGEL26DEC600CE": [
    {
     "id": 348584792,
@@ -639,26 +489,6 @@
      25.35
     ],
     "qty": 1000
-   }
-  ],
-  "KALYANKJIL26DEC560PE": [
-   {
-    "id": 348584783,
-    "type": "single",
-    "trigger_values": [
-     3.9
-    ],
-    "qty": 1350
-   }
-  ],
-  "INDUSINDBK26DEC930PE": [
-   {
-    "id": 348584777,
-    "type": "single",
-    "trigger_values": [
-     19.5
-    ],
-    "qty": 1400
    }
   ],
   "APOLLOHOSP26DEC8400PE": [
@@ -699,26 +529,6 @@
      4.2
     ],
     "qty": 1850
-   }
-  ],
-  "GODREJCP26DEC840PE": [
-   {
-    "id": 348385038,
-    "type": "single",
-    "trigger_values": [
-     13.35
-    ],
-    "qty": 1000
-   }
-  ],
-  "BANKINDIA26DEC155PE": [
-   {
-    "id": 348385004,
-    "type": "single",
-    "trigger_values": [
-     2.9
-    ],
-    "qty": 5200
    }
   ],
   "AUBANK26DEC900PE": [
@@ -946,34 +756,6 @@
    ]
   },
   {
-   "id": 349884861,
-   "type": "two-leg",
-   "created_at": "2026-12-21T10:39:16+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "KEI27JAN4400CE",
-   "last_price": 24,
-   "triggers": [
-    6.85,
-    68.4
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 350,
-     "price": 6.95,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    },
-    {
-     "side": "BUY",
-     "qty": 350,
-     "price": 69.1,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 349878366,
    "type": "two-leg",
    "created_at": "2026-12-21T10:24:03+05:30",
@@ -1086,34 +868,6 @@
    ]
   },
   {
-   "id": 349812206,
-   "type": "two-leg",
-   "created_at": "2026-12-20T20:32:10+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "last_price": 11.05,
-   "triggers": [
-    3.3,
-    33.15
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 175,
-     "price": 3.35,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    },
-    {
-     "side": "BUY",
-     "qty": 175,
-     "price": 33.5,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 349812203,
    "type": "two-leg",
    "created_at": "2026-12-20T20:32:09+05:30",
@@ -1184,34 +938,6 @@
      "side": "BUY",
      "qty": 2500,
      "price": 1.65,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 349586451,
-   "type": "two-leg",
-   "created_at": "2026-12-17T22:21:34+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "CAMS27JAN840CE",
-   "last_price": 8.6,
-   "triggers": [
-    2.5,
-    24.75
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 825,
-     "price": 2.55,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    },
-    {
-     "side": "BUY",
-     "qty": 825,
-     "price": 25,
      "product": "NRML",
      "order_type": "LIMIT"
     }
@@ -1334,26 +1060,6 @@
    ]
   },
   {
-   "id": 349369543,
-   "type": "single",
-   "created_at": "2026-12-16T18:54:21+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "MAHABANK26DEC83PE",
-   "last_price": 0.33,
-   "triggers": [
-    1.7
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 6500,
-     "price": 1.7,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 349369537,
    "type": "single",
    "created_at": "2026-12-16T18:54:12+05:30",
@@ -1368,46 +1074,6 @@
      "side": "BUY",
      "qty": 9275,
      "price": 1.9,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348765693,
-   "type": "single",
-   "created_at": "2026-12-11T20:06:34+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "BAJFINANCE26DEC1010PE",
-   "last_price": 3.05,
-   "triggers": [
-    8.85
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1500,
-     "price": 8.95,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 349191124,
-   "type": "single",
-   "created_at": "2026-12-15T19:28:53+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "HINDZINC26DEC500PE",
-   "last_price": 2.05,
-   "triggers": [
-    6.45
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1225,
-     "price": 6.5,
      "product": "NRML",
      "order_type": "LIMIT"
     }
@@ -1570,54 +1236,6 @@
    ]
   },
   {
-   "id": 348765747,
-   "type": "two-leg",
-   "created_at": "2026-12-11T20:07:11+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "NATIONALUM27JAN350CE",
-   "last_price": 2.5,
-   "triggers": [
-    0.65,
-    6.6
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 3750,
-     "price": 0.7,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    },
-    {
-     "side": "BUY",
-     "qty": 3750,
-     "price": 6.65,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348765741,
-   "type": "single",
-   "created_at": "2026-12-11T20:07:06+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "MFSL26DEC1480CE",
-   "last_price": 9.5,
-   "triggers": [
-    35.7
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 800,
-     "price": 36.05,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 348765714,
    "type": "single",
    "created_at": "2026-12-11T20:06:50+05:30",
@@ -1632,34 +1250,6 @@
      "side": "BUY",
      "qty": 200,
      "price": 112.5,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348765713,
-   "type": "two-leg",
-   "created_at": "2026-12-11T20:06:49+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "COALINDIA27JAN410CE",
-   "last_price": 4.5,
-   "triggers": [
-    1.35,
-    13.65
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1350,
-     "price": 1.4,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    },
-    {
-     "side": "BUY",
-     "qty": 1350,
-     "price": 13.8,
      "product": "NRML",
      "order_type": "LIMIT"
     }
@@ -1746,26 +1336,6 @@
    ]
   },
   {
-   "id": 348584808,
-   "type": "single",
-   "created_at": "2026-12-10T20:52:53+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "VBL26DEC450CE",
-   "last_price": 3.35,
-   "triggers": [
-    10.9
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 2550,
-     "price": 11,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 348584792,
    "type": "single",
    "created_at": "2026-12-10T20:52:39+05:30",
@@ -1800,46 +1370,6 @@
      "side": "BUY",
      "qty": 1000,
      "price": 25.6,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348584783,
-   "type": "single",
-   "created_at": "2026-12-10T20:52:30+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "KALYANKJIL26DEC560PE",
-   "last_price": 1.35,
-   "triggers": [
-    3.9
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1350,
-     "price": 3.95,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348584777,
-   "type": "single",
-   "created_at": "2026-12-10T20:52:25+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "INDUSINDBK26DEC930PE",
-   "last_price": 9.2,
-   "triggers": [
-    19.5
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1400,
-     "price": 19.7,
      "product": "NRML",
      "order_type": "LIMIT"
     }
@@ -1926,46 +1456,6 @@
    ]
   },
   {
-   "id": 348385038,
-   "type": "single",
-   "created_at": "2026-12-09T19:49:07+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "GODREJCP26DEC840PE",
-   "last_price": 4.15,
-   "triggers": [
-    13.35
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1000,
-     "price": 13.5,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348385004,
-   "type": "single",
-   "created_at": "2026-12-09T19:48:49+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "BANKINDIA26DEC155PE",
-   "last_price": 0.47,
-   "triggers": [
-    2.9
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 5200,
-     "price": 2.95,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 348384997,
    "type": "single",
    "created_at": "2026-12-09T19:48:46+05:30",
@@ -2026,6 +1516,133 @@
    ]
   }
  ],
- "triggered": [],
- "non_option_gtts": 8
+ "triggered": [
+  {
+   "id": 349812206,
+   "type": "two-leg",
+   "tradingsymbol": "TVSMOTOR27JAN5200CE",
+   "triggers": [
+    3.3,
+    33.15
+   ],
+   "triggered_at": "2026-12-28T10:20:23+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 3.35
+    },
+    {
+     "side": "BUY",
+     "qty": 175,
+     "price": 33.5
+    }
+   ]
+  },
+  {
+   "id": 349884861,
+   "type": "two-leg",
+   "tradingsymbol": "KEI27JAN4400CE",
+   "triggers": [
+    6.85,
+    68.4
+   ],
+   "triggered_at": "2026-12-28T09:37:48+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 350,
+     "price": 6.95
+    },
+    {
+     "side": "BUY",
+     "qty": 350,
+     "price": 69.1
+    }
+   ]
+  },
+  {
+   "id": 349586451,
+   "type": "two-leg",
+   "tradingsymbol": "CAMS27JAN840CE",
+   "triggers": [
+    2.5,
+    24.75
+   ],
+   "triggered_at": "2026-12-28T09:33:28+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 2.55
+    },
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 25
+    }
+   ]
+  },
+  {
+   "id": 348765747,
+   "type": "two-leg",
+   "tradingsymbol": "NATIONALUM27JAN350CE",
+   "triggers": [
+    0.65,
+    6.6
+   ],
+   "triggered_at": "2026-12-28T09:22:42+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 3750,
+     "price": 0.7
+    },
+    {
+     "side": "BUY",
+     "qty": 3750,
+     "price": 6.65
+    }
+   ]
+  },
+  {
+   "id": 348385004,
+   "type": "single",
+   "tradingsymbol": "BANKINDIA26DEC155PE",
+   "triggers": [
+    2.9
+   ],
+   "triggered_at": "2026-12-28T09:18:17+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 5200,
+     "price": 2.95
+    }
+   ]
+  },
+  {
+   "id": 348765713,
+   "type": "two-leg",
+   "tradingsymbol": "COALINDIA27JAN410CE",
+   "triggers": [
+    1.35,
+    13.65
+   ],
+   "triggered_at": "2026-12-28T09:16:15+05:30",
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1350,
+     "price": 1.4
+    },
+    {
+     "side": "BUY",
+     "qty": 1350,
+     "price": 13.8
+    }
+   ]
+  }
+ ],
+ "non_option_gtts": 10
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:01:18+05:30",
+ "generated_at": "2026-12-28T11:02:36+05:30",
  "broker": "az",
  "market_data_date": "2026-12-24",
  "signals_generated_at": "2026-12-25T14:23:32.654911+00:00",
@@ -7,7 +7,7 @@
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 3,
+  "warn": 4,
   "info": 0
  },
  "per_symbol_blocks": {},
@@ -22,7 +22,13 @@
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "2 open option exit / strike-breach alerts on 2 stocks (ASHOKLEY, CAMS) - see the Options alerts"
+   "msg": "1 open option exit / strike-breach alerts on 1 stocks (CAMS) - see the Options alerts"
+  },
+  {
+   "id": "P5",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "35 invalid GTT orders (17 high: e.g. buy GTTs on contracts you no longer hold) - see Options > Alerts > Invalid GTT; the az-gtt-order skill can delete them"
   },
   {
    "id": "P1",
