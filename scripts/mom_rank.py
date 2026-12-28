@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Monthly momentum ranking for AZ, ND and MC (user, 2026-12-28). INFORMATION ONLY: no page, signal, guardrail or order reads it.
+
+One rule set, three separate universes (no stock is in two of them):
+  AZ  Nifty F&O                                         (az-live/data/fno_universe.json, AZ's own list)
+  ND  Nifty 500 less F&O                                (market-data/mom_lists.json)
+  MC  Microcap 250 + the MC microcap bucket (MICRO in mc-live/data/mc_universe_400.json), less Nifty 500 and F&O
+Rule (backtested in mc-live/scripts/backtest_mom_robust.py; rule-based tests say plan on 15-25%, not the 28-35% of today's lists):
+  score = average of Wilder RSI(63), RSI(126), RSI(252) on daily closes (about 3, 6 and 12 months), needs 253 closes;
+  rank on the last trading day of each month; orders (by hand) at the next session's close;
+  hold the top 20 at equal weight, whole shares; sell a holding whose rank is below 40; fill each empty slot with the
+  best-ranked stock not held. No stops, no market filter, no 200 EMA filter, no liquidity filter.
+Data hygiene as in the backtest: a single-day close move beyond +-60% is treated as a bad print (circuits are 20%) and blanked.
+
+  python scripts/mom_rank.py --refresh-lists        # download the Nifty 500 and Microcap 250 lists, snapshot F&O -> market-data/mom_lists.json
+  python scripts/mom_rank.py --broker az|nd|mc|all  # rank, write <broker>-live/data/mom_rank.json, print the tables
+  options: --as-of YYYY-MM-DD (rank as of an earlier date), --checkpoints DIR (parquet folder; default: git cache in tmp/)
+Your holdings of a sleeve: <broker>-live/data/mom_portfolio.json {"holdings": ["SYM", ...]} (optional; empty = nothing held yet).
+Prices: the backtester's one-parquet-file-per-stock bars on the `backfill-checkpoints` branch (same source as MC's other scripts).
+"""
+import argparse
+import csv
+import io
+import json
+import subprocess
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+IST = timezone(timedelta(hours=5, minutes=30))
+LISTS = ROOT / "market-data" / "mom_lists.json"
+HOLIDAYS = ROOT / "market-data" / "nse_holidays.json"
+NSE = "https://nsearchives.nseindia.com/content/indices/"
+REPO, BRANCH = "https://github.com/jayanthmk/trade", "backfill-checkpoints"
+ALIAS = {"ICICILIFE": "ICICIPRULI"}  # renamed stock: the price file still carries the old symbol
+RULE = {"score": "mean of Wilder RSI over 63, 126, 252 sessions", "rebalance": "last trading day of the month, orders at the next session's close",
+        "hold": 20, "sell_below_rank": 40, "min_closes": 253, "bad_move_blank_pct": 60, "weights": "equal"}
+PERIODS = (63, 126, 252)
+BROKERS = ("az", "nd", "mc")
+
+
+def fetch_csv(name):
+    req = urllib.request.Request(NSE + name, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return [row["Symbol"].strip() for row in csv.DictReader(io.StringIO(r.read().decode("utf-8-sig")))]
+
+
+def refresh_lists():
+    n500, micro = fetch_csv("ind_nifty500list.csv"), fetch_csv("ind_niftymicrocap250_list.csv")
+    fno = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
+    out = {"fetched_at": datetime.now(IST).isoformat(timespec="seconds"),
+           "source": "NSE archive ind_nifty500list.csv and ind_niftymicrocap250_list.csv (public); F&O = the monthly list in the AZ workspace on the fetch date",
+           "fno_month": fno.get("month"), "nifty500": sorted(n500), "microcap250": sorted(micro), "fno": sorted(fno["symbols"])}
+    LISTS.write_text(json.dumps(out, indent=1) + "\n")
+    print(f"lists saved: Nifty 500 {len(n500)}, Microcap 250 {len(micro)}, F&O {len(out['fno'])} ({out['fno_month']})")
+
+
+def universe(broker):
+    """Symbols of one sleeve plus a short description."""
+    if broker == "az":
+        d = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
+        return sorted(set(d["symbols"])), f"Nifty F&O ({d.get('month')})"
+    L = json.loads(LISTS.read_text())
+    n500, fno = set(L["nifty500"]), set(L["fno"])
+    if broker == "nd":
+        return sorted(n500 - fno), f"Nifty 500 less F&O (lists fetched {L['fetched_at'][:10]})"
+    stocks = json.loads((ROOT / "mc-live" / "data" / "mc_universe_400.json").read_text())["stocks"]
+    bucket_b = {s["symbol"] for s in stocks if s["bucket"] == "MICRO"}
+    return sorted((set(L["microcap250"]) | bucket_b) - n500 - fno), f"Microcap 250 + MC microcap bucket, less Nifty 500 and F&O (lists fetched {L['fetched_at'][:10]})"
+
+
+def sync_checkpoints(dest):
+    if (dest / ".git").exists():
+        subprocess.run(["git", "-C", str(dest), "fetch", "-q", "--depth", "1", "origin", BRANCH], check=True)
+        subprocess.run(["git", "-C", str(dest), "reset", "-q", "--hard", "FETCH_HEAD"], check=True)
+    else:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", BRANCH, REPO, str(dest)], check=True)
+    return dest / "checkpoints" / "raw"
+
+
+def rsi_wilder(c, n):
+    d = c.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+
+
+def is_rebalance_day(d):
+    """True when d is the last trading day of its month (weekends and the NSE holiday list)."""
+    hol = set(json.loads(HOLIDAYS.read_text()).get("holidays", [])) if HOLIDAYS.exists() else set()
+    n = d + timedelta(days=1)
+    while n.weekday() >= 5 or n.isoformat() in hol:
+        n += timedelta(days=1)
+    return n.month != d.month
+
+
+def score_stock(f, as_of):
+    """(row, warning). row = dict(score, rsi63, rsi126, rsi252, close, last) or None."""
+    c = pd.read_parquet(f, columns=["Close"])["Close"].dropna()
+    c = c[~c.index.duplicated()].sort_index()
+    c = c[c.index <= as_of]
+    if len(c) < 2:
+        return None, "no bars"
+    blanked = 0
+    mv = (c / c.shift(1) - 1).abs() > RULE["bad_move_blank_pct"] / 100
+    if mv.any():
+        blanked = int(mv.sum()); c = c[~mv]
+    if (as_of - c.index[-1]).days > 10:
+        return None, f"stale: last bar {c.index[-1].date()}"
+    if len(c) < RULE["min_closes"]:
+        return None, f"short history: {len(c)} closes"
+    r = {n: rsi_wilder(c, n).iloc[-1] for n in PERIODS}
+    if any(np.isnan(v) for v in r.values()):
+        return None, "RSI undefined"
+    row = {"score": float(np.mean(list(r.values()))), "rsi63": float(r[63]), "rsi126": float(r[126]), "rsi252": float(r[252]),
+           "close": float(c.iloc[-1]), "last": str(c.index[-1].date())}
+    return row, (f"{blanked} bad-move close(s) blanked" if blanked else None)
+
+
+def run(broker, raw, as_of_arg):
+    syms, desc = universe(broker)
+    rows, warn = {}, {"no_price_file": [], "excluded": {}, "blanked": {}}
+    as_of = pd.Timestamp(as_of_arg) if as_of_arg else None
+    if as_of is None:
+        newest = max(pd.read_parquet(raw / f"{ALIAS.get(s, s)}_NS.parquet", columns=["Close"]).dropna().index[-1]
+                     for s in syms[:15] if (raw / f"{ALIAS.get(s, s)}_NS.parquet").exists())
+        as_of = newest
+    for s in syms:
+        f = raw / f"{ALIAS.get(s, s)}_NS.parquet"
+        if not f.exists():
+            warn["no_price_file"].append(s); continue
+        row, w = score_stock(f, as_of)
+        if row is None:
+            warn["excluded"][s] = w
+        else:
+            rows[s] = row
+            if w:
+                warn["blanked"][s] = w
+    ranked = sorted(rows, key=lambda s: (-rows[s]["score"], s))
+    for i, s in enumerate(ranked, 1):
+        rows[s]["rank"] = i
+    pf_file = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
+    held = json.loads(pf_file.read_text()).get("holdings", []) if pf_file.exists() else []
+    hold_n, sell_rank = RULE["hold"], RULE["sell_below_rank"]
+    sells, keeps = [], []
+    for s in held:
+        rk = rows[s]["rank"] if s in rows else None
+        if rk is None:
+            sells.append({"symbol": s, "rank": None, "reason": "not rankable: review by hand"})
+        elif rk > sell_rank:
+            sells.append({"symbol": s, "rank": rk, "reason": f"rank {rk} is below {sell_rank}"})
+        else:
+            keeps.append({"symbol": s, "rank": rk})
+    kept = {k["symbol"] for k in keeps}
+    buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
+    top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
+    out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
+           "universe_size": len(syms), "ranked": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
+           "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held,
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
+           "sell": sells, "keep": keeps, "top": top, "warnings": warn}
+    (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+def show(o):
+    flag = "REBALANCE DAY" if o["rebalance_day"] else "not a month-end: interim look, no trades due"
+    print(f"\n## {o['broker'].upper()} momentum ranking, as of {o['as_of']} ({flag}) - information only")
+    print(f"Universe: {o['universe']}; {o['ranked']} ranked of {o['universe_size']}")
+    print("\n| Rank | Stock | RSI avg | RSI 3m | RSI 6m | RSI 12m | Close | Held |\n|---|---|---|---|---|---|---|---|")
+    for t in o["top"][:o["rule"]["hold"]]:
+        print(f"| {t['rank']} | {t['symbol']} | {t['score']} | {t['rsi63']} | {t['rsi126']} | {t['rsi252']} | {t['close']} | {'yes' if t['held'] else ''} |")
+    print(f"\nHoldings file: {'found, ' + str(len(o['held'])) + ' stocks' if o['holdings_file_found'] else 'not found, treated as empty'}")
+    print("\n| Action | Stock | Rank | Note |\n|---|---|---|---|")
+    for s in o["sell"]:
+        print(f"| SELL | {s['symbol']} | {s['rank'] if s['rank'] else '-'} | {s['reason']} |")
+    for b in o["buy"]:
+        print(f"| BUY | {b['symbol']} | {b['rank']} | score {b['score']}, close {b['close']} |")
+    w = o["warnings"]
+    print(f"\nData: {len(w['no_price_file'])} without a price file, {len(w['excluded'])} excluded (short history or stale), {len(w['blanked'])} with blanked bad prints")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--refresh-lists", action="store_true")
+    ap.add_argument("--broker", choices=list(BROKERS) + ["all"])
+    ap.add_argument("--as-of")
+    ap.add_argument("--checkpoints")
+    a = ap.parse_args()
+    if a.refresh_lists:
+        refresh_lists()
+    if a.broker:
+        raw = Path(a.checkpoints) if a.checkpoints else sync_checkpoints(ROOT / "tmp" / "backtester_checkpoints")
+        for b in (BROKERS if a.broker == "all" else [a.broker]):
+            show(run(b, raw, a.as_of))
+    elif not a.refresh_lists:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

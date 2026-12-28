@@ -1,0 +1,625 @@
+{
+ "info_only": true,
+ "generated_at": "2026-12-29T00:20:35+05:30",
+ "broker": "mc",
+ "universe": "Microcap 250 + MC microcap bucket, less Nifty 500 and F&O (lists fetched 2026-12-29)",
+ "universe_size": 389,
+ "ranked": 367,
+ "as_of": "2026-12-28",
+ "rebalance_day": false,
+ "rule": {
+  "score": "mean of Wilder RSI over 63, 126, 252 sessions",
+  "rebalance": "last trading day of the month, orders at the next session's close",
+  "hold": 20,
+  "sell_below_rank": 40,
+  "min_closes": 253,
+  "bad_move_blank_pct": 60,
+  "weights": "equal"
+ },
+ "holdings_file_found": false,
+ "held": [],
+ "buy": [
+  {
+   "symbol": "GLOBAL",
+   "rank": 1,
+   "score": 62.44,
+   "close": 183.05
+  },
+  {
+   "symbol": "PARKHOSPS",
+   "rank": 2,
+   "score": 61.5,
+   "close": 233.73
+  },
+  {
+   "symbol": "PGIL",
+   "rank": 3,
+   "score": 60.86,
+   "close": 1703.4
+  },
+  {
+   "symbol": "GREAVESCOT",
+   "rank": 4,
+   "score": 60.72,
+   "close": 365.75
+  },
+  {
+   "symbol": "BLUESTONE",
+   "rank": 5,
+   "score": 60.71,
+   "close": 790.4
+  },
+  {
+   "symbol": "THELEELA",
+   "rank": 6,
+   "score": 60.45,
+   "close": 772.85
+  },
+  {
+   "symbol": "UNIMECH",
+   "rank": 7,
+   "score": 60.36,
+   "close": 1958.2
+  },
+  {
+   "symbol": "ICIL",
+   "rank": 8,
+   "score": 59.8,
+   "close": 683.45
+  },
+  {
+   "symbol": "CAPILLARY",
+   "rank": 9,
+   "score": 59.32,
+   "close": 464.6
+  },
+  {
+   "symbol": "LUMAXTECH",
+   "rank": 10,
+   "score": 59.17,
+   "close": 2719.0
+  },
+  {
+   "symbol": "MBAPL",
+   "rank": 11,
+   "score": 58.72,
+   "close": 194.21
+  },
+  {
+   "symbol": "AKUMS",
+   "rank": 12,
+   "score": 58.01,
+   "close": 934.65
+  },
+  {
+   "symbol": "DIACABS",
+   "rank": 13,
+   "score": 57.57,
+   "close": 401.45
+  },
+  {
+   "symbol": "MENONBE",
+   "rank": 14,
+   "score": 57.54,
+   "close": 372.0
+  },
+  {
+   "symbol": "QPOWER",
+   "rank": 15,
+   "score": 57.41,
+   "close": 1743.6
+  },
+  {
+   "symbol": "SHAILY",
+   "rank": 16,
+   "score": 57.2,
+   "close": 3789.8
+  },
+  {
+   "symbol": "CENTUM",
+   "rank": 17,
+   "score": 57.08,
+   "close": 5183.8
+  },
+  {
+   "symbol": "AARTIPHARM",
+   "rank": 18,
+   "score": 57.05,
+   "close": 1189.4
+  },
+  {
+   "symbol": "SHILPAMED",
+   "rank": 19,
+   "score": 56.79,
+   "close": 988.9
+  },
+  {
+   "symbol": "SIGMAADV",
+   "rank": 20,
+   "score": 56.63,
+   "close": 947.1
+  }
+ ],
+ "sell": [],
+ "keep": [],
+ "top": [
+  {
+   "symbol": "GLOBAL",
+   "score": 62.44,
+   "rsi63": 66.71,
+   "rsi126": 62.24,
+   "rsi252": 58.36,
+   "close": 183.05,
+   "last": "2026-12-28",
+   "rank": 1,
+   "held": false
+  },
+  {
+   "symbol": "PARKHOSPS",
+   "score": 61.5,
+   "rsi63": 49.06,
+   "rsi126": 60.17,
+   "rsi252": 75.28,
+   "close": 233.73,
+   "last": "2026-12-28",
+   "rank": 2,
+   "held": false
+  },
+  {
+   "symbol": "PGIL",
+   "score": 60.86,
+   "rsi63": 63.39,
+   "rsi126": 60.74,
+   "rsi252": 58.45,
+   "close": 1703.4,
+   "last": "2026-12-28",
+   "rank": 3,
+   "held": false
+  },
+  {
+   "symbol": "GREAVESCOT",
+   "score": 60.72,
+   "rsi63": 64.63,
+   "rsi126": 60.65,
+   "rsi252": 56.88,
+   "close": 365.75,
+   "last": "2026-12-28",
+   "rank": 4,
+   "held": false
+  },
+  {
+   "symbol": "BLUESTONE",
+   "score": 60.71,
+   "rsi63": 53.77,
+   "rsi126": 58.02,
+   "rsi252": 70.34,
+   "close": 790.4,
+   "last": "2026-12-28",
+   "rank": 5,
+   "held": false
+  },
+  {
+   "symbol": "THELEELA",
+   "score": 60.45,
+   "rsi63": 62.81,
+   "rsi126": 60.57,
+   "rsi252": 57.98,
+   "close": 772.85,
+   "last": "2026-12-28",
+   "rank": 6,
+   "held": false
+  },
+  {
+   "symbol": "UNIMECH",
+   "score": 60.36,
+   "rsi63": 56.58,
+   "rsi126": 57.81,
+   "rsi252": 66.7,
+   "close": 1958.2,
+   "last": "2026-12-28",
+   "rank": 7,
+   "held": false
+  },
+  {
+   "symbol": "ICIL",
+   "score": 59.8,
+   "rsi63": 62.49,
+   "rsi126": 59.91,
+   "rsi252": 57.02,
+   "close": 683.45,
+   "last": "2026-12-28",
+   "rank": 8,
+   "held": false
+  },
+  {
+   "symbol": "CAPILLARY",
+   "score": 59.32,
+   "rsi63": 46.74,
+   "rsi126": 57.78,
+   "rsi252": 73.42,
+   "close": 464.6,
+   "last": "2026-12-28",
+   "rank": 9,
+   "held": false
+  },
+  {
+   "symbol": "LUMAXTECH",
+   "score": 59.17,
+   "rsi63": 61.46,
+   "rsi126": 58.73,
+   "rsi252": 57.34,
+   "close": 2719.0,
+   "last": "2026-12-28",
+   "rank": 10,
+   "held": false
+  },
+  {
+   "symbol": "MBAPL",
+   "score": 58.72,
+   "rsi63": 58.74,
+   "rsi126": 59.03,
+   "rsi252": 58.38,
+   "close": 194.21,
+   "last": "2026-12-28",
+   "rank": 11,
+   "held": false
+  },
+  {
+   "symbol": "AKUMS",
+   "score": 58.01,
+   "rsi63": 60.92,
+   "rsi126": 58.61,
+   "rsi252": 54.51,
+   "close": 934.65,
+   "last": "2026-12-28",
+   "rank": 12,
+   "held": false
+  },
+  {
+   "symbol": "DIACABS",
+   "score": 57.57,
+   "rsi63": 57.3,
+   "rsi126": 57.87,
+   "rsi252": 57.54,
+   "close": 401.45,
+   "last": "2026-12-28",
+   "rank": 13,
+   "held": false
+  },
+  {
+   "symbol": "MENONBE",
+   "score": 57.54,
+   "rsi63": 57.44,
+   "rsi126": 57.86,
+   "rsi252": 57.32,
+   "close": 372.0,
+   "last": "2026-12-28",
+   "rank": 14,
+   "held": false
+  },
+  {
+   "symbol": "QPOWER",
+   "score": 57.41,
+   "rsi63": 56.75,
+   "rsi126": 56.59,
+   "rsi252": 58.9,
+   "close": 1743.6,
+   "last": "2026-12-28",
+   "rank": 15,
+   "held": false
+  },
+  {
+   "symbol": "SHAILY",
+   "score": 57.2,
+   "rsi63": 58.82,
+   "rsi126": 56.87,
+   "rsi252": 55.9,
+   "close": 3789.8,
+   "last": "2026-12-28",
+   "rank": 16,
+   "held": false
+  },
+  {
+   "symbol": "CENTUM",
+   "score": 57.08,
+   "rsi63": 58.33,
+   "rsi126": 57.0,
+   "rsi252": 55.91,
+   "close": 5183.8,
+   "last": "2026-12-28",
+   "rank": 17,
+   "held": false
+  },
+  {
+   "symbol": "AARTIPHARM",
+   "score": 57.05,
+   "rsi63": 59.87,
+   "rsi126": 57.22,
+   "rsi252": 54.05,
+   "close": 1189.4,
+   "last": "2026-12-28",
+   "rank": 18,
+   "held": false
+  },
+  {
+   "symbol": "SHILPAMED",
+   "score": 56.79,
+   "rsi63": 56.32,
+   "rsi126": 57.19,
+   "rsi252": 56.85,
+   "close": 988.9,
+   "last": "2026-12-28",
+   "rank": 19,
+   "held": false
+  },
+  {
+   "symbol": "SIGMAADV",
+   "score": 56.63,
+   "rsi63": 54.8,
+   "rsi126": 57.06,
+   "rsi252": 58.05,
+   "close": 947.1,
+   "last": "2026-12-28",
+   "rank": 20,
+   "held": false
+  },
+  {
+   "symbol": "BLSE",
+   "score": 56.61,
+   "rsi63": 58.8,
+   "rsi126": 57.49,
+   "rsi252": 53.55,
+   "close": 176.45,
+   "last": "2026-12-28",
+   "rank": 21,
+   "held": false
+  },
+  {
+   "symbol": "SHREEJISPG",
+   "score": 56.42,
+   "rsi63": 55.52,
+   "rsi126": 57.94,
+   "rsi252": 55.8,
+   "close": 844.5,
+   "last": "2026-12-28",
+   "rank": 22,
+   "held": false
+  },
+  {
+   "symbol": "NELCAST",
+   "score": 56.29,
+   "rsi63": 58.8,
+   "rsi126": 56.18,
+   "rsi252": 53.89,
+   "close": 192.62,
+   "last": "2026-12-28",
+   "rank": 23,
+   "held": false
+  },
+  {
+   "symbol": "SGMART",
+   "score": 56.25,
+   "rsi63": 51.63,
+   "rsi126": 55.3,
+   "rsi252": 61.82,
+   "close": 802.5,
+   "last": "2026-12-28",
+   "rank": 24,
+   "held": false
+  },
+  {
+   "symbol": "JUBLPHARMA",
+   "score": 56.16,
+   "rsi63": 60.06,
+   "rsi126": 55.34,
+   "rsi252": 53.07,
+   "close": 1170.35,
+   "last": "2026-12-28",
+   "rank": 25,
+   "held": false
+  },
+  {
+   "symbol": "METROPOLIS",
+   "score": 56.0,
+   "rsi63": 58.33,
+   "rsi126": 55.77,
+   "rsi252": 53.91,
+   "close": 662.05,
+   "last": "2026-12-28",
+   "rank": 26,
+   "held": false
+  },
+  {
+   "symbol": "TINNARUBR",
+   "score": 55.96,
+   "rsi63": 50.83,
+   "rsi126": 53.33,
+   "rsi252": 63.72,
+   "close": 931.95,
+   "last": "2026-12-28",
+   "rank": 27,
+   "held": false
+  },
+  {
+   "symbol": "ASTRAMICRO",
+   "score": 55.94,
+   "rsi63": 56.62,
+   "rsi126": 55.87,
+   "rsi252": 55.33,
+   "close": 1889.6,
+   "last": "2026-12-28",
+   "rank": 28,
+   "held": false
+  },
+  {
+   "symbol": "KMEW",
+   "score": 55.93,
+   "rsi63": 58.45,
+   "rsi126": 57.34,
+   "rsi252": 51.99,
+   "close": 741.9,
+   "last": "2026-12-28",
+   "rank": 29,
+   "held": false
+  },
+  {
+   "symbol": "HARSHA",
+   "score": 55.9,
+   "rsi63": 60.05,
+   "rsi126": 56.12,
+   "rsi252": 51.52,
+   "close": 532.0,
+   "last": "2026-12-28",
+   "rank": 30,
+   "held": false
+  },
+  {
+   "symbol": "AARTIDRUGS",
+   "score": 55.68,
+   "rsi63": 58.59,
+   "rsi126": 55.63,
+   "rsi252": 52.82,
+   "close": 532.3,
+   "last": "2026-12-28",
+   "rank": 31,
+   "held": false
+  },
+  {
+   "symbol": "MACPOWER",
+   "score": 55.68,
+   "rsi63": 55.47,
+   "rsi126": 56.14,
+   "rsi252": 55.42,
+   "close": 2329.0,
+   "last": "2026-12-28",
+   "rank": 32,
+   "held": false
+  },
+  {
+   "symbol": "WAKEFIT",
+   "score": 55.5,
+   "rsi63": 51.83,
+   "rsi126": 53.62,
+   "rsi252": 61.06,
+   "close": 144.62,
+   "last": "2026-12-28",
+   "rank": 33,
+   "held": false
+  },
+  {
+   "symbol": "YATHARTH",
+   "score": 55.49,
+   "rsi63": 54.73,
+   "rsi126": 55.13,
+   "rsi252": 56.62,
+   "close": 1078.4,
+   "last": "2026-12-28",
+   "rank": 34,
+   "held": false
+  },
+  {
+   "symbol": "DYNAMATECH",
+   "score": 55.46,
+   "rsi63": 56.1,
+   "rsi126": 55.5,
+   "rsi252": 54.77,
+   "close": 14362.0,
+   "last": "2026-12-28",
+   "rank": 35,
+   "held": false
+  },
+  {
+   "symbol": "PARAS",
+   "score": 55.21,
+   "rsi63": 55.61,
+   "rsi126": 55.39,
+   "rsi252": 54.63,
+   "close": 1513.3,
+   "last": "2026-12-28",
+   "rank": 36,
+   "held": false
+  },
+  {
+   "symbol": "SKYGOLD",
+   "score": 55.12,
+   "rsi63": 53.91,
+   "rsi126": 55.54,
+   "rsi252": 55.92,
+   "close": 901.15,
+   "last": "2026-12-28",
+   "rank": 37,
+   "held": false
+  },
+  {
+   "symbol": "CEIGALL",
+   "score": 55.12,
+   "rsi63": 51.19,
+   "rsi126": 53.29,
+   "rsi252": 60.87,
+   "close": 373.35,
+   "last": "2026-12-28",
+   "rank": 38,
+   "held": false
+  },
+  {
+   "symbol": "NRBBEARING",
+   "score": 55.08,
+   "rsi63": 55.13,
+   "rsi126": 55.31,
+   "rsi252": 54.81,
+   "close": 512.65,
+   "last": "2026-12-28",
+   "rank": 39,
+   "held": false
+  },
+  {
+   "symbol": "SOLARA",
+   "score": 55.05,
+   "rsi63": 57.3,
+   "rsi126": 54.94,
+   "rsi252": 52.9,
+   "close": 766.1,
+   "last": "2026-12-28",
+   "rank": 40,
+   "held": false
+  }
+ ],
+ "warnings": {
+  "no_price_file": [
+   "DUMMYINXGN",
+   "ORIENTALTL"
+  ],
+  "excluded": {
+   "ACGL": "short history: 89 closes",
+   "AMAGI": "short history: 229 closes",
+   "ARYAMAN": "short history: 89 closes",
+   "BIMETAL": "short history: 175 closes",
+   "CEINSYS": "short history: 209 closes",
+   "CMRGREEN": "short history: 137 closes",
+   "DISAQ": "short history: 171 closes",
+   "ECORECO": "short history: 89 closes",
+   "HAWKINCOOK": "short history: 169 closes",
+   "KHAZANCHI": "short history: 42 closes",
+   "KISSHT": "short history: 159 closes",
+   "KMCSHIL": "short history: 89 closes",
+   "KWIL": "short history: 212 closes",
+   "OMNI": "short history: 200 closes",
+   "POWERICA": "short history: 182 closes",
+   "SEDEMAC": "short history: 196 closes",
+   "SHADOWFAX": "short history: 225 closes",
+   "SIKA": "short history: 89 closes",
+   "TIMEX": "short history: 169 closes",
+   "WPIL": "short history: 89 closes"
+  },
+  "blanked": {
+   "ABFRL": "1 bad-move close(s) blanked",
+   "AHLUCONT": "1 bad-move close(s) blanked",
+   "DIACABS": "1 bad-move close(s) blanked",
+   "INDIAGLYCO": "1 bad-move close(s) blanked",
+   "JSLL": "1 bad-move close(s) blanked",
+   "MBAPL": "2 bad-move close(s) blanked",
+   "SILVERTUC": "3 bad-move close(s) blanked",
+   "THYROCARE": "4 bad-move close(s) blanked"
+  }
+ }
+}
