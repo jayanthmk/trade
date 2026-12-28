@@ -1,23 +1,24 @@
 {
- "fired_ok_today": [
-  "TECHM27JAN1100CE",
-  "KEI27JAN4400CE",
-  "CAMS27JAN840CE",
-  "NATIONALUM27JAN350CE",
-  "BANKINDIA26DEC155PE",
-  "COALINDIA27JAN410CE"
- ],
- "fetched_at": "2026-12-28T11:57:15+05:30",
+ "fired_ok_today": [],
+ "fetched_at": "2026-12-28T14:38:22+05:30",
  "inputs": {
-  "positions": "2026-12-28T06:26:54.385332+00:00",
-  "gtts": "2026-12-28T11:56:54+05:30",
-  "orders": "2026-12-28T11:57:14+05:30",
-  "gtt_scan": "2026-12-28T11:56:54+05:30"
+  "positions": "2026-12-28T09:04:24.376328+00:00",
+  "gtts": "2026-12-28T14:34:55+05:30",
+  "orders": "2026-12-28T14:34:24+05:30",
+  "gtt_scan": "2026-12-28T14:34:55+05:30"
  },
  "stale_inputs": [],
- "open_legs": 185,
+ "open_legs": 182,
  "triggered_gtts": 7,
  "findings": [
+  {
+   "section": "A",
+   "severity": "WARN",
+   "symbol": "ANGELONE",
+   "tradingsymbol": "ANGELONE26DEC300PE",
+   "concern": "Long 300PE (5000 qty) no short against it; P&L Rs-11,500, expiry 2026-12-29",
+   "action": "Sell it or let it expire"
+  },
   {
    "section": "B",
    "severity": "HIGH",
@@ -740,11 +741,19 @@
   },
   {
    "section": "D",
-   "severity": "HIGH",
+   "severity": "WARN",
    "symbol": "TVSMOTOR",
    "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "concern": "GTT 349812206 fired at 10:20 but its buy-back order 261228150440529 was CANCELLED; the short (175 qty) is still open",
-   "action": "Close it by hand in AZ now"
+   "concern": "GTT 349812206 fired on 2026-12-20 but a short of 175 qty is still open on this contract (re-sold, or the buy-back failed)",
+   "action": "Confirm in AZ; add a new GTT if it is a new position"
+  },
+  {
+   "section": "F",
+   "severity": "HIGH",
+   "symbol": "ASIANPAINT",
+   "tradingsymbol": "ASIANPAINT26DEC2380PE",
+   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348384986)",
+   "action": "Delete this GTT"
   }
  ]
 }

@@ -1,6 +1,26 @@
 {
- "fetched_at": "2026-12-28T11:56:54+05:30",
+ "fetched_at": "2026-12-28T14:34:55+05:30",
  "active": {
+  "CAMS27JAN700PE": [
+   {
+    "id": 349191122,
+    "type": "single",
+    "trigger_values": [
+     27.3
+    ],
+    "qty": 825
+   }
+  ],
+  "FORCEMOT27JAN24000PE": [
+   {
+    "id": 350701325,
+    "type": "single",
+    "trigger_values": [
+     1080
+    ],
+    "qty": 30
+   }
+  ],
   "ABCAPITAL27JAN360PE": [
    {
     "id": 349969466,
@@ -19,16 +39,6 @@
      4.2
     ],
     "qty": 1550
-   }
-  ],
-  "CAMS27JAN700PE": [
-   {
-    "id": 349191122,
-    "type": "single",
-    "trigger_values": [
-     27.3
-    ],
-    "qty": 825
    }
   ],
   "BEL27JAN380PE": [
@@ -100,36 +110,56 @@
     ],
     "qty": 500
    }
-  ],
-  "ANGELONE26DEC335PE": [
-   {
-    "id": 348384981,
-    "type": "single",
-    "trigger_values": [
-     4.05
-    ],
-    "qty": 5000
-   }
-  ],
-  "FORCEMOT27JAN24000PE": [
-   {
-    "id": 350701325,
-    "type": "single",
-    "trigger_values": [
-     1080
-    ],
-    "qty": 30
-   }
   ]
  },
  "gtts": [
+  {
+   "id": 349191122,
+   "type": "single",
+   "created_at": "2026-12-15T19:28:52+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "CAMS27JAN700PE",
+   "last_price": 0,
+   "triggers": [
+    27.3
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 825,
+     "price": 27.55,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 350701325,
+   "type": "single",
+   "created_at": "2026-12-28T11:18:37+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "FORCEMOT27JAN24000PE",
+   "last_price": 0,
+   "triggers": [
+    1080
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 30,
+     "price": 1090.8,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
   {
    "id": 349969466,
    "type": "two-leg",
    "created_at": "2026-12-21T15:54:27+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "ABCAPITAL27JAN360PE",
-   "last_price": 1.4,
+   "last_price": 0,
    "triggers": [
     0.4,
     4.2
@@ -152,32 +182,12 @@
    ]
   },
   {
-   "id": 349191122,
-   "type": "single",
-   "created_at": "2026-12-15T19:28:52+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "CAMS27JAN700PE",
-   "last_price": 13.75,
-   "triggers": [
-    27.3
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 825,
-     "price": 27.55,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 349191115,
    "type": "two-leg",
    "created_at": "2026-12-15T19:28:49+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "BEL27JAN380PE",
-   "last_price": 1.4,
+   "last_price": 0,
    "triggers": [
     0.45,
     4.5
@@ -205,7 +215,7 @@
    "created_at": "2026-12-15T19:28:46+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "AUBANK27JAN860PE",
-   "last_price": 7.15,
+   "last_price": 0,
    "triggers": [
     1.75,
     17.45
@@ -231,9 +241,9 @@
    "id": 348385102,
    "type": "single",
    "created_at": "2026-12-09T19:49:46+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "PNB26DEC135PE",
-   "last_price": 0.52,
+   "last_price": 0,
    "triggers": [
     1.7
    ],
@@ -251,9 +261,9 @@
    "id": 348385051,
    "type": "single",
    "created_at": "2026-12-09T19:49:12+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "ICICILIFE26DEC430PE",
-   "last_price": 2.55,
+   "last_price": 0,
    "triggers": [
     4.2
    ],
@@ -271,9 +281,9 @@
    "id": 348384986,
    "type": "single",
    "created_at": "2026-12-09T19:48:39+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "ASIANPAINT26DEC2380PE",
-   "last_price": 6.7,
+   "last_price": 0,
    "triggers": [
     25.8
    ],
@@ -282,46 +292,6 @@
      "side": "BUY",
      "qty": 500,
      "price": 26.05,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 348384981,
-   "type": "single",
-   "created_at": "2026-12-09T19:48:37+05:30",
-   "expires_at": "2026-12-30T00:00:00+05:30",
-   "tradingsymbol": "ANGELONE26DEC335PE",
-   "last_price": 1.5,
-   "triggers": [
-    4.05
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 5000,
-     "price": 4.1,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
-   "id": 350701325,
-   "type": "single",
-   "created_at": "2026-12-28T11:18:37+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "FORCEMOT27JAN24000PE",
-   "last_price": 342.5,
-   "triggers": [
-    1080
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 30,
-     "price": 1090.8,
      "product": "NRML",
      "order_type": "LIMIT"
     }
@@ -337,7 +307,7 @@
     1.35,
     13.65
    ],
-   "triggered_at": "2026-12-28T11:12:17+05:30",
+   "triggered_at": "2026-12-20T20:32:07+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -359,7 +329,7 @@
     3.3,
     33.15
    ],
-   "triggered_at": "2026-12-28T10:20:23+05:30",
+   "triggered_at": "2026-12-20T20:32:10+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -381,7 +351,7 @@
     6.85,
     68.4
    ],
-   "triggered_at": "2026-12-28T09:37:48+05:30",
+   "triggered_at": "2026-12-21T10:39:16+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -403,7 +373,7 @@
     2.5,
     24.75
    ],
-   "triggered_at": "2026-12-28T09:33:28+05:30",
+   "triggered_at": "2026-12-17T22:21:34+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -425,7 +395,7 @@
     0.65,
     6.6
    ],
-   "triggered_at": "2026-12-28T09:22:42+05:30",
+   "triggered_at": "2026-12-11T20:07:11+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -446,7 +416,7 @@
    "triggers": [
     2.9
    ],
-   "triggered_at": "2026-12-28T09:18:17+05:30",
+   "triggered_at": "2026-12-09T19:48:49+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -463,7 +433,7 @@
     1.35,
     13.65
    ],
-   "triggered_at": "2026-12-28T09:16:15+05:30",
+   "triggered_at": "2026-12-11T20:06:49+05:30",
    "orders": [
     {
      "side": "BUY",
@@ -478,5 +448,5 @@
    ]
   }
  ],
- "non_option_gtts": 10
+ "non_option_gtts": 0
 }

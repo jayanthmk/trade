@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T11:57:14+05:30",
+ "fetched_at": "2026-12-28T14:34:24+05:30",
  "orders": [
   {
    "order_id": "261228150051589",
@@ -1232,6 +1232,90 @@
    "message": "",
    "gtt": true,
    "time": "2026-12-28T11:56:34+05:30"
+  },
+  {
+   "order_id": "261228150899862",
+   "tradingsymbol": "ASIANPAINT26DEC2380PE",
+   "side": "BUY",
+   "qty": 500,
+   "filled": 500,
+   "pending": 0,
+   "price": 1.1,
+   "avg": 1.1,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:11:52+05:30"
+  },
+  {
+   "order_id": "261228150900109",
+   "tradingsymbol": "ASIANPAINT26DEC2320PE",
+   "side": "SELL",
+   "qty": 500,
+   "filled": 500,
+   "pending": 0,
+   "price": 0.15,
+   "avg": 0.15,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:12:01+05:30"
+  },
+  {
+   "order_id": "261228150901147",
+   "tradingsymbol": "ANGELONE26DEC335PE",
+   "side": "BUY",
+   "qty": 5000,
+   "filled": 5000,
+   "pending": 0,
+   "price": 0.15,
+   "avg": 0.15,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:12:36+05:30"
+  },
+  {
+   "order_id": "261228150901405",
+   "tradingsymbol": "ANGELONE26DEC300PE",
+   "side": "SELL",
+   "qty": 5000,
+   "filled": 0,
+   "pending": 5000,
+   "price": 0.05,
+   "avg": 0,
+   "status": "OPEN",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:12:45+05:30"
+  },
+  {
+   "order_id": "261228150911146",
+   "tradingsymbol": "NIFTY27DEC23000PE",
+   "side": "BUY",
+   "qty": 130,
+   "filled": 130,
+   "pending": 0,
+   "price": 339.85,
+   "avg": 339.825,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:17:21+05:30"
+  },
+  {
+   "order_id": "261228150908824",
+   "tradingsymbol": "NIFTY28DEC28000CE",
+   "side": "SELL",
+   "qty": 65,
+   "filled": 65,
+   "pending": 0,
+   "price": 2200,
+   "avg": 2200,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T13:29:51+05:30"
   }
  ]
 }

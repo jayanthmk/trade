@@ -2,41 +2,8 @@
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
  "as_of": "2026-12-28",
- "positions_fetched_at": "2026-12-28T06:26:54.385332+00:00",
+ "positions_fetched_at": "2026-12-28T09:04:24.376328+00:00",
  "open": {
-  "ASIANPAINT26DEC2380PE": {
-   "symbol": "ASIANPAINT",
-   "type": "PE",
-   "label": "BPS",
-   "strike": 2380.0,
-   "expiry": "2026-12-29",
-   "qty": 500,
-   "spread": true,
-   "sold_avg": 8.6,
-   "first_seen": "2026-12-05",
-   "legacy": true,
-   "level": 2508.3,
-   "level_src": "ha_sup",
-   "level_override": null,
-   "atr": 57.2484,
-   "spot_at_first_seen": 2576.3,
-   "ha_colour": "green",
-   "ivp": 60,
-   "v2": {
-    "side": "BPS",
-    "score": 35,
-    "parts": {
-     "flip": 20,
-     "loc": 8,
-     "stru": 0
-    },
-    "size": "full",
-    "rule_side": "BPS",
-    "rule_size": "full",
-    "rule_age": 1
-   },
-   "last_alerts": []
-  },
   "ICICILIFE26DEC430PE": {
    "symbol": "ICICILIFE",
    "type": "PE",
@@ -64,39 +31,6 @@
      "stru": 0
     },
     "size": "none",
-    "rule_side": null,
-    "rule_size": null,
-    "rule_age": null
-   },
-   "last_alerts": []
-  },
-  "ANGELONE26DEC335PE": {
-   "symbol": "ANGELONE",
-   "type": "PE",
-   "label": "BPS",
-   "strike": 335.0,
-   "expiry": "2026-12-29",
-   "qty": 5000,
-   "spread": true,
-   "sold_avg": 1.35,
-   "first_seen": "2026-12-09",
-   "legacy": true,
-   "level": 380.1,
-   "level_src": "ha_sup",
-   "level_override": null,
-   "atr": 14.289,
-   "spot_at_first_seen": 389.0,
-   "ha_colour": "green",
-   "ivp": 61,
-   "v2": {
-    "side": "BPS",
-    "score": 79,
-    "parts": {
-     "flip": 30,
-     "loc": 18,
-     "stru": 15
-    },
-    "size": "full",
     "rule_side": null,
     "rule_size": null,
     "rule_age": null
@@ -299,7 +233,9 @@
     "rule_size": "half",
     "rule_age": 0
    },
-   "last_alerts": []
+   "last_alerts": [
+    "spread 2x loss"
+   ]
   },
   "ADANIENT27JAN2900CE": {
    "symbol": "ADANIENT",
@@ -13808,6 +13744,82 @@
    },
    "last_alerts": [],
    "contract": "TECHM27JAN1100CE",
+   "closed_date": "2026-12-28",
+   "pnl_rs": null,
+   "exit_reason": "closed, reason not recorded",
+   "exit_source": "unknown"
+  },
+  {
+   "symbol": "ASIANPAINT",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 2380.0,
+   "expiry": "2026-12-29",
+   "qty": 500,
+   "spread": true,
+   "sold_avg": 8.6,
+   "first_seen": "2026-12-05",
+   "legacy": true,
+   "level": 2508.3,
+   "level_src": "ha_sup",
+   "level_override": null,
+   "atr": 57.2484,
+   "spot_at_first_seen": 2576.3,
+   "ha_colour": "green",
+   "ivp": 60,
+   "v2": {
+    "side": "BPS",
+    "score": 35,
+    "parts": {
+     "flip": 20,
+     "loc": 8,
+     "stru": 0
+    },
+    "size": "full",
+    "rule_side": "BPS",
+    "rule_size": "full",
+    "rule_age": 1
+   },
+   "last_alerts": [],
+   "contract": "ASIANPAINT26DEC2380PE",
+   "closed_date": "2026-12-28",
+   "pnl_rs": null,
+   "exit_reason": "closed, reason not recorded",
+   "exit_source": "unknown"
+  },
+  {
+   "symbol": "ANGELONE",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 335.0,
+   "expiry": "2026-12-29",
+   "qty": 5000,
+   "spread": true,
+   "sold_avg": 1.35,
+   "first_seen": "2026-12-09",
+   "legacy": true,
+   "level": 380.1,
+   "level_src": "ha_sup",
+   "level_override": null,
+   "atr": 14.289,
+   "spot_at_first_seen": 389.0,
+   "ha_colour": "green",
+   "ivp": 61,
+   "v2": {
+    "side": "BPS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 18,
+     "stru": 15
+    },
+    "size": "full",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": [],
+   "contract": "ANGELONE26DEC335PE",
    "closed_date": "2026-12-28",
    "pnl_rs": null,
    "exit_reason": "closed, reason not recorded",

@@ -1,6 +1,20 @@
 {
- "fetched_at": "2026-12-28T11:56:54+05:30",
- "gtts_fetched_at": "2026-12-28T11:56:54+05:30",
- "checked": 9,
- "findings": []
+ "fetched_at": "2026-12-28T14:34:55+05:30",
+ "gtts_fetched_at": "2026-12-28T14:34:55+05:30",
+ "checked": 8,
+ "findings": [
+  {
+   "check": "G1",
+   "name": "STALE",
+   "severity": "HIGH",
+   "tradingsymbol": "ASIANPAINT26DEC2380PE",
+   "gtt_id": 348384986,
+   "symbol": "ASIANPAINT",
+   "expiry": "2026-12-29",
+   "strike": 2380.0,
+   "opt_type": "PE",
+   "concern": "No open position on this contract (closed or expired): if it triggers it BUYS a new long position",
+   "action": "Delete this GTT"
+  }
+ ]
 }
