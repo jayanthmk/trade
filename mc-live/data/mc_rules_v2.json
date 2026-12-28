@@ -3,10 +3,12 @@
  "version": "v2",
  "defined": "2026-12-28",
  "status": "RULES ONLY",
-
  "universe": {
   "source": "the 400-stock list in the playbook (200 MID + 200 MICRO); loaded in the universe step",
-  "buckets": {"MID": 200, "MICRO": 200},
+  "buckets": {
+   "MID": 200,
+   "MICRO": 200
+  },
   "overlap_with_az_nd": "allowed; the MC tab shows an 'also in AZ' / 'also in ND' tag",
   "quarterly_hygiene": {
    "blocks_new_entries_only": true,
@@ -19,64 +21,119 @@
    "missing_data": "hygiene unknown: new entries blocked until resolved; listed in each refresh report"
   },
   "micro_pre_trade_gate": {
-   "skip_if": ["5% circuit band", "ASM stage 2 or higher", "earnings announcement on the entry day"],
+   "skip_if": [
+    "5% circuit band",
+    "ASM stage 2 or higher",
+    "earnings announcement on the entry day"
+   ],
    "adv_multiple_min": 5,
    "adv_multiple_target": 10,
-   "adv_windows_sessions": [20, 60]
+   "adv_windows_sessions": [
+    20,
+    60
+   ]
   },
-  "boundary_revalidation": "quarterly, accounting for corporate actions, survivor bias and delistings in every backtest"
+  "boundary_revalidation": "quarterly, accounting for corporate actions, survivor bias and delistings in every backtest",
+  "symbol_fixes": {
+   "STEELCAST": "STEELCAS",
+   "ORIENTALTL": "ORIRAIL",
+   "CEINSYSTECH": "CEINSYS",
+   "HAWKINS": "HAWKINCOOK",
+   "DISA": "DISAQ",
+   "SUVENPHAR": "COHANCE"
+  },
+  "symbol_fixes_note": "applied in mc_universe_v2.json (doc_symbol keeps the doc's spelling); re-check each against the candle files in the candle step",
+  "bse_listed_allowed": [
+   "HIGHENE (BSE 504176)"
+  ],
+  "bucket_tags": "the doc's tags are kept even where market cap disagrees (21 MICRO names are above Rs10,000 Cr on 2026-12-28); a quarterly flag lists any MICRO name above Rs10,000 Cr and any MID name below Rs1,000 Cr for the user to review; nothing moves automatically"
  },
-
  "capital": {
   "portfolio_rs": 1000000,
   "note": "most of the portfolio sits in a liquid ETF; that ETF is the permanent cash buffer",
   "active_sleeve_rs": 200000,
   "sleeve_rebase": "max(200000, 40 x current slot)",
-  "cash_buffer_pct": [10, 15]
+  "cash_buffer_pct": [
+   10,
+   15
+  ]
  },
-
  "sizing": {
   "slot_start_rs": 5000,
   "slot_step_rs": 1000,
   "slot_step_every_closed_trades": 25,
-  "step_requires": {"adherence_pct_min": 90, "profit_factor_min": 1.3, "measured_over": "all closed trades (cumulative)"},
+  "step_requires": {
+   "adherence_pct_min": 90,
+   "profit_factor_min": 1.3,
+   "measured_over": "all closed trades (cumulative)"
+  },
   "step_if_condition_fails": "hold the slot at its current size until both pass at a 25-trade mark",
-  "slot_cap_pct_of_portfolio": {"MID": 5, "MICRO": 3},
-  "tranche_split": {"T1": 0.40, "T2": 0.60},
+  "slot_cap_pct_of_portfolio": {
+   "MID": 5,
+   "MICRO": 3
+  },
+  "tranche_split": {
+   "T1": 0.4,
+   "T2": 0.6
+  },
   "whole_shares": true,
   "min_shares_per_tranche": 1,
   "post_round_guard": "T1 + T2 notional after rounding must not exceed the slot",
   "risk_check": "size = min(slot, permitted_risk / (stop_distance + slippage + gap)); stop distance = entry to the 200 EMA (MICRO: or the hard floor)",
-  "permitted_risk_pct_of_portfolio": {"MID": 1.0, "MICRO": 0.5},
-  "slippage_pct": {"MID": 0.5, "MICRO": 1.5},
-  "gap_allowance_pct": {"MID": 2.0, "MICRO": 4.0}
+  "permitted_risk_pct_of_portfolio": {
+   "MID": 1.0,
+   "MICRO": 0.5
+  },
+  "slippage_pct": {
+   "MID": 0.5,
+   "MICRO": 1.5
+  },
+  "gap_allowance_pct": {
+   "MID": 2.0,
+   "MICRO": 4.0
+  },
+  "held_back_rule": "a stock whose single share costs more than the current slot is held back and named on the tab; the rest are ordered. For a stock above T1 but within the slot, T1 buys 1 share and T2 is skipped if it no longer fits under the post-round cap."
  },
-
  "entry": {
   "signal_timing": "computed after the close; the user orders the next trading day; the close is the reference price",
-  "trend_filter": {"price_above_ema": 200, "ema_rising_vs_sessions_ago": 20},
+  "trend_filter": {
+   "price_above_ema": 200,
+   "ema_rising_vs_sessions_ago": 20
+  },
   "T1": {
    "rsi_period": 14,
-   "dip_below": {"MID": 35, "MICRO": 30},
+   "dip_below": {
+    "MID": 35,
+    "MICRO": 30
+   },
    "within_sessions": 10,
    "trigger": "closes back above the level while above the rising 200 EMA"
   },
   "T2": {
    "trigger": "close reclaims the 50 EMA and volume > its 20-day SMA",
    "max_extension_over_t1_fill_pct": 15,
-   "band_checks": ["signal close <= T1 fill x 1.15", "the user's limit price <= T1 fill x 1.15, else skip T2"],
+   "band_checks": [
+    "signal close <= T1 fill x 1.15",
+    "the user's limit price <= T1 fill x 1.15, else skip T2"
+   ],
    "valid_sessions_after_t1_fill": 15
   },
   "never_average_down": true,
   "never_chase": true
  },
-
  "exit": {
   "loss_stop": {
-   "any_of": ["2 consecutive daily closes below the 200 EMA", "one Friday weekly close below the 200 EMA (last session of the week if Friday is a holiday)"],
+   "any_of": [
+    "2 consecutive daily closes below the 200 EMA",
+    "one Friday weekly close below the 200 EMA (last session of the week if Friday is a holiday)"
+   ],
    "action": "exit 100%"
   },
-  "micro_floor": {"close_vs_average_cost_pct": -20, "action": "exit 100% at once; no re-entry until a fresh T1 fires", "first_of_floor_or_ema_wins": true},
+  "micro_floor": {
+   "close_vs_average_cost_pct": -20,
+   "action": "exit 100% at once; no re-entry until a fresh T1 fires",
+   "first_of_floor_or_ema_wins": true
+  },
   "profit_protector": {
    "arms_at_pct_over_average_cost": 25,
    "stays_on_once_armed": true,
@@ -85,9 +142,11 @@
   },
   "mid_time_stop": "none",
   "micro_rotation_rule": "dropped (user, 2026-12-28)",
-  "micro_stuck_flag": {"underwater_and_below_50ema_months": 4, "information_only": true}
+  "micro_stuck_flag": {
+   "underwater_and_below_50ema_months": 4,
+   "information_only": true
+  }
  },
-
  "guardrails": {
   "base": "active sleeve",
   "sector_cap_pct": 20,
@@ -104,15 +163,22 @@
   "theme_map_status": "full per-stock table drafted in the universe step and approved by the user before it is used",
   "drawdown": {
    "measure": "fall in combined equity (realised + open P&L) from its peak, % of the active sleeve",
-   "level_1_pct": 5, "level_1": "review recent entries and theme concentration; tighten stop enforcement",
-   "level_2_pct": 8, "level_2": "halve new deployment; A+ setups only",
-   "level_3_pct": 10, "level_3": "no new entries until drawdown recovers above the trigger"
+   "level_1_pct": 5,
+   "level_1": "review recent entries and theme concentration; tighten stop enforcement",
+   "level_2_pct": 8,
+   "level_2": "halve new deployment; A+ setups only",
+   "level_3_pct": 10,
+   "level_3": "no new entries until drawdown recovers above the trigger"
   },
   "a_plus_setup": {
-   "all_of": ["valid T1 signal", "50 EMA above 200 EMA", "its sector and theme both under 80% of their cap", "passes the quarterly hygiene gate"]
+   "all_of": [
+    "valid T1 signal",
+    "50 EMA above 200 EMA",
+    "its sector and theme both under 80% of their cap",
+    "passes the quarterly hygiene gate"
+   ]
   }
  },
-
  "data_sources": {
   "candles_ema_rsi_supertrend_adv": "candle files already held (no tokens)",
   "revenue_margin_cfo_trend": "price feed financials script, quarterly (no tokens)",
@@ -120,11 +186,26 @@
   "pledge_asm_quarantine": "mc_manual.json, updated by the user quarterly",
   "earnings_date_estimate": "last year's date + 364 days (same as the ND event rule)"
  },
-
  "scorecard": {
-  "columns": ["combined equity (realised + open P&L)", "open R risk (gap-adjusted)", "MFE and profit giveback %", "exit reason vs rule", "binary rule adherence 1/0"],
-  "ablation_baselines": ["buy and hold above the 200 EMA", "single-shot RSI hook + 200 EMA exit", "v2 playbook: single-shot vs two-tranche, static vs dynamic exits"]
+  "columns": [
+   "combined equity (realised + open P&L)",
+   "open R risk (gap-adjusted)",
+   "MFE and profit giveback %",
+   "exit reason vs rule",
+   "binary rule adherence 1/0"
+  ],
+  "ablation_baselines": [
+   "buy and hold above the 200 EMA",
+   "single-shot RSI hook + 200 EMA exit",
+   "v2 playbook: single-shot vs two-tranche, static vs dynamic exits"
+  ]
  },
-
- "retired": ["score 0-100", "monthly support bands (mc_levels.py)", "first buy max(1, floor(Rs500/price))", "double-on-add rule", "microcap rotation rule", "Nifty 500 regime gate for scaling"]
+ "retired": [
+  "score 0-100",
+  "monthly support bands (mc_levels.py)",
+  "first buy max(1, floor(Rs500/price))",
+  "double-on-add rule",
+  "microcap rotation rule",
+  "Nifty 500 regime gate for scaling"
+ ]
 }
