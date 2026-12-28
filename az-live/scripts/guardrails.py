@@ -324,17 +324,18 @@ def evaluate(ctx, now):
                 out.append(f("WARN", "C2", f"sector {sc} is {v / deployed * 100:.0f}% of deployed capital (limit {cfg['sector_warn_pct']}%)"))
 
     # O orders
+    held_all = {h["symbol"]: h for h in ctx.get("holdings_all", hold)}   # every share, sleeve included: a hand-placed sleeve sell is not an oversell
     pend = [o for o in orders if _is_pending(o.get("status"))]
     by = {}
     for o in pend:
         by.setdefault((o["symbol"], o["side"]), []).append(o)
     for (s, side), os_ in by.items():
         q = sum(o["qty"] for o in os_)
-        if side == "SELL" and q > held.get(s, {}).get("qty", 0):
-            out.append(f("BLOCK", "O1", f"{s}: pending SELL {q} exceeds the {held.get(s, {}).get('qty', 0)} held (oversell)", s))
+        if side == "SELL" and q > held_all.get(s, {}).get("qty", 0):
+            out.append(f("BLOCK", "O1", f"{s}: pending SELL {q} exceeds the {held_all.get(s, {}).get('qty', 0)} held (oversell)", s))
         if len(os_) > 1:
             out.append(f("WARN", "O2", f"{s}: {len(os_)} pending {side} orders (total {q}) - duplicates?", s))
-        if s not in seen and s not in hedge and not ctx.get("is_inv_stock", lambda x: False)(s):
+        if s not in seen and s not in hedge and s not in ctx.get("sleeve", ()) and not ctx.get("is_inv_stock", lambda x: False)(s):
             out.append(f("WARN", "O3", f"{s}: pending {side} order but no current signal for it", s))
 
     # P options
@@ -396,11 +397,13 @@ def _provisional():
 def build_ctx():
     sig = load(ROOT / "az_live_signals.json")
     hs = load(DATA / "holdings_snapshot.json", {"holdings": []})
+    import mom_tag   # noqa: E402  (user 2026-12-28: signals and ledger checks see the swing shares only; the oversell check sees every share)
+    sleeve = mom_tag.load_sleeve(DATA); hs_all = hs["holdings"]; hs = {**hs, "holdings": mom_tag.swing_view(hs_all, sleeve)}
     osn = load(DATA / "orders_snapshot.json", {"orders": []})
     ex = load(DATA / "excluded_symbols.json", {"symbols": []})
     cfg = load(DATA / "guardrails_config.json", {})
     return {
-        "provisional": _provisional(), "audit": load(DATA / "signal_audit.json", {}), "signals": sig, "signals_generated_at": sig.get("generated_at"), "holdings": hs["holdings"], "holdings_fetched_at": hs.get("fetched_at"),
+        "provisional": _provisional(), "audit": load(DATA / "signal_audit.json", {}), "signals": sig, "signals_generated_at": sig.get("generated_at"), "holdings": hs["holdings"], "holdings_all": hs_all, "sleeve": sorted(sleeve), "holdings_fetched_at": hs.get("fetched_at"),
         "orders": osn.get("orders", []), "orders_fetched_at": osn.get("fetched_at"), "fills": None,   # no fill ledger: holdings (MCP) are the truth
         "crosscheck": load(DATA / "signal_crosscheck.json"), "cc": load(ROOT / "covered_call_signals.json"), "config": cfg, "halt": load(DATA / "trading_halt.json", {}),
         "sectors": load(DATA / "equity_sectors.json", {}), "excluded": ex.get("symbols", []), "is_inv_stock": lambda s: False,

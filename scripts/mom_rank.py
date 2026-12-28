@@ -178,7 +178,9 @@ def run(broker, raw, as_of_arg):
     for i, s in enumerate(ranked, 1):
         rows[s]["rank"] = i
     pf_file = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
-    held = json.loads(pf_file.read_text()).get("holdings", []) if pf_file.exists() else []
+    pf = json.loads(pf_file.read_text()) if pf_file.exists() else {}
+    sleeve_pos = {s: v for s, v in (pf.get("sleeve") or {}).items() if (v or {}).get("qty")}
+    held = sorted(set(pf.get("holdings", [])) | set(sleeve_pos))
     hold_n, sell_rank = RULE["hold"], RULE["sell_below_rank"]
     sells, keeps = [], []
     for s in held:
@@ -206,11 +208,31 @@ def run(broker, raw, as_of_arg):
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
-           "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held,
+           "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
            "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+def tag_sleeve(broker, sets, clears):
+    """Record the sleeve's own shares of a stock (user 2026-12-28, overlap tag): the swing exit then sells only the rest.
+    sets: ["SYM=QTY@AVGCOST", "SYM=QTY"]; clears: ["SYM", ...]. Writes <broker>-live/data/mom_portfolio.json."""
+    f = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
+    pf = json.loads(f.read_text()) if f.exists() else {}
+    sl = pf.setdefault("sleeve", {})
+    for item in sets:
+        sym, _, rest = item.partition("=")
+        qty, _, cost = rest.partition("@")
+        if not sym or not qty.isdigit() or int(qty) < 1:
+            sys.exit(f"REFUSED: '{item}' is not SYM=QTY or SYM=QTY@AVGCOST with a whole quantity")
+        sl[sym.strip().upper()] = {"qty": int(qty), "avg_cost": float(cost) if cost else None}
+    for sym in clears:
+        sl.pop(sym.strip().upper(), None)
+    pf["holdings"] = sorted(sl)
+    pf["updated"] = datetime.now(IST).isoformat(timespec="seconds")
+    f.write_text(json.dumps(pf, indent=1) + "\n")
+    print(f"{broker.upper()} sleeve: " + (", ".join(f"{s} x{v['qty']}" + (f" @ {v['avg_cost']}" if v.get('avg_cost') else "") for s, v in sorted(sl.items())) or "empty"))
 
 
 def show(o):
@@ -236,7 +258,14 @@ def main():
     ap.add_argument("--broker", choices=list(BROKERS) + ["all"])
     ap.add_argument("--as-of")
     ap.add_argument("--checkpoints")
+    ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
+    ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the sleeve record (needs --broker az|nd|mc)")
     a = ap.parse_args()
+    if a.sleeve_set or a.sleeve_clear:
+        if a.broker not in BROKERS:
+            sys.exit("REFUSED: --sleeve-set / --sleeve-clear need --broker az, nd or mc")
+        tag_sleeve(a.broker, a.sleeve_set or [], a.sleeve_clear or [])
+        return
     if a.refresh_lists:
         refresh_lists()
     if a.broker:

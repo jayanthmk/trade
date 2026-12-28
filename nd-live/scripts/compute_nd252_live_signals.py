@@ -452,7 +452,8 @@ def main():
     args = parser.parse_args()
 
     holdings_doc = load_json(args.holdings)
-    holdings = holdings_doc["holdings"]
+    import mom_tag   # noqa: E402  (user 2026-12-28: momentum-sleeve shares are not swing shares)
+    holdings = mom_tag.swing_view(holdings_doc["holdings"], mom_tag.load_sleeve(Path(__file__).resolve().parent.parent / "data"))
     market_screens = load_json(args.market_screens)
     supertrend = load_json(args.supertrend)
     entry_signals = load_json(args.entry_signals)

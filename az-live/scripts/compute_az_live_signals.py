@@ -203,6 +203,8 @@ def main():
         print("REFUSED: no baseline - run az-live/scripts/freeze_baseline.py once first.")
         return 2
     hdoc = load_json(a.holdings)
+    import mom_tag   # noqa: E402  (user 2026-12-28: momentum-sleeve shares are not swing shares)
+    hdoc = {**hdoc, "holdings": mom_tag.swing_view(hdoc["holdings"], mom_tag.load_sleeve(DATA))}
     ms, sup = load_json(a.market_screens), load_json(a.supertrend)
     uni = set(load_json(a.universe)["symbols"])
     excluded = set(load_json(a.excluded)["symbols"]) if Path(a.excluded).exists() else set()

@@ -132,6 +132,11 @@ check("C3 pending buys over 25% of base = WARN", has(run(c), "C3", "WARN"))
 # O
 c = base(); c["orders"] = [{"symbol": "AAA", "side": "SELL", "qty": 99, "price": 100, "status": "PENDING"}]
 check("O1 oversell order = BLOCK", has(run(c), "O1", "BLOCK", "AAA"))
+c = base(); aaa = [h for h in c["holdings"] if h["symbol"] == "AAA"][0]; c["holdings_all"] = [dict(aaa, qty=aaa["qty"] + 20)]; c["sleeve"] = ["AAA"]
+c["orders"] = [{"symbol": "AAA", "side": "SELL", "qty": aaa["qty"] + 20, "price": 100, "status": "PENDING"}]
+check("O1 a hand-placed sleeve sell inside every share held is not an oversell (user 2026-12-28)", not has(run(c), "O1", "BLOCK", "AAA"))
+c["orders"] = [{"symbol": "AAA", "side": "SELL", "qty": aaa["qty"] + 21, "price": 100, "status": "PENDING"}]
+check("O1 still BLOCKs a sell above every share held, sleeve included", has(run(c), "O1", "BLOCK", "AAA"))
 c = base(); c["orders"] = [{"symbol": "AAA", "side": "SELL", "qty": 99, "price": None, "status": "AMO REQ RECEIVED"}]
 check("O1 oversell on a AZ AMO REQ RECEIVED order = BLOCK (user, 2026-12-16)", has(run(c), "O1", "BLOCK", "AAA"))
 c = base(); c["orders"] = [{"symbol": "AAA", "side": "SELL", "qty": 99, "price": None, "status": "COMPLETE"}]

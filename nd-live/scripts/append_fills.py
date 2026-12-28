@@ -38,6 +38,12 @@ def main():
     fills = log.setdefault("fills", [])
     seen = {key(f) for f in fills}
     added, skipped = [], []
+    import mom_tag   # noqa: E402  (user 2026-12-28: momentum-sleeve trades never enter the swing ledger)
+    sleeve = mom_tag.load_sleeve(DEFAULT_LOG.parent)
+    rules = json.loads((DEFAULT_LOG.parent / "rules.json").read_text())
+    off = rules.get("entry_off_from")
+    def open_qty(sym):
+        return sum(x["qty"] if x["action"] == "BUY" else -x["qty"] for x in fills if x["symbol"] == sym)
     for n in new:
         act = n["action"].upper()
         if act not in ("BUY", "SELL") or not n["qty"]:
@@ -52,6 +58,10 @@ def main():
             skipped.append((f["symbol"], "hedge portfolio")); continue
         if key(f) in seen:
             skipped.append((f["symbol"], "duplicate")); continue
+        if act == "BUY" and off and f["date"] >= off:
+            skipped.append((f["symbol"], "sleeve buy: swing entries and add-ons are off, so no BUY after " + off + " belongs to the swing ledger")); continue
+        if act == "SELL" and f["symbol"] in sleeve and f["qty"] != open_qty(f["symbol"]):
+            skipped.append((f["symbol"], f"sleeve sell: {f['qty']} is not the whole swing position ({open_qty(f['symbol'])})")); continue
         seen.add(key(f)); fills.append(f); added.append(f)
     fills.sort(key=lambda f: f["date"])
     log_path.write_text(json.dumps(log, indent=2, ensure_ascii=False))
