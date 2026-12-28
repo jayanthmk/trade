@@ -33,7 +33,7 @@ const WORKSPACES = {
              cfg: { staleDays: 3, addTriggerPct: -6, addCooldownDays: 7, addFraction: 0.1, // fallbacks; engine output wins
                     ref: { label: 'nd252 10-yr backtest', winRate: 42.05, avgPlPct: 8.45, trades: 5203 },
                     bt: { label: '10-yr backtest · Rs50L start · Rs5k + Rs2.5k ladder · 6% on idle cash', cagr: 28.01, maxDd: -15.6, winRate: 41.4, pf: 2.0, avgWin: 32.9, avgLoss: -9.1, holdWin: 102, holdLoss: 39, maxPos: 468, trades: 7847 } },
-             pages: { live: true, covcall: true, dashboard: 'v2', performance: 'v2', analysis: 'v2' } },   // 'v2' = contract-driven page-dashboard2
+             pages: { live: true, covcall: true, dashboard: 'v2', performance: 'v2', analysis: 'v2', momentum: true } },   // 'v2' = contract-driven page-dashboard2
   az: { id: 'az', label: 'AZ',      strategy: 'F&O Supertrend', source: 'MCP snapshot', status: 'live',
              snapshotUrl: 'az-live/az_live_signals.json', wheelUrl: 'az-live/data/wheel_state.json', insightsUrl: 'az-live/insights.json', banUrl: 'az-live/data/fno_ban.json',
              ordersUrl: 'az-live/data/orders_snapshot.json', swingChartUrl: 'az-live/data/swing_chart.json', exitNotesUrl: 'az-live/data/exit_notes.json', projectionUrl: 'az-live/data/projection.json', optLedgerUrl: 'az-live/data/option_ledger.json', niftyUrl: 'az-live/data/nifty_trend.json', metalsUrl: 'az-live/data/metals_trend.json', crosscheckUrl: 'az-live/data/signal_crosscheck.json', guardUrl: 'az-live/data/guardrails.json',
@@ -50,7 +50,7 @@ const WORKSPACES = {
                      closedSrc: 'trades closed through this dashboard (it starts with none; closed trades from the old sheet are not included)',
                      entryRule: 'Enter on a fresh Supertrend flip to green (within the last 3 trading days)', lossTitle: 'Positions in loss' },
              // 'sheet' = the old legacy-sheet dashboard, kept as one tab; every other page reads the MCP snapshot
-             pages: { sheet: false, live: true, covcall: true, wheel: true, dashboard: 'v2', performance: 'v2', analysis: 'v2' } },
+             pages: { sheet: false, live: true, covcall: true, wheel: true, dashboard: 'v2', performance: 'v2', analysis: 'v2', momentum: true } },
   ic:   { id: 'ic',   label: 'IC',      strategy: 'Dividend · 52-week-low averaging', source: 'the price feed + uploads', status: 'live',
              snapshotUrl: 'ic-live/ic_live_signals.json', holdingsUrl: 'ic-live/data/holdings_income.json', ccUrl: 'ic-live/covered_call_signals.json', banUrl: 'ic-live/data/fno_ban.json',
              copy: { refreshCmd: '/ic-refresh' },
@@ -59,9 +59,9 @@ const WORKSPACES = {
   mc:      { id: 'mc',       label: 'MC',      strategy: 'Microcap (rules not defined yet)', source: 'NSE + the price feed', status: 'live',
              snapshotUrl: 'mc-live/data/mc_universe.json', signalsUrl: 'mc-live/data/mc_signals.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/mc-refresh' },
              alt: { dashboard: { el: 'page-dashboard-mc', fn: 'mcEnsure' } },   // MC has its own Dashboard (the microcap universe); no other tabs yet (user, 2026-12-27)
-             pages: { dashboard: 'v2', mcpos: true } },
+             pages: { dashboard: 'v2', mcpos: true, momentum: true } },
 };
-const WS_PAGE_ORDER = ['dashboard', 'mcpos', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
+const WS_PAGE_ORDER = ['dashboard', 'momentum', 'mcpos', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
 const WS = { id: 'az' }; // AZ is always the workspace on launch (user, 2026-12-05); a saved choice is no longer read
 const WS_ALT = { // pages whose DOM differs per workspace version: legacy page id -> { v2 element, ensure fn }
   dashboard:   { el: 'page-dashboard2',   fn: 'd2Ensure' },
@@ -100,12 +100,13 @@ function wsGate(pageId) {
   if (ok && useAlt && typeof window[alt.fn] === 'function') window[alt.fn]();
   if (ok && pageId === 'icuniverse') icEnsure();
   if (ok && pageId === 'mcpos') mcposEnsure();
+  if (ok && pageId === 'momentum') momEnsure();
   if (ok && pageId === 'wheel') whEnsure();
   let ph = document.getElementById('ws-empty');
   if (!ph) { ph = document.createElement('div'); ph.id = 'ws-empty'; swing.prepend(ph); }
   if (ok) { ph.style.display = 'none'; return; }
   const ws = WORKSPACES[WS.id];
-  const names = { dashboard: 'Dashboard', performance: 'Performance', analysis: 'Analysis', strategy: 'Strategy', ndlive: 'Swing Trading', covcall: 'Options', icuniverse: 'Universe', mcpos: 'Open positions', wheel: 'Wheel' };
+  const names = { dashboard: 'Dashboard', performance: 'Performance', analysis: 'Analysis', strategy: 'Strategy', ndlive: 'Swing Trading', covcall: 'Options', icuniverse: 'Universe', mcpos: 'Open positions', momentum: 'Momentum Investing', wheel: 'Wheel' };
   const msg = ws.status === 'pending'
     ? `${ws.label} isn't connected yet. Its data will arrive over MCP — this page lights up automatically once a snapshot exists.`
     : (WS.id === 'nd'
@@ -132,11 +133,13 @@ function wsApply() {
     t.classList.toggle('nav-tab-off', !wsHasPage(WS.id, t.dataset.page));
     if (t.dataset.page === 'sheet') t.style.display = wsHasPage(WS.id, 'sheet') ? '' : 'none'; // only AZ has the old sheet dashboard
     if (t.dataset.page === 'mcpos') t.style.display = wsHasPage(WS.id, 'mcpos') ? '' : 'none';   // only MC has Open positions
+    if (t.dataset.page === 'momentum') t.style.display = wsHasPage(WS.id, 'momentum') ? '' : 'none';   // AZ, ND and MC (user, 2026-12-28); IC stays on dividends
     if (t.dataset.page === 'icuniverse') t.style.display = wsHasPage(WS.id, 'icuniverse') ? '' : 'none'; // only IC has the Universe tab
     if (t.dataset.page === 'wheel') t.style.display = wsHasPage(WS.id, 'wheel') ? '' : 'none';   // only AZ has the Wheel tab (user, 2026-12-13)
     if (['ndlive', 'performance', 'analysis'].includes(t.dataset.page)) t.style.display = (WS.id === 'ic' || WS.id === 'mc') ? 'none' : '';
     if (t.dataset.page === 'covcall') t.style.display = WS.id === 'mc' ? 'none' : '';   // MC has no Options tab (user, 2026-12-27)   // IC (user, 2026-12-07): Dashboard, Universe and Options only, no swing trading
   });
+  if (typeof momNavInit === 'function') momNavInit();   // rebalance-week badge on the Momentum tab
   const sig = document.getElementById('signal-run-info'); // "Signals: …" comes from the sheet feed only
   if (sig) sig.style.visibility = WS.id === 'az' ? '' : 'hidden';
   const cur = wsActivePageId();

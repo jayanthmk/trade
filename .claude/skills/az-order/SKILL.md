@@ -11,6 +11,7 @@ Tools (grouped): `portfolio` (holdings / positions / margins), `orders` (list / 
 **Naming:** AZ trades one kind of stock, **swing shares**: say "swing-share exits / add-ons / entries" (investment shares exist only on ND). Options are called options.
 
 ## The AZ rules these orders come from (the engine computes all of it; never override)
+- **Swing-share ENTRIES are OFF from 2026-12-28** (`entry_off_from` in `az-live/data/rules.json`; user: Supertrend swing retires by run-down, exits only): the entry group always has 0 rows, say so (A0) and finish; the ENTRY rule below is kept for reference only.
 - **Add-ons are OFF from 2026-11-30** (`add_on_off_from` in `az-live/data/rules.json`): the add-on group always has 0 rows, say so (A0) and move on.
 - Universe: Nifty F&O stocks (`az-live/data/fno_universe.json`) minus `excluded_symbols.json` and `wheel.json`. Only the dashboard's own positions (moved from the old sheet plus positions opened through it) can have exit or add-on signals; other AZ holdings are never ticketed.
 - **EXIT:** Supertrend RED, any P&L, the WHOLE position. Grandfathered: a position already red at the baseline cut-off (2026-11-08) only exits after a red flip AFTER that date.

@@ -43,6 +43,9 @@ ENTRY_WINDOW_TRADING_DAYS = RULES["entry_window_trading_days"]   # a flip to gre
 ADD_ON_OFF_FROM = RULES.get("add_on_off_from")   # user, 2026-11-26: no averaging on AZ from this date (positions are stopped out on Supertrend red); None = always on
 def add_on_on(today):
     return not ADD_ON_OFF_FROM or str(today)[:10] < ADD_ON_OFF_FROM
+ENTRY_OFF_FROM = RULES.get("entry_off_from")   # user, 2026-12-28: Supertrend swing retires (run-down): no new swing entries from this date, exits unchanged; None = always on
+def entry_on(today):
+    return not ENTRY_OFF_FROM or str(today)[:10] < ENTRY_OFF_FROM
 ADD_FRACTION = RULES["add_fraction"]
 ADD_COOLDOWN_DAYS = RULES["add_cooldown_days"]
 ADD_TRIGGER_PCT = RULES["add_trigger_pct"]     # user rule (2026-11-09): same as ND - add when the loss is -6% or worse
@@ -168,13 +171,14 @@ def build(holdings, uni, week52, stmap, rsimap, baseline, trades, today, market_
         "nd252_position_count": len(held), "option_hedge_portfolio": [],
         "holdings_count_total": len(holdings), "holdings_out_of_scope": len(holdings) - len(held),
         "no_data": no_data, "exited_outside_tracking": [],
-        "rules": {"add_on_off_from": ADD_ON_OFF_FROM, "add_on_enabled": add_on_on(today), "add_trigger_pct": ADD_TRIGGER_PCT, "add_fraction": ADD_FRACTION, "add_cooldown_days": ADD_COOLDOWN_DAYS,
+        "rules": {"add_on_off_from": ADD_ON_OFF_FROM, "add_on_enabled": add_on_on(today), **({"entry_off_from": ENTRY_OFF_FROM, "entry_enabled": entry_on(today)} if ENTRY_OFF_FROM else {}),  "add_trigger_pct": ADD_TRIGGER_PCT, "add_fraction": ADD_FRACTION, "add_cooldown_days": ADD_COOLDOWN_DAYS,
                   "entry_window_trading_days": ENTRY_WINDOW_TRADING_DAYS, "exit": "Supertrend red, any profit or loss",
                   "grandfather_cutoff": cutoff},
         "capital_base": {"initial_capital": STARTING_CAPITAL, "note": "fixed capital base; equity = base + realised + unrealised (Nifty F&O stocks only)"},
         "equity_curve": history, "closed_trades": closed_norm,
         "hot_sectors": {"by_52wh_entries": sorted(hot_entry), "by_supertrend_turns": sorted(hot_turn)},
-        "entries": entries, "exits": exits, "addons": addons, "holds": holds,
+        "entries": ([] if not entry_on(today) else entries),
+        **({"entries_suppressed": ([] if entry_on(today) else sorted(e["symbol"] for e in entries))} if ENTRY_OFF_FROM else {}), "exits": exits, "addons": addons, "holds": holds,
         "reconciliation": {"note": "in-scope positions: AZ holdings (MCP) vs the sheet's open quantity at the cut-off; informational", "differences": reco},
     }
 

@@ -1,0 +1,194 @@
+// ── MOMENTUM INVESTING (user 2026-12-28): AZ, ND and MC each get one tab with Universe, Open positions and Performance ──
+// One shared page, parametrised by the current workspace; every file it reads sits in that workspace's own folder:
+//   <ws>-live/data/mom_rank.json (scripts/mom_rank.py: the ranking, the suggested portfolio, sleeve sizing),
+//   <ws>-live/data/mom_perf.json (scripts/mom_perf.py: the backtest statistics), <ws>-live/data/holdings_snapshot.json (the MCP pull of the last refresh).
+// Information only: nothing is placed and no other page, signal or guardrail reads these files.
+const momSt = { tab: 'universe', scen: 'pit', q: '', sector: 'all', sort: 'rank', dir: 1, show: 'all' };
+const momCache = {};
+const momInr = n => n == null ? '—' : '₹' + Math.round(n).toLocaleString('en-IN');
+const momSigned = n => n == null ? '—' : (n >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const momPct = (n, d) => n == null ? '—' : (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(d == null ? 1 : d) + '%';
+const momCol = n => n == null ? '' : n > 0 ? 'color:var(--green)' : n < 0 ? 'color:var(--red)' : '';
+function momCr(n) { const a = Math.abs(n); return (n < 0 ? '−' : '') + '₹' + (a >= 1e7 ? (a / 1e7).toFixed(2) + ' Cr' : a >= 1e5 ? (a / 1e5).toFixed(2) + ' L' : Math.round(a).toLocaleString('en-IN')); }
+const momWs = () => WS.id;
+const momUrl = (ws, f) => ws + '-live/data/' + f;
+async function momJson(url) { try { const r = await fetch(url + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+
+// ---- calendar: last trading day of the month, next session, the rebalance-week alert ----
+function momTodayIst() { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return new Date(p + 'T00:00:00Z'); }
+const momIso = d => d.toISOString().slice(0, 10);
+const momAdd = (d, n) => new Date(d.getTime() + n * 864e5);
+function momIsOff(d, hol) { const w = d.getUTCDay(); return w === 0 || w === 6 || hol.has(momIso(d)); }
+function momLastTradingDay(y, m, hol) { let d = new Date(Date.UTC(y, m + 1, 0)); while (momIsOff(d, hol)) d = momAdd(d, -1); return d; }
+function momNextSession(d, hol) { let n = momAdd(d, 1); while (momIsOff(n, hol)) n = momAdd(n, 1); return n; }
+const momDay = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+function momRebal(hol) {
+  const t = momTodayIst(); let last = momLastTradingDay(t.getUTCFullYear(), t.getUTCMonth(), hol);
+  if (t > last) last = momLastTradingDay(t.getUTCFullYear(), t.getUTCMonth() + 1, hol);
+  const days = Math.round((last - t) / 864e5);
+  return { today: t, last, days, week: days <= 6, order: momNextSession(last, hol) };
+}
+function momAlertHtml(rb, rank) {
+  const final = rank && rank.as_of >= momIso(rb.last), asof = rank ? ndFmtDate(rank.as_of) : '';
+  let cls = '', head, body;
+  if (rb.days === 0) { cls = 'mom-alert-on'; head = 'Rebalance day: rank after today\'s close'; body = 'Run /mom-rank once the backtester has published the close. Orders go in at the close of ' + momDay(rb.order) + '.'; }
+  else if (rb.week) { cls = 'mom-alert-on'; head = 'Rebalance week: ' + rb.days + ' day' + (rb.days > 1 ? 's' : '') + ' to go'; body = 'Rank on the last trading day, ' + momDay(rb.last) + ', after the close; place the orders at the close of ' + momDay(rb.order) + '. The ranking you see is an interim view' + (asof ? ' as of ' + asof : '') + ' until then.'; }
+  else { head = 'Next rebalance ' + momDay(rb.last) + ' (' + rb.days + ' days)'; body = 'Rank on that day\'s close, orders at the close of ' + momDay(rb.order) + '. Between month-ends nothing is due; this view is as of ' + (asof || 'the last ranking') + '.'; }
+  return '<div class="mom-alert ' + cls + '" role="status"><b>' + (rb.week ? '● ' : '') + ndEsc(head) + '</b><span>' + ndEsc(body) + (rb.week && rank && !final ? '' : '') + '</span></div>';
+}
+
+// ---- data ----
+async function momLoad(ws) {
+  const c = momCache[ws] = momCache[ws] || {};
+  const [rank, perf, hold, hol] = await Promise.all([momJson(momUrl(ws, 'mom_rank.json')), momJson(momUrl(ws, 'mom_perf.json')), momJson(momUrl(ws, 'holdings_snapshot.json')), c.hol ? Promise.resolve(c.hol) : momJson('market-data/nse_holidays.json')]);
+  Object.assign(c, { rank, perf, hold, hol, loaded: Date.now() });
+  return c;
+}
+async function momEnsure() {
+  const root = document.getElementById('mom-root'); if (!root) return;
+  const ws = momWs(), label = WORKSPACES[ws].label;
+  const ey = document.getElementById('mom-eyebrow'); if (ey) ey.innerHTML = 'Momentum Investing · <span>' + label + '</span> workspace';
+  if (!momCache[ws] || !momCache[ws].loaded) root.innerHTML = '<div class="a2-pending">Loading the momentum ranking…</div>';
+  await momLoad(ws);
+  if (momWs() !== ws) return;   // the workspace was switched while loading
+  momRender();
+}
+function momTab(t) { momSt.tab = t; momRender(); }
+function momRender() {
+  const ws = momWs(), c = momCache[ws], root = document.getElementById('mom-root'); if (!root || !c) return;
+  const tabs = [['universe', 'Universe'], ['positions', 'Open positions'], ['performance', 'Performance']];
+  const hol = new Set(((c.hol || {}).holidays) || []), rb = momRebal(hol);
+  let body;
+  if (!c.rank) body = '<div class="a2-pending"><b>No ranking file for ' + ndEsc(WORKSPACES[ws].label) + ' yet.</b><br>Run /mom-rank to write ' + ndEsc(momUrl(ws, 'mom_rank.json')) + '.</div>';
+  else body = momSt.tab === 'universe' ? momUniverse(c, rb) : momSt.tab === 'positions' ? momPositions(c, rb, hol) : momPerformance(c);
+  root.innerHTML = '<div class="ndm-tabs" role="tablist" style="margin-bottom:12px">' + tabs.map(t => '<button class="ndm-tab' + (momSt.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (momSt.tab === t[0]) + '" onclick="momTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>'
+    + (c.rank ? momAlertHtml(rb, c.rank) : '') + body;
+  momNavBadge(rb);
+}
+function momNavBadge(rb) {
+  const b = document.querySelector('.app-header .nav-tab[data-page="momentum"]'); if (!b) return;
+  b.classList.toggle('mom-nav-alert', !!rb.week);
+  b.title = rb.week ? 'Rebalance week: rank on ' + momDay(rb.last) : 'Next rebalance ' + momDay(rb.last);
+}
+// the badge is set from the calendar alone, so it shows before the tab is opened (holidays file is tiny)
+async function momNavInit() {
+  if (!wsHasPage(WS.id, 'momentum')) { const b = document.querySelector('.app-header .nav-tab[data-page="momentum"]'); if (b) b.classList.remove('mom-nav-alert'); return; }
+  if (!window._momHol) window._momHol = (await momJson('market-data/nse_holidays.json')) || {};
+  momNavBadge(momRebal(new Set(window._momHol.holidays || [])));
+}
+
+// ---- Universe tab ----
+function momSort(k) { if (momSt.sort === k) momSt.dir = -momSt.dir; else { momSt.sort = k; momSt.dir = (k === 'symbol' || k === 'name' || k === 'sector') ? 1 : (k === 'rank' ? 1 : -1); } momRender(); }
+function momUniverse(c, rb) {
+  const R = c.rank, sl = R.sleeve || {}, tb = R.table || [], rule = R.rule || {};
+  const kpi = (l, v, sub) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
+  const kp = '<div class="d2-kpis">' + kpi('Universe', R.universe_size.toLocaleString('en-IN'), ndEsc(R.universe)) + kpi('Ranked', R.ranked.toLocaleString('en-IN'), (R.universe_size - R.ranked) + ' left out: under 253 closes or stale') + kpi('Ranked as of', ndFmtDate(R.as_of), R.rebalance_day ? 'month-end: final' : 'interim look, not a month-end')
+    + kpi('Sleeve capital', momCr(sl.capital), sl.positions + ' positions · ' + sl.slot_pct + '% = ' + momInr(sl.slot_rs) + ' each') + kpi('Deployed if bought now', sl.deployed_pct + '%', momInr(sl.deployed_rs) + ' · cash ' + momInr(sl.cash_rs)) + '</div>';
+  // suggested portfolio
+  const sg = R.suggested || [];
+  const sgRows = sg.map((s, i) => '<tr><td class="txt">' + (i + 1) + '</td><td class="txt"><b class="stk">' + ndEsc(s.symbol) + '</b></td><td class="txt">' + ndEsc(s.name) + '</td><td class="txt">' + ndEsc(s.sector) + '</td><td>' + s.rank + '</td><td><b>' + s.score.toFixed(1) + '</b></td><td>' + s.close.toLocaleString('en-IN') + '</td><td>' + (s.qty || '<span style="color:var(--red)" title="One share costs more than the 5% slot">0</span>') + '</td><td>' + momInr(s.value) + '</td><td>' + s.weight_pct.toFixed(1) + '%</td></tr>').join('');
+  const sgTot = '<tr style="font-weight:600"><td></td><td class="txt">Total</td><td></td><td></td><td></td><td></td><td></td><td>' + sg.reduce((a, s) => a + s.qty, 0).toLocaleString('en-IN') + '</td><td>' + momInr(sl.deployed_rs) + '</td><td>' + sl.deployed_pct + '%</td></tr>';
+  const sgHtml = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Suggested portfolio · ' + ndEsc(new Date(R.as_of + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })) + '</div><div class="d2-hint">Top ' + rule.hold + ' by average RSI, equal weight: ' + sl.slot_pct + '% of the ' + momCr(sl.capital) + ' base = ' + momInr(sl.slot_rs) + ' a stock, whole shares at the last close'
+    + (R.rebalance_day ? '' : ' · interim: the portfolio to trade is the one ranked on ' + momDay(rb.last)) + '</div></div></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">#</th><th class="txt">Stock</th><th class="txt">Name</th><th class="txt">Sector</th><th>Rank</th><th>Avg RSI</th><th>CMP (₹)</th><th>Qty</th><th>Value</th><th>Weight</th></tr></thead><tbody>' + sgRows + sgTot + '</tbody></table></div></section>';
+  // universe table
+  const q = momSt.q.trim().toUpperCase(), sectors = [...new Set(tb.map(r => r.sector).filter(Boolean))].sort();
+  let rows = tb.filter(r => (momSt.sector === 'all' || r.sector === momSt.sector) && (!q || r.symbol.includes(q) || (r.name || '').toUpperCase().includes(q)) && (momSt.show === 'all' || (momSt.show === 'top' && r.rank <= rule.hold) || (momSt.show === 'buffer' && r.rank > rule.hold && r.rank <= rule.sell_below_rank)));
+  const k = momSt.sort, dir = momSt.dir;
+  rows = rows.slice().sort((a, b) => (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : (a[k] - b[k])) * dir);
+  const th = (key, label, left) => '<th' + (left ? ' class="txt"' : '') + ' onclick="momSort(\'' + key + '\')" style="cursor:pointer">' + label + (momSt.sort === key ? (momSt.dir < 0 ? ' ▼' : ' ▲') : '') + '</th>';
+  const rs = v => '<span style="' + (v >= 60 ? 'color:var(--green)' : v < 45 ? 'color:var(--red)' : '') + '">' + v.toFixed(1) + '</span>';
+  const body = rows.map(r => '<tr' + (r.rank <= rule.hold ? ' class="mom-top"' : r.rank <= rule.sell_below_rank ? ' class="mom-buf"' : '') + '><td>' + r.rank + '</td><td class="txt"><b class="stk">' + ndEsc(r.symbol) + '</b>' + (r.held ? ' <span class="mom-tag" title="Recorded as held in this sleeve">held</span>' : '') + '</td><td class="txt">' + ndEsc(r.name) + '</td><td class="txt">' + ndEsc(r.sector) + '</td><td>' + r.close.toLocaleString('en-IN') + '</td><td>' + rs(r.rsi63) + '</td><td>' + rs(r.rsi126) + '</td><td>' + rs(r.rsi252) + '</td><td><b>' + r.score.toFixed(1) + '</b></td></tr>').join('');
+  const flt = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><input id="mom-q" type="search" aria-label="Search symbol or name" placeholder="Search symbol or name" value="' + ndEsc(momSt.q) + '" oninput="momSt.q=this.value;momRender();momRefocus()" style="padding:6px 10px;min-width:200px"> '
+    + '<select aria-label="Sector" onchange="momSt.sector=this.value;momRender()"><option value="all">All sectors</option>' + sectors.map(s => '<option' + (momSt.sector === s ? ' selected' : '') + '>' + ndEsc(s) + '</option>').join('') + '</select> '
+    + '<select aria-label="Rank band" onchange="momSt.show=this.value;momRender()">' + [['all', 'All ranks'], ['top', 'Top ' + rule.hold + ' (buy zone)'], ['buffer', 'Rank ' + (rule.hold + 1) + ' to ' + rule.sell_below_rank + ' (held, not bought)']].map(o => '<option value="' + o[0] + '"' + (momSt.show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>'
+    + '<span style="opacity:.7;font-size:12px">' + rows.length.toLocaleString('en-IN') + ' shown</span></div>';
+  const uni = '<section class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">Universe · ranked by average RSI</div><div class="d2-hint">RSI 3m, 6m and 12m are Wilder RSI over 63, 126 and 252 sessions; the rank uses their average. Green rows = buy zone (top ' + rule.hold + '), amber = kept if held (to rank ' + rule.sell_below_rank + '), a holding below ' + rule.sell_below_rank + ' is sold.</div></div></div>' + flt
+    + '<div style="overflow:auto;max-height:560px"><table class="a2-t mom-sticky"><thead><tr>' + th('rank', 'Rank') + th('symbol', 'Stock', 1) + th('name', 'Name', 1) + th('sector', 'Sector', 1) + th('close', 'CMP (₹)') + th('rsi63', 'RSI 3m') + th('rsi126', 'RSI 6m') + th('rsi252', 'RSI 12m') + th('score', 'Avg RSI') + '</tr></thead><tbody>' + body + '</tbody></table></div></section>';
+  return kp + sgHtml + uni;
+}
+function momRefocus() { const i = document.getElementById('mom-q'); if (i) { i.focus(); try { const n = i.value.length; i.setSelectionRange(n, n); } catch (e) {} } }
+
+// ---- Open positions tab ----
+function momPositions(c, rb, hol) {
+  const R = c.rank, rule = R.rule || {}, sl = R.sleeve || {}, tb = {}; (R.table || []).forEach(r => tb[r.symbol] = r);
+  const H = ((c.hold || {}).holdings || []), hmap = {}; H.forEach(h => hmap[h.symbol] = h);
+  const held = R.held || [];
+  const fetched = c.hold && c.hold.fetched_at ? 'Holdings pulled ' + ndFmtDate(c.hold.fetched_at.slice(0, 10)) + ' ' + c.hold.fetched_at.slice(11, 16) + (c.hold.source ? ' · ' + ndEsc(c.hold.source) : '') + ' (' + wsAgo(c.hold.fetched_at) + ')' : 'No holdings snapshot found: run the workspace refresh';
+  const sellMap = {}; (R.sell || []).forEach(s => sellMap[s.symbol] = s);
+  const rowsA = held.map(s => { const h = hmap[s], t = tb[s]; const qty = h ? h.qty : null, avg = h ? h.avg_cost : null, cmp = t ? t.close : null;
+    const pl = (qty != null && avg != null && cmp != null) ? (cmp - avg) * qty : null, plp = (avg && cmp != null) ? 100 * (cmp / avg - 1) : null, sell = sellMap[s];
+    return '<tr><td class="txt"><b class="stk">' + ndEsc(s) + '</b></td><td class="txt">' + ndEsc(t ? t.sector : '') + '</td><td>' + (qty == null ? '<span title="Not in the holdings snapshot">—</span>' : qty) + '</td><td>' + (avg == null ? '—' : avg.toLocaleString('en-IN')) + '</td><td>' + (cmp == null ? '—' : cmp.toLocaleString('en-IN')) + '</td><td style="' + momCol(pl) + '">' + momSigned(pl) + '</td><td style="' + momCol(plp) + '">' + momPct(plp) + '</td><td>' + (t ? t.rank : '—') + '</td><td>' + (t ? t.score.toFixed(1) : '—') + '</td><td class="txt">' + (sell ? '<b style="color:var(--red)">SELL</b> <span style="opacity:.7">' + ndEsc(sell.reason) + '</span>' : '<b style="color:var(--green)">KEEP</b>') + '</td></tr>'; }).join('');
+  const a = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Momentum sleeve holdings</div><div class="d2-hint">' + fetched + '. CMP is the last close in the ranking (' + ndFmtDate(R.as_of) + '). A stock counts as sleeve stock only when you name it for the sleeve (<code>mom_portfolio.json</code>, via /mom-rank).</div></div></div>'
+    + (held.length ? '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th class="txt">Sector</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>Rank</th><th>Avg RSI</th><th class="txt">Action</th></tr></thead><tbody>' + rowsA + '</tbody></table></div>'
+      : '<div class="a2-pending" style="margin:12px"><b>No momentum holdings recorded yet.</b><br>The sleeve starts at the first rebalance, ' + momDay(rb.last) + ' (orders at the close of ' + momDay(rb.order) + '). After you place them, tell /mom-rank which stocks you bought for the sleeve.</div>') + '</section>';
+  // rebalance actions
+  const buys = (R.buy || []).map(b => { const q = sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0; return '<tr><td class="txt"><b style="color:var(--green)">BUY</b></td><td class="txt"><b class="stk">' + ndEsc(b.symbol) + '</b></td><td class="txt">' + ndEsc((tb[b.symbol] || {}).name || '') + '</td><td>' + b.rank + '</td><td>' + b.score.toFixed(1) + '</td><td>' + b.close.toLocaleString('en-IN') + '</td><td>' + (q || '<span style="color:var(--red)">0</span>') + '</td><td>' + momInr(q * b.close) + '</td><td class="txt">' + (hmap[b.symbol] ? '<span style="color:var(--amber)" title="Held outside the sleeve (swing or other). The swing exit still sells that quantity; tag the sleeve shares separately.">' + hmap[b.symbol].qty + ' outside the sleeve</span>' : '') + '</td></tr>'; }).join('');
+  const sells = (R.sell || []).map(s => { const h = hmap[s.symbol], t = tb[s.symbol]; return '<tr><td class="txt"><b style="color:var(--red)">SELL</b></td><td class="txt"><b class="stk">' + ndEsc(s.symbol) + '</b></td><td class="txt">' + ndEsc((t || {}).name || '') + '</td><td>' + (s.rank || '—') + '</td><td>' + (t ? t.score.toFixed(1) : '—') + '</td><td>' + (t ? t.close.toLocaleString('en-IN') : '—') + '</td><td>' + (h ? h.qty : '—') + '</td><td>' + (h && t ? momInr(h.qty * t.close) : '—') + '</td><td></td></tr>'; }).join('');
+  const act = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Rebalance: sells and additions</div><div class="d2-hint">' + (rb.week ? 'Interim view for the month-end rebalance on ' + momDay(rb.last) + '. ' : 'Nothing is due until ' + momDay(rb.last) + '. This is what the rule would do on the current ranking. ')
+    + 'Sell a holding ranked below ' + rule.sell_below_rank + '; fill each empty slot with the best-ranked stock not held, ' + momInr(sl.slot_rs) + ' (' + sl.slot_pct + '% of the base) each.</div></div></div>'
+    + ((buys || sells) ? '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Action</th><th class="txt">Stock</th><th class="txt">Name</th><th>Rank</th><th>Avg RSI</th><th>Last close</th><th>Qty</th><th>Value</th><th class="txt">Already held</th></tr></thead><tbody>' + sells + buys + '</tbody></table></div>' : '<div class="a2-pending" style="margin:12px">No change: every holding is inside the top ' + rule.sell_below_rank + ' and the sleeve is full.</div>') + '</section>';
+  // same-universe holdings that are not sleeve stock
+  const inUni = H.filter(h => tb[h.symbol] && !held.includes(h.symbol));
+  const oth = inUni.length ? '<section class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">Other holdings in this universe</div><div class="d2-hint">Not counted in the sleeve (swing positions or other): shown with today\'s rank for reference. They keep their own rules; the momentum rank never sells them.</div></div></div><div style="overflow:auto;max-height:420px"><table class="a2-t mom-sticky"><thead><tr><th class="txt">Stock</th><th class="txt">Sector</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>P&amp;L %</th><th>Rank</th><th>Avg RSI</th></tr></thead><tbody>'
+    + inUni.map(h => { const t = tb[h.symbol], plp = h.avg_cost ? 100 * (t.close / h.avg_cost - 1) : null; return '<tr style="opacity:.85"><td class="txt"><b class="stk">' + ndEsc(h.symbol) + '</b></td><td class="txt">' + ndEsc(t.sector) + '</td><td>' + h.qty + '</td><td>' + (h.avg_cost || 0).toLocaleString('en-IN') + '</td><td>' + t.close.toLocaleString('en-IN') + '</td><td style="' + momCol(plp) + '">' + momPct(plp) + '</td><td>' + t.rank + '</td><td>' + t.score.toFixed(1) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' : '';
+  return a + act + oth;
+}
+
+// ---- Performance tab ----
+function momScen(k) { momSt.scen = k; momRender(); }
+function momLine(series, labels, o) {
+  const W = 760, H = o.h || 250, ml = 56, mr = 12, mt = 10, mb = 22, n = labels.length;
+  const all = series.flatMap(s => s.v), lo = o.lo != null ? o.lo : Math.min(...all), hi = o.hi != null ? o.hi : Math.max(...all);
+  const lg = o.log, f = v => lg ? Math.log(v) : v, a = f(lo), b = f(hi) || 1;
+  const x = i => ml + (W - ml - mr) * (n > 1 ? i / (n - 1) : 0), y = v => mt + (H - mt - mb) * (1 - (f(v) - a) / ((b - a) || 1));
+  let g = '';
+  (o.ticks || []).forEach(t => { g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--border)" stroke-width="1"/><text x="' + (ml - 6) + '" y="' + (y(t) + 3) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + (o.fmt ? o.fmt(t) : t) + '</text>'; });
+  labels.forEach((l, i) => { if (l.endsWith('-01') && (+l.slice(0, 4)) % 2 === 0) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">' + l.slice(0, 4) + '</text>'; });
+  series.forEach(s => { const pts = s.v.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+    g += (s.area ? '<polygon points="' + x(0) + ',' + y(hi) + ' ' + pts + ' ' + x(n - 1) + ',' + y(hi) + '" fill="' + s.c + '" opacity=".16"/>' : '') + '<polyline points="' + pts + '" fill="none" stroke="' + s.c + '" stroke-width="' + (s.w || 2) + '"' + (s.dash ? ' stroke-dasharray="5 4"' : '') + '/>'; });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="' + ndEsc(o.label || '') + '">' + g + '</svg>';
+}
+function momPerformance(c) {
+  const P = c.perf, R = c.rank;
+  if (!P || !P.scenarios || !P.scenarios.length) return '<div class="a2-pending"><b>No performance file yet.</b><br>Run python scripts/mom_perf.py --broker ' + momWs() + ' to write ' + ndEsc(momUrl(momWs(), 'mom_perf.json')) + '.</div>';
+  const S = P.scenarios.find(s => s.key === momSt.scen) || P.scenarios[0], L = P.scenarios.find(s => s.key === 'list'), PT = P.scenarios.find(s => s.key === 'pit');
+  const sw = '<div class="mom-seg" role="tablist">' + P.scenarios.slice().sort((a, b) => a.key === 'pit' ? -1 : 1).map(s => '<button class="ndm-tab' + (s.key === S.key ? ' active' : '') + '" onclick="momScen(\'' + s.key + '\')"><b>' + (s.key === 'pit' ? 'Planning figure' : 'Today\'s list') + '</b> · ' + s.cagr_pct + '% a year</button>').join('') + '</div>';
+  const note = S.key === 'pit' ? 'No curated list: at each month-end the universe is picked by rule, ' + ndEsc(S.universe.replace('The universe is picked by rule at each month-end: ', '')) + '. Use this one to set expectations.'
+    : ndEsc(S.universe) + '. These are index members today, so the stocks that fell out earlier are missing (survivorship): it flatters the result' + (PT ? ' by about ' + (S.cagr_pct - PT.cagr_pct).toFixed(0) + ' points a year here' : '') + '. Shown for completeness.';
+  const kpi = (l, v, sub, st) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
+  const k1 = '<div class="d2-kpis d2-kpis8">' + kpi('Initial capital', momCr(S.initial_capital), S.start) + kpi('Ending capital', momCr(S.ending_capital), S.end) + kpi('Net profit', momCr(S.net_profit), '', momCol(S.net_profit)) + kpi('Net profit %', S.net_profit_pct.toLocaleString('en-IN') + '%', S.years + ' years', momCol(S.net_profit_pct))
+    + kpi('Annual return', S.cagr_pct + '%', 'compounded (CAGR)', momCol(S.cagr_pct)) + kpi('Max drawdown', S.max_dd_pct + '%', 'peak to trough', 'color:var(--red)') + kpi('Exposure', S.exposure_pct + '%', 'average invested share of equity') + kpi('Risk-adjusted return', S.risk_adj_cagr_pct + '%', 'annual return ÷ exposure') + '</div>';
+  const row = (l, v, tip) => '<tr><td class="txt"' + (tip ? ' title="' + ndEsc(tip) + '"' : '') + '>' + l + '</td><td>' + v + '</td></tr>';
+  const T = S.all_trades, W = S.winners, Lo = S.losers;
+  const blk = (title, rows) => '<section class="d2-panel"><div class="d2-panel-head"><div class="d2-title">' + title + '</div></div><table class="a2-t mom-kv"><tbody>' + rows + '</tbody></table></section>';
+  const tAll = blk('All trades', row('Closed trades', T.count) + row('Trades a year', T.per_year) + row('Avg. profit / loss', momSigned(T.avg_rs)) + row('Avg. profit / loss %', momPct(T.avg_pct, 2)) + row('Median trade %', momPct(T.median_pct, 2), 'Half the trades did better than this, half worse') + row('Avg. days held', T.avg_bars) + row('Profit factor', T.profit_factor, 'Gross profit ÷ gross loss') + row('Payoff ratio', T.payoff, 'Average win % ÷ average loss %') + row('Total transaction costs', momInr(S.costs_rs), 'STT and slippage; brokerage and depository charges are not included'));
+  const tW = blk('Winners', row('Winning trades', W.count + ' (' + W.share_pct + '%)') + row('Total profit', momSigned(W.total_rs)) + row('Avg. profit', momSigned(W.avg_rs)) + row('Avg. profit %', momPct(W.avg_pct, 2)) + row('Avg. days held', W.avg_bars) + row('Max. consecutive', W.max_consecutive) + row('Largest win', momSigned(W.largest_rs) + ' · ' + ndEsc(W.largest_name)) + row('Days in largest win', W.largest_bars));
+  const tL = blk('Losers', row('Losing trades', Lo.count + ' (' + Lo.share_pct + '%)') + row('Total loss', momSigned(Lo.total_rs)) + row('Avg. loss', momSigned(Lo.avg_rs)) + row('Avg. loss %', momPct(Lo.avg_pct, 2)) + row('Avg. days held', Lo.avg_bars) + row('Max. consecutive', Lo.max_consecutive) + row('Largest loss', momSigned(Lo.largest_rs) + ' · ' + ndEsc(Lo.largest_name)) + row('Days in largest loss', Lo.largest_bars));
+  const rk = blk('Risk', row('Max drawdown', S.max_dd_pct + '%') + row('Return ÷ drawdown (Calmar)', S.calmar) + row('Volatility (annual)', S.volatility_pct + '%') + row('Sharpe (6% risk-free)', S.sharpe) + row('Sortino', S.sortino) + row('Positive months', S.positive_months_pct + '% of ' + S.months) + row('Best / worst month', momPct(S.best_month_pct) + ' / ' + momPct(S.worst_month_pct))
+    + (S.rolling_3y ? row('Rolling 3-year return (per year)', S.rolling_3y.min_pct + '% to ' + S.rolling_3y.max_pct + '% (median ' + S.rolling_3y.median_pct + '%)', 'Every 3-year window that ended at a month-end') + row('3-year windows that lost money', S.rolling_3y.negative_share_pct + '%') : ''));
+  // charts
+  const se = S.series, eqS = [{ v: se.equity, c: 'var(--accent)', w: 2.2 }, { v: se.benchmark, c: 'var(--text-muted)', w: 1.5, dash: 1 }];
+  const mx = Math.max(...se.equity, ...se.benchmark), mn = Math.min(...se.equity, ...se.benchmark), tk = []; for (let p = Math.pow(10, Math.floor(Math.log10(mn))); p <= mx; p *= 10) [1, 2, 5].forEach(m => { if (m * p >= mn && m * p <= mx) tk.push(m * p); });
+  const ch1 = '<section class="d2-panel" style="margin:13px 0"><div class="d2-panel-head"><div><div class="d2-title">Growth of the sleeve</div><div class="d2-hint"><span style="color:var(--accent)">━</span> momentum sleeve · <span style="opacity:.7">╌</span> ' + ndEsc(S.benchmark.label.toLowerCase()) + ' (' + S.benchmark.cagr_pct + '% a year, worst drop ' + S.benchmark.max_dd_pct + '%). Log scale, month-end, from ' + momCr(S.initial_capital) + '.</div></div></div><div style="padding:6px 10px">' + momLine(eqS, se.months, { log: true, lo: mn, hi: mx, ticks: tk, fmt: momCr, label: 'Equity curve' }) + '</div></section>';
+  const ch2 = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Drawdown</div><div class="d2-hint">How far the sleeve sat below its previous peak at each month-end.</div></div></div><div style="padding:6px 10px">' + momLine([{ v: se.drawdown_pct, c: 'var(--red)', area: 1, w: 1.5 }], se.months, { lo: Math.min(...se.drawdown_pct, -10), hi: 0, ticks: [0, -10, -20, -30, -40, -50, -60].filter(t => t >= Math.min(...se.drawdown_pct) - 10), fmt: v => v + '%', h: 170, label: 'Drawdown' }) + '</div></section>';
+  // yearly + monthly grid
+  const yr = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div class="d2-title">Year by year</div></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Year</th>' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(m => '<th>' + m + '</th>').join('') + '<th>Year</th></tr></thead><tbody>'
+    + S.yearly.map(y => '<tr><td class="txt"><b>' + y.year + '</b>' + (y.partial ? ' <span style="opacity:.6;font-size:11px">part</span>' : '') + '</td>' + [...Array(12).keys()].map(m => { const v = S.monthly_returns[y.year + '-' + String(m + 1).padStart(2, '0')]; return '<td style="' + momCol(v) + ';' + (v != null && Math.abs(v) >= 8 ? 'font-weight:600' : '') + '">' + (v == null ? '' : v.toFixed(1)) + '</td>'; }).join('') + '<td style="' + momCol(y.return_pct) + ';font-weight:700">' + momPct(y.return_pct) + '</td></tr>').join('') + '</tbody></table></div></section>';
+  // confidence checks
+  const rn = S.random_null, hv = S.halves, g = S.grid, sv = S.score_variants, bm = S.benchmark;
+  const check = (q, ans, ok, why) => '<tr><td class="txt"><b>' + q + '</b></td><td class="txt" style="color:var(--' + (ok ? 'green' : 'amber') + ')"><b>' + ans + '</b></td><td class="txt" style="white-space:normal">' + why + '</td></tr>';
+  const chk = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Can you trust it? Five checks on this backtest</div><div class="d2-hint">Each check tries to break the result. A pass does not predict the future; it only says the edge is not an accident of one setting, one period or luck.</div></div></div><div style="overflow-x:auto"><table class="a2-t mom-chk"><tbody>'
+    + check('Does it beat luck?', rn.beaten_pct >= 95 ? 'Yes' : 'Doubtful', rn.beaten_pct >= 95, 'Same rules but a random ranking, ' + rn.draws + ' tries: the median made ' + rn.median_cagr_pct + '% a year, the best ' + rn.max_cagr_pct + '%. The real ranking made ' + S.cagr_pct + '% and beat ' + rn.beaten_pct + '% of the random runs.')
+    + check('Does it beat owning the universe?', bm.edge_cagr_pts >= 3 ? 'Yes, by ' + bm.edge_cagr_pts + ' points' : 'Marginal', bm.edge_cagr_pts >= 3, 'Holding every stock in the universe equally (no costs, rebalanced daily) made ' + bm.cagr_pct + '% a year with a ' + bm.max_dd_pct + '% worst drop. Momentum adds ' + bm.edge_cagr_pts + ' points a year and the worst drop is ' + (S.max_dd_pct > bm.max_dd_pct ? 'shallower (' + S.max_dd_pct + '% against ' + bm.max_dd_pct + '%).' : 'no shallower (' + S.max_dd_pct + '% against ' + bm.max_dd_pct + '%).'))
+    + check('Does it work in both halves?', hv[0].cagr_pct > 8 && hv[1].cagr_pct > 8 ? 'Yes' : 'Uneven', hv[0].cagr_pct > 8 && hv[1].cagr_pct > 8, hv[0].label + ': ' + hv[0].cagr_pct + '% a year (worst drop ' + hv[0].max_dd_pct + '%). ' + hv[1].label + ': ' + hv[1].cagr_pct + '% (' + hv[1].max_dd_pct + '%).')
+    + check('Is it fragile to the settings?', (Math.min(...g.map(x => x.cagr_pct)) >= 0.6 * S.cagr_pct) ? 'No' : 'Somewhat', Math.min(...g.map(x => x.cagr_pct)) >= 0.6 * S.cagr_pct, 'Nine nearby settings (hold 15 to 30, sell below rank 20 to 60) gave ' + Math.min(...g.map(x => x.cagr_pct)) + '% to ' + Math.max(...g.map(x => x.cagr_pct)) + '% a year. The rule (20, sell below 40) ranks ' + (1 + g.filter(x => x.cagr_pct > S.cagr_pct).length) + ' of ' + g.length + ' among them, so it is not a lucky peak. Selling at rank 20 with no buffer gave ' + ((g.find(x => x.hold === 20 && x.sell_below === 20) || {}).cagr_pct) + '%.')
+    + check('Is RSI the right score?', sv.every(x => x.cagr_pct <= S.cagr_pct + 1) ? 'Holds up' : 'Close call', sv.every(x => x.cagr_pct <= S.cagr_pct + 1), sv.map(x => x.label + ': ' + x.cagr_pct + '% (drop ' + x.max_dd_pct + '%)').join('; ') + '. The rule: ' + S.cagr_pct + '% (' + S.max_dd_pct + '%).')
+    + '</tbody></table></div></section>';
+  const gr = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div class="d2-title">Settings neighbourhood</div></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Hold</th><th>Sell below rank</th><th>Annual return</th><th>Max drawdown</th></tr></thead><tbody>' + g.map(x => '<tr' + (x.rule ? ' class="mom-top"' : '') + '><td class="txt">' + x.hold + (x.rule ? ' · the rule' : '') + '</td><td>' + x.sell_below + '</td><td>' + x.cagr_pct + '%</td><td>' + x.max_dd_pct + '%</td></tr>').join('') + '</tbody></table></div></section>';
+  const dd = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div class="d2-title">Three worst drawdowns</div><div class="d2-hint">Expect at least one of these every few years. Could you sit through the depth and the time underwater?</div></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Peak</th><th class="txt">Trough</th><th class="txt">Recovered</th><th>Depth</th><th>Days to the bottom</th><th>Days underwater</th></tr></thead><tbody>' + S.drawdowns.map(d => '<tr><td class="txt">' + ndEsc(d.peak) + '</td><td class="txt">' + ndEsc(d.trough) + '</td><td class="txt">' + (d.recovered ? ndEsc(d.recovered) : 'not yet') + '</td><td style="color:var(--red)">' + d.depth_pct + '%</td><td>' + d.days_to_trough + '</td><td>' + d.days_underwater + '</td></tr>').join('') + '</tbody></table></div></section>';
+  const cav = '<section class="d2-panel"><div class="d2-panel-head"><div class="d2-title">What this does not show</div></div><div class="mom-cav"><p><b>Survivorship.</b> The price files hold no delisted stocks, so every stock in the test survived to today. Real results will be lower, most of all in micro and small caps.</p><p><b>Costs.</b> 0.1% STT plus ' + S.slippage_pct + '% slippage a side; brokerage, depository charges and taxes are not included. Orders at the next session\'s close are assumed to fill at that close.</p><p><b>Capital.</b> Run at the sleeve\'s own ' + momCr(P.capital) + ' with whole shares, so a stock priced above one slot is skipped.</p><p><b>One period.</b> About ' + S.years + ' years that include the 2020 and 2021 run. Losing years in this test: ' + (S.yearly.filter(y => y.return_pct < 0).map(y => y.year + ' (' + y.return_pct + '%)').join(', ') || 'none') + '.</p><p><b>Sleeves move together.</b> The AZ, ND and MC sleeves have a monthly return correlation of about 0.7, so running all three is not three independent bets.</p>' + (PT && L ? '<p><b>The gap.</b> Today\'s-list result ' + L.cagr_pct + '% against ' + PT.cagr_pct + '% by rule, on the same dates and costs. Plan on the lower number.</p>' : '') + '</div></section>';
+  return '<div style="margin-bottom:10px">' + sw + '<div class="d2-hint" style="margin-top:8px">' + note + ' Rs ' + (P.capital / 1e5).toFixed(0) + ' lakh sleeve · generated ' + ndEsc((P.generated_at || '').slice(0, 10)) + ' · prices to ' + ndEsc(P.as_of) + ' · ' + ndEsc(P.costs) + '.</div></div>'
+    + k1 + '<div class="mom-grid3">' + tAll + tW + tL + '</div><div style="margin-top:13px">' + rk + '</div>' + ch1 + ch2 + yr + chk + gr + dd + cav;
+}
+// the nav badge needs the calendar only: paint it once the page has loaded and after each workspace switch
+setTimeout(() => { try { momNavInit(); } catch (e) {} }, 800);

@@ -115,6 +115,9 @@ def main():
     override = {s.strip().upper() for s in args.override.split(",") if s.strip()}
 
     srcs = {"entry": sig.get("entries", []), "addon": sig.get("addons", []), "exit": sig.get("exits", [])}
+    _off = json.loads((ROOT / "data" / "rules.json").read_text(encoding="utf-8")).get("entry_off_from")
+    if _off and str(md)[:10] >= _off:
+        srcs["entry"] = []   # user, 2026-12-28: Supertrend swing entries are off (run-down); the engine empties the list too, this holds even on an older signals file
     kinds = ["exit", "entry", "addon"] if args.kind == "all" else (["entry", "addon"] if args.kind == "buy" else [args.kind])
     all_symbols = {(k, r["symbol"]) for k in kinds for r in srcs[k]}
     want = {s.strip().upper() for s in args.symbols.split(",") if s.strip()}

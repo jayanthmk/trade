@@ -42,20 +42,29 @@ RULE = {"score": "mean of Wilder RSI over 63, 126, 252 sessions", "rebalance": "
         "hold": 20, "sell_below_rank": 40, "min_closes": 253, "bad_move_blank_pct": 60, "weights": "equal"}
 PERIODS = (63, 126, 252)
 BROKERS = ("az", "nd", "mc")
+SLEEVE_CAPITAL = {"az": 2_000_000, "nd": 2_000_000, "mc": 200_000}   # user 2026-12-28: AZ Rs20 lakh, ND Rs20 lakh, MC Rs2 lakh; 20 positions at 5% each
+
+
+def fetch_rows(name):
+    req = urllib.request.Request(NSE + name, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig"))))
 
 
 def fetch_csv(name):
-    req = urllib.request.Request(NSE + name, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return [row["Symbol"].strip() for row in csv.DictReader(io.StringIO(r.read().decode("utf-8-sig")))]
+    return [row["Symbol"].strip() for row in fetch_rows(name)]
 
 
 def refresh_lists():
-    n500, micro = fetch_csv("ind_nifty500list.csv"), fetch_csv("ind_niftymicrocap250_list.csv")
+    r500, rmic = fetch_rows("ind_nifty500list.csv"), fetch_rows("ind_niftymicrocap250_list.csv")
+    n500, micro = [r["Symbol"].strip() for r in r500], [r["Symbol"].strip() for r in rmic]
+    names = {r["Symbol"].strip(): r.get("Company Name", "").strip() for r in r500 + rmic}
+    industry = {r["Symbol"].strip(): r.get("Industry", "").strip() for r in r500 + rmic}
     fno = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
     out = {"fetched_at": datetime.now(IST).isoformat(timespec="seconds"),
            "source": "NSE archive ind_nifty500list.csv and ind_niftymicrocap250_list.csv (public); F&O = the monthly list in the AZ workspace on the fetch date",
-           "fno_month": fno.get("month"), "nifty500": sorted(n500), "microcap250": sorted(micro), "fno": sorted(fno["symbols"])}
+           "fno_month": fno.get("month"), "nifty500": sorted(n500), "microcap250": sorted(micro), "fno": sorted(fno["symbols"]),
+           "names": dict(sorted(names.items())), "industry": dict(sorted(industry.items()))}
     LISTS.write_text(json.dumps(out, indent=1) + "\n")
     print(f"lists saved: Nifty 500 {len(n500)}, Microcap 250 {len(micro)}, F&O {len(out['fno'])} ({out['fno_month']})")
 
@@ -123,6 +132,29 @@ def score_stock(f, as_of):
     return row, (f"{blanked} bad-move close(s) blanked" if blanked else None)
 
 
+def sector_name_maps(broker):
+    """(sector, name) lookups: the broker's own sector file where it has one (AZ, ND), else NSE's industry column from the list snapshot."""
+    L = json.loads(LISTS.read_text())
+    own = {}
+    f = ROOT / f"{broker}-live" / "data" / "equity_sectors.json"
+    if f.exists():
+        own = json.loads(f.read_text())
+    ind, nm = L.get("industry", {}), dict(L.get("names", {}))
+    gen = json.loads((ROOT / "az-live" / "data" / "equity_sectors.json").read_text())   # the shared symbol -> sector map, fallback only
+    mcu = ROOT / "mc-live" / "data" / "mc_universe.json"
+    if broker == "mc" and mcu.exists():
+        for r in json.loads(mcu.read_text()).get("stocks", []):
+            nm.setdefault(r["symbol"], r.get("name", ""))
+    def sector(s):
+        for src in (own, ind, gen):
+            v = src.get(s)
+            v = v.get("sector") if isinstance(v, dict) else v
+            if v:
+                return v
+        return ""
+    return sector, (lambda s: nm.get(s, ""))
+
+
 def run(broker, raw, as_of_arg):
     syms, desc = universe(broker)
     rows, warn = {}, {"no_price_file": [], "excluded": {}, "blanked": {}}
@@ -160,11 +192,23 @@ def run(broker, raw, as_of_arg):
     kept = {k["symbol"] for k in keeps}
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
     top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
+    sector, name = sector_name_maps(broker)
+    cap = SLEEVE_CAPITAL[broker]; slot = cap / hold_n
+    table = [{"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "close": round(rows[s]["close"], 2),
+              "rsi63": round(rows[s]["rsi63"], 1), "rsi126": round(rows[s]["rsi126"], 1), "rsi252": round(rows[s]["rsi252"], 1),
+              "score": round(rows[s]["score"], 2), "held": s in held} for s in ranked]
+    sug, used = [], 0.0
+    for s in ranked[:hold_n]:
+        q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
+        sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
+                    "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
+    sleeve = {"capital": cap, "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used),
+              "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held,
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
-           "sell": sells, "keep": keeps, "top": top, "warnings": warn}
+           "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 

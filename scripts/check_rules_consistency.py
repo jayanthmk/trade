@@ -69,6 +69,8 @@ def broker_checks(broker, tag):
     sig = json.loads((ROOT / broker / sig_file).read_text()).get("rules", {})
     if "add_on_off_from" in sig and sig["add_on_off_from"] != r.get("add_on_off_from"):
         bad(f"{tag} {sig_file} rules.add_on_off_from={sig['add_on_off_from']} != rules.json {r.get('add_on_off_from')} (regenerate with the refresh)")
+    if "entry_off_from" in sig and sig["entry_off_from"] != r.get("entry_off_from"):
+        bad(f"{tag} {sig_file} rules.entry_off_from={sig['entry_off_from']} != rules.json {r.get('entry_off_from')} (regenerate with the refresh)")
     for k in ("add_trigger_pct", "add_fraction", "add_cooldown_days"):
         if k in sig and sig[k] != r[k]:
             bad(f"{tag} {sig_file} rules.{k}={sig[k]} != rules.json {r[k]} (regenerate with the refresh)")
@@ -93,6 +95,12 @@ def doc_checks(nd, az):
         bad("CLAUDE.md strategy table: AZ entry window text not found (expected 'within the last N trading days' in the '| Entry |' row)")
     elif int(m.group(1)) != az["entry_window_trading_days"]:
         bad(f"CLAUDE.md strategy table says last {m.group(1)} trading days, AZ rules.json says {az['entry_window_trading_days']}")
+    erow = next((l for l in md.splitlines() if l.startswith("| Entry |")), "")
+    ecells = [c.strip() for c in erow.strip().strip("|").split("|")][1:]
+    for cell, who, tag in zip(ecells, (nd, az), ("ND", "AZ")):
+        eoff = who.get("entry_off_from")
+        if eoff and f"off from {eoff}" not in cell.lower():
+            bad(f"CLAUDE.md strategy table {tag} entry cell must say 'OFF from {eoff}' (rules.json entry_off_from)")
     row = next((l for l in md.splitlines() if l.startswith("| Add-on |")), "")
     cells = [c.strip() for c in row.strip().strip("|").split("|")][1:]
     for cell, who, tag in zip(cells, (nd, az), ("ND", "AZ")):

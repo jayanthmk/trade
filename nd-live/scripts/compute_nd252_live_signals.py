@@ -70,6 +70,9 @@ RULES = json.loads((Path(__file__).resolve().parent.parent / "data" / "rules.jso
 ADD_ON_OFF_FROM = RULES.get("add_on_off_from")   # user, 2026-11-26: no averaging on ND swing shares (investment-share averaging is separate) from this date (positions are stopped out on Supertrend red); None = always on
 def add_on_on(today):
     return not ADD_ON_OFF_FROM or str(today)[:10] < ADD_ON_OFF_FROM
+ENTRY_OFF_FROM = RULES.get("entry_off_from")   # user, 2026-12-28: Supertrend swing retires (run-down): no new swing entries from this date, exits unchanged; None = always on
+def entry_on(today):
+    return not ENTRY_OFF_FROM or str(today)[:10] < ENTRY_OFF_FROM
 ADD_TRIGGER_PCT = RULES["add_trigger_pct"]
 ADD_FRACTION = RULES["add_fraction"]
 ADD_COOLDOWN_DAYS = RULES["add_cooldown_days"]
@@ -417,13 +420,14 @@ def build_signals(holdings, week52, stmap, rsimap, entry_signals, trade_log, tod
         "no_data": no_data,
         "exited_outside_tracking": exited_outside_tracking,
         # strategy rules the engine actually applied - the page shows these instead of hardcoding them
-        "rules": {"add_on_off_from": ADD_ON_OFF_FROM, "add_on_enabled": add_on_on(today), "add_trigger_pct": ADD_TRIGGER_PCT, "add_fraction": ADD_FRACTION, "add_cooldown_days": ADD_COOLDOWN_DAYS},
+        "rules": {"add_on_off_from": ADD_ON_OFF_FROM, "add_on_enabled": add_on_on(today), **({"entry_off_from": ENTRY_OFF_FROM, "entry_enabled": entry_on(today)} if ENTRY_OFF_FROM else {}),  "add_trigger_pct": ADD_TRIGGER_PCT, "add_fraction": ADD_FRACTION, "add_cooldown_days": ADD_COOLDOWN_DAYS},
         "capital_base": {"initial_capital": initial_capital,
                          "note": "fixed capital base; deposits ignored, equity = initial + realised + unrealised"},
         "equity_curve": equity_curve,
         "closed_trades": closed_trades,
         "hot_sectors": {"by_52wh_entries": sorted(hot_entry), "by_supertrend_turns": sorted(hot_turn)},
-        "entries": entries,
+        "entries": ([] if not entry_on(today) else entries),
+        **({"entries_suppressed": ([] if entry_on(today) else sorted(e["symbol"] for e in entries))} if ENTRY_OFF_FROM else {}),   # only written when the rule is set: the frozen parity outputs stay identical while it is unset
         "exits": exits,
         "addons": addons,
         "holds": holds,

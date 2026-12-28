@@ -1150,6 +1150,22 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .ndm-kpi-val.red { color:var(--red); } .ndm-kpi-val.green { color:var(--green); } .ndm-kpi-val.accent { color:var(--accent); }
 .ndm-tabs { display:flex; gap:6px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; overflow-x:auto; }
 .ndm-tab { background:transparent; border:1px solid transparent; color:var(--text-secondary, var(--text-muted)); font:inherit; font-size:var(--fs-md); padding:7px 14px; border-radius:var(--r-sm); cursor:pointer; white-space:nowrap; }
+.mom-alert { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; padding:10px 14px; margin-bottom:13px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); font-size:var(--fs-md); }
+.mom-alert span { color:var(--text-secondary, var(--text-muted)); }
+.mom-alert-on { border-color:var(--amber); background:color-mix(in srgb, var(--amber) 10%, var(--surface)); }
+.mom-alert-on b { color:var(--amber); }
+.mom-nav-alert::after { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--amber); margin-left:6px; vertical-align:middle; }
+.mom-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+.mom-grid3 .mom-kv td:first-child { white-space:normal; }
+@media (max-width:900px) { .mom-grid3 { grid-template-columns:1fr; } }
+.mom-seg { display:flex; gap:6px; flex-wrap:wrap; }
+.mom-top td { background:color-mix(in srgb, var(--green) 9%, transparent); }
+.mom-buf td { background:color-mix(in srgb, var(--amber) 8%, transparent); }
+.mom-tag { font-size:10px; border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:0 5px; }
+.mom-sticky thead th { position:sticky; top:0; background:var(--surface); z-index:1; }
+.mom-chk td { vertical-align:top; padding-top:9px; padding-bottom:9px; }
+.mom-chk td:first-child { width:24%; } .mom-chk td:nth-child(2) { width:14%; }
+.mom-cav { padding:4px 16px 14px; font-size:var(--fs-md); line-height:1.5; } .mom-cav p { margin:8px 0; }
 .ndm-tab:hover { background:var(--surface2); }
 .ndm-tab.active { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 #cc-otabs .ndm-tab.ndm-zero:not(.active) { color:var(--text-muted); }   /* a tab with no rows reads quieter by colour, not by opacity (opacity broke contrast) */
@@ -1263,6 +1279,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   <nav>
     <div class="nav-tabs">
       <button class="nav-tab active" id="nav-dashboard" data-page="dashboard" onclick="showPage('dashboard', this)"><span class="nav-label-full">Dashboard</span><span class="nav-label-short">Dash</span></button>
+      <button class="nav-tab" data-page="momentum" style="display:none" onclick="showPage('momentum', this)"><span class="nav-label-full">Momentum Investing</span><span class="nav-label-short">Mom</span></button>
       <button class="nav-tab" data-page="mcpos" style="display:none" onclick="showPage('mcpos', this)"><span class="nav-label-full">Open positions</span><span class="nav-label-short">Pos</span></button>
       <button class="nav-tab" data-page="icuniverse" style="display:none" onclick="showPage('icuniverse', this)"><span class="nav-label-full">Universe</span><span class="nav-label-short">Univ</span></button>
       <button class="nav-tab" data-page="ndlive" onclick="showPage('ndlive', this)"><span class="nav-label-full">Swing Trading</span><span class="nav-label-short">Swing</span></button>
@@ -1453,6 +1470,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </div>
   </div>
   <div id="mcpos-root"><div class="a2-pending">Loading positions…</div></div>
+</div>
+
+<!-- Momentum Investing (user, 2026-12-28): AZ, ND and MC; Universe, Open positions, Performance. js/11-momentum.js -->
+<div id="page-momentum" class="page" style="display:none">
+  <div class="d2-head">
+    <div>
+      <div class="d2-eyebrow" id="mom-eyebrow">Momentum Investing</div>
+      <h1>Momentum Investing</h1>
+      <div class="d2-sub">Monthly rank on the average RSI of 3, 6 and 12 months · hold the top 20 at equal weight · sell below rank 40. Information only: nothing is placed.</div>
+    </div>
+  </div>
+  <div id="mom-root"><div class="a2-pending">Loading the momentum ranking…</div></div>
 </div>
 
 <!-- IC Universe tab (user, 2026-12-05): entry-signal status, KPIs, universe table and ex-dividend dates moved off the IC Dashboard -->
@@ -4257,7 +4286,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=36ddf494"></script>
+<script src="js/02-workspaces.js?v=664d6123"></script>
 <script src="js/03-swing.js?v=545389ec"></script>
 <script src="js/04-dashboard.js?v=21a46c67"></script>
 <script src="js/05-ic-mc-wheel.js?v=62bc9588"></script>
@@ -4266,5 +4295,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=f14cf17d"></script>
+<script src="js/11-momentum.js?v=8ce0e5cb"></script>
 </body>
 </html>
