@@ -1,8 +1,30 @@
 ---
 name: dor
-description: Alias for /opr nd (user, 2026-12-24) - ND option refresh. Pulls only the ND open option positions and live underlying prices, rebuilds the option signals and guardrails, and pushes just those data files. Typing /dor is the same as typing /opr nd.
+description: ND options in one run (user, 2026-12-28) - /dor = prices + stop (super-order) health + Exit list + v3 entry / hedge / release signals for ND, pushed as data. Skips every broker call and costs almost nothing when ND was refreshed within 2 hours (or the market is closed with nothing new). Use for "dor", "/dor", "/opr nd", "ND option refresh", "ND option entries and exits".
 ---
 
-# /dor = /opr nd
+# /dor - ND options, everything in one run
 
-The user typed the alias `/dor`, which is exactly the same request as `/opr nd` (option price refresh, ND only). Read `.claude/skills/opr/SKILL.md` in full now and follow it with the argument `nd`, as if `/opr nd` had been typed, with every rule in it (single-broker answer, tool names, what is and is not refreshed, the data-only push). This file adds nothing and removes nothing.
+Replaces running `/opr nd`, `/nd-option-check` and `/nd-option-v2-signal` separately. Read-only apart from the data push. Single-broker answer (ND only; never read `az-live/`). Places nothing; orders stay `/nd-superorder` and the ND app. Run from the repo root on `main`.
+
+## Step 0: cost gate (always first)
+`python scripts/recent_refresh.py --broker nd`.
+- Exit 10 (refreshed within 2 hours) or 11 (market closed, nothing new): **do NOT ask and do NOT call the broker.** Go to step 4 (stored results, local scripts only) and say in the heading line `stored data from <HH:MM IST>, no broker calls; say "force" to re-pull`.
+- Exit 0, or the user said "force" / "full": run steps 1 to 5.
+
+## Steps 1-3: pull and rebuild (4 broker calls)
+1. `git status` / `git pull --ff-only` (stop on unrelated uncommitted changes). If `nd-live/data/cache/supertrend_full.json` or `market_screens_full.json` is missing (fresh container), copy both from `backtester/` (git-ignored, never staged). Login check: `portfolio_agent_tool` `positions`; on 'not logged in' call `login`, show the link, wait.
+2. Pulls, each saved to a file (never pasted):
+   - `portfolio_agent_tool` `positions` -> verbatim to `nd-live/data/cc_raw/positions.txt` (the login-check result is this pull; do not repeat it).
+   - `market_data_agent_tool` `ohlc` `{"NSE_EQ": [<security_id of every stock in nd-live/data/cc_config.json universe>]}` -> scratch file -> `python nd-live/scripts/cc_prices.py <file>` and `python nd-live/scripts/cc_ohlc.py <file>`.
+   - `orderbook_agent_tool` `super_list` -> verbatim to `nd-live/data/cc_raw/super_orders.txt` (stops live here; the scan matches a stop to a short approximately, so verify in the ND app before cancelling).
+3. Rebuild: `python nd-live/scripts/scan_super_orders.py`, `python nd-live/scripts/refresh_nd.py --cc-only` (engine, guardrails; if it prints `CHAINS NEEDED` say it needs `/nd-refresh`), `python nd-live/scripts/guardrails.py`, `python nd-live/scripts/scan_options.py`, `python scripts/opr_summary.py --broker nd`.
+
+## Step 4: results (local scripts, also used by the cost gate)
+Run `python nd-live/scripts/option_exit_signals.py` and `python nd-live/scripts/option_v2_signal.py`. Say `market_data_date` and the live-prices time. The engine reads the last COMPLETED daily bar, so entry / hedge / release signals do not move intraday; a forming bar is `/option-scan` (separate, optional, heavier).
+
+## Step 5: push (only after a real pull)
+Standing permission (data refresh): stage ONLY `nd-live/data/cc_raw/positions.txt`, `cc_raw/super_orders.txt`, `nd-live/data/cc_live_prices.json`, `cc_live_ohlc.json`, `super_scan.json`, `option_scan.json`, `nd-live/covered_call_signals.json`, `nd-live/data/guardrails.json`, `option_trades_v2.json`. Never code, skills, `.playwright-mcp/`, or other engine files (`ha_*`, `cc_tags`, `st_distance`, `fno_ban`, `option_events`: `git checkout --` them). Message `ND option prices <HH:MM IST>`. Never push while a guardrail BLOCK is open.
+
+## Report (tables only, one screen, ND only)
+Heading `DOR ND: <HH:MM IST>`. Then: `Check | Result` (pulled at or stored-from, open legs short / long, open option P&L, guardrails, pushed commit); new alerts since the last commit (`Level | Type | Stock | Leg | Detail`) and `Cleared: <n>`; **Exit** (`Stock | Filter | Leg | Qty | Short P&L | P&L %`: shorts under -100% or over +90% of premium sold, orphaned longs; one row per stock, built from the fresh signals file, not from the new-alerts list; ND legs use `sell_avg`); **Stops** (super-order findings from the scan, `Stock | Leg | Concern | Action`, or "clean"); **Entries / Hedge / Release** (`Stock | Side | Kind | When` from `option_v2_signal.py`, no strike or size). Then `Your actions` (ND, today only) and one `Next step:`. Closes happen in the ND app; stop clean-up is `/nd-superorder`.

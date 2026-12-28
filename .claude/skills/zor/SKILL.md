@@ -1,8 +1,31 @@
 ---
 name: zor
-description: Alias for /opr az (user, 2026-12-23) - AZ option refresh. Pulls only the AZ open option positions and live underlying prices, rebuilds the option signals and guardrails, and pushes just those data files. Typing /zor is the same as typing /opr az.
+description: AZ options in one run (user, 2026-12-28) - /zor = prices + stops/GTT health + Exit list + v3 entry / hedge / release signals for AZ, pushed as data. Skips every broker call and costs almost nothing when AZ was refreshed within 2 hours (or the market is closed with nothing new). Use for "zor", "/zor", "/opr az", "AZ option refresh", "AZ option entries and exits".
 ---
 
-# /zor = /opr az
+# /zor - AZ options, everything in one run
 
-The user typed the alias `/zor`, which is exactly the same request as `/opr az` (option price refresh, AZ only). Read `.claude/skills/opr/SKILL.md` in full now and follow it with the argument `az`, as if `/opr az` had been typed, with every rule in it (single-broker answer, tool names, what is and is not refreshed, the data-only push). This file adds nothing and removes nothing.
+Replaces running `/opr az`, `/az-option-check` and `/az-option-v2-signal` separately. Read-only apart from the data push. Single-broker answer (AZ only; never read `nd-live/`). Places nothing; orders stay `/az-gtt-order` and the AZ app. Run from the repo root on `main`.
+
+## Step 0: cost gate (always first)
+`python scripts/recent_refresh.py --broker az`.
+- Exit 10 (refreshed within 2 hours) or 11 (market closed, nothing new): **do NOT ask and do NOT call the broker.** Go to step 4 (stored results, local scripts only) and say in the heading line `stored data from <HH:MM IST>, no broker calls; say "force" to re-pull`.
+- Exit 0, or the user said "force" / "full": run steps 1 to 5.
+
+## Steps 1-3: pull and rebuild (about 5 broker calls)
+1. `git status` / `git pull --ff-only` (stop on unrelated uncommitted changes). If `az-live/data/cache/supertrend_full.json` or `market_screens_full.json` is missing (fresh container), copy both from `backtester/` (git-ignored, never staged). Login check: `portfolio` `mode: "positions"`, `limit: 1`; on a login request call `login`, show the link, wait.
+2. Pulls, each saved to a file (never pasted):
+   - `portfolio` `positions` `limit: 500` -> `python az-live/scripts/cc_positions.py <file>`.
+   - `market` `ohlc` for `NSE:<SYMBOL>` of every underlying in `az-live/data/cc_positions.json` (one call) -> `python az-live/scripts/cc_prices.py <file>` and `python az-live/scripts/cc_ohlc.py <file>`.
+   - `gtt` `mode: "list"` `limit: 500` -> `python az-live/scripts/cc_gtts.py <file>`.
+   - `orders` `mode: "list"` `limit: 500` -> `python az-live/scripts/cc_orders.py <file>`.
+3. Rebuild: `python az-live/scripts/scan_gtts.py`, `python az-live/scripts/refresh_az.py --options-only` (engine, wheel, guardrails), `python az-live/scripts/scan_options.py`, `python scripts/opr_summary.py --broker az`.
+
+## Step 4: results (local scripts, also used by the cost gate)
+Run `python az-live/scripts/option_exit_signals.py` and `python az-live/scripts/option_v2_signal.py`. Say `market_data_date` and the live-prices time. The engine reads the last COMPLETED daily bar, so entry / hedge / release signals do not move intraday; a forming bar is `/option-scan` (separate, optional, heavier).
+
+## Step 5: push (only after a real pull)
+Standing permission (data refresh): stage ONLY `az-live/data/cc_positions.json`, `cc_live_prices.json`, `cc_live_ohlc.json`, `cc_gtts.json`, `gtt_scan.json`, `cc_orders_today.json` (if changed), `option_scan.json`, `az-live/covered_call_signals.json`, `az-live/data/guardrails.json`, `option_trades_v2.json`. Never code, skills, `.playwright-mcp/`, or other engine files (`ha_*`, `cc_tags`, `st_distance`, `wheel_state`: `git checkout --` them). Message `AZ option prices <HH:MM IST>`. Never push while a guardrail BLOCK is open.
+
+## Report (tables only, one screen, AZ only)
+Heading `ZOR AZ: <HH:MM IST>`. Then: `Check | Result` (pulled at or stored-from, open legs short / long, open option P&L, guardrails, pushed commit); new alerts since the last commit (`Level | Type | Stock | Leg | Detail`) and `Cleared: <n>`; **Exit** (`Stock | Filter | Leg | Qty | Short P&L | P&L %`: shorts under -100% or over +90% of premium sold, orphaned longs; one row per stock, built from the fresh signals file, not from the new-alerts list); **Stops** (GTT problems from the scan, `Stock | Contract | Concern | Action`, or "clean"); **Entries / Hedge / Release** (`Stock | Side | Kind | When` from `option_v2_signal.py`, no strike or size). Then `Your actions` (AZ, today only) and one `Next step:`. Closes happen in the AZ app; GTT clean-up is `/az-gtt-order`.
