@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T20:52:00+05:30",
- "source": "portfolio_agent_tool (holdings)",
+ "fetched_at": "2026-12-28T21:14:36+05:30",
+ "source": "holdings (ND connector)",
  "holdings": [
   {
    "symbol": "INFY",
@@ -48,7 +48,7 @@
    "symbol": "BPCL",
    "qty": 96,
    "avg_cost": 363.05,
-   "invested": 34852.8
+   "invested": 34852.65
   },
   {
    "symbol": "CORONA",
@@ -126,7 +126,7 @@
    "symbol": "VSSL",
    "qty": 12,
    "avg_cost": 416.72,
-   "invested": 5000.64
+   "invested": 5000.6
   },
   {
    "symbol": "INDHOTEL",
@@ -282,7 +282,7 @@
    "symbol": "SANATHAN",
    "qty": 4,
    "avg_cost": 597.33,
-   "invested": 2389.32
+   "invested": 2389.3
   },
   {
    "symbol": "HARSHA",
@@ -372,7 +372,7 @@
    "symbol": "METROPOLIS",
    "qty": 8,
    "avg_cost": 611.06,
-   "invested": 4888.48
+   "invested": 4888.5
   },
   {
    "symbol": "BAJAJHLDNG",
@@ -408,7 +408,7 @@
    "symbol": "CYIENT",
    "qty": 3,
    "avg_cost": 1139.17,
-   "invested": 3417.51
+   "invested": 3417.5
   },
   {
    "symbol": "SHAILY",
@@ -504,7 +504,7 @@
    "symbol": "MMFL",
    "qty": 2,
    "avg_cost": 670.83,
-   "invested": 1341.66
+   "invested": 1341.65
   },
   {
    "symbol": "NITINSPIN",
@@ -642,7 +642,7 @@
    "symbol": "SBCL",
    "qty": 4,
    "avg_cost": 398.33,
-   "invested": 1593.32
+   "invested": 1593.33
   },
   {
    "symbol": "NYKAA",
@@ -702,7 +702,7 @@
    "symbol": "TEXINFRA",
    "qty": 9,
    "avg_cost": 129.22,
-   "invested": 1162.98
+   "invested": 1163.01
   },
   {
    "symbol": "APOLLOHOSP",
@@ -930,7 +930,7 @@
    "symbol": "APOLLO",
    "qty": 3,
    "avg_cost": 457.93,
-   "invested": 1373.79
+   "invested": 1373.8
   },
   {
    "symbol": "TIPSMUSIC",
@@ -1044,7 +1044,7 @@
    "symbol": "HCLTECH",
    "qty": 27,
    "avg_cost": 1596.41,
-   "invested": 43103.07
+   "invested": 43103.0
   },
   {
    "symbol": "LUMAXTECH",
@@ -1110,7 +1110,7 @@
    "symbol": "DIXON",
    "qty": 14,
    "avg_cost": 13815.07,
-   "invested": 193410.98
+   "invested": 193410.99
   },
   {
    "symbol": "PGIL",

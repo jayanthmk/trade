@@ -673,6 +673,66 @@
 "sold_avg": 0.13,
 "bought_avg": 2.6,
 "reason": "hedge closed"
+},
+{
+"date": "2026-12-28",
+"contract": "SHRIRAMFIN-Jan2027-1040-CE",
+"symbol": "SHRIRAMFIN",
+"type": "CE",
+"pnl_rs": 6187.5,
+"colour_at_close": "red",
+"ivp": 50,
+"vix": 12.94,
+"side": "short",
+"sold_avg": 5.85,
+"bought_avg": 2.1,
+"buyback_vs_sold": 0.36,
+"reason": "early profit exit"
+},
+{
+"date": "2026-12-28",
+"contract": "SOLARINDS-Dec2026-18500-PE",
+"symbol": "SOLARINDS",
+"type": "PE",
+"pnl_rs": 2208.75,
+"colour_at_close": "green",
+"ivp": 27,
+"vix": 12.94,
+"side": "short",
+"sold_avg": 93.25,
+"bought_avg": 4.9,
+"buyback_vs_sold": 0.05,
+"reason": "profit target"
+},
+{
+"date": "2026-12-28",
+"contract": "BANKINDIA-Jan2027-200-CE",
+"symbol": "BANKINDIA",
+"type": "CE",
+"pnl_rs": 3432.0,
+"colour_at_close": "red",
+"ivp": 71,
+"vix": 12.94,
+"side": "short",
+"sold_avg": 0.92,
+"bought_avg": 0.26,
+"buyback_vs_sold": 0.28,
+"reason": "profit target"
+},
+{
+"date": "2026-12-28",
+"contract": "BPCL-Jan2027-350-CE",
+"symbol": "BPCL",
+"type": "CE",
+"pnl_rs": 6221.25,
+"colour_at_close": "red",
+"ivp": 11,
+"vix": 12.94,
+"side": "short",
+"sold_avg": 1.98,
+"bought_avg": 0.4,
+"buyback_vs_sold": 0.2,
+"reason": "profit target"
 }
 ]
 }

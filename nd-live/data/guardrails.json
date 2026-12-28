@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T10:05:41+05:30",
+ "generated_at": "2026-12-28T21:17:49+05:30",
  "broker": "nd",
- "market_data_date": "2026-12-24",
- "signals_generated_at": "2026-12-25T15:22:16.268302+00:00",
+ "market_data_date": "2026-12-28",
+ "signals_generated_at": "2026-12-28T15:47:31.090354+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 3,
+  "warn": 12,
   "info": 0
  },
  "per_symbol_blocks": {},
@@ -16,19 +16,73 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 6 Supertrend rows corrected for special sessions 2026-11-08: GRASIM, GRWRHITECH, SPAL, SPORTKING, TECHM, TVSMOTOR; 9 differ from an independent recompute and were left as published: BOSCHLTD, GAIL, HLEGLAS, MINDSPACE, NXST, RAYMOND, SBCL, SHRIPISTON, SOLARA (data/signal_audit.json)"
+   "msg": "signal audit: 6 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, GRWRHITECH, SPORTKING, TECHM, TVSMOTOR; 6 differ from an independent recompute and were left as published: GESHIP, KROSS, LICHSGFIN, MINDSPACE, NXST, SBCL (data/signal_audit.json)"
+  },
+  {
+   "id": "F5",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "the cross-check flagged 4 of 19 signals (advisory only, the backtester signal stands and they are not blocked): PRABHATAM, RAJSEC, SANCODE, SOBME"
   },
   {
    "id": "I6",
    "level": "WARN",
    "symbol": "HUBTOWN",
-   "msg": "HUBTOWN: fill price 276.84 is 74% away from the current price 159.47 (typo / split?)"
+   "msg": "HUBTOWN: fill price 276.84 is 93% away from the current price 143.53 (typo / split?)"
   },
   {
-   "id": "P3",
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "ADANIPORTS",
+   "msg": "ADANIPORTS: trade log says 0, ND holdings say 1. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "TVSMOTOR",
+   "msg": "TVSMOTOR: trade log says 0, ND holdings say 1. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "BAJAJHLDNG",
+   "msg": "BAJAJHLDNG: trade log says 0, ND holdings say 1. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "SPORTKING",
+   "msg": "SPORTKING: trade log says 0, ND holdings say 18. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "HCLTECH",
+   "msg": "HCLTECH: trade log says 0, ND holdings say 27. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "63MOONS",
+   "msg": "63MOONS: trade log says 0, ND holdings say 4. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
+   "level": "WARN",
+   "symbol": "VINYLINDIA",
+   "msg": "VINYLINDIA: trade log says 0, ND holdings say 15. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+  },
+  {
+   "id": "I3",
    "level": "WARN",
    "symbol": null,
-   "msg": "1 open option exit / strike-breach alerts on 1 stocks (BOSCHLTD) - see the Options alerts"
+   "msg": "1 stocks were bought in the last 3 days and are not in ND holdings yet (settlement timing); positions and P&L exclude them until holdings catch up: ASTRAMICRO (0->2)"
+  },
+  {
+   "id": "P5",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "13 super order stop findings (0 high: likely orphaned stop legs that could BUY a new long) - see Options > Alerts; the nd-superorder skill can cancel them"
   }
  ]
 }

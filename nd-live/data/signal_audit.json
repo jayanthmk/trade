@@ -1,12 +1,24 @@
 {
- "generated_at": "2026-12-25T20:51:07+05:30",
- "market_data_date": "2026-12-24",
+ "generated_at": "2026-12-28T21:15:48+05:30",
+ "market_data_date": "2026-12-28",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 325,
- "skipped_no_bar": 6,
+ "checked": 358,
+ "skipped_no_bar": 56,
  "corrected": [
+  {
+   "symbol": "BOSCHLTD",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-09",
+    "flip_trading_days_ago": 32
+   }
+  },
   {
    "symbol": "GRASIM",
    "published": {
@@ -16,7 +28,7 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-04",
-    "flip_trading_days_ago": 14
+    "flip_trading_days_ago": 15
    }
   },
   {
@@ -28,31 +40,19 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-07",
-    "flip_trading_days_ago": 13
-   }
-  },
-  {
-   "symbol": "SPAL",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 31
+    "flip_trading_days_ago": 14
    }
   },
   {
    "symbol": "SPORTKING",
    "published": {
-    "colour": "green",
-    "flip_date": null
+    "colour": "red",
+    "flip_date": "2026-12-28"
    },
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 0
+    "flip_trading_days_ago": 1
    }
   },
   {
@@ -64,7 +64,7 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 31
+    "flip_trading_days_ago": 32
    }
   },
   {
@@ -76,42 +76,42 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 0
+    "flip_trading_days_ago": 1
    }
   }
  ],
  "unexplained": [
   {
-   "symbol": "BOSCHLTD",
+   "symbol": "GESHIP",
    "published": {
     "colour": "red",
-    "flip_date": "2026-12-21"
+    "flip_date": "2026-12-17"
    },
    "recomputed": {
     "colour": "red",
-    "flip_date": "2026-11-09"
+    "flip_date": "2026-12-17"
    }
   },
   {
-   "symbol": "GAIL",
+   "symbol": "KROSS",
    "published": {
     "colour": "red",
-    "flip_date": null
+    "flip_date": "2026-12-17"
    },
    "recomputed": {
     "colour": "red",
-    "flip_date": "2026-12-15"
+    "flip_date": "2026-12-17"
    }
   },
   {
-   "symbol": "HLEGLAS",
+   "symbol": "LICHSGFIN",
    "published": {
-    "colour": "green",
-    "flip_date": null
+    "colour": "red",
+    "flip_date": "2026-12-17"
    },
    "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-15"
+    "colour": "red",
+    "flip_date": "2026-12-17"
    }
   },
   {
@@ -137,17 +137,6 @@
    }
   },
   {
-   "symbol": "RAYMOND",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-15"
-   }
-  },
-  {
    "symbol": "SBCL",
    "published": {
     "colour": "red",
@@ -155,28 +144,6 @@
    },
    "recomputed": {
     "colour": "red",
-    "flip_date": "2026-12-15"
-   }
-  },
-  {
-   "symbol": "SHRIPISTON",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-15"
-   }
-  },
-  {
-   "symbol": "SOLARA",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "green",
     "flip_date": "2026-12-15"
    }
   }

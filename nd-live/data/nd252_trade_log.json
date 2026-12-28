@@ -3385,6 +3385,86 @@
       "value": 3419.2,
       "source": "nd_mcp_tradebook",
       "order_id": "2252612239035"
+    },
+    {
+      "symbol": "VINYLINDIA",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 15,
+      "price": 266.45,
+      "value": 3996.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612257189"
+    },
+    {
+      "symbol": "ASTRAMICRO",
+      "date": "2026-12-28",
+      "action": "BUY",
+      "qty": 2,
+      "price": 1903.0,
+      "value": 3806.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612257180"
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 1,
+      "price": 4240.0,
+      "value": 4240.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612257173"
+    },
+    {
+      "symbol": "SPORTKING",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 18,
+      "price": 226.6,
+      "value": 4078.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612257172"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 1,
+      "price": 11376.0,
+      "value": 11376.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612257171"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1797.3,
+      "value": 1797.3,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612257170"
+    },
+    {
+      "symbol": "63MOONS",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 4,
+      "price": 847.05,
+      "value": 3388.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612257851"
+    },
+    {
+      "symbol": "HCLTECH",
+      "date": "2026-12-28",
+      "action": "SELL",
+      "qty": 27,
+      "price": 1394.0,
+      "value": 37638.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612257186"
     }
   ],
   "initial_capital": 5000000,
