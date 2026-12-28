@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:04:52.180243+00:00",
+  "generated_at": "2026-12-28T10:21:43.345586+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -41189,7 +41189,7 @@
     {
       "symbol": "SBILIFE.NS",
       "month": "2019-02",
-      "return_pct": -3.58,
+      "return_pct": -3.57,
       "status": "Win",
       "rsi_at_start": 40.2
     },
@@ -45207,7 +45207,7 @@
     {
       "symbol": "TITAN.NS",
       "month": "2016-12",
-      "return_pct": 0.38,
+      "return_pct": 4.48,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -45216,35 +45216,35 @@
       "month": "2017-01",
       "return_pct": 10.06,
       "status": "Loose",
-      "rsi_at_start": 56.3
+      "rsi_at_start": null
     },
     {
       "symbol": "TITAN.NS",
       "month": "2017-02",
       "return_pct": 20.19,
       "status": "Loose",
-      "rsi_at_start": 60.0
+      "rsi_at_start": 68.6
     },
     {
       "symbol": "TITAN.NS",
       "month": "2017-03",
       "return_pct": 5.63,
       "status": "Win",
-      "rsi_at_start": 63.8
+      "rsi_at_start": 65.3
     },
     {
       "symbol": "TITAN.NS",
       "month": "2017-04",
       "return_pct": 2.34,
       "status": "Win",
-      "rsi_at_start": 60.5
+      "rsi_at_start": 61.0
     },
     {
       "symbol": "TITAN.NS",
       "month": "2017-05",
       "return_pct": 0.73,
       "status": "Win",
-      "rsi_at_start": 59.8
+      "rsi_at_start": 59.9
     },
     {
       "symbol": "TITAN.NS",
@@ -45361,7 +45361,7 @@
     {
       "symbol": "TITAN.NS",
       "month": "2018-10",
-      "return_pct": 5.57,
+      "return_pct": 5.58,
       "status": "Win",
       "rsi_at_start": 39.3
     },
@@ -99051,7 +99051,7 @@
     {
       "symbol": "INDIGO.NS",
       "month": "2016-12",
-      "return_pct": -3.54,
+      "return_pct": -1.6,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -99060,21 +99060,21 @@
       "month": "2017-01",
       "return_pct": 10.57,
       "status": "Loose",
-      "rsi_at_start": 33.8
+      "rsi_at_start": null
     },
     {
       "symbol": "INDIGO.NS",
       "month": "2017-02",
       "return_pct": 0.81,
       "status": "Win",
-      "rsi_at_start": 36.1
+      "rsi_at_start": 39.5
     },
     {
       "symbol": "INDIGO.NS",
       "month": "2017-03",
       "return_pct": 22.23,
       "status": "Loose",
-      "rsi_at_start": 56.8
+      "rsi_at_start": 57.6
     },
     {
       "symbol": "INDIGO.NS",
@@ -116754,7 +116754,7 @@
     {
       "symbol": "MCX.NS",
       "month": "2016-12",
-      "return_pct": -0.86,
+      "return_pct": 3.37,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -116763,21 +116763,21 @@
       "month": "2017-01",
       "return_pct": -7.62,
       "status": "Win",
-      "rsi_at_start": 41.3
+      "rsi_at_start": null
     },
     {
       "symbol": "MCX.NS",
       "month": "2017-02",
       "return_pct": -4.79,
       "status": "Win",
-      "rsi_at_start": 37.1
+      "rsi_at_start": 35.6
     },
     {
       "symbol": "MCX.NS",
       "month": "2017-03",
       "return_pct": 7.53,
       "status": "Win",
-      "rsi_at_start": 46.5
+      "rsi_at_start": 46.4
     },
     {
       "symbol": "MCX.NS",
@@ -118434,7 +118434,7 @@
     {
       "symbol": "MOTHERSON.NS",
       "month": "2016-12",
-      "return_pct": 3.63,
+      "return_pct": 4.7,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -118443,35 +118443,35 @@
       "month": "2017-01",
       "return_pct": 1.51,
       "status": "Win",
-      "rsi_at_start": 49.3
+      "rsi_at_start": null
     },
     {
       "symbol": "MOTHERSON.NS",
       "month": "2017-02",
       "return_pct": 5.17,
       "status": "Win",
-      "rsi_at_start": 55.0
+      "rsi_at_start": 60.3
     },
     {
       "symbol": "MOTHERSON.NS",
       "month": "2017-03",
       "return_pct": 5.67,
       "status": "Win",
-      "rsi_at_start": 65.2
+      "rsi_at_start": 66.5
     },
     {
       "symbol": "MOTHERSON.NS",
       "month": "2017-04",
       "return_pct": 8.15,
       "status": "Win",
-      "rsi_at_start": 62.2
+      "rsi_at_start": 62.5
     },
     {
       "symbol": "MOTHERSON.NS",
       "month": "2017-05",
       "return_pct": 12.29,
       "status": "Loose",
-      "rsi_at_start": 75.1
+      "rsi_at_start": 75.2
     },
     {
       "symbol": "MOTHERSON.NS",
@@ -118959,7 +118959,7 @@
     {
       "symbol": "MOTHERSON.NS",
       "month": "2023-03",
-      "return_pct": -16.12,
+      "return_pct": -16.13,
       "status": "Loose",
       "rsi_at_start": 58.6
     },
@@ -125084,7 +125084,7 @@
     {
       "symbol": "OBEROIRLTY.NS",
       "month": "2016-12",
-      "return_pct": -1.55,
+      "return_pct": 1.86,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -125093,28 +125093,28 @@
       "month": "2017-01",
       "return_pct": 4.45,
       "status": "Win",
-      "rsi_at_start": 55.2
+      "rsi_at_start": null
     },
     {
       "symbol": "OBEROIRLTY.NS",
       "month": "2017-02",
       "return_pct": 3.17,
       "status": "Win",
-      "rsi_at_start": 65.0
+      "rsi_at_start": 72.3
     },
     {
       "symbol": "OBEROIRLTY.NS",
       "month": "2017-03",
       "return_pct": 13.72,
       "status": "Loose",
-      "rsi_at_start": 61.2
+      "rsi_at_start": 62.8
     },
     {
       "symbol": "OBEROIRLTY.NS",
       "month": "2017-04",
       "return_pct": 7.84,
       "status": "Win",
-      "rsi_at_start": 61.4
+      "rsi_at_start": 61.8
     },
     {
       "symbol": "OBEROIRLTY.NS",
@@ -132245,8 +132245,8 @@
     {
       "symbol": "PGEL.NS",
       "month": "2016-12",
-      "return_pct": -11.64,
-      "status": "Loose",
+      "return_pct": 1.78,
+      "status": "Win",
       "rsi_at_start": null
     },
     {
@@ -132254,35 +132254,35 @@
       "month": "2017-01",
       "return_pct": 22.29,
       "status": "Loose",
-      "rsi_at_start": 35.4
+      "rsi_at_start": null
     },
     {
       "symbol": "PGEL.NS",
       "month": "2017-02",
       "return_pct": 16.01,
       "status": "Loose",
-      "rsi_at_start": 48.0
+      "rsi_at_start": 57.3
     },
     {
       "symbol": "PGEL.NS",
       "month": "2017-03",
       "return_pct": -0.08,
       "status": "Win",
-      "rsi_at_start": 56.9
+      "rsi_at_start": 59.6
     },
     {
       "symbol": "PGEL.NS",
       "month": "2017-04",
       "return_pct": -1.72,
       "status": "Win",
-      "rsi_at_start": 49.1
+      "rsi_at_start": 49.6
     },
     {
       "symbol": "PGEL.NS",
       "month": "2017-05",
       "return_pct": 6.38,
       "status": "Win",
-      "rsi_at_start": 45.9
+      "rsi_at_start": 46.2
     },
     {
       "symbol": "PGEL.NS",
@@ -133085,7 +133085,7 @@
     {
       "symbol": "PHOENIXLTD.NS",
       "month": "2016-12",
-      "return_pct": 5.63,
+      "return_pct": 3.35,
       "status": "Win",
       "rsi_at_start": null
     },
@@ -133094,21 +133094,21 @@
       "month": "2017-01",
       "return_pct": -7.74,
       "status": "Win",
-      "rsi_at_start": 61.4
+      "rsi_at_start": null
     },
     {
       "symbol": "PHOENIXLTD.NS",
       "month": "2017-02",
       "return_pct": 8.01,
       "status": "Win",
-      "rsi_at_start": 40.9
+      "rsi_at_start": 37.4
     },
     {
       "symbol": "PHOENIXLTD.NS",
       "month": "2017-03",
       "return_pct": 0.92,
       "status": "Win",
-      "rsi_at_start": 74.2
+      "rsi_at_start": 75.1
     },
     {
       "symbol": "PHOENIXLTD.NS",
@@ -162815,10 +162815,10 @@
     },
     {
       "symbol": "PGEL.NS",
-      "win": 55,
-      "loose": 65,
+      "win": 56,
+      "loose": 64,
       "total": 120,
-      "win_pct": 45.8
+      "win_pct": 46.7
     },
     {
       "symbol": "ATHERENERG.NS",
@@ -162837,9 +162837,9 @@
     },
     {
       "month": "2016-12",
-      "win_count": 146,
-      "loose_count": 11,
-      "final_impression": 135
+      "win_count": 147,
+      "loose_count": 10,
+      "final_impression": 137
     },
     {
       "month": "2017-01",
