@@ -231,6 +231,50 @@
    "pl_rs": -1866.15,
    "pl_pct": -9.28,
    "hold_days": 27
+  },
+  {
+   "symbol": "HCLTECH",
+   "entry_date": "2026-08-04",
+   "exit_date": "2026-12-28",
+   "qty": 15,
+   "entry": 1374.9,
+   "exit": 1393.4,
+   "pl_rs": 277.5,
+   "pl_pct": 1.35,
+   "hold_days": 146
+  },
+  {
+   "symbol": "MPHASIS",
+   "entry_date": "2026-08-10",
+   "exit_date": "2026-12-28",
+   "qty": 8,
+   "entry": 2499.9,
+   "exit": 2267.0,
+   "pl_rs": -1863.2,
+   "pl_pct": -9.32,
+   "hold_days": 140
+  },
+  {
+   "symbol": "UNITDSPR",
+   "entry_date": "2026-07-27",
+   "exit_date": "2026-12-28",
+   "qty": 14,
+   "entry": 1481.8,
+   "exit": 1332.7,
+   "pl_rs": -2087.4,
+   "pl_pct": -10.06,
+   "hold_days": 154
+  },
+  {
+   "symbol": "WIPRO",
+   "entry_date": "2026-12-08",
+   "exit_date": "2026-12-28",
+   "qty": 99,
+   "entry": 199.7,
+   "exit": 181.94,
+   "pl_rs": -1758.24,
+   "pl_pct": -8.89,
+   "hold_days": 20
   }
  ],
  "last_buy": {
@@ -243,11 +287,11 @@
   "SOLARINDS": "2026-12-02",
   "BHEL": "2026-12-02",
   "NHPC": "2026-12-02",
-  "WIPRO": "2026-12-08",
   "BHARATFORG": "2026-12-09",
   "NAUKRI": "2026-12-11",
   "SWIGGY": "2026-12-16",
-  "CROMPTON": "2026-12-21"
+  "CROMPTON": "2026-12-21",
+  "PERSISTENT": "2026-12-28"
  },
  "entry_dates": {
   "ABB": "2026-11-16",
@@ -259,40 +303,10 @@
   "SOLARINDS": "2026-12-02",
   "BHEL": "2026-12-02",
   "NHPC": "2026-12-02",
-  "WIPRO": "2026-12-08",
   "BHARATFORG": "2026-12-09",
   "NAUKRI": "2026-12-11",
   "SWIGGY": "2026-12-16",
   "CROMPTON": "2026-12-21"
  },
- "pending_exits": [
-  {
-   "symbol": "HCLTECH",
-   "qty": 15,
-   "avg_cost": 1374.9,
-   "placed": "2026-12-25",
-   "entry_date": "2026-08-04"
-  },
-  {
-   "symbol": "MPHASIS",
-   "qty": 8,
-   "avg_cost": 2499.9,
-   "placed": "2026-12-25",
-   "entry_date": "2026-08-10"
-  },
-  {
-   "symbol": "UNITDSPR",
-   "qty": 14,
-   "avg_cost": 1481.8,
-   "placed": "2026-12-25",
-   "entry_date": "2026-07-27"
-  },
-  {
-   "symbol": "WIPRO",
-   "qty": 99,
-   "avg_cost": 199.7,
-   "placed": "2026-12-25",
-   "entry_date": "2026-12-08"
-  }
- ]
+ "pending_exits": []
 }

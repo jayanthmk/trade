@@ -1,12 +1,24 @@
 {
- "generated_at": "2026-12-25T19:10:16+05:30",
+ "generated_at": "2026-12-28T11:36:13+05:30",
  "market_data_date": "2026-12-24",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 306,
+ "checked": 305,
  "skipped_no_bar": 4,
  "corrected": [
+  {
+   "symbol": "BOSCHLTD",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-09",
+    "flip_trading_days_ago": 31
+   }
+  },
   {
    "symbol": "GRASIM",
    "published": {
@@ -138,17 +150,6 @@
    "recomputed": {
     "colour": "red",
     "flip_date": "2026-12-14"
-   }
-  },
-  {
-   "symbol": "BOSCHLTD",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-21"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-11-09"
    }
   },
   {

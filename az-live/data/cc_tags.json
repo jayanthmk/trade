@@ -132,11 +132,11 @@
    "source": "first_seen"
   },
   "CANBK": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-11-08",
    "source": "restamped",
-   "was": "red",
-   "restamped": "2026-11-13"
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "CHOLAFIN": {
    "entry_colour": "red",
@@ -226,9 +226,11 @@
    "restamped": "2026-11-20"
   },
   "INFY": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-11-08",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "IRFC": {
    "entry_colour": "red",
@@ -260,9 +262,11 @@
    "source": "first_seen"
   },
   "MAHABANK": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-11-08",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "MANAPPURAM": {
    "entry_colour": "red",
@@ -708,9 +712,11 @@
    "source": "first_seen"
   },
   "GODREJCP": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-11-25",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "AMBUJACEM": {
    "entry_colour": "green",
@@ -808,9 +814,11 @@
    "source": "first_seen"
   },
   "BLUESTARCO": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-11-26",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "DATAPATTNS": {
    "entry_colour": "green",
@@ -919,9 +927,11 @@
    "source": "first_seen"
   },
   "MPHASIS": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-12-09",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-24"
   },
   "NTPC": {
    "entry_colour": "green",
@@ -1029,6 +1039,26 @@
   "SAGILITY": {
    "entry_colour": "red",
    "first_seen": "2026-12-23",
+   "source": "first_seen"
+  },
+  "FORCEMOT": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-24",
+   "source": "first_seen"
+  },
+  "INDIGO": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-24",
+   "source": "first_seen"
+  },
+  "MARUTI": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-24",
+   "source": "first_seen"
+  },
+  "SRF": {
+   "entry_colour": "red",
+   "first_seen": "2026-12-24",
    "source": "first_seen"
   }
  }

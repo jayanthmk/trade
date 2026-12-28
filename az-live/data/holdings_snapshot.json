@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T19:08:59+05:30",
- "source": "mcp AZ portfolio holdings (quantity + t1_quantity)",
+ "fetched_at": "2026-12-28T11:35:25+05:30",
+ "source": "portfolio holdings (AZ connector)",
  "holdings": [
   {
    "symbol": "360ONE",
@@ -40,14 +40,6 @@
    "avg_cost": 3121.3,
    "invested": 24970.4,
    "exchange": "BSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "AEGISLOG",
-   "qty": 10,
-   "avg_cost": 1425.24,
-   "invested": 14252.4,
-   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -555,14 +547,6 @@
    "product": "CNC"
   },
   {
-   "symbol": "HCLTECH",
-   "qty": 15,
-   "avg_cost": 1374.9,
-   "invested": 20623.5,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
    "symbol": "HUHTAMAKI",
    "qty": 94,
    "avg_cost": 301.986063,
@@ -848,14 +832,6 @@
    "avg_cost": 231.22826,
    "invested": 53182.5,
    "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "MPHASIS",
-   "qty": 8,
-   "avg_cost": 2499.9,
-   "invested": 19999.2,
-   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1323,14 +1299,6 @@
    "product": "CNC"
   },
   {
-   "symbol": "UNITDSPR",
-   "qty": 14,
-   "avg_cost": 1481.8,
-   "invested": 20745.2,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
    "symbol": "USHAMART",
    "qty": 46,
    "avg_cost": 518.971739,
@@ -1359,14 +1327,6 @@
    "qty": 14,
    "avg_cost": 2680.707142,
    "invested": 37529.9,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "WIPRO",
-   "qty": 99,
-   "avg_cost": 199.7,
-   "invested": 19770.3,
    "exchange": "NSE",
    "product": "CNC"
   },

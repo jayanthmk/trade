@@ -2,7 +2,7 @@
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
  "as_of": "2026-12-28",
- "positions_fetched_at": "2026-12-28T05:28:43.870166+00:00",
+ "positions_fetched_at": "2026-12-28T06:26:54.385332+00:00",
  "open": {
   "ASIANPAINT26DEC2380PE": {
    "symbol": "ASIANPAINT",
@@ -299,9 +299,7 @@
     "rule_size": "half",
     "rule_age": 0
    },
-   "last_alerts": [
-    "spread 2x loss"
-   ]
+   "last_alerts": []
   },
   "ADANIENT27JAN2900CE": {
    "symbol": "ADANIENT",
@@ -495,39 +493,6 @@
      "stru": 25
     },
     "size": "half",
-    "rule_side": null,
-    "rule_size": null,
-    "rule_age": null
-   },
-   "last_alerts": []
-  },
-  "TECHM27JAN1100CE": {
-   "symbol": "TECHM",
-   "type": "CE",
-   "label": "CALL",
-   "strike": 1100.0,
-   "expiry": "2027-01-25",
-   "qty": 1200,
-   "spread": false,
-   "sold_avg": 4.55,
-   "first_seen": "2026-12-20",
-   "legacy": true,
-   "level": 978.9,
-   "level_src": "ha_res",
-   "level_override": null,
-   "atr": 28.7668,
-   "spot_at_first_seen": 960.8,
-   "ha_colour": "green",
-   "ivp": 65,
-   "v2": {
-    "side": "BPS",
-    "score": 44,
-    "parts": {
-     "flip": 20,
-     "loc": 0,
-     "stru": 15
-    },
-    "size": "full",
     "rule_side": null,
     "rule_size": null,
     "rule_age": null
@@ -3562,6 +3527,270 @@
      "flip": 0,
      "loc": 0,
      "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "MPHASIS27JAN2600CE": {
+   "symbol": "MPHASIS",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 2600.0,
+   "expiry": "2027-01-25",
+   "qty": 275,
+   "spread": false,
+   "sold_avg": 11.7,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 2574.9,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 83.9989,
+   "spot_at_first_seen": 2267.0,
+   "ha_colour": "red",
+   "ivp": 38,
+   "v2": {
+    "side": "CS",
+    "score": 12,
+    "parts": {
+     "flip": 10,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "PERSISTENT27JAN5500PE": {
+   "symbol": "PERSISTENT",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 5500.0,
+   "expiry": "2027-01-25",
+   "qty": 250,
+   "spread": true,
+   "sold_avg": 40.7,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 6100.5,
+   "level_src": "ha_sup_breached",
+   "level_override": null,
+   "atr": 181.6475,
+   "spot_at_first_seen": 6035.0,
+   "ha_colour": "red",
+   "ivp": 21,
+   "v2": {
+    "side": "CS",
+    "score": 19,
+    "parts": {
+     "flip": 0,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "PERSISTENT27JAN6900CE": {
+   "symbol": "PERSISTENT",
+   "type": "CE",
+   "label": "CS",
+   "strike": 6900.0,
+   "expiry": "2027-01-25",
+   "qty": 250,
+   "spread": true,
+   "sold_avg": 27.55,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 6505.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 181.6475,
+   "spot_at_first_seen": 6035.0,
+   "ha_colour": "red",
+   "ivp": 21,
+   "v2": {
+    "side": "CS",
+    "score": 19,
+    "parts": {
+     "flip": 0,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "POLYCAB27JAN8000CE": {
+   "symbol": "POLYCAB",
+   "type": "CE",
+   "label": "CS",
+   "strike": 8000.0,
+   "expiry": "2027-01-25",
+   "qty": 150,
+   "spread": true,
+   "sold_avg": 34.775,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 7662.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 178.5482,
+   "spot_at_first_seen": 7085.0,
+   "ha_colour": "red",
+   "ivp": 46,
+   "v2": {
+    "side": "CS",
+    "score": 19,
+    "parts": {
+     "flip": 0,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "SRF27JAN2740CE": {
+   "symbol": "SRF",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 2740.0,
+   "expiry": "2027-01-25",
+   "qty": 400,
+   "spread": false,
+   "sold_avg": 10.5,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 2778.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 71.4416,
+   "spot_at_first_seen": 2430.9,
+   "ha_colour": "red",
+   "ivp": 54,
+   "v2": {
+    "side": "CS",
+    "score": 0,
+    "parts": {
+     "flip": 0,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "TVSMOTOR27JAN3900PE": {
+   "symbol": "TVSMOTOR",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 3900.0,
+   "expiry": "2027-01-25",
+   "qty": 175,
+   "spread": true,
+   "sold_avg": 19.15,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 4201.7,
+   "level_src": "ha_sup",
+   "level_override": null,
+   "atr": 111.9161,
+   "spot_at_first_seen": 4240.0,
+   "ha_colour": "red",
+   "ivp": 48,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "TVSMOTOR27JAN4800CE": {
+   "symbol": "TVSMOTOR",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 4800.0,
+   "expiry": "2027-01-25",
+   "qty": 175,
+   "spread": false,
+   "sold_avg": 16.25,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 4635.4,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 111.9161,
+   "spot_at_first_seen": 4240.0,
+   "ha_colour": "red",
+   "ivp": 48,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "AMBER27JAN7200CE": {
+   "symbol": "AMBER",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 7200.0,
+   "expiry": "2027-01-25",
+   "qty": 200,
+   "spread": false,
+   "sold_avg": 31.175,
+   "first_seen": "2026-12-28",
+   "legacy": true,
+   "level": 7195.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 208.7603,
+   "spot_at_first_seen": 6342.0,
+   "ha_colour": "red",
+   "ivp": 22,
+   "v2": {
+    "side": "CS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
     },
     "size": "none",
     "rule_side": null,
@@ -13541,6 +13770,44 @@
    },
    "last_alerts": [],
    "contract": "CANBK26DEC117PE",
+   "closed_date": "2026-12-28",
+   "pnl_rs": null,
+   "exit_reason": "closed, reason not recorded",
+   "exit_source": "unknown"
+  },
+  {
+   "symbol": "TECHM",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1100.0,
+   "expiry": "2027-01-25",
+   "qty": 1200,
+   "spread": false,
+   "sold_avg": 4.55,
+   "first_seen": "2026-12-20",
+   "legacy": true,
+   "level": 978.9,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 28.7668,
+   "spot_at_first_seen": 960.8,
+   "ha_colour": "green",
+   "ivp": 65,
+   "v2": {
+    "side": "BPS",
+    "score": 44,
+    "parts": {
+     "flip": 20,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "full",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": [],
+   "contract": "TECHM27JAN1100CE",
    "closed_date": "2026-12-28",
    "pnl_rs": null,
    "exit_reason": "closed, reason not recorded",

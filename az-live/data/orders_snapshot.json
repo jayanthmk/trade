@@ -1,50 +1,28 @@
 {
- "fetched_at": "2026-12-25T19:32:00+05:30",
- "source": "AZ orders list",
+ "fetched_at": "2026-12-28T11:57:14+05:30",
+ "source": "orders list (AZ connector)",
  "orders": [
   {
-   "order_id": "261225150015383",
-   "symbol": "HCLTECH",
-   "side": "SELL",
-   "qty": 15,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-25T19:30:00+05:30"
+   "order_id": "261228150113282",
+   "symbol": "APARINDS26DEC16250CE",
+   "side": "BUY",
+   "qty": 50,
+   "order_type": "LIMIT",
+   "price": 3.7,
+   "status": "OPEN",
+   "amo": false,
+   "placed": "2026-12-28T09:21:46+05:30"
   },
   {
-   "order_id": "261225150015384",
-   "symbol": "MPHASIS",
-   "side": "SELL",
-   "qty": 8,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-25T19:31:00+05:30"
-  },
-  {
-   "order_id": "261225150015385",
-   "symbol": "UNITDSPR",
-   "side": "SELL",
-   "qty": 14,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-25T19:31:00+05:30"
-  },
-  {
-   "order_id": "261225150015386",
-   "symbol": "WIPRO",
-   "side": "SELL",
-   "qty": 99,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-25T19:31:00+05:30"
+   "order_id": "261228150667497",
+   "symbol": "SRF27JAN2780CE",
+   "side": "BUY",
+   "qty": 400,
+   "order_type": "LIMIT",
+   "price": 5.75,
+   "status": "OPEN",
+   "amo": false,
+   "placed": "2026-12-28T11:31:47+05:30"
   }
  ]
 }

@@ -1,21 +1,22 @@
 {
  "fired_ok_today": [
+  "TECHM27JAN1100CE",
   "KEI27JAN4400CE",
   "CAMS27JAN840CE",
   "NATIONALUM27JAN350CE",
   "BANKINDIA26DEC155PE",
   "COALINDIA27JAN410CE"
  ],
- "fetched_at": "2026-12-28T11:02:37+05:30",
+ "fetched_at": "2026-12-28T11:57:15+05:30",
  "inputs": {
-  "positions": "2026-12-28T05:28:43.870166+00:00",
-  "gtts": "2026-12-28T10:58:43+05:30",
-  "orders": "2026-12-28T10:58:43+05:30",
-  "gtt_scan": "2026-12-28T10:58:43+05:30"
+  "positions": "2026-12-28T06:26:54.385332+00:00",
+  "gtts": "2026-12-28T11:56:54+05:30",
+  "orders": "2026-12-28T11:57:14+05:30",
+  "gtt_scan": "2026-12-28T11:56:54+05:30"
  },
  "stale_inputs": [],
- "open_legs": 173,
- "triggered_gtts": 6,
+ "open_legs": 185,
+ "triggered_gtts": 7,
  "findings": [
   {
    "section": "B",
@@ -95,6 +96,14 @@
    "symbol": "ALKEM",
    "tradingsymbol": "ALKEM27JAN5850CE",
    "concern": "Short 5850CE (250 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "AMBER",
+   "tradingsymbol": "AMBER27JAN7200CE",
+   "concern": "Short 7200CE (200 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -460,6 +469,14 @@
   {
    "section": "B",
    "severity": "INFO",
+   "symbol": "MPHASIS",
+   "tradingsymbol": "MPHASIS27JAN2600CE",
+   "concern": "Short 2600CE (275 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
    "symbol": "OFSS",
    "tradingsymbol": "OFSS27JAN11000CE",
    "concern": "Short 11000CE (50 qty) is a naked call (by design; covered only by shares you hold)",
@@ -476,9 +493,25 @@
   {
    "section": "B",
    "severity": "INFO",
+   "symbol": "PERSISTENT",
+   "tradingsymbol": "PERSISTENT27JAN6900CE",
+   "concern": "Short 6900CE (250 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
    "symbol": "PGEL",
    "tradingsymbol": "PGEL27JAN650CE",
    "concern": "Short 650CE (950 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "POLYCAB",
+   "tradingsymbol": "POLYCAB27JAN8000CE",
+   "concern": "Short 8000CE (150 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -540,6 +573,14 @@
   {
    "section": "B",
    "severity": "INFO",
+   "symbol": "SRF",
+   "tradingsymbol": "SRF27JAN2740CE",
+   "concern": "Short 2740CE (400 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
    "symbol": "SUPREMEIND",
    "tradingsymbol": "SUPREMEIND27JAN3400CE",
    "concern": "Short 3400CE (175 qty) is a naked call (by design; covered only by shares you hold)",
@@ -559,14 +600,6 @@
    "symbol": "TECHM",
    "tradingsymbol": "TECHM27JAN1060CE",
    "concern": "Short 1060CE (1200 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "TECHM",
-   "tradingsymbol": "TECHM27JAN1100CE",
-   "concern": "Short 1100CE (1200 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -599,6 +632,14 @@
    "symbol": "TMPV",
    "tradingsymbol": "TMPV27JAN300CE",
    "concern": "Short 300CE (3500 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "TVSMOTOR",
+   "tradingsymbol": "TVSMOTOR27JAN4800CE",
+   "concern": "Short 4800CE (175 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -698,300 +739,12 @@
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
-   "section": "C",
-   "severity": "WARN",
-   "symbol": "FORCEMOT",
-   "tradingsymbol": "FORCEMOT27JAN24000PE",
-   "concern": "No active buy-back GTT (premium 312.55, sold 360)",
-   "action": "Place the protective GTT (az-gtt-order) (spread: stop-only at 3x)"
-  },
-  {
    "section": "D",
    "severity": "HIGH",
    "symbol": "TVSMOTOR",
    "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "concern": "GTT 349812206 fired but its buy-back order 261228150440529 is still OPEN (limit 3.35 not reached; 0 of 175 filled); the short (175 qty) is still open",
-   "action": "Modify the limit or close it by hand in AZ"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "APOLLOHOSP",
-   "tradingsymbol": "APOLLOHOSP26DEC8400PE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348584769)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "AUBANK",
-   "tradingsymbol": "AUBANK26DEC900PE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348384997)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "BAJFINANCE",
-   "tradingsymbol": "BAJFINANCE27JAN1240CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 349191110)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "BHEL",
-   "tradingsymbol": "BHEL26DEC420PE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 349586448)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "CAMS",
-   "tradingsymbol": "CAMS27JAN700PE",
-   "concern": "G3 QUANTITY: GTT quantity 1650 is above the open 825: it would leave you long (GTT 349191122)",
-   "action": "Modify quantity to 825"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "CDSL",
-   "tradingsymbol": "CDSL26DEC1480CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765707)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "CGPOWER",
-   "tradingsymbol": "CGPOWER26DEC840CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765708)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "CUMMINSIND",
-   "tradingsymbol": "CUMMINSIND26DEC4500CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765714)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "DABUR",
-   "tradingsymbol": "DABUR26DEC425CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 349812194)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "IDFCFIRSTB",
-   "tradingsymbol": "IDFCFIRSTB26DEC85CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 349369537)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "IRFC",
-   "tradingsymbol": "IRFC26DEC82CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348385054)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "NESTLEIND",
-   "tradingsymbol": "NESTLEIND26DEC1230PE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765750)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "NESTLEIND",
-   "tradingsymbol": "NESTLEIND26DEC1360CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348584784)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "NHPC",
-   "tradingsymbol": "NHPC26DEC82CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765752)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "PGEL",
-   "tradingsymbol": "PGEL26DEC600CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348584792)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "POWERINDIA",
-   "tradingsymbol": "POWERINDIA26DEC33000CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348765761)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "SHRIRAMFIN",
-   "tradingsymbol": "SHRIRAMFIN26DEC1000CE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 349369545)",
-   "action": "Delete this GTT"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "ABCAPITAL",
-   "tradingsymbol": "ABCAPITAL27JAN450CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349969484)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "ADANIENT",
-   "tradingsymbol": "ADANIENT27JAN2600CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 350386620)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "ADANIENT",
-   "tradingsymbol": "ADANIENT27JAN2900CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 350386621)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "AMBER",
-   "tradingsymbol": "AMBER27JAN7600CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349586443)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "APARINDS",
-   "tradingsymbol": "APARINDS26DEC16250CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 348765690)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "AUBANK",
-   "tradingsymbol": "AUBANK27JAN1100CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349586445)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "BHEL",
-   "tradingsymbol": "BHEL26DEC460CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 348765699)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "CAMS",
-   "tradingsymbol": "CAMS27JAN800CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 350199492)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "CANBK",
-   "tradingsymbol": "CANBK27JAN145CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349969485)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "CUB",
-   "tradingsymbol": "CUB27JAN240CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349878296)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "MAHABANK",
-   "tradingsymbol": "MAHABANK27JAN105CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 350199513)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "OFSS",
-   "tradingsymbol": "OFSS27JAN11000CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349878347)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "PGEL",
-   "tradingsymbol": "PGEL27JAN650CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349878356)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "TECHM",
-   "tradingsymbol": "TECHM27JAN1100CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349812200)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "TITAN",
-   "tradingsymbol": "TITAN27JAN5400CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349812203)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "VOLTAS",
-   "tradingsymbol": "VOLTAS27JAN1400CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349969488)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "WAAREEENER",
-   "tradingsymbol": "WAAREEENER27JAN2600CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349878366)",
-   "action": "Delete it (clean-up)"
-  },
-  {
-   "section": "F",
-   "severity": "WARN",
-   "symbol": "WIPRO",
-   "tradingsymbol": "WIPRO27JAN220CE",
-   "concern": "G8 CALL GTT: Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule (GTT 349381633)",
-   "action": "Delete it (clean-up)"
+   "concern": "GTT 349812206 fired at 10:20 but its buy-back order 261228150440529 was CANCELLED; the short (175 qty) is still open",
+   "action": "Close it by hand in AZ now"
   }
  ]
 }
