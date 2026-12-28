@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:21:53.675935+00:00",
+  "generated_at": "2026-12-28T14:50:13.978970+00:00",
   "latest_market_date": "2026-12-28",
   "expected_last_session": "2026-12-25",
   "feed_lag_vs_clock_weekdays": 0,
@@ -415,7 +415,7 @@
     },
     {
       "symbol": "AAYUSHBULL.BO",
-      "close": 1352.5,
+      "close": 1357.1,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1055,7 +1055,7 @@
     },
     {
       "symbol": "ADCINDIA.BO",
-      "close": 2046.2,
+      "close": 2029.05,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -1435,7 +1435,7 @@
     },
     {
       "symbol": "AERPACE.BO",
-      "close": 71.58,
+      "close": 72.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -1475,7 +1475,7 @@
     },
     {
       "symbol": "AFCOM.BO",
-      "close": 1291.4,
+      "close": 1285.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1895,7 +1895,7 @@
     },
     {
       "symbol": "AIRFLOA.BO",
-      "close": 405.0,
+      "close": 405.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2595,10 +2595,10 @@
     },
     {
       "symbol": "AMIC.BO",
-      "close": 2220.0,
+      "close": 2227.8,
       "color": "green",
       "flipped_today": false,
-      "above_ema50": false,
+      "above_ema50": true,
       "date": "2026-12-28",
       "recent_bullish_flip_days_ago": null,
       "recent_bullish_flip_date": null,
@@ -3115,7 +3115,7 @@
     },
     {
       "symbol": "APIS.BO",
-      "close": 46.89,
+      "close": 46.12,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3815,7 +3815,7 @@
     },
     {
       "symbol": "ARYACAPM.BO",
-      "close": 440.0,
+      "close": 428.05,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -3935,7 +3935,7 @@
     },
     {
       "symbol": "ASGARD.BO",
-      "close": 35.0,
+      "close": 35.13,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -5935,7 +5935,7 @@
     },
     {
       "symbol": "BCCFUBA.BO",
-      "close": 265.0,
+      "close": 264.15,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -6155,7 +6155,7 @@
     },
     {
       "symbol": "BEEZAASAN.BO",
-      "close": 992.0,
+      "close": 989.35,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -6435,7 +6435,7 @@
     },
     {
       "symbol": "BGDL.BO",
-      "close": 70.0,
+      "close": 70.46,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -6695,7 +6695,7 @@
     },
     {
       "symbol": "BHATIA.BO",
-      "close": 42.0,
+      "close": 42.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -7315,7 +7315,7 @@
     },
     {
       "symbol": "BMW.BO",
-      "close": 46.16,
+      "close": 46.44,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -7675,7 +7675,7 @@
     },
     {
       "symbol": "BRGIL.BO",
-      "close": 212.0,
+      "close": 214.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -8795,7 +8795,7 @@
     },
     {
       "symbol": "CFF.BO",
-      "close": 1328.0,
+      "close": 1325.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -9135,7 +9135,7 @@
     },
     {
       "symbol": "CIANAGRO.BO",
-      "close": 915.2,
+      "close": 918.95,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -9395,7 +9395,7 @@
     },
     {
       "symbol": "CNCRD.BO",
-      "close": 2370.0,
+      "close": 2354.65,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -9855,7 +9855,7 @@
     },
     {
       "symbol": "COSMICCRF.BO",
-      "close": 945.0,
+      "close": 942.05,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -10075,7 +10075,7 @@
     },
     {
       "symbol": "CRESCENTIS.BO",
-      "close": 92.0,
+      "close": 90.51,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -10555,7 +10555,7 @@
     },
     {
       "symbol": "DANLAW.BO",
-      "close": 1450.05,
+      "close": 1465.35,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -11255,7 +11255,7 @@
     },
     {
       "symbol": "DEVSON.BO",
-      "close": 370.0,
+      "close": 370.65,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -11435,7 +11435,7 @@
     },
     {
       "symbol": "DHENUBUILD.BO",
-      "close": 3.59,
+      "close": 3.56,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -11815,7 +11815,7 @@
     },
     {
       "symbol": "DLTNCBL.BO",
-      "close": 742.0,
+      "close": 739.95,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -13235,7 +13235,7 @@
     },
     {
       "symbol": "EMROCK.BO",
-      "close": 227.0,
+      "close": 235.85,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -13895,7 +13895,7 @@
     },
     {
       "symbol": "EXATO.BO",
-      "close": 540.0,
+      "close": 539.55,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -14695,7 +14695,7 @@
     },
     {
       "symbol": "FOSECOC.BO",
-      "close": 1830.8,
+      "close": 1825.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -15275,7 +15275,7 @@
     },
     {
       "symbol": "GEE.BO",
-      "close": 115.0,
+      "close": 114.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -18235,7 +18235,7 @@
     },
     {
       "symbol": "HIIL.BO",
-      "close": 1561.5,
+      "close": 1570.55,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -18895,7 +18895,7 @@
     },
     {
       "symbol": "HSIL.BO",
-      "close": 460.0,
+      "close": 461.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -19015,7 +19015,7 @@
     },
     {
       "symbol": "HYPERSOFT.BO",
-      "close": 106.76,
+      "close": 106.28,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -19575,7 +19575,7 @@
     },
     {
       "symbol": "IIRM.BO",
-      "close": 112.55,
+      "close": 111.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -19855,7 +19855,7 @@
     },
     {
       "symbol": "INDIAHOMES.BO",
-      "close": 23.4,
+      "close": 23.37,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -20195,7 +20195,7 @@
     },
     {
       "symbol": "INDOSMC.BO",
-      "close": 280.05,
+      "close": 280.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -21435,7 +21435,7 @@
     },
     {
       "symbol": "JAGAJITIND.BO",
-      "close": 115.75,
+      "close": 115.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -22235,7 +22235,7 @@
     },
     {
       "symbol": "JOJO.BO",
-      "close": 25.5,
+      "close": 25.55,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -22815,10 +22815,10 @@
     },
     {
       "symbol": "KALYANI.BO",
-      "close": 1021.4,
+      "close": 1009.2,
       "color": "red",
       "flipped_today": false,
-      "above_ema50": true,
+      "above_ema50": false,
       "date": "2026-12-28",
       "recent_bullish_flip_days_ago": null,
       "recent_bullish_flip_date": null,
@@ -23315,7 +23315,7 @@
     },
     {
       "symbol": "KELENRG.BO",
-      "close": 17100.0,
+      "close": 17065.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -23395,7 +23395,7 @@
     },
     {
       "symbol": "KESAR.BO",
-      "close": 1198.1,
+      "close": 1181.55,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -24295,7 +24295,7 @@
     },
     {
       "symbol": "KPGEL.BO",
-      "close": 200.7,
+      "close": 200.05,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -24815,7 +24815,7 @@
     },
     {
       "symbol": "KSSMART.BO",
-      "close": 80.99,
+      "close": 77.36,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -24875,7 +24875,7 @@
     },
     {
       "symbol": "KUBERJI.BO",
-      "close": 59.31,
+      "close": 58.6,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -25735,7 +25735,7 @@
     },
     {
       "symbol": "LORDSMARK.BO",
-      "close": 56.9,
+      "close": 56.91,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -25855,7 +25855,7 @@
     },
     {
       "symbol": "LTELEVATOR.BO",
-      "close": 282.0,
+      "close": 283.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -26255,7 +26255,7 @@
     },
     {
       "symbol": "MAGNAELQ.BO",
-      "close": 1499.0,
+      "close": 1509.6,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -28095,7 +28095,7 @@
     },
     {
       "symbol": "MILLWORKS.BO",
-      "close": 765.0,
+      "close": 768.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -28395,7 +28395,7 @@
     },
     {
       "symbol": "MOBAVENUE.BO",
-      "close": 204.9,
+      "close": 204.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -28455,7 +28455,7 @@
     },
     {
       "symbol": "MODINSU.BO",
-      "close": 606.1,
+      "close": 608.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -28535,23 +28535,23 @@
     },
     {
       "symbol": "MODMA.BO",
-      "close": 77.0,
-      "color": "green",
-      "flipped_today": true,
+      "close": 76.05,
+      "color": "red",
+      "flipped_today": false,
       "above_ema50": true,
       "date": "2026-12-28",
-      "recent_bullish_flip_days_ago": 0,
-      "recent_bullish_flip_date": "2026-12-28",
-      "recent_flip_days_ago": 0,
-      "recent_flip_date": "2026-12-28",
-      "recent_flip_direction": "up",
-      "current_streak_days": 0,
-      "current_streak_start_date": "2026-12-28",
+      "recent_bullish_flip_days_ago": null,
+      "recent_bullish_flip_date": null,
+      "recent_flip_days_ago": null,
+      "recent_flip_date": null,
+      "recent_flip_direction": null,
+      "current_streak_days": 9,
+      "current_streak_start_date": "2026-12-14",
       "data_lag_trading_days": 0,
       "stale_data": false,
-      "recent_flip_trading_days_ago": 0,
-      "recent_bullish_flip_trading_days_ago": 0,
-      "current_streak_trading_days": 0
+      "recent_flip_trading_days_ago": null,
+      "recent_bullish_flip_trading_days_ago": null,
+      "current_streak_trading_days": 9
     },
     {
       "symbol": "MODTHREAD.NS",
@@ -29035,7 +29035,7 @@
     },
     {
       "symbol": "MRTX.BO",
-      "close": 362.5,
+      "close": 361.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -30055,7 +30055,7 @@
     },
     {
       "symbol": "NEETUYOSHI.BO",
-      "close": 151.5,
+      "close": 150.55,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -30995,7 +30995,7 @@
     },
     {
       "symbol": "NSDL.BO",
-      "close": 735.85,
+      "close": 736.45,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -33995,7 +33995,7 @@
     },
     {
       "symbol": "PPEL.BO",
-      "close": 1223.0,
+      "close": 1223.45,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -34835,7 +34835,7 @@
     },
     {
       "symbol": "PURPLEFIN.BO",
-      "close": 65.0,
+      "close": 65.1,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -35015,7 +35015,7 @@
     },
     {
       "symbol": "QLL.BO",
-      "close": 519.8,
+      "close": 517.25,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -35335,7 +35335,7 @@
     },
     {
       "symbol": "RAJESH.BO",
-      "close": 725.0,
+      "close": 725.35,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -35455,7 +35455,7 @@
     },
     {
       "symbol": "RAJSEC.BO",
-      "close": 74.71,
+      "close": 74.72,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -36175,7 +36175,7 @@
     },
     {
       "symbol": "REMAGNET.BO",
-      "close": 262.5,
+      "close": 258.75,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -36655,7 +36655,7 @@
     },
     {
       "symbol": "RNITAI.BO",
-      "close": 86.25,
+      "close": 86.65,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,
@@ -36675,7 +36675,7 @@
     },
     {
       "symbol": "ROBU.BO",
-      "close": 1200.0,
+      "close": 1204.95,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -38875,7 +38875,7 @@
     },
     {
       "symbol": "SEALMATIC.BO",
-      "close": 453.5,
+      "close": 453.55,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -39015,7 +39015,7 @@
     },
     {
       "symbol": "SELECTRIC.BO",
-      "close": 1216.0,
+      "close": 1223.95,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -39335,7 +39335,7 @@
     },
     {
       "symbol": "SHAHFOOD.BO",
-      "close": 323.0,
+      "close": 328.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -40015,7 +40015,7 @@
     },
     {
       "symbol": "SHREEPUSHK.BO",
-      "close": 447.05,
+      "close": 447.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -40075,7 +40075,7 @@
     },
     {
       "symbol": "SHREEREF.BO",
-      "close": 275.35,
+      "close": 275.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -40895,7 +40895,7 @@
     },
     {
       "symbol": "SKM.BO",
-      "close": 389.95,
+      "close": 386.8,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,
@@ -42835,7 +42835,7 @@
     },
     {
       "symbol": "SUNITATOOL.BO",
-      "close": 995.0,
+      "close": 995.6,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -43415,7 +43415,7 @@
     },
     {
       "symbol": "SVRL.BO",
-      "close": 652.5,
+      "close": 653.15,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -43935,7 +43935,7 @@
     },
     {
       "symbol": "TANDHANIN.BO",
-      "close": 130.1,
+      "close": 131.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -45515,7 +45515,7 @@
     },
     {
       "symbol": "TITANBIO.BO",
-      "close": 339.2,
+      "close": 340.15,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -45535,7 +45535,7 @@
     },
     {
       "symbol": "TLL.BO",
-      "close": 360.2,
+      "close": 361.75,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -45795,7 +45795,7 @@
     },
     {
       "symbol": "TRANSCHEM.BO",
-      "close": 398.0,
+      "close": 399.05,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -46035,7 +46035,7 @@
     },
     {
       "symbol": "TRISHAKT.BO",
-      "close": 334.0,
+      "close": 334.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -46735,7 +46735,7 @@
     },
     {
       "symbol": "UNIABEXAL.BO",
-      "close": 3914.0,
+      "close": 3892.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -46835,7 +46835,7 @@
     },
     {
       "symbol": "UNIFIED.BO",
-      "close": 340.0,
+      "close": 337.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -47435,7 +47435,7 @@
     },
     {
       "symbol": "VALIANT.BO",
-      "close": 1776.0,
+      "close": 1781.45,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -48235,7 +48235,7 @@
     },
     {
       "symbol": "VIKRAMTH.BO",
-      "close": 311.0,
+      "close": 308.45,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -49735,7 +49735,7 @@
     },
     {
       "symbol": "YASHHV.BO",
-      "close": 1285.0,
+      "close": 1281.95,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -49935,7 +49935,7 @@
     },
     {
       "symbol": "ZELIO.BO",
-      "close": 1240.05,
+      "close": 1266.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -50301,26 +50301,6 @@
       "color": "green",
       "flipped_today": true,
       "above_ema50": false,
-      "date": "2026-12-28",
-      "recent_bullish_flip_days_ago": 0,
-      "recent_bullish_flip_date": "2026-12-28",
-      "recent_flip_days_ago": 0,
-      "recent_flip_date": "2026-12-28",
-      "recent_flip_direction": "up",
-      "current_streak_days": 0,
-      "current_streak_start_date": "2026-12-28",
-      "data_lag_trading_days": 0,
-      "stale_data": false,
-      "recent_flip_trading_days_ago": 0,
-      "recent_bullish_flip_trading_days_ago": 0,
-      "current_streak_trading_days": 0
-    },
-    {
-      "symbol": "MODMA.BO",
-      "close": 77.0,
-      "color": "green",
-      "flipped_today": true,
-      "above_ema50": true,
       "date": "2026-12-28",
       "recent_bullish_flip_days_ago": 0,
       "recent_bullish_flip_date": "2026-12-28",
@@ -51219,7 +51199,7 @@
     },
     {
       "symbol": "RNITAI.BO",
-      "close": 86.25,
+      "close": 86.65,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,
@@ -51399,7 +51379,7 @@
     },
     {
       "symbol": "SKM.BO",
-      "close": 389.95,
+      "close": 386.8,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,

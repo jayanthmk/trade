@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:21:43.345586+00:00",
+  "generated_at": "2026-12-28T14:50:05.933942+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -41189,7 +41189,7 @@
     {
       "symbol": "SBILIFE.NS",
       "month": "2019-02",
-      "return_pct": -3.57,
+      "return_pct": -3.58,
       "status": "Win",
       "rsi_at_start": 40.2
     },
@@ -45361,7 +45361,7 @@
     {
       "symbol": "TITAN.NS",
       "month": "2018-10",
-      "return_pct": 5.58,
+      "return_pct": 5.57,
       "status": "Win",
       "rsi_at_start": 39.3
     },

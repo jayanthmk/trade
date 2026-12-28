@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T10:21:53.826233+00:00",
+  "generated_at": "2026-12-28T14:50:14.112995+00:00",
   "source_generated_at": {
-    "market_screens": "2026-12-28T10:21:39.580037+00:00",
-    "supertrend": "2026-12-28T10:21:53.675935+00:00"
+    "market_screens": "2026-12-28T14:50:03.261677+00:00",
+    "supertrend": "2026-12-28T14:50:13.978970+00:00"
   },
   "latest_market_date": "2026-12-28",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
@@ -199,8 +199,8 @@
     },
     {
       "symbol": "RAJSEC",
-      "close": 74.71,
-      "high_52w": 74.71,
+      "close": 74.72,
+      "high_52w": 74.72,
       "pct_from_high": 0.0,
       "date": "2026-12-28",
       "supertrend_color": "green",
