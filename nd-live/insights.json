@@ -1,13 +1,13 @@
 {
  "as_of": "2026-12-28",
- "written_at": "2026-12-28T21:19:08+05:30",
+ "written_at": "2026-12-28T21:32:14+05:30",
  "confidence": "medium",
  "maturity": "Closed trades sample is a fair one; open book still large.",
  "headline": "Needs attention: the live month averages -7.48% a trade against 8.26% in the backtest, and the bootstrap sits at the 1.9 percentile, so the edge is not showing yet.",
  "points": [
   {
-   "label": "Exits filled, three still open",
-   "text": "Seven swing exits filled at the open for Rs-8,465 together, led by HCLTECH. HUBTOWN, RATNAVEER and QUICKHEAL orders were cancelled, and those three plus five others still carry an exit signal with no order.",
+   "label": "Exits and entries ordered",
+   "text": "Every swing exit signal now has an after-market order, and nine of the ten new entries are in. HUBTOWN is locked at its lower circuit, so its exit may not fill at the open.",
    "facts": [
     "swing.today",
     "risk_daily.discipline_checks"
@@ -29,5 +29,5 @@
    ]
   }
  ],
- "action": "Place the eight outstanding swing exits, then hedge or close the unprotected put shorts and add stops on the option shorts."
+ "action": "Run /nd-refresh after tomorrow's open to book the fills, then hedge or close the unprotected put shorts and add stops on the option shorts."
 }

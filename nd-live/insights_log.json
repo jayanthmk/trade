@@ -670,11 +670,11 @@
    "date": "2026-12-28",
    "headline": "Needs attention: the live month averages -7.48% a trade against 8.26% in the backtest, and the bootstrap sits at the 1.9 percentile, so the edge is not showing yet.",
    "recommendations": [
-    "Place the eight outstanding swing exits, then hedge or close the unprotected put shorts and add stops on the option shorts."
+    "Run /nd-refresh after tomorrow's open to book the fills, then hedge or close the unprotected put shorts and add stops on the option shorts."
    ],
    "metrics": {
-    "exit_signals_without_order": 8,
-    "entry_signals": 11
+    "exits_ordered": 8,
+    "entries_ordered": 9
    }
   }
  ]

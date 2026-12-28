@@ -1,17 +1,17 @@
 {
  "broker": "ND",
- "generated_at": "2026-12-28T21:18:34+05:30",
+ "generated_at": "2026-12-28T21:32:03+05:30",
  "as_of": "2026-12-28",
  "scope": "ND swing shares and ND stock options; Nifty index options are outside by decision",
  "adherence_leakage": {
   "first_ledger_date": "2026-11-13",
-  "signals_total": 234,
+  "signals_total": 248,
   "by_kind": {
    "entry": {
-    "signals": 153,
+    "signals": 163,
     "filled": 109,
     "missed": 44,
-    "pending": 0,
+    "pending": 10,
     "fill_rate_pct": 71.2,
     "decided_n": 153,
     "tier": "moderate",
@@ -30,10 +30,10 @@
     "missed_avg_move_since_signal_pct": 9.29
    },
    "exit": {
-    "signals": 64,
+    "signals": 68,
     "filled": 59,
     "missed": 5,
-    "pending": 0,
+    "pending": 4,
     "fill_rate_pct": 92.2,
     "decided_n": 64,
     "tier": "moderate",
@@ -69,182 +69,6 @@
   },
   "ledger_tail": [
    {
-    "date": "2026-12-23",
-    "kind": "entry",
-    "symbol": "AEGISLOG",
-    "side": "BUY",
-    "ref_price": 1574.1,
-    "signal_qty": 3,
-    "outcome": "filled",
-    "fill_date": "2026-12-24",
-    "fill_price": 1566.5,
-    "fill_qty": 3,
-    "slip_pct": -0.48,
-    "delay_days": 1
-   },
-   {
-    "date": "2026-12-23",
-    "kind": "entry",
-    "symbol": "AEGISVOPAK",
-    "side": "BUY",
-    "ref_price": 320.0,
-    "signal_qty": 15,
-    "outcome": "filled",
-    "fill_date": "2026-12-24",
-    "fill_price": 324.5,
-    "fill_qty": 15,
-    "slip_pct": 1.41,
-    "delay_days": 1
-   },
-   {
-    "date": "2026-12-23",
-    "kind": "entry",
-    "symbol": "VADILALIND",
-    "side": "BUY",
-    "ref_price": 7903.5,
-    "signal_qty": 1,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-23",
-    "kind": "exit",
-    "symbol": "RACLGEAR",
-    "side": "SELL",
-    "ref_price": 1718.2,
-    "signal_qty": 2,
-    "outcome": "filled",
-    "fill_date": "2026-12-24",
-    "fill_price": 1709.6,
-    "fill_qty": 2,
-    "slip_pct": 0.5,
-    "delay_days": 1
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "entry",
-    "symbol": "ASTRAMICRO",
-    "side": "BUY",
-    "ref_price": 1892.5,
-    "signal_qty": 2,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1903.0,
-    "fill_qty": 2,
-    "slip_pct": 0.55,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "entry",
-    "symbol": "FINEORG",
-    "side": "BUY",
-    "ref_price": 7271.5,
-    "signal_qty": 1,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "63MOONS",
-    "side": "SELL",
-    "ref_price": 847.05,
-    "signal_qty": 4,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 847.05,
-    "fill_qty": 4,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "ADANIPORTS",
-    "side": "SELL",
-    "ref_price": 1797.3,
-    "signal_qty": 1,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1797.3,
-    "fill_qty": 1,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "BAJAJHLDNG",
-    "side": "SELL",
-    "ref_price": 11376.0,
-    "signal_qty": 1,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 11376.0,
-    "fill_qty": 1,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "HCLTECH",
-    "side": "SELL",
-    "ref_price": 1394.0,
-    "signal_qty": 27,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1394.0,
-    "fill_qty": 27,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "QUICKHEAL",
-    "side": "SELL",
-    "ref_price": 245.67,
-    "signal_qty": 16,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "SBCL",
-    "side": "SELL",
-    "ref_price": 385.4,
-    "signal_qty": 4,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "SPORTKING",
-    "side": "SELL",
-    "ref_price": 226.6,
-    "signal_qty": 18,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 226.6,
-    "fill_qty": 18,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "TVSMOTOR",
-    "side": "SELL",
-    "ref_price": 4240.0,
-    "signal_qty": 1,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 4240.0,
-    "fill_qty": 1,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
     "date": "2026-12-24",
     "kind": "exit",
     "symbol": "VINYLINDIA",
@@ -257,6 +81,132 @@
     "fill_qty": 15,
     "slip_pct": 0.0,
     "delay_days": 4
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "AERONEU",
+    "side": "BUY",
+    "ref_price": 105.99,
+    "signal_qty": 23,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "ISFT",
+    "side": "BUY",
+    "ref_price": 135.46,
+    "signal_qty": 18,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "MKJEWELS",
+    "side": "BUY",
+    "ref_price": 197.74,
+    "signal_qty": 12,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "PRABHATAM",
+    "side": "BUY",
+    "ref_price": 42.59,
+    "signal_qty": 58,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "RAJSEC",
+    "side": "BUY",
+    "ref_price": 74.72,
+    "signal_qty": 33,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "RENTOMOJO",
+    "side": "BUY",
+    "ref_price": 652.6,
+    "signal_qty": 3,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "SANCODE",
+    "side": "BUY",
+    "ref_price": 1707.0,
+    "signal_qty": 1,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "SOBME",
+    "side": "BUY",
+    "ref_price": 237.65,
+    "signal_qty": 10,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "TEMPSENS",
+    "side": "BUY",
+    "ref_price": 607.1,
+    "signal_qty": 4,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "entry",
+    "symbol": "TOTAL",
+    "side": "BUY",
+    "ref_price": 94.04,
+    "signal_qty": 26,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "exit",
+    "symbol": "NH",
+    "side": "SELL",
+    "ref_price": 1929.7,
+    "signal_qty": 2,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "exit",
+    "symbol": "ONEPOINT",
+    "side": "SELL",
+    "ref_price": 75.92,
+    "signal_qty": 58,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "exit",
+    "symbol": "SALSTEEL",
+    "side": "SELL",
+    "ref_price": 83.57,
+    "signal_qty": 49,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-28",
+    "kind": "exit",
+    "symbol": "SHREEJISPG",
+    "side": "SELL",
+    "ref_price": 844.5,
+    "signal_qty": 1,
+    "outcome": "pending"
    }
   ],
   "overall_fill_rate_pct": 77.4,
@@ -975,8 +925,8 @@
    },
    {
     "check": "every exit signal has an order",
-    "pass": false,
-    "detail": "HUBTOWN, NH, ONEPOINT, QUICKHEAL, RATNAVEER, SALSTEEL"
+    "pass": true,
+    "detail": "all ordered"
    },
    {
     "check": "every short option has a stop",
@@ -994,7 +944,7 @@
     "detail": "0 exposed"
    }
   ],
-  "checks_passed": 3,
+  "checks_passed": 4,
   "checks_total": 5,
   "guardrail_status": "WARN",
   "guardrail_top": [
@@ -1095,54 +1045,12 @@
    "snapshots": 28,
    "first_snapshot": "2026-11-21",
    "last_snapshot": "2026-12-28",
-   "shorts_closed_early": 41,
-   "rolls_n": 19,
+   "shorts_closed_early": 45,
+   "rolls_n": 22,
    "rolled_at_a_loss_n": 2,
-   "rolled_at_a_profit_n": 11,
-   "closed_pnl_of_rolled_legs_rs": 14529.0,
+   "rolled_at_a_profit_n": 14,
+   "closed_pnl_of_rolled_legs_rs": 30370.0,
    "latest": [
-    {
-     "date": "2026-12-23",
-     "symbol": "ABB",
-     "side": "PE",
-     "from": [
-      6900.0,
-      "2026-12-29"
-     ],
-     "to": [
-      7000.0,
-      "2027-01-25"
-     ],
-     "closed_pnl_rs": 4831.25
-    },
-    {
-     "date": "2026-12-23",
-     "symbol": "BOSCHLTD",
-     "side": "CE",
-     "from": [
-      65000.0,
-      "2027-01-25"
-     ],
-     "to": [
-      3250.0,
-      "2027-01-25"
-     ],
-     "closed_pnl_rs": null
-    },
-    {
-     "date": "2026-12-23",
-     "symbol": "BOSCHLTD",
-     "side": "PE",
-     "from": [
-      52500.0,
-      "2027-01-25"
-     ],
-     "to": [
-      2625.0,
-      "2027-01-25"
-     ],
-     "closed_pnl_rs": null
-    },
     {
      "date": "2026-12-24",
      "symbol": "BSE",
@@ -1184,21 +1092,56 @@
       "2027-01-25"
      ],
      "closed_pnl_rs": null
+    },
+    {
+     "date": "2026-12-28",
+     "symbol": "SHRIRAMFIN",
+     "side": "CE",
+     "from": [
+      1040.0,
+      "2027-01-25"
+     ],
+     "to": [
+      1000.0,
+      "2027-01-25"
+     ],
+     "closed_pnl_rs": 6187.5
+    },
+    {
+     "date": "2026-12-28",
+     "symbol": "BANKINDIA",
+     "side": "CE",
+     "from": [
+      200.0,
+      "2027-01-25"
+     ],
+     "to": [
+      185.0,
+      "2027-01-25"
+     ],
+     "closed_pnl_rs": 3432.0
+    },
+    {
+     "date": "2026-12-28",
+     "symbol": "BPCL",
+     "side": "CE",
+     "from": [
+      350.0,
+      "2027-01-25"
+     ],
+     "to": [
+      325.0,
+      "2027-01-25"
+     ],
+     "closed_pnl_rs": 6221.25
     }
    ],
    "note": "A roll = a short leg closed before expiry and a new short on the same stock and side first seen on the next snapshot. Snapshots exist only for days a refresh ran, so a roll made and undone between two refreshes is not seen, and legs closed and re-opened the same day are not seen at all."
   },
   "naked": {
-   "today_n": 11,
-   "unhedged_puts_n": 3,
+   "today_n": 13,
+   "unhedged_puts_n": 2,
    "unhedged_puts": [
-    {
-     "contract": "SOLARINDS 18500PE",
-     "expiry": "2026-12-29",
-     "qty": 25,
-     "naked_since": "2026-12-11",
-     "days_naked": 17
-    },
     {
      "contract": "BOSCHLTD 2625PE",
      "expiry": "2027-01-25",
@@ -1214,15 +1157,8 @@
      "days_naked": 4
     }
    ],
-   "naked_calls_n": 8,
+   "naked_calls_n": 11,
    "naked_calls_longest": [
-    {
-     "contract": "BANKINDIA 200CE",
-     "expiry": "2027-01-25",
-     "qty": 5200,
-     "naked_since": "2026-12-17",
-     "days_naked": 11
-    },
     {
      "contract": "CGPOWER 940CE",
      "expiry": "2027-01-25",
@@ -1243,24 +1179,31 @@
      "qty": 300,
      "naked_since": "2026-12-23",
      "days_naked": 5
+    },
+    {
+     "contract": "BSE 4400CE",
+     "expiry": "2027-01-25",
+     "qty": 200,
+     "naked_since": "2026-12-24",
+     "days_naked": 4
     }
    ],
-   "longest_current_days": 17,
-   "longest_put_days": 17,
+   "longest_current_days": 11,
+   "longest_put_days": 5,
    "share_of_snapshots_with_a_naked_short_pct": 100.0,
-   "avg_naked_per_snapshot": 5.2,
-   "peak_naked": 11,
-   "peak_date": "2026-12-24",
+   "avg_naked_per_snapshot": 5.3,
+   "peak_naked": 13,
+   "peak_date": "2026-12-28",
    "note": "Naked calls are the strategy's design (CS sold without a hedge, protected by the 3x stop; a v3 hedge signal asks for a hedge only on a clean green candle), so an unhedged PUT is the real exposure. Naked = a short with no long of the same stock, expiry and side covering its quantity (the engine's spread definition). Days are calendar days between the first snapshot it appears in and today."
   },
   "concentration": {
    "snapshots": 24,
    "today": {
     "date": "2026-12-28",
-    "invested_rs": 562093,
+    "invested_rs": 547077,
     "top_sector": "Healthcare",
     "top_share_pct": 28.0,
-    "positions": 173
+    "positions": 169
    },
    "five_snapshots_ago": {
     "date": "2026-12-20",
@@ -1278,7 +1221,7 @@
    },
    "top_share_change_5_pts": 5.6,
    "top_share_change_10_pts": 7.2,
-   "deployed_change_10_pct": 2.0,
+   "deployed_change_10_pct": -1.0,
    "peak_top_share": {
     "date": "2026-12-25",
     "sector": "Healthcare",
@@ -1323,7 +1266,7 @@
     {
      "date": "2026-12-28",
      "top_share_pct": 28.0,
-     "invested_rs": 562093
+     "invested_rs": 547077
     }
    ],
    "limit_pct": 40,
