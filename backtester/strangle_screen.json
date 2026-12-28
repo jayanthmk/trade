@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:47:52.137417+00:00",
+  "generated_at": "2026-12-28T23:37:50.375145+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -118959,7 +118959,7 @@
     {
       "symbol": "MOTHERSON.NS",
       "month": "2023-03",
-      "return_pct": -16.13,
+      "return_pct": -16.12,
       "status": "Loose",
       "rsi_at_start": 58.6
     },
