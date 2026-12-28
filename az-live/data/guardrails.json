@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:56:53+05:30",
+ "generated_at": "2026-12-28T10:01:18+05:30",
  "broker": "az",
  "market_data_date": "2026-12-24",
  "signals_generated_at": "2026-12-25T14:23:32.654911+00:00",
@@ -19,10 +19,10 @@
    "msg": "signal audit: 10 Supertrend rows corrected for special sessions 2026-11-08: GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, NELCO, TECHM, TVSMOTOR, UPL, WAAREEENER; 12 differ from an independent recompute and were left as published: AFFLE, BOSCHLTD, EMMVEE, GAIL, HEROMOTOCO, INGERRAND, IRFC, ONGC, PARADEEP, PFC (data/signal_audit.json)"
   },
   {
-   "id": "P5",
+   "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "32 invalid GTT orders (16 high: e.g. buy GTTs on contracts you no longer hold) - see Options > Alerts > Invalid GTT; the az-gtt-order skill can delete them"
+   "msg": "2 open option exit / strike-breach alerts on 2 stocks (ASHOKLEY, CAMS) - see the Options alerts"
   },
   {
    "id": "P1",
