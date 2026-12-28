@@ -47764,7 +47764,7 @@
 ]
 },
 "2026-12-28": {
-"hash": "0d860bc9401ef074d4fe24f3a1636080f62728ec",
+"hash": "21fbb9ddf69f2c9bc2f4c949a4a1bd019080a616",
 "legs": [
 {
 "s": "ABCAPITAL",
@@ -47945,6 +47945,24 @@
 "q": 5000,
 "side": "LONG",
 "avg": 2.35
+},
+{
+"s": "ANGELONE",
+"t": "PE",
+"k": 320.0,
+"e": "2027-01-25",
+"q": 2500,
+"side": "LONG",
+"avg": 2
+},
+{
+"s": "ANGELONE",
+"t": "PE",
+"k": 330.0,
+"e": "2027-01-25",
+"q": 2500,
+"side": "SHORT",
+"avg": 3
 },
 {
 "s": "ANGELONE",
@@ -49824,9 +49842,9 @@
 "n": 32
 },
 "2026-12-28": {
-"hash": "d2b0c50948d3aaed1277d09cf737ed69ce39441f",
+"hash": "21fbb9ddf69f2c9bc2f4c949a4a1bd019080a616",
 "sector": {
-"Financial Services": 160219,
+"Financial Services": 139158,
 "Industrials": 102892,
 "Consumer Cyclical": 105337,
 "Real Estate": 40416,
@@ -49834,10 +49852,9 @@
 "Technology": 49952,
 "Healthcare": 74972,
 "Consumer Defensive": 20090,
-"Communication Services": 19114,
 "Utilities": 19796
 },
-"n": 32
+"n": 30
 }
 }
 }

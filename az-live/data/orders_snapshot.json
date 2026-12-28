@@ -1,5 +1,50 @@
 {
- "fetched_at": "2026-12-28T20:32:13+05:30",
+ "fetched_at": "2026-12-28T21:12:22+05:30",
  "source": "orders list (AZ connector)",
- "orders": []
+ "orders": [
+  {
+   "order_id": "261228151225856",
+   "symbol": "JAYNECOIND",
+   "side": "BUY",
+   "qty": 23,
+   "order_type": "MARKET",
+   "price": null,
+   "status": "AMO REQ RECEIVED",
+   "amo": true,
+   "placed": "2026-12-28T20:48:10+05:30"
+  },
+  {
+   "order_id": "261228151225905",
+   "symbol": "HCG",
+   "side": "BUY",
+   "qty": 3,
+   "order_type": "MARKET",
+   "price": null,
+   "status": "AMO REQ RECEIVED",
+   "amo": true,
+   "placed": "2026-12-28T20:49:57+05:30"
+  },
+  {
+   "order_id": "261228151226630",
+   "symbol": "CDSL",
+   "side": "SELL",
+   "qty": 15,
+   "order_type": "MARKET",
+   "price": null,
+   "status": "AMO REQ RECEIVED",
+   "amo": true,
+   "placed": "2026-12-28T21:12:06+05:30"
+  },
+  {
+   "order_id": "261228151226645",
+   "symbol": "NAUKRI",
+   "side": "SELL",
+   "qty": 15,
+   "order_type": "MARKET",
+   "price": null,
+   "status": "AMO REQ RECEIVED",
+   "amo": true,
+   "placed": "2026-12-28T21:12:12+05:30"
+  }
+ ]
 }

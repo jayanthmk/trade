@@ -308,5 +308,20 @@
   "SWIGGY": "2026-12-16",
   "CROMPTON": "2026-12-21"
  },
- "pending_exits": []
+ "pending_exits": [
+  {
+   "symbol": "CDSL",
+   "qty": 15,
+   "avg_cost": 1404.08,
+   "placed": "2026-12-28",
+   "entry_date": "2026-08-24"
+  },
+  {
+   "symbol": "NAUKRI",
+   "qty": 15,
+   "avg_cost": 1274.3,
+   "placed": "2026-12-28",
+   "entry_date": "2026-12-11"
+  }
+ ]
 }
