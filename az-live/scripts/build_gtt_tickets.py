@@ -45,6 +45,9 @@ def hedge_is_near(l, legs, master, n=HEDGE_NEAR_STRIKES):
     grp = [x for x in legs if x["symbol"] == l["symbol"] and x["expiry"] == l["expiry"] and x["type"] == l["type"]]
     shorts = [x for x in grp if x["side"] == "SHORT"]
     ks = ((((master or {}).get(l["symbol"]) or {}).get("strikes") or {}).get(l["expiry"]) or {}).get(l["type"]) or []
+    # user, 2026-12-28: no GTT on a DEBIT spread (short put with the covering long put at a HIGHER strike, any distance): the loss is capped by the long leg
+    if l["type"] == "PE" and bool(shorts) and sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] > l["strike"]) >= sum(x["qty"] for x in shorts):
+        return True
     if l["strike"] not in ks:
         return False
     i = ks.index(l["strike"])

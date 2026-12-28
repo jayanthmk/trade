@@ -674,11 +674,14 @@ def _mark_near_hedge(my, master, n=2):
         if l["side"] != "SHORT" or not l.get("spread"):
             continue
         ks = (ks_all.get(l["expiry"]) or {}).get(l["type"]) or []
+        grp = [x for x in my if x["expiry"] == l["expiry"] and x["type"] == l["type"]]
+        sq = sum(x["qty"] for x in grp if x["side"] == "SHORT")
+        if l["type"] == "PE" and sq and sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] > l["strike"]) >= sq:
+            l["hedge_near"] = True   # user, 2026-12-28: a put DEBIT spread (long at a higher strike, any distance) takes no GTT
+            continue
         if l["strike"] not in ks:
             continue
         i = ks.index(l["strike"])
-        grp = [x for x in my if x["expiry"] == l["expiry"] and x["type"] == l["type"]]
-        sq = sum(x["qty"] for x in grp if x["side"] == "SHORT")
         nq = sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] != l["strike"] and x["strike"] in ks and abs(ks.index(x["strike"]) - i) <= n)
         l["hedge_near"] = bool(sq) and nq >= sq
 

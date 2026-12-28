@@ -40,8 +40,8 @@ def run(legs, gtts=(), triggered=(), orders=(), scan=(), stale_orders=False):
     return json.loads(out.stdout)
 
 
-def order(ts, status, filled=0, qty=100, gtt_=True, msg=""):
-    return {"order_id": "9", "tradingsymbol": ts, "side": "BUY", "qty": qty, "filled": filled, "pending": qty - filled, "price": 2.0, "avg": 0, "status": status, "message": msg, "gtt": gtt_, "time": TS}
+def order(ts, status, filled=0, qty=100, gtt_=True, msg="", price=15.0):
+    return {"order_id": "9", "tradingsymbol": ts, "side": "BUY", "qty": qty, "filled": filled, "pending": qty - filled, "price": price, "avg": 0, "status": status, "message": msg, "gtt": gtt_, "time": TS}
 
 
 fails = []
@@ -127,6 +127,10 @@ fired = [{"id": 7, "type": "two-leg", "tradingsymbol": "FFF26DEC100CE", "trigger
 short_f = [leg("FFF", 100, "CE", "SHORT", 100, 5, 20)]
 check("D fired + order REJECTED + short open = HIGH", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "REJECTED", msg="margin")]), "D", "HIGH", "REJECTED"))
 check("D fired + order still OPEN = HIGH", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "OPEN")]), "D", "HIGH", "still OPEN"))
+# user, 2026-12-28: a fired PROFIT target (buy-back below the sold price) that is unfilled / cancelled with the short open is a WARN callout, never a close-now exit
+check("D profit-target buy-back CANCELLED + short open = WARN (not HIGH)", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "CANCELLED", price=2.0)]), "D", "WARN", "Profit target fired") and not has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "CANCELLED", price=2.0)]), "D", "HIGH"))
+check("D profit-target buy-back still OPEN + short open = WARN (not HIGH)", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "OPEN", price=2.0)]), "D", "WARN", "Profit target fired"))
+check("D stop-leg buy-back (above sold price) CANCELLED + short open stays HIGH", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "CANCELLED", price=15.0)]), "D", "HIGH", "CANCELLED"))
 check("D fired + no order found + short still open = HIGH", has(run(short_f, triggered=fired, orders=[]), "D", "HIGH", "no buy-back order"))
 check("D fired + order COMPLETE + position closed = fine", not has(run([], triggered=fired, orders=[order("FFF26DEC100CE", "COMPLETE", filled=100)]), "D"))
 check("D fired + order COMPLETE but short still open = HIGH", has(run(short_f, triggered=fired, orders=[order("FFF26DEC100CE", "COMPLETE", filled=60)]), "D", "HIGH", "still open"))
@@ -192,11 +196,16 @@ _ps = _iu.module_from_spec(_iu.spec_from_file_location("sg23", HERE / "scan_gtts
 _mk = lambda k, sd: {"symbol": "X", "expiry": "2026-12-29", "type": "CE", "strike": float(k), "side": sd, "qty": 10}
 check("scan_gtts: a naked call is not 'covered', a call with a long above it is", not _ps._covered(_mk(100, "SHORT"), {"a": _mk(100, "SHORT")}) and _ps._covered(_mk(100, "SHORT"), {"a": _mk(100, "SHORT"), "b": _mk(110, "LONG")}))
 _mp = lambda k, sd, q=10: {"symbol": "X", "expiry": "2026-12-29", "type": "PE", "strike": float(k), "side": sd, "qty": q}
-_mst = {"X": {"strikes": {"2026-12-29": {"PE": [90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0]}}}}
+_mst = {"X": {"strikes": {"2026-12-29": {"PE": [75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0]}}}}
 check("scan_gtts G9: a short put with its long 1 strike above is near-hedged", _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(105, "LONG")], _mst))
-check("scan_gtts G9: a long 3 strikes away is NOT near (stop-only GTT stays)", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(115, "LONG")], _mst))
+check("scan_gtts G9: a credit-side long 3 strikes BELOW is NOT near (stop-only GTT stays)", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(85, "LONG")], _mst))
 check("scan_gtts G9: a naked short put, or a long that covers only part of it, is not near-hedged", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT")], _mst) and not _ps.hedge_near(_mp(100, "SHORT", 20), [_mp(100, "SHORT", 20), _mp(105, "LONG", 10)], _mst))
-check("scan_gtts G9: no strike list means not near", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(105, "LONG")], {}))
+check("scan_gtts G9: no strike list and a long BELOW the short (credit shape) is not near", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(95, "LONG")], {}))
+# user, 2026-12-28: no GTT on a put DEBIT spread, however far the higher long sits
+check("debit put spread, long 6 strikes ABOVE (no strike list): no GTT in scan_gtts", _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(120, "LONG")], {}))
+check("debit put spread: no GTT in the ticket builder and the option scan", _bg.hedge_is_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(120, "LONG")], {}) and _so.hedge_is_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(120, "LONG")], {}))
+check("credit put spread with the long 3 strikes BELOW still takes the stop-only GTT", not _bg.hedge_is_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(85, "LONG")], _mst))
+check("a long above that covers only part of the short is not a debit spread", not _ps.hedge_near(_mp(100, "SHORT", 20), [_mp(100, "SHORT", 20), _mp(120, "LONG", 10)], {}))
 
 print("\nALL SCAN_OPTIONS TESTS PASSED" if not fails else f"\n{len(fails)} FAILED: {fails}")
 sys.exit(1 if fails else 0)

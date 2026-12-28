@@ -39,6 +39,9 @@ def hedge_is_near(l, legs, master, n=HEDGE_NEAR_STRIKES):
     grp = [x for x in legs if x["symbol"] == l["symbol"] and x["expiry"] == l["expiry"] and x["type"] == l["type"]]
     shorts = [x for x in grp if x["side"] == "SHORT"]
     ks = ((((master or {}).get(l["symbol"]) or {}).get("strikes") or {}).get(l["expiry"]) or {}).get(l["type"]) or []
+    # user, 2026-12-28: no GTT on a DEBIT spread (short put with the covering long put at a HIGHER strike, any distance): the loss is capped by the long leg
+    if l["type"] == "PE" and bool(shorts) and sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] > l["strike"]) >= sum(x["qty"] for x in shorts):
+        return True
     if l["strike"] not in ks:
         return False
     i = ks.index(l["strike"])
@@ -137,7 +140,13 @@ def main():
             if mine:
                 bad = [o for o in mine if o["status"] in ("REJECTED", "CANCELLED")]
                 openo = [o for o in mine if o["status"] not in ("COMPLETE", "REJECTED", "CANCELLED")]
-                if bad:
+                kind_profit = bool(short) and all((o["price"] or 0) < (short.get("open_avg") or short["avg"]) for o in (bad + openo))   # user, 2026-12-28: a buy-back priced below the sold price is the 70% profit-target leg, not the 3x stop
+                if kind_profit and (bad or openo):
+                    o = (bad or openo)[0]
+                    add("D", "WARN", t, t, f"Profit target fired (buy-back {o['price']:g} vs {(short.get('open_avg') or short['avg']):g} sold) but the order is {o['status']} ({o['filled']} of {o['qty']} filled); the short ({short['qty']} qty) is still open, not a loss exit",
+                        "Hold, or re-place the buy-back by hand in AZ" + (" (short calls take no GTT)" if short["type"] == "CE" else ""))
+                    findings[-1]["kind"] = "profit"
+                elif bad:
                     o = bad[0]
                     add("D", "HIGH", t, t, f"GTT {g['id']} fired at {str(g['triggered_at'])[11:16]} but its buy-back order {o['order_id']} was {o['status']}" + (f" ({o['message']})" if o["message"] else "") + (f"; the short ({short['qty']} qty) is still open" if short else ""), "Close it by hand in AZ now" if short else "Check the position")
                 elif openo:

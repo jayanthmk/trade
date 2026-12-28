@@ -11,7 +11,7 @@ Checks (a GTT here is a buy-back on a short option: lower trigger = profit targe
   G6 OFF-RULE    the stop trigger is not near stop_premium_multiple x the sold average, or there is no stop at all (profit target only)
   G7 EXPIRES     the GTT lapses before the option expires, leaving the leg unprotected for the last days
   G8 CALL GTT    an active BUY GTT on ANY short call, naked or spread (user, 2026-12-26: the call side takes no GTT; the alert is the page's 5% call alert) -> delete it
-  G9 NEAR HEDGE an active BUY GTT on a short put whose covering long put sits within 2 listed strikes (user, 2026-12-14: no GTT there; user, 2026-12-28: CAMS 700PE short with a 710PE long, a debit spread, still carried a stop that would have orphaned the hedge) -> delete it
+  G9 NEAR HEDGE an active BUY GTT on a short put whose covering long put sits within 2 listed strikes, or at ANY higher strike (a debit spread takes no GTT, user 2026-12-28) (user, 2026-12-14: no GTT there; user, 2026-12-28: CAMS 700PE short with a 710PE long, a debit spread, still carried a stop that would have orphaned the hedge) -> delete it
 Only contracts of F&O-universe stocks expiring on/after track_from are checked (the same scope as the covered call); stock GTTs are ignored.
 """
 import json
@@ -46,6 +46,9 @@ def hedge_near(leg, legs, master, n=HEDGE_NEAR_STRIKES):
     grp = [x for x in legs if x["symbol"] == leg["symbol"] and x["expiry"] == leg["expiry"] and x["type"] == leg["type"]]
     shorts = [x for x in grp if x["side"] == "SHORT"]
     ks = ((((master or {}).get(leg["symbol"]) or {}).get("strikes") or {}).get(leg["expiry"]) or {}).get(leg["type"]) or []
+    # user, 2026-12-28: no GTT on a DEBIT spread (short put with the covering long put at a HIGHER strike, any distance): the loss is capped by the long leg
+    if leg["type"] == "PE" and bool(shorts) and sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] > leg["strike"]) >= sum(x["qty"] for x in shorts):
+        return True
     if leg["strike"] not in ks:
         return False
     i = ks.index(leg["strike"])

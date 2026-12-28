@@ -81,7 +81,7 @@ def main():
                     rows.append(row(al["symbol"], al.get("expiry"), al.get("strike"), al.get("opt_type"), al.get("concern", ""), al.get("action", "")))
         elif scan:
             for f in scan["findings"]:
-                if f["section"] in ("D", "E") and f["severity"] in ("HIGH", "WARN"):
+                if f["section"] in ("D", "E") and f["severity"] in ("HIGH", "WARN") and f.get("kind") != "profit":   # a fired profit target with the short open is a callout, not an exit
                     ts = f.get("tradingsymbol")
                     l = next((x for x in pos["legs"] if x["tradingsymbol"] == ts), None)
                     rows.append(row(f["symbol"], l["expiry"] if l else None, l["strike"] if l else None, l["type"] if l else None, f["concern"], f["action"], {"severity": f["severity"]}))

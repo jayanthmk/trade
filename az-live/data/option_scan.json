@@ -1,9 +1,16 @@
 {
- "fired_ok_today": [],
- "fetched_at": "2026-12-28T14:58:06+05:30",
+ "fired_ok_today": [
+  "TECHM27JAN1100CE",
+  "KEI27JAN4400CE",
+  "CAMS27JAN840CE",
+  "NATIONALUM27JAN350CE",
+  "BANKINDIA26DEC155PE",
+  "COALINDIA27JAN410CE"
+ ],
+ "fetched_at": "2026-12-28T14:59:55+05:30",
  "inputs": {
   "positions": "2026-12-28T09:04:24.376328+00:00",
-  "gtts": "2026-12-28T14:58:05+05:30",
+  "gtts": "2026-12-28T14:59:55+05:30",
   "orders": "2026-12-28T14:34:24+05:30",
   "gtt_scan": "2026-12-28T14:58:05+05:30"
  },
@@ -744,8 +751,9 @@
    "severity": "WARN",
    "symbol": "TVSMOTOR",
    "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "concern": "GTT 349812206 fired on 2026-12-20 but a short of 175 qty is still open on this contract (re-sold, or the buy-back failed)",
-   "action": "Confirm in AZ; add a new GTT if it is a new position"
+   "concern": "Profit target fired (buy-back 3.35 vs 11.05 sold) but the order is CANCELLED (0 of 175 filled); the short (175 qty) is still open, not a loss exit",
+   "action": "Hold, or re-place the buy-back by hand in AZ (short calls take no GTT)",
+   "kind": "profit"
   }
  ]
 }
