@@ -1,0 +1,3 @@
+# Step feed (user, 2026-12-28: live feed while any refresh runs)
+
+Before and after EVERY numbered step of a refresh, run `python scripts/step_log.py <az|nd|ic|mc> <step#> "<step name>" start` and then `... ok|warn|fail|skip ["short comment"]`, and put that one line in the reply text before the next tool call (use the run-table step numbers and names). It prints `[HH:MM:SS IST] AZ 8 Rebuild ✅ 38 s` and appends to `tmp/refresh_steps_<broker>.log`, so the log shows where time goes. A `fail` line stops the run. Mid-run lines are visible to the user only when focus mode is off; the end-of-run run table stays as it is. Information only: the line never replaces a check.

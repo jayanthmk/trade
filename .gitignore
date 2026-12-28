@@ -8,3 +8,4 @@ az-live/data/cache/
 option-scan/cache/
 market-data/bhavcopy_cache/
 mc-live/data/cache/
+tmp/

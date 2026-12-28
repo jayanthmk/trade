@@ -35,6 +35,8 @@ Run from the repo root on `main`. Needs Python 3.10+ with the price library and 
 `python ic-live/scripts/refresh_delta.py` fingerprints the keyed positions, holdings, the F&O ban list and the market date against `data/last_run.json`. Run it after the position question (the keyed positions are the change detector and are never skipped; show its CHANGED / same column in the run table). Never skipped: live-price and engine steps (`compute_covered_call.py`), ban fetch; a new market date means all CHANGED. When a group is `same` and it is the same IST day: skip the price-library rebuild (re-run only `compute_covered_call.py`); no file diff = no commit ("nothing to push"). Report only the delta (`Since last run (HH:MM): ...`, new / cleared alerts). Doubt, "force", "full refresh" or a hand edit since the last run: full run.
 
 ## Run table
+**Step feed: follow `.claude/skills/_shared/step-feed.md` (`scripts/step_log.py`), one timestamped line before and after every step.**
+
 Print at the very start (all `⏳`) and again at the end with Status (✅ ⚠ ❌ ⏭) and a Comments column: `# | Step | What I do | Tool | Status`. Steps: 1 Prep | 2 Positions question | 3 Re-key positions (only if uploading) | 3b Holdings check | 4 IV | 5 Rebuild (prices, 52-week lows, holdings income, signals, covered call) | 6 Scans | 7 Push. A failed step shows ❌ with the reason and the run stops. The report fits one screen: tables, short cells, `Your actions` per CLAUDE.md (IC section only) and `Next step:`.
 
 ## Rules
