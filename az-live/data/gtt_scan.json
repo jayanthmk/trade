@@ -1,6 +1,20 @@
 {
- "fetched_at": "2026-12-28T14:43:20+05:30",
+ "fetched_at": "2026-12-28T14:56:06+05:30",
  "gtts_fetched_at": "2026-12-28T14:43:20+05:30",
  "checked": 7,
- "findings": []
+ "findings": [
+  {
+   "check": "G9",
+   "name": "NEAR HEDGE",
+   "severity": "WARN",
+   "tradingsymbol": "CAMS27JAN700PE",
+   "gtt_id": 349191122,
+   "symbol": "CAMS",
+   "expiry": "2027-01-25",
+   "strike": 700.0,
+   "opt_type": "PE",
+   "concern": "Short put with its hedge within 2 listed strikes: no GTT by rule; if it fired it would buy back the short and leave the hedge as an orphaned long",
+   "action": "Delete it (clean-up)"
+  }
+ ]
 }

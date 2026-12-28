@@ -191,6 +191,12 @@ check("GTT ticket builder: a call SPREAD short is not ticketed either", "0 short
 _ps = _iu.module_from_spec(_iu.spec_from_file_location("sg23", HERE / "scan_gtts.py")); _ps.__spec__.loader.exec_module(_ps)
 _mk = lambda k, sd: {"symbol": "X", "expiry": "2026-12-29", "type": "CE", "strike": float(k), "side": sd, "qty": 10}
 check("scan_gtts: a naked call is not 'covered', a call with a long above it is", not _ps._covered(_mk(100, "SHORT"), {"a": _mk(100, "SHORT")}) and _ps._covered(_mk(100, "SHORT"), {"a": _mk(100, "SHORT"), "b": _mk(110, "LONG")}))
+_mp = lambda k, sd, q=10: {"symbol": "X", "expiry": "2026-12-29", "type": "PE", "strike": float(k), "side": sd, "qty": q}
+_mst = {"X": {"strikes": {"2026-12-29": {"PE": [90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0]}}}}
+check("scan_gtts G9: a short put with its long 1 strike above is near-hedged", _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(105, "LONG")], _mst))
+check("scan_gtts G9: a long 3 strikes away is NOT near (stop-only GTT stays)", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(115, "LONG")], _mst))
+check("scan_gtts G9: a naked short put, or a long that covers only part of it, is not near-hedged", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT")], _mst) and not _ps.hedge_near(_mp(100, "SHORT", 20), [_mp(100, "SHORT", 20), _mp(105, "LONG", 10)], _mst))
+check("scan_gtts G9: no strike list means not near", not _ps.hedge_near(_mp(100, "SHORT"), [_mp(100, "SHORT"), _mp(105, "LONG")], {}))
 
 print("\nALL SCAN_OPTIONS TESTS PASSED" if not fails else f"\n{len(fails)} FAILED: {fails}")
 sys.exit(1 if fails else 0)

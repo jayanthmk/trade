@@ -11,6 +11,7 @@ Checks (a GTT here is a buy-back on a short option: lower trigger = profit targe
   G6 OFF-RULE    the stop trigger is not near stop_premium_multiple x the sold average, or there is no stop at all (profit target only)
   G7 EXPIRES     the GTT lapses before the option expires, leaving the leg unprotected for the last days
   G8 CALL GTT    an active BUY GTT on ANY short call, naked or spread (user, 2026-12-26: the call side takes no GTT; the alert is the page's 5% call alert) -> delete it
+  G9 NEAR HEDGE an active BUY GTT on a short put whose covering long put sits within 2 listed strikes (user, 2026-12-14: no GTT there; user, 2026-12-28: CAMS 700PE short with a 710PE long, a debit spread, still carried a stop that would have orphaned the hedge) -> delete it
 Only contracts of F&O-universe stocks expiring on/after track_from are checked (the same scope as the covered call); stock GTTs are ignored.
 """
 import json
@@ -22,7 +23,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 IST = timezone(timedelta(hours=5, minutes=30))
 RX = re.compile(r"^(.+?)(\d\d)([A-Z]{3})(\d+(?:\.\d+)?)(CE|PE)$")
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-NAMES = {"G1": "STALE", "G2": "WRONG SIDE", "G3": "QUANTITY", "G4": "DUPLICATE", "G5": "TRIGGER", "G6": "OFF-RULE", "G7": "EXPIRES", "G8": "CALL GTT"}
+NAMES = {"G1": "STALE", "G2": "WRONG SIDE", "G3": "QUANTITY", "G4": "DUPLICATE", "G5": "TRIGGER", "G6": "OFF-RULE", "G7": "EXPIRES", "G8": "CALL GTT", "G9": "NEAR HEDGE"}
 
 
 def load(n):
@@ -35,6 +36,21 @@ def _covered(leg, pos):
     sq = sum(x["qty"] for x in grp if x["side"] == "SHORT")
     lq = sum(x["qty"] for x in grp if x["side"] == "LONG" and x["strike"] != leg["strike"])
     return bool(sq) and lq >= sq
+
+
+HEDGE_NEAR_STRIKES = 2   # same rule as build_gtt_tickets.py
+
+
+def hedge_near(leg, legs, master, n=HEDGE_NEAR_STRIKES):
+    """True when long legs of the same stock, expiry and type lie within `n` LISTED strikes of this short and cover its quantity (same test as build_gtt_tickets.hedge_is_near). No strike list = False."""
+    grp = [x for x in legs if x["symbol"] == leg["symbol"] and x["expiry"] == leg["expiry"] and x["type"] == leg["type"]]
+    shorts = [x for x in grp if x["side"] == "SHORT"]
+    ks = ((((master or {}).get(leg["symbol"]) or {}).get("strikes") or {}).get(leg["expiry"]) or {}).get(leg["type"]) or []
+    if leg["strike"] not in ks:
+        return False
+    i = ks.index(leg["strike"])
+    near = [x for x in grp if x["side"] == "LONG" and x["strike"] != leg["strike"] and x["strike"] in ks and abs(ks.index(x["strike"]) - i) <= n]
+    return bool(shorts) and sum(x["qty"] for x in near) >= sum(x["qty"] for x in shorts)
 
 
 def main():
@@ -77,6 +93,9 @@ def main():
                 add("G2", "HIGH", t, g, "BUY GTT on a long (hedge) leg: it would add to the position", "Check it; delete if unintended")
             if leg["side"] == "SHORT" and leg["type"] == "CE" and "BUY" in sides:
                 add("G8", "WARN", t, g, "Short call: no GTT on the call side by rule (user, 2026-12-26; naked or spread), the stop / target here is off-rule", "Delete it (clean-up)")
+                continue
+            if leg["side"] == "SHORT" and leg["type"] == "PE" and "BUY" in sides and hedge_near(leg, list(pos.values()), master):
+                add("G9", "WARN", t, g, "Short put with its hedge within 2 listed strikes: no GTT by rule; if it fired it would buy back the short and leave the hedge as an orphaned long", "Delete it (clean-up)")
                 continue
             if leg["side"] == "SHORT" and "BUY" in sides:
                 q = max(o["qty"] for o in g["orders"])
