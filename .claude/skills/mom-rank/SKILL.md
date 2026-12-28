@@ -1,0 +1,52 @@
+---
+name: mom-rank
+description: Monthly momentum ranking for the AZ, ND and MC sleeves (user, 2026-12-28) - ranks each sleeve's own universe by the average of the 3, 6 and 12 month RSI, shows the top 20, the sell list (rank below 40) and the buy list against the stocks the user holds, from the backtester's price bars. Information only: places nothing and reads no broker. Use when the user says "mom rank", "/mom-rank", "momentum ranking", "month-end ranking", "rebalance list", or asks what to buy or sell in the momentum sleeves.
+---
+
+# mom-rank - monthly momentum ranking (information only)
+
+Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per stock) and the NSE index lists; it calls no broker connector, places no order and changes no signal, guardrail or page. The user trades the list by hand.
+
+## The rule (one rule set for all three sleeves, only the universe differs)
+| Part | Rule |
+|---|---|
+| Score | Average of Wilder RSI over 63, 126 and 252 sessions (about 3, 6 and 12 months), daily closes, 253 closes needed |
+| Rank date | The last trading day of each month. Orders by hand at the next session's close |
+| Hold | Top 20, equal weight, whole shares |
+| Sell | A holding whose rank is below 40 |
+| Buy | Each empty slot gets the best-ranked stock not held |
+| Not used | No stops, no market filter, no 200 EMA filter, no liquidity filter |
+
+| Sleeve | Universe |
+|---|---|
+| AZ | Nifty F&O (`az-live/data/fno_universe.json`) |
+| ND | Nifty 500 less F&O |
+| MC | Microcap 250 plus the MC microcap bucket, less Nifty 500 and F&O |
+
+No stock is in two universes. Backtests (today's lists, flattered by hindsight): AZ about 35%, ND about 29%, MC about 28% a year; rule-based tests say plan on roughly 20 to 23%, 20 to 21% and 13 to 19%, with drawdowns of 36 to 45% or more. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
+
+## Steps
+1. **Prep.** `git status`, `git pull --ff-only`. Stop if the tree has unrelated uncommitted changes.
+2. **Lists.** On a month-end run (and whenever `market-data/mom_lists.json` is older than the current month): `python scripts/mom_rank.py --refresh-lists` (downloads the Nifty 500 and Microcap 250 from the NSE archive and snapshots the F&O list). A failed download keeps the old snapshot: say so and continue.
+3. **Rank.** `python scripts/mom_rank.py --broker all` (add `--checkpoints <dir>` for a local copy of the bars; the first run clones the `backfill-checkpoints` branch into `tmp/`). It writes `az-live/data/mom_rank.json`, `nd-live/data/mom_rank.json` and `mc-live/data/mom_rank.json` and prints one table set per sleeve.
+4. **Freshness check.** Read `as_of` and `rebalance_day` from the output. `rebalance_day` false = an interim look: say "not a month-end, no trades due". On the month-end itself the bars must include that day: if `as_of` is older than the latest session, the backtester has not published yet, so say the tables are provisional and re-run after its publish; never present them as the rebalance list.
+5. **Holdings.** The sell and buy lists compare the top 20 with `<broker>-live/data/mom_portfolio.json` (`{"holdings": ["SYM", ...]}`). When it is missing the script treats the sleeve as empty, so all 20 show as BUY: say that. Write or change the file ONLY from stocks the user names ("record AZ holdings: ..."), after the orders are placed; never guess fills and never read it from a broker.
+6. **Report** (tables only, a Stock column first, no order ids):
+   - heading `Momentum ranking: <as_of> (<REBALANCE DAY | interim look>)`;
+   - one `Check | Result` table: as_of, universe sizes ranked per sleeve, price data date, lists fetched date, warnings count (no price file, excluded, blanked bad prints);
+   - per sleeve (AZ, ND, MC): `Action | Stock | Rank | Note` with the SELL rows first, then the BUY rows; on an interim look show the top 20 as `Rank | Stock | RSI avg | Close | Held` instead;
+   - a young-listing note when a top-20 stock has under about 300 closes (its 12 month RSI is mostly the listing run);
+   - `Next step:` one line.
+7. **Push.** The output files are data, but this skill is not on the standing data-refresh list: ask once ("push the ranking files?") and push `az-live/data/mom_rank.json`, `nd-live/data/mom_rank.json`, `mc-live/data/mom_rank.json` and `market-data/mom_lists.json` only on the user's yes. Never push while the run looked wrong.
+
+## Rules
+- Never place, modify or cancel an order; there is no order skill for this strategy. Never call a broker tool.
+- ND, AZ and MC share no data: the script keeps one output file per sleeve; never merge the three universes or let a stock appear in two sleeves.
+- Never change the rule (score, top 20, sell below 40, monthly) on the way through; a rule change is the user's decision and is backtested first (`mc-live/scripts/backtest_mom_robust.py`).
+- A stock with no price file, short history or a stale last bar is listed as excluded, never guessed. A held stock that cannot be ranked shows as `not rankable: review by hand`.
+- Weekly rebalancing was tested and was worse than monthly on the MC list: do not offer it unasked.
+
+<!-- shared:output-rules -->
+## Output rules
+Follow `CLAUDE.md` > "Output rules" (tables only, Stock column first, no ids, compact confirm tickets, one-line result after an action, `Your actions` block for operational replies, one `Next step:` line).
+<!-- /shared:output-rules -->
