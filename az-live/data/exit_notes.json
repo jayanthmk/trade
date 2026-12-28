@@ -1,8 +1,51 @@
 {
  "label": "AZ",
- "as_of": "2026-12-24",
- "generated_at": "2026-12-28T11:42:07+05:30",
+ "as_of": "2026-12-28",
+ "generated_at": "2026-12-28T20:40:42+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
- "rows": {},
+ "rows": {
+  "CDSL": {
+   "reason": "Supertrend turned red on 2026-12-28; the close 1337.8 is under its 1463 line. Rule: sell the whole position.",
+   "concerns": [
+    "rich P/E (57) for that growth"
+   ],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 24.0,
+    "sales_growth_pct": 22.2,
+    "roe_pct": 26.4,
+    "debt_to_equity_pct": 0.1,
+    "pe": 57.3
+   },
+   "qty": 15,
+   "cmp": 1337.8,
+   "pl_pct": -4.7205,
+   "est_value": 20067,
+   "exchange": "NSE",
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "NAUKRI": {
+   "reason": "Supertrend turned red on 2026-12-28; the close 1149.7 is under its 1267 line. Rule: sell the whole position.",
+   "concerns": [
+    "low return on equity (4.4%)"
+   ],
+   "tests_passed": 1,
+   "figures": {
+    "eps_growth_pct": 51.4,
+    "sales_growth_pct": 12.2,
+    "roe_pct": 4.4,
+    "debt_to_equity_pct": 0.5,
+    "pe": 43.7
+   },
+   "qty": 15,
+   "cmp": 1149.7,
+   "pl_pct": -9.7779,
+   "est_value": 17246,
+   "exchange": "BSE",
+   "shorts_open": [],
+   "sell_ordered": false
+  }
+ },
  "entry_rows": {}
 }

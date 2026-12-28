@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-24",
- "written_at": "2026-12-28T11:57:40+05:30",
+ "as_of": "2026-12-28",
+ "written_at": "2026-12-28T20:41:29+05:30",
  "confidence": "low",
  "maturity": "25 closed trades, 32 open positions.",
  "headline": "Early, cannot conclude: 25 closed trades sit near the 75.8 percentile of the matched backtest, but the live mean is -5.62% a trade and 5 of this month's 18 closed trades won.",
@@ -13,8 +13,8 @@
    ]
   },
   {
-   "label": "Exits filled, one add",
-   "text": "HCLTECH, MPHASIS, UNITDSPR and WIPRO filled at the open for Rs-5,430 together. PERSISTENT was bought again by hand while add-ons are off, which the add-on check flags.",
+   "label": "Two new exits, no order yet",
+   "text": "CDSL and NAUKRI flipped to red today with no order against them. HCLTECH, MPHASIS, UNITDSPR and WIPRO filled at the open for Rs-5,430 together. PERSISTENT was bought again by hand while add-ons are off.",
    "facts": [
     "swing.today",
     "risk_daily.discipline_checks"
@@ -28,5 +28,5 @@
    ]
   }
  ],
- "action": "Hedge or close the three unhedged short puts, and decide whether the PERSISTENT buy stands."
+ "action": "Place the CDSL and NAUKRI exits, hedge or close the three unhedged short puts, and decide whether the PERSISTENT buy stands."
 }

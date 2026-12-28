@@ -1,9 +1,44 @@
 {
- "generated_at": "2026-12-28T06:11:53.042623+00:00",
- "market_data_date": "2026-12-24",
- "feed_last_bars": [],
+ "generated_at": "2026-12-28T15:10:24.461838+00:00",
+ "market_data_date": "2026-12-28",
+ "feed_last_bars": [
+  "2026-12-28"
+ ],
  "bars_after_signal_date_ignored": [],
- "checked": 0,
+ "checked": 2,
  "flagged": 0,
- "results": []
+ "results": [
+  {
+   "symbol": "CDSL",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-28",
+   "close": 1337.8,
+   "published_close": 1337.8,
+   "closing_high_252": 1518.7,
+   "intraday_high_252": 1524.0,
+   "flip_bars_ago": 37,
+   "pct_from_intraday_high": -12.22,
+   "flagged": false
+  },
+  {
+   "symbol": "NAUKRI",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-28",
+   "close": 1149.7,
+   "published_close": 1149.7,
+   "closing_high_252": 1378.4,
+   "intraday_high_252": 1391.0,
+   "flip_bars_ago": 12,
+   "pct_from_intraday_high": -17.35,
+   "flagged": false
+  }
+ ]
 }

@@ -1109,12 +1109,12 @@
    "date": "2026-12-28",
    "headline": "Early, cannot conclude: 25 closed trades sit near the 75.8 percentile of the matched backtest, but the live mean is -5.62% a trade and 5 of this month's 18 closed trades won.",
    "recommendations": [
-    "Hedge or close the three unhedged short puts, and decide whether the PERSISTENT buy stands."
+    "Place the CDSL and NAUKRI exits, hedge or close the three unhedged short puts, and decide whether the PERSISTENT buy stands."
    ],
    "metrics": {
     "closed_trades": 25,
     "open_positions": 32,
-    "exit_signals_without_order": 0
+    "exit_signals_without_order": 2
    }
   }
  ]

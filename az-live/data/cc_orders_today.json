@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T14:34:24+05:30",
+ "fetched_at": "2026-12-28T20:32:13+05:30",
  "orders": [
   {
    "order_id": "261228150051589",
@@ -112,20 +112,6 @@
    "message": "",
    "gtt": false,
    "time": "2026-12-28T09:20:41+05:30"
-  },
-  {
-   "order_id": "261228150113282",
-   "tradingsymbol": "APARINDS26DEC16250CE",
-   "side": "BUY",
-   "qty": 50,
-   "filled": 0,
-   "pending": 50,
-   "price": 3.7,
-   "avg": 0,
-   "status": "OPEN",
-   "message": "",
-   "gtt": false,
-   "time": "2026-12-28T09:21:46+05:30"
   },
   {
    "order_id": "261228150117111",
@@ -1164,20 +1150,6 @@
    "time": "2026-12-28T11:31:20+05:30"
   },
   {
-   "order_id": "261228150667497",
-   "tradingsymbol": "SRF27JAN2780CE",
-   "side": "BUY",
-   "qty": 400,
-   "filled": 0,
-   "pending": 400,
-   "price": 5.75,
-   "avg": 0,
-   "status": "OPEN",
-   "message": "",
-   "gtt": false,
-   "time": "2026-12-28T11:31:47+05:30"
-  },
-  {
    "order_id": "261228150677089",
    "tradingsymbol": "AMBER27JAN7200CE",
    "side": "SELL",
@@ -1276,20 +1248,6 @@
    "time": "2026-12-28T13:12:36+05:30"
   },
   {
-   "order_id": "261228150901405",
-   "tradingsymbol": "ANGELONE26DEC300PE",
-   "side": "SELL",
-   "qty": 5000,
-   "filled": 0,
-   "pending": 5000,
-   "price": 0.05,
-   "avg": 0,
-   "status": "OPEN",
-   "message": "",
-   "gtt": false,
-   "time": "2026-12-28T13:12:45+05:30"
-  },
-  {
    "order_id": "261228150911146",
    "tradingsymbol": "NIFTY27DEC23000PE",
    "side": "BUY",
@@ -1316,6 +1274,76 @@
    "message": "",
    "gtt": false,
    "time": "2026-12-28T13:29:51+05:30"
+  },
+  {
+   "order_id": "261228151094970",
+   "tradingsymbol": "ANGELONE27JAN330PE",
+   "side": "SELL",
+   "qty": 2500,
+   "filled": 2500,
+   "pending": 0,
+   "price": 3,
+   "avg": 3,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T14:50:12+05:30"
+  },
+  {
+   "order_id": "261228151095318",
+   "tradingsymbol": "ANGELONE27JAN320PE",
+   "side": "BUY",
+   "qty": 2500,
+   "filled": 2500,
+   "pending": 0,
+   "price": 2,
+   "avg": 2,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T14:50:21+05:30"
+  },
+  {
+   "order_id": "261228150667497",
+   "tradingsymbol": "SRF27JAN2780CE",
+   "side": "BUY",
+   "qty": 400,
+   "filled": 0,
+   "pending": 0,
+   "price": 5.75,
+   "avg": 0,
+   "status": "CANCELLED",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T15:49:21+05:30"
+  },
+  {
+   "order_id": "261228150113282",
+   "tradingsymbol": "APARINDS26DEC16250CE",
+   "side": "BUY",
+   "qty": 50,
+   "filled": 0,
+   "pending": 0,
+   "price": 3.7,
+   "avg": 0,
+   "status": "CANCELLED",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T15:49:22+05:30"
+  },
+  {
+   "order_id": "261228150901405",
+   "tradingsymbol": "ANGELONE26DEC300PE",
+   "side": "SELL",
+   "qty": 5000,
+   "filled": 0,
+   "pending": 0,
+   "price": 0.05,
+   "avg": 0,
+   "status": "CANCELLED",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-28T15:49:22+05:30"
   }
  ]
 }

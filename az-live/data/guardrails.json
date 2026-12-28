@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T14:46:38+05:30",
+ "generated_at": "2026-12-28T20:40:49+05:30",
  "broker": "az",
- "market_data_date": "2026-12-24",
- "signals_generated_at": "2026-12-28T06:11:52.681304+00:00",
+ "market_data_date": "2026-12-28",
+ "signals_generated_at": "2026-12-28T15:10:22.708394+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 5,
+  "warn": 3,
   "info": 0
  },
  "per_symbol_blocks": {},
@@ -16,19 +16,7 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 11 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, NELCO, TECHM, TVSMOTOR, UPL; 11 differ from an independent recompute and were left as published: AFFLE, EMMVEE, GAIL, HEROMOTOCO, INGERRAND, IRFC, ONGC, PARADEEP, PFC, RECLTD (data/signal_audit.json)"
-  },
-  {
-   "id": "O3",
-   "level": "WARN",
-   "symbol": "APARINDS26DEC16250CE",
-   "msg": "APARINDS26DEC16250CE: pending BUY order but no current signal for it"
-  },
-  {
-   "id": "O3",
-   "level": "WARN",
-   "symbol": "SRF27JAN2780CE",
-   "msg": "SRF27JAN2780CE: pending BUY order but no current signal for it"
+   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, NELCO, TECHM, TVSMOTOR; 1 differ from an independent recompute and were left as published: LICHSGFIN (data/signal_audit.json)"
   },
   {
    "id": "P3",
@@ -40,7 +28,7 @@
    "id": "P1",
    "level": "WARN",
    "symbol": "INOXWIND",
-   "msg": "INOXWIND: expiry 2026-12-29 is 5 days away (expiry week) - do not open a new option structure"
+   "msg": "INOXWIND: expiry 2026-12-29 is 1 days away (expiry week) - do not open a new option structure"
   }
  ]
 }
