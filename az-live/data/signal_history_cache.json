@@ -90,7 +90,8 @@
 "0397ee6285c9e50c26580e1a91e36b449789db05": "2026-12-22",
 "ce5780b55da6742847c542cb991f2e974c4bd9f6": "2026-12-23",
 "05dbbe5093de764c947475cc8292740b98fed6cb": "2026-12-24",
-"74ebebe55ad7c33983ad29ff42792c71ab3bc1c4": "2026-12-24"
+"74ebebe55ad7c33983ad29ff42792c71ab3bc1c4": "2026-12-24",
+"d2b0c50948d3aaed1277d09cf737ed69ce39441f": "2026-12-24"
 },
 "days": {
 "2026-11-26": {
@@ -465,30 +466,9 @@
 "addons": []
 },
 "2026-12-24": {
-"hash": "74ebebe55ad7c33983ad29ff42792c71ab3bc1c4",
+"hash": "d2b0c50948d3aaed1277d09cf737ed69ce39441f",
 "entries": [],
-"exits": [
-{
-"symbol": "HCLTECH",
-"cmp": 1394.0,
-"qty": 15
-},
-{
-"symbol": "MPHASIS",
-"cmp": 2267.0,
-"qty": 8
-},
-{
-"symbol": "UNITDSPR",
-"cmp": 1335.8,
-"qty": 14
-},
-{
-"symbol": "WIPRO",
-"cmp": 182.13,
-"qty": 99
-}
-],
+"exits": [],
 "addons": []
 }
 }

@@ -6520,6 +6520,50 @@
 "sold_avg": 0.1,
 "bought_avg": 0.25,
 "reason": "hedge closed"
+},
+{
+"date": "2026-12-28",
+"contract": "ANGELONE26DEC335PE",
+"symbol": "ANGELONE",
+"type": "PE",
+"pnl_rs": 6000.0,
+"colour_at_close": "green",
+"ivp": 66,
+"vix": 12.66,
+"side": "short",
+"sold_avg": 1.35,
+"bought_avg": 0.15,
+"buyback_vs_sold": 0.11,
+"reason": "profit target"
+},
+{
+"date": "2026-12-28",
+"contract": "ASIANPAINT26DEC2320PE",
+"symbol": "ASIANPAINT",
+"type": "PE",
+"pnl_rs": -5175.0,
+"colour_at_close": "green",
+"ivp": 56,
+"vix": 12.66,
+"side": "long",
+"sold_avg": 0.15,
+"bought_avg": 10.5,
+"reason": "hedge closed"
+},
+{
+"date": "2026-12-28",
+"contract": "ASIANPAINT26DEC2380PE",
+"symbol": "ASIANPAINT",
+"type": "PE",
+"pnl_rs": 3750.0,
+"colour_at_close": "green",
+"ivp": 56,
+"vix": 12.66,
+"side": "short",
+"sold_avg": 8.6,
+"bought_avg": 1.1,
+"buyback_vs_sold": 0.13,
+"reason": "profit target"
 }
 ]
 }
