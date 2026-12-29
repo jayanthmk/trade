@@ -116,6 +116,15 @@ def dd_series(e):
     return e / pk - 1
 
 
+def longest_underwater(dates, e):
+    """Longest stretch from a peak to its recovery (or to the last date when still underwater), over every drawdown, not only the deepest three."""
+    eps = drawdown_episodes(dates, e, top=10 ** 9)
+    if not eps:
+        return {"days": 0, "months": 0.0, "peak": None, "recovered": None, "depth_pct": 0.0}
+    w = max(eps, key=lambda x: x["days_underwater"])
+    return {"days": w["days_underwater"], "months": round(w["days_underwater"] / 30.44, 1), "peak": w["peak"], "recovered": w["recovered"], "depth_pct": w["depth_pct"]}
+
+
 def drawdown_episodes(dates, e, top=3):
     dd = dd_series(e); eps = []; i = 0; n = len(e)
     while i < n:
@@ -191,6 +200,7 @@ def metrics(dates, e, inv, trades, costs, cap, names):
         "worst_month_pct": round(100 * float(mr.min()), 1), "yearly": yearly,
         "all_trades": allt, "winners": win, "losers": los,
         "drawdowns": drawdown_episodes(dates, e),
+        "longest_underwater": longest_underwater(dates, e),
     }, ms, mr
 
 
