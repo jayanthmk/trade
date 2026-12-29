@@ -82,7 +82,7 @@ function momSort(k) { if (momSt.sort === k) momSt.dir = -momSt.dir; else { momSt
 function momUniverse(c, rb) {
   const R = c.rank, sl = R.sleeve || {}, tb = R.table || [], rule = R.rule || {};
   const kpi = (l, v, sub) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
-  const kp = '<div class="d2-kpis">' + kpi('Universe', R.universe_size.toLocaleString('en-IN'), ndEsc(R.universe)) + kpi('Ranked', R.ranked.toLocaleString('en-IN'), (R.universe_size - R.ranked) + ' left out: under 253 closes or stale · ' + R.tradable.toLocaleString('en-IN') + ' pass ₹' + rule.min_traded_cr + ' Cr a day') + kpi('Ranked as of', ndFmtDate(R.as_of), R.rebalance_day ? 'month-end: final' : 'interim look, not a month-end')
+  const kp = '<div class="d2-kpis">' + kpi('Universe', R.universe_size.toLocaleString('en-IN'), ndEsc(R.universe)) + kpi('Ranked', R.ranked.toLocaleString('en-IN'), (R.universe_size - R.ranked) + ' left out: under ' + rule.min_closes + ' closes or stale · ' + R.tradable.toLocaleString('en-IN') + ' pass ₹' + rule.min_traded_cr + ' Cr a day') + kpi('Ranked as of', ndFmtDate(R.as_of), R.rebalance_day ? 'month-end: final' : 'interim look, not a month-end')
     + kpi('Sleeve capital', momCr(sl.capital), sl.positions + ' positions · ' + sl.slot_pct + '% = ' + momInr(sl.slot_rs) + ' each') + kpi('Deployed if bought now', sl.deployed_pct + '%', momInr(sl.deployed_rs) + ' · cash ' + momInr(sl.cash_rs)) + '</div>';
   // suggested portfolio
   const sg = R.suggested || [];

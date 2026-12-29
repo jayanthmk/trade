@@ -226,7 +226,7 @@ def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, b
     T, S = C.shape; cg = []
     bars = np.cumsum(~np.isnan(C), axis=0)
     for sd in range(draws):
-        rr = np.random.default_rng(sd).random((T, S)); rr[bars <= 252] = np.nan
+        rr = np.random.default_rng(sd).random((T, S)); rr[bars < MR.RULE["min_closes"]] = np.nan
         e2, _, _, _, f2 = sim(C, fee, reb, rr, HOLD, KEEP, sel, cap)
         if f2 is not None:
             cg.append(cagr(e2[f2:], df.index[f2:]))
@@ -308,8 +308,10 @@ def main():
     pool = np.array([(s not in fno) and not MR.is_etf(s) for s in df.columns])
     tvm = TV.rolling(126, min_periods=60).median().values.copy(); tvm[:, ~pool] = np.nan
     pool_pct = pd.DataFrame(tvm).rank(axis=1, pct=True).values
-    ret = np.full((T, S), np.nan); ret[252:] = C[231:T - 21] / C[:T - 252] - 1; ret[bars <= 252] = np.nan
-    scores = {"rule": rsi_avg(df, MR.PERIODS, 253), "short": rsi_avg(df, (21, 63, 126), 127), "ret": ret}
+    MINC = MR.RULE["min_closes"]                                  # every score variant uses the same eligibility (user 2026-12-29: 504 closes)
+    ret = np.full((T, S), np.nan); ret[252:] = C[231:T - 21] / C[:T - 252] - 1; ret[bars < MINC] = np.nan
+    short = rsi_avg(df, (21, 63, 126), 127); short[bars < MINC] = np.nan
+    scores = {"rule": rsi_avg(df, MR.PERIODS, MINC), "short": short, "ret": ret}
     for b in (MR.BROKERS if a.broker == "all" else [a.broker]):
         o = run(b, raw, df, TV, C, bars, scores, liq_rank, LIQ, pool_pct, a.draws)
         for s in o["scenarios"]:

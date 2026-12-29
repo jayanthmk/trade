@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import mom_rank as MR
 
 
-def series(drift, vol, n=320, seed=0):
+def series(drift, vol, n=560, seed=0):
     rng = np.random.default_rng(seed)
     px = 100 * np.cumprod(1 + drift + 0.01 * rng.standard_normal(n))
     idx = pd.bdate_range(end="2026-12-28", periods=n)

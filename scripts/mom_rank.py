@@ -6,7 +6,7 @@ One rule set, three separate universes (no stock is in two of them):
   ND  Nifty 500 less F&O                                (market-data/mom_lists.json)
   MC  everything else (user 2026-12-29): every stock in the backtester's price files that is not F&O, not in the Nifty 500 and not an ETF
 Rule (backtested in mc-live/scripts/backtest_mom_robust.py and the 2026-12-29 universe tests; rule-based tests say plan on 15-25%, not the 28-35% of today's lists):
-  score = average of Wilder RSI(63), RSI(126), RSI(252) on daily closes (about 3, 6 and 12 months), needs 253 closes;
+  score = average of Wilder RSI(63), RSI(126), RSI(252) on daily closes (about 3, 6 and 12 months), needs 504 closes (about two years: user 2026-12-29), because the smoothed RSI of a younger stock is dominated by its listing-month run;
   rank on the last trading day of each month; orders (by hand) at the next session's close;
   hold the top 20 at equal weight, whole shares; sell a holding whose rank is below 40; fill each empty slot with the
   best-ranked stock not held. No stops, no market filter, no 200 EMA filter.
@@ -41,7 +41,7 @@ NSE = "https://nsearchives.nseindia.com/content/indices/"
 REPO, BRANCH = "https://github.com/jayanthmk/trade", "backfill-checkpoints"
 ALIAS = {"ICICILIFE": "ICICIPRULI"}  # renamed stock: the price file still carries the old symbol
 RULE = {"score": "mean of Wilder RSI over 63, 126, 252 sessions", "rebalance": "last trading day of the month, orders at the next session's close",
-        "hold": 20, "sell_below_rank": 40, "min_closes": 253, "bad_move_blank_pct": 60, "weights": "equal",
+        "hold": 20, "sell_below_rank": 40, "min_closes": 504, "bad_move_blank_pct": 60, "weights": "equal",
         "min_traded_cr": 1.0, "liquidity": "after ranking, skip a stock under Rs 1 Cr a day (60-session median traded value); ranks and the sell-below-40 test count liquid stocks only"}
 LIQ_MIN_CR = RULE["min_traded_cr"]
 NON_STOCKS = {"GOLDBEES", "LIQUIDCASE", "MIDCAPETF", "NIFTYIETF", "SMALLCAP"}   # ETFs that sit in the backtester's price files; any symbol ending BEES / ETF is skipped too

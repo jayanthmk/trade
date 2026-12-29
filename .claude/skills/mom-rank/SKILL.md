@@ -10,7 +10,7 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 ## The rule (one rule set for all three sleeves, only the universe differs)
 | Part | Rule |
 |---|---|
-| Score | Average of Wilder RSI over 63, 126 and 252 sessions (about 3, 6 and 12 months), daily closes, 253 closes needed |
+| Score | Average of Wilder RSI over 63, 126 and 252 sessions (about 3, 6 and 12 months), daily closes, **504 closes needed** (user 2026-12-29: about two years; a younger stock's smoothed RSI is dominated by its listing-month run, e.g. NSDL scored 93 on 12 months while down 30%) |
 | Rank date | The last trading day of each month. Orders by hand at the next session's close |
 | Hold | Top 20, equal weight, whole shares |
 | Sell | A holding whose rank is below 40 |
@@ -24,7 +24,7 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 | ND | Nifty 500 less F&O |
 | MC | Everything else (user 2026-12-29): every stock in the price files that is not F&O, not in the Nifty 500 and not an ETF (about 2,000 stocks, about 900 liquid enough) |
 
-No stock is in two universes. Backtests with the liquidity rule (Dec 2017 to Dec 2026): AZ 38.7% on today's list / 25.8% point in time, ND 30.3% / 12.5%, MC 14.3% / 20.5%; drawdowns 37 to 57%. The list views have hindsight (ND flattered, MC understated because stocks that later joined the Nifty 500 are outside it), the point-in-time views are proxies by traded value: plan on a range, roughly AZ 25%, ND 15 to 20%, MC 14 to 20%, with drawdowns of 40 to 55%. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
+No stock is in two universes. Backtests with the liquidity rule and the 504-close rule (30 Nov 2018 to Dec 2026): AZ 34.8% on today's list / 27.8% point in time, ND 37.6% / 21.3%, MC 23.0% / 28.6%; drawdowns 34 to 46% (under the older 253-close rule from Dec 2017 they were 37 to 57%). The list views have hindsight (ND flattered, MC understated because stocks that later joined the Nifty 500 are outside it), the point-in-time views are proxies by traded value: plan on a range, roughly AZ 25%, ND 15 to 20%, MC 14 to 20%, with drawdowns of 40 to 55%. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
 
 ## Steps
 1. **Prep.** `git status`, `git pull --ff-only`. Stop if the tree has unrelated uncommitted changes.
@@ -36,7 +36,7 @@ No stock is in two universes. Backtests with the liquidity rule (Dec 2017 to Dec
    - heading `Momentum ranking: <as_of> (<REBALANCE DAY | interim look>)`;
    - one `Check | Result` table: as_of, universe sizes ranked per sleeve, price data date, lists fetched date, warnings count (no price file, excluded, blanked bad prints);
    - per sleeve (AZ, ND, MC): `Action | Stock | Rank | Note` with the SELL rows first, then the BUY rows; on an interim look show the top 20 as `Rank | Stock | RSI avg | Close | Held` instead;
-   - a young-listing note when a top-20 stock has under about 300 closes (its 12 month RSI is mostly the listing run);
+   - the count of stocks left out for under 504 closes per sleeve (young listings are not ranked until they have two years of bars);
    - `Next step:` one line.
 7. **Push.** The output files are data, but this skill is not on the standing data-refresh list: ask once ("push the ranking files?") and push `az-live/data/mom_rank.json`, `nd-live/data/mom_rank.json`, `mc-live/data/mom_rank.json` and `market-data/mom_lists.json` only on the user's yes. Never push while the run looked wrong.
 
