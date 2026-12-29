@@ -370,6 +370,134 @@ def tag_sleeve(broker, sets, clears, when=None):
     print(f"{broker.upper()} sleeve: " + (", ".join(f"{s} x{v['qty']}" + (f" @ {v['avg_cost']}" if v.get('avg_cost') else "") for s, v in sorted(sl.items())) or "empty"))
 
 
+# ---- MC weekly 12-month ROC ranking (user 2026-12-29, step-by-step change of the MC strategy; ranking only, the page and the live RSI file are untouched) ----
+ROC_RULE = {"score": "12-month rate of change: close / close 252 sessions earlier - 1", "rebalance": "last trading day of each week; sell and replacement-buy orders placed over the weekend for Monday's open",
+            "hold": 20, "sell_below_rank": 40, "min_closes": 504, "bad_move_blank_pct": 60, "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
+            "min_mcap_cr": 1000.0, "min_traded_cr": 1.0, "lookback": 252,
+            "universe": "NSE stocks with market cap of at least Rs 1,000 Cr (overlaps AZ and ND by design: user 2026-12-29), liquid ones only",
+            "index_filter": "Nifty 500 above its 200 EMA is an ALERT on the dashboards only; the ranking never reads it"}
+
+
+def is_week_end(d):
+    """True when d is the last trading day of its ISO week (weekends and the NSE holiday list)."""
+    hol = set(json.loads(HOLIDAYS.read_text()).get("holidays", [])) if HOLIDAYS.exists() else set()
+    n = d + timedelta(days=1)
+    while n.weekday() >= 5 or n.isoformat() in hol:
+        n += timedelta(days=1)
+    return n.isocalendar()[:2] != d.isocalendar()[:2]
+
+
+def roc_universe(raw):
+    """NSE stocks (the _NS price files) with a market cap of at least Rs 1,000 Cr today. Market cap comes from the MC universe file (Rs100 to 10,000 Cr band, refreshed
+    by /mc-refresh); a stock outside that band that is in the Nifty 500 or F&O is above Rs 10,000 Cr. Anything else has no cap on file and is left out."""
+    mcu = {r["symbol"]: r.get("mcap_cr") for r in json.loads((ROOT / "mc-live" / "data" / "mc_universe.json").read_text()).get("stocks", [])}
+    big = set(json.loads(LISTS.read_text())["nifty500"]) | set(fno_live()["symbols"])
+    stems = {f.name[:-len("_NS.parquet")] for f in raw.glob("*_NS.parquet")}
+    out, caps = [], {}
+    for s in sorted(stems):
+        if is_etf(s):
+            continue
+        m = mcu.get(s)
+        if m is not None and m >= ROC_RULE["min_mcap_cr"]:
+            out.append(s); caps[s] = float(m)
+        elif m is None and s in big:
+            out.append(s); caps[s] = None
+    return out, caps
+
+
+def score_roc(f, as_of):
+    d = pd.read_parquet(f, columns=["Close", "Volume"])
+    d = d[~d.index.duplicated()].sort_index(); d = d[d.index <= as_of]
+    c = d["Close"].dropna(); tv = (d["Close"] * d["Volume"]).dropna().tail(60)
+    if len(c) < 2:
+        return None, "no bars"
+    mv = (c / c.shift(1) - 1).abs() > ROC_RULE["bad_move_blank_pct"] / 100
+    blanked = int(mv.sum())
+    if blanked:
+        c = c[~mv]
+    if (as_of - c.index[-1]).days > 10:
+        return None, f"stale: last bar {c.index[-1].date()}"
+    if len(c) < ROC_RULE["min_closes"]:
+        return None, f"short history: {len(c)} closes"
+    L = ROC_RULE["lookback"]
+    return {"roc": float(c.iloc[-1] / c.iloc[-1 - L] - 1) * 100, "close": float(c.iloc[-1]), "last": str(c.index[-1].date()),
+            "tv_cr": float(tv.median() / 1e7) if len(tv) else 0.0}, (f"{blanked} bad-move close(s) blanked" if blanked else None)
+
+
+def run_roc(raw, as_of_arg):
+    broker = "mc"
+    syms, caps = roc_universe(raw)
+    as_of = pd.Timestamp(as_of_arg) if as_of_arg else max(pd.read_parquet(raw / f"{s}_NS.parquet", columns=["Close"]).dropna().index[-1] for s in syms[:15])
+    rows, warn = {}, {"excluded": {}, "blanked": {}}
+    for s in syms:
+        r, w = score_roc(raw / f"{s}_NS.parquet", as_of)
+        if r is None:
+            warn["excluded"][s] = w
+        else:
+            rows[s] = r
+            if w:
+                warn["blanked"][s] = w
+    ranked_all = sorted(rows, key=lambda s: (-rows[s]["roc"], s))
+    for i, s in enumerate(ranked_all, 1):
+        rows[s]["rank_all"] = i
+    ranked = [s for s in ranked_all if rows[s]["tv_cr"] >= ROC_RULE["min_traded_cr"]]       # liquid stocks only: the rules below count these
+    for i, s in enumerate(ranked, 1):
+        rows[s]["rank"] = i
+    for s in ranked_all:
+        rows[s].setdefault("rank", None)
+    pf_file = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
+    pf = json.loads(pf_file.read_text()) if pf_file.exists() else {}
+    sleeve_pos = {s: v for s, v in (pf.get("sleeve") or {}).items() if (v or {}).get("qty")}
+    held = sorted(set(pf.get("holdings", [])) | set(sleeve_pos))
+    hold_n, sell_rank = ROC_RULE["hold"], ROC_RULE["sell_below_rank"]
+    sells, keeps = [], []
+    for s in held:
+        rk = rows[s]["rank"] if s in rows else None
+        if s in rows and rk is None:
+            sells.append({"symbol": s, "rank": None, "reason": f"under Rs {ROC_RULE['min_traded_cr']:g} Cr a day ({rows[s]['tv_cr']:.2f}): sell"})
+        elif rk is None:
+            sells.append({"symbol": s, "rank": None, "reason": "not rankable here (cap under Rs 1,000 Cr, short history or stale): review by hand"})
+        elif rk > sell_rank:
+            sells.append({"symbol": s, "rank": rk, "reason": f"rank {rk} is below {sell_rank}"})
+        else:
+            keeps.append({"symbol": s, "rank": rk})
+    kept = {k["symbol"] for k in keeps}
+    buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
+    sector, name = sector_name_maps(broker)
+    cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n
+    def row(s):
+        return {"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "symbol": s, "name": name(s), "sector": sector(s), "roc12_pct": round(rows[s]["roc"], 1),
+                "close": round(rows[s]["close"], 2), "mcap_cr": caps.get(s), "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "held": s in held}
+    sug, used = [], 0.0
+    for s in ranked[:hold_n]:
+        q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
+        sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
+    out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
+           "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
+           "held": held, "sleeve_positions": sleeve_pos,
+           "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used),
+                      "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]},
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2)} for s in buys],
+           "sell": sells, "keep": keeps, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
+    (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+def show_roc(o):
+    flag = "WEEK-END: orders for Monday's open" if o["week_end"] else "not a week-end: interim look, no trades due"
+    print(f"\n## MC weekly 12-month ROC ranking, as of {o['as_of']} ({flag}) - information only")
+    print(f"Universe: {o['rule']['universe']}; {o['universe_size']} stocks, {o['ranked']} ranked, {o['tradable']} liquid (Rs {o['rule']['min_traded_cr']:g} Cr a day)")
+    print("\n| Rank | Stock | ROC 12m % | Close | Mcap Cr | Held |\n|---|---|---|---|---|---|")
+    for t in o["suggested"]:
+        print(f"| {t['rank']} | {t['symbol']} | {t['roc12_pct']} | {t['close']} | {t['mcap_cr'] if t['mcap_cr'] else '10,000+'} | {'yes' if t['held'] else ''} |")
+    print("\n| Action | Stock | Rank | Note |\n|---|---|---|---|")
+    for s in o["sell"]:
+        print(f"| SELL | {s['symbol']} | {s['rank'] or '-'} | {s['reason']} |")
+    for b in o["buy"]:
+        print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']} |")
+    s = o["sleeve"]; print(f"\nSleeve Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; unbuyable at one slot: {', '.join(s['unbuyable']) or 'none'}")
+
+
 def show(o):
     flag = "REBALANCE DAY" if o["rebalance_day"] else "not a month-end: interim look, no trades due"
     print(f"\n## {o['broker'].upper()} momentum ranking, as of {o['as_of']} ({flag}) - information only")
@@ -392,6 +520,7 @@ def main():
     ap.add_argument("--refresh-lists", action="store_true")
     ap.add_argument("--broker", choices=list(BROKERS) + ["all"])
     ap.add_argument("--as-of")
+    ap.add_argument("--rule", choices=["rsi", "roc"], default="rsi", help="roc = the weekly 12-month ROC ranking for MC (writes mc-live/data/mom_rank_roc.json); default rsi = the live monthly rule")
     ap.add_argument("--checkpoints")
     ap.add_argument("--sleeve-date", metavar="YYYY-MM-DD", help="entry date for the stocks named by --sleeve-set (default today IST)")
     ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
@@ -412,6 +541,12 @@ def main():
         return
     if a.refresh_lists:
         refresh_lists()
+    if a.rule == "roc":
+        if a.broker != "mc":
+            sys.exit("REFUSED: --rule roc is for MC only (--broker mc); AZ and ND keep the monthly RSI rule")
+        raw = Path(a.checkpoints) if a.checkpoints else sync_checkpoints(ROOT / "tmp" / "backtester_checkpoints")
+        show_roc(run_roc(raw, a.as_of))
+        return
     if a.broker:
         raw = Path(a.checkpoints) if a.checkpoints else sync_checkpoints(ROOT / "tmp" / "backtester_checkpoints")
         for b in (BROKERS if a.broker == "all" else [a.broker]):
