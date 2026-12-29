@@ -1,26 +1,26 @@
 {
 "360ONE": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 541987176448,
+"marketCap": 561948262400,
 "returnOnEquity": 0.1265,
 "profitMargins": 0.25353,
 "earningsGrowth": -0.062,
 "revenueGrowth": 0.139,
 "debtToEquity": 167.375,
-"trailingPE": 42.195946
+"trailingPE": 43.75
 }
 },
 "ABB": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1591325884416,
+"marketCap": 1617496637440,
 "returnOnEquity": null,
 "profitMargins": 0.2069,
 "earningsGrowth": 0.082,
 "revenueGrowth": 0.129,
 "debtToEquity": 1.547,
-"trailingPE": 100.31392
+"trailingPE": 101.96366
 }
 },
 "ABCAPITAL": {
@@ -36,141 +36,141 @@
 }
 },
 "ANANDRATHI": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 413094051840,
+"marketCap": 412612526080,
 "returnOnEquity": 0.42988998,
 "profitMargins": 0.31349,
 "earningsGrowth": -0.119,
 "revenueGrowth": 0.161,
 "debtToEquity": 5.337,
-"trailingPE": 91.66912
+"trailingPE": 91.56227
 }
 },
 "ANGELONE": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 346278789120,
+"marketCap": 355157737472,
 "returnOnEquity": 0.18416001,
 "profitMargins": 0.22400999,
 "earningsGrowth": 0.572,
 "revenueGrowth": 0.154,
 "debtToEquity": 113.707,
-"trailingPE": 30.606796
+"trailingPE": 31.391586
 }
 },
 "APLAPOLLO": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 448695959552,
+"marketCap": 438450388992,
 "returnOnEquity": 0.25322,
 "profitMargins": 0.052399997,
 "earningsGrowth": 0.253,
 "revenueGrowth": 0.345,
 "debtToEquity": 16.771,
-"trailingPE": 34.266327
+"trailingPE": 33.483883
 }
 },
 "ASHOKLEY": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 834674753536,
+"marketCap": 789739732992,
 "returnOnEquity": 0.22613001,
 "profitMargins": 0.0573,
 "earningsGrowth": 0.109,
 "revenueGrowth": 0.354,
 "debtToEquity": 376.705,
-"trailingPE": 23.448847
+"trailingPE": 22.186468
 }
 },
 "AXISBANK": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 4347079688192,
+"marketCap": 4347087028224,
 "returnOnEquity": 0.13885,
 "profitMargins": 0.37017,
 "earningsGrowth": 0.39,
 "revenueGrowth": 0.211,
 "debtToEquity": null,
-"trailingPE": 14.808918
+"trailingPE": 14.5559845
 }
 },
 "BAJFINANCE": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 6767135686656,
+"marketCap": 6910376411136,
 "returnOnEquity": 0.19026,
 "profitMargins": 0.4375,
 "earningsGrowth": 0.284,
 "revenueGrowth": 0.267,
 "debtToEquity": 342.416,
-"trailingPE": 30.698677
+"trailingPE": 31.348478
 }
 },
 "BHARTIARTL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 12416501940224,
+"marketCap": 12191881232384,
 "returnOnEquity": 0.21389,
 "profitMargins": 0.13555,
 "earningsGrowth": 0.26,
 "revenueGrowth": 0.167,
 "debtToEquity": 100.02,
-"trailingPE": 39.649334
+"trailingPE": 38.47214
 }
 },
 "BHEL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1558397452288,
+"marketCap": 1580856770560,
 "returnOnEquity": 0.11255,
 "profitMargins": 0.07595,
 "earningsGrowth": 1.185,
 "revenueGrowth": 0.272,
 "debtToEquity": 22.496,
-"trailingPE": 54.117287
+"trailingPE": 54.897217
 }
 },
 "CDSL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 289088798720,
+"marketCap": 279955505152,
 "returnOnEquity": 0.26432,
 "profitMargins": 0.37217999,
 "earningsGrowth": 0.24,
 "revenueGrowth": 0.222,
 "debtToEquity": 0.083,
-"trailingPE": 57.251656
+"trailingPE": 55.442883
 }
 },
 "CHOLAFIN": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1481302736896,
+"marketCap": 1529275744256,
 "returnOnEquity": 0.20577,
 "profitMargins": 0.41018,
 "earningsGrowth": 0.386,
 "revenueGrowth": 0.32,
-"debtToEquity": 671.801,
-"trailingPE": 23.661276
+"debtToEquity": 674.034,
+"trailingPE": 23.943546
 }
 },
 "COCHINSHIP": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 285153263616,
+"marketCap": 276629454848,
 "returnOnEquity": 0.1065,
 "profitMargins": 0.12101,
 "earningsGrowth": -0.501,
 "revenueGrowth": 0.117,
 "debtToEquity": 38.839,
-"trailingPE": 45.522892
+"trailingPE": 44.162117
 }
 },
 "CROMPTON": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 144591093760,
+"marketCap": 140817743872,
 "returnOnEquity": -0.04422,
 "profitMargins": -0.02025,
 "earningsGrowth": 0.667,
@@ -180,99 +180,99 @@
 }
 },
 "CUB": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 192014581760,
+"marketCap": 191519178752,
 "returnOnEquity": 0.14113,
 "profitMargins": 0.37759998,
 "earningsGrowth": 0.267,
 "revenueGrowth": 0.27,
 "debtToEquity": null,
-"trailingPE": 12.173367
+"trailingPE": 12.14196
 }
 },
 "DATAPATTNS": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 295035502592,
+"marketCap": 284085026816,
 "returnOnEquity": 0.14752,
 "profitMargins": 0.31353,
 "earningsGrowth": -0.561,
 "revenueGrowth": -0.567,
 "debtToEquity": 0.435,
-"trailingPE": 122.75798
+"trailingPE": 118.20172
 }
 },
 "DLF": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1948317777920,
+"marketCap": 1930743119872,
 "returnOnEquity": 0.10311,
 "profitMargins": 0.71639997,
 "earningsGrowth": 0.101,
 "revenueGrowth": -0.233,
 "debtToEquity": 0.69,
-"trailingPE": 42.68438
+"trailingPE": 42.299347
 }
 },
 "EICHERMOT": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 2295904337920,
+"marketCap": 2306200043520,
 "returnOnEquity": 0.24888,
 "profitMargins": 0.22882,
 "earningsGrowth": 0.148,
 "revenueGrowth": 0.203,
 "debtToEquity": 1.984,
-"trailingPE": 38.45712
+"trailingPE": 38.62957
 }
 },
 "GAIL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1200741023744,
+"marketCap": 1176939266048,
 "returnOnEquity": 0.13597,
 "profitMargins": 0.07936,
 "earningsGrowth": 1.393,
 "revenueGrowth": 0.326,
 "debtToEquity": 24.939,
-"trailingPE": 9.293638
+"trailingPE": 9.322916
 }
 },
 "GODFRYPHLP": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 252038201344,
+"marketCap": 247998480384,
 "returnOnEquity": 0.20981,
 "profitMargins": 0.2033,
 "earningsGrowth": -0.377,
 "revenueGrowth": 0.041,
 "debtToEquity": 3.643,
-"trailingPE": 20.123287
+"trailingPE": 19.800747
 }
 },
 "HAL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 3845456134144,
+"marketCap": 3646161158144,
 "returnOnEquity": 0.23639,
 "profitMargins": 0.27576,
 "earningsGrowth": 0.159,
 "revenueGrowth": 0.149,
 "debtToEquity": 0.023,
-"trailingPE": 39.13162
+"trailingPE": 38.030132
 }
 },
 "HCLTECH": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 3905931182080,
+"marketCap": 3789005258752,
 "returnOnEquity": 0.24648,
 "profitMargins": 0.13247,
 "earningsGrowth": 0.108,
 "revenueGrowth": 0.022,
 "debtToEquity": 7.905,
-"trailingPE": 21.350792
+"trailingPE": 20.711645
 }
 },
 "IDFCFIRSTB": {
@@ -288,21 +288,21 @@
 }
 },
 "INDIANB": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1189032493056,
+"marketCap": 1142090760192,
 "returnOnEquity": 0.16139999,
 "profitMargins": 0.36379,
 "earningsGrowth": 0.14,
 "revenueGrowth": 0.144,
 "debtToEquity": null,
-"trailingPE": 8.695332
+"trailingPE": 8.640579
 }
 },
 "INDIGO": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 2116231626752,
+"marketCap": 2049338245120,
 "returnOnEquity": -0.6012,
 "profitMargins": -0.043709997,
 "earningsGrowth": null,
@@ -312,219 +312,219 @@
 }
 },
 "JINDALSTEL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1117835362304,
+"marketCap": 1110200680448,
 "returnOnEquity": 0.054640003,
 "profitMargins": 0.046479996,
 "earningsGrowth": 0.212,
 "revenueGrowth": 0.427,
 "debtToEquity": 41.616,
-"trailingPE": 39.14795
+"trailingPE": 38.88057
 }
 },
 "JSWSTEEL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 3211562319872,
+"marketCap": 3220597374976,
 "returnOnEquity": 0.31928,
 "profitMargins": 0.14288999,
 "earningsGrowth": 2.252,
 "revenueGrowth": 0.207,
 "debtToEquity": 61.529,
-"trailingPE": 11.255455
+"trailingPE": 11.287121
 }
 },
 "KALYANKJIL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 723993952256,
+"marketCap": 749813956608,
 "returnOnEquity": 0.26738,
 "profitMargins": 0.03856,
 "earningsGrowth": 0.639,
 "revenueGrowth": 0.314,
 "debtToEquity": 92.305,
-"trailingPE": 45.255005
+"trailingPE": 46.86895
 }
 },
 "KFINTECH": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 168866562048,
+"marketCap": 171374051328,
 "returnOnEquity": 0.22589001,
 "profitMargins": 0.23358999,
 "earningsGrowth": 0.074,
 "revenueGrowth": 0.299,
 "debtToEquity": 4.632,
-"trailingPE": 47.680664
+"trailingPE": 48.38867
 }
 },
 "LICHSGFIN": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 291423354880,
+"marketCap": 308062748672,
 "returnOnEquity": 0.14310999,
 "profitMargins": 0.65825,
 "earningsGrowth": 0.117,
 "revenueGrowth": 0.122,
 "debtToEquity": 626.752,
-"trailingPE": 4.942625
+"trailingPE": 5.224834
 }
 },
 "LODHA": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1262753284096,
+"marketCap": 1199101050880,
 "returnOnEquity": 0.18639,
 "profitMargins": 0.23076001,
 "earningsGrowth": 0.286,
 "revenueGrowth": 0.176,
 "debtToEquity": 41.126,
-"trailingPE": 29.20499
+"trailingPE": 27.73284
 }
 },
 "LT": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 5859903537152,
+"marketCap": 5760960430080,
 "returnOnEquity": 0.17875,
 "profitMargins": 0.05789,
 "earningsGrowth": 0.325,
 "revenueGrowth": 0.169,
 "debtToEquity": 105.287,
-"trailingPE": 32.80696
+"trailingPE": 32.252346
 }
 },
 "LUPIN": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 980999995392,
+"marketCap": 970847027200,
 "returnOnEquity": 0.23853001,
 "profitMargins": 0.16933,
 "earningsGrowth": -0.221,
 "revenueGrowth": 0.111,
 "debtToEquity": 25.697,
-"trailingPE": 18.21656
+"trailingPE": 18.706379
 }
 },
 "MAHABANK": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 648936488960,
+"marketCap": 662627483648,
 "returnOnEquity": 0.23286,
 "profitMargins": 0.52651,
 "earningsGrowth": 0.281,
 "revenueGrowth": 0.327,
 "debtToEquity": null,
-"trailingPE": 8.1125
+"trailingPE": 8.283654
 }
 },
 "MANKIND": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1153246560256,
+"marketCap": 1168200171520,
 "returnOnEquity": 0.1356,
 "profitMargins": 0.14583,
 "earningsGrowth": 0.389,
 "revenueGrowth": 0.173,
 "debtToEquity": 30.365,
-"trailingPE": 51.471237
+"trailingPE": 52.13864
 }
 },
 "MARICO": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1231171223552,
+"marketCap": 1225849044992,
 "returnOnEquity": 0.44852,
 "profitMargins": 0.13641,
 "earningsGrowth": 0.309,
 "revenueGrowth": 0.119,
 "debtToEquity": 24.466,
-"trailingPE": 60.876125
+"trailingPE": 60.612965
 }
 },
 "MPHASIS": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 455228129280,
+"marketCap": 431082733568,
 "returnOnEquity": 0.19613001,
 "profitMargins": 0.11635,
 "earningsGrowth": 0.196,
 "revenueGrowth": 0.174,
 "debtToEquity": 29.582,
-"trailingPE": 22.969639
+"trailingPE": 21.541618
 }
 },
 "NHPC": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 774472138752,
+"marketCap": 768846921728,
 "returnOnEquity": 0.09624,
 "profitMargins": 0.32446998,
 "earningsGrowth": 0.51,
 "revenueGrowth": 0.332,
 "debtToEquity": 118.326,
-"trailingPE": 17.930231
+"trailingPE": 17.8
 }
 },
 "NYKAA": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1094661373952,
+"marketCap": 1071736487936,
 "returnOnEquity": 0.20768,
 "profitMargins": 0.02852,
 "earningsGrowth": 1.917,
 "revenueGrowth": 0.281,
 "debtToEquity": 89.469,
-"trailingPE": 341.07144
+"trailingPE": 333.92856
 }
 },
 "PAGEIND": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 333500841984,
+"marketCap": 325525798912,
 "returnOnEquity": 0.52355,
 "profitMargins": 0.13885,
 "earningsGrowth": 0.04,
 "revenueGrowth": 0.115,
 "debtToEquity": 26.172,
-"trailingPE": 43.673225
+"trailingPE": 42.628864
 }
 },
 "PERSISTENT": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1041049452544,
+"marketCap": 1005332791296,
 "returnOnEquity": 0.22918,
 "profitMargins": 0.107329994,
 "earningsGrowth": -0.263,
 "revenueGrowth": 0.303,
 "debtToEquity": 6.696,
-"trailingPE": 55.327152
+"trailingPE": 53.42897
 }
 },
 "PNBHOUSING": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 279242047488,
+"marketCap": 286784192512,
 "returnOnEquity": 0.12297,
 "profitMargins": 0.60986,
 "earningsGrowth": 0.058,
 "revenueGrowth": 0.082,
 "debtToEquity": 306.581,
-"trailingPE": 12.161855
+"trailingPE": 12.490338
 }
 },
 "POLICYBZR": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 569003606016,
+"marketCap": 588353372160,
 "returnOnEquity": 0.110740006,
 "profitMargins": 0.102019995,
 "earningsGrowth": 0.429,
 "revenueGrowth": 0.35,
 "debtToEquity": 5.276,
-"trailingPE": 70.62933
+"trailingPE": 73.03118
 }
 },
 "POWERINDIA": {
@@ -540,87 +540,87 @@
 }
 },
 "RADICO": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 568113627136,
+"marketCap": 560771039232,
 "returnOnEquity": 0.23958999,
 "profitMargins": 0.122889996,
 "earningsGrowth": 0.663,
 "revenueGrowth": 0.168,
 "debtToEquity": 10.744,
-"trailingPE": 74.07407
+"trailingPE": 70.39866
 }
 },
 "RVNL": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 378639679488,
+"marketCap": 374886629376,
 "returnOnEquity": 0.09349,
 "profitMargins": 0.045029998,
 "earningsGrowth": 0.091,
 "revenueGrowth": -0.082,
 "debtToEquity": 42.647,
-"trailingPE": 41.179142
+"trailingPE": 40.770977
 }
 },
 "SAGILITY": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 201250324480,
+"marketCap": 187534032896,
 "returnOnEquity": 0.10735,
 "profitMargins": 0.12845,
 "earningsGrowth": 0.151,
 "revenueGrowth": 0.225,
 "debtToEquity": 8.819,
-"trailingPE": 19.540909
+"trailingPE": 18.209091
 }
 },
 "SBIN": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 10026296016896,
+"marketCap": 10016142655488,
 "returnOnEquity": 0.14671999,
 "profitMargins": 0.23044,
 "earningsGrowth": 0.204,
 "revenueGrowth": 0.078,
 "debtToEquity": null,
-"trailingPE": 11.087067
+"trailingPE": 11.075839
 }
 },
 "SOLARINDS": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1788988358656,
+"marketCap": 1798942359552,
 "returnOnEquity": 0.35127,
 "profitMargins": 0.177,
 "earningsGrowth": 0.789,
 "revenueGrowth": 0.69,
 "debtToEquity": 22.384,
-"trailingPE": 78.26293
+"trailingPE": 79.47867
 }
 },
 "SUNPHARMA": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 5158570295296,
+"marketCap": 5200558424064,
 "returnOnEquity": 0.13104,
 "profitMargins": 0.17793,
 "earningsGrowth": -0.362,
 "revenueGrowth": 0.119,
 "debtToEquity": 3.619,
-"trailingPE": 47.04595
+"trailingPE": 47.428883
 }
 },
 "TORNTPHARM": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1941777940480,
+"marketCap": 1958894501888,
 "returnOnEquity": 0.15653,
 "profitMargins": 0.12209,
 "earningsGrowth": -0.195,
 "revenueGrowth": 0.508,
 "debtToEquity": 76.781,
-"trailingPE": 84.80067
+"trailingPE": 85.54817
 }
 },
 "TVSMOTOR": {
@@ -636,39 +636,39 @@
 }
 },
 "UNIONBANK": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1478629392384,
+"marketCap": 1496415731712,
 "returnOnEquity": 0.16291,
 "profitMargins": 0.41458,
 "earningsGrowth": 0.293,
 "revenueGrowth": 0.156,
 "debtToEquity": null,
-"trailingPE": 6.721027
+"trailingPE": 6.8018737
 }
 },
 "UNITDSPR": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 992586498048,
+"marketCap": 933722914816,
 "returnOnEquity": 0.19247,
 "profitMargins": 0.14689,
 "earningsGrowth": -0.077,
 "revenueGrowth": 0.029,
 "debtToEquity": 4.743,
-"trailingPE": 58.98312
+"trailingPE": 55.48523
 }
 },
 "WIPRO": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 1873505026048,
+"marketCap": 1812456538112,
 "returnOnEquity": 0.15939,
 "profitMargins": 0.13578,
 "earningsGrowth": 0.045,
 "revenueGrowth": 0.091,
 "debtToEquity": 27.753,
-"trailingPE": 14.874313
+"trailingPE": 14.38963
 }
 },
 "NAUKRI": {
@@ -696,15 +696,39 @@
 }
 },
 "SWIGGY": {
-"t": 1797949195.1252775,
+"t": 1798556363.1546307,
 "d": {
-"marketCap": 541828644864,
+"marketCap": 544503955456,
 "returnOnEquity": -0.26734,
 "profitMargins": -0.13294,
 "earningsGrowth": null,
 "revenueGrowth": 0.361,
 "debtToEquity": 14.814,
 "trailingPE": null
+}
+},
+"HCG": {
+"t": 1798556363.1546307,
+"d": {
+"marketCap": 95934128128,
+"returnOnEquity": 0.01799,
+"profitMargins": 0.00416,
+"earningsGrowth": -0.724,
+"revenueGrowth": 0.131,
+"debtToEquity": 112.206,
+"trailingPE": 905.0
+}
+},
+"JAYNECOIND": {
+"t": 1798556363.1546307,
+"d": {
+"marketCap": 86982025216,
+"returnOnEquity": 0.23385,
+"profitMargins": 0.08605,
+"earningsGrowth": 1.194,
+"revenueGrowth": 0.232,
+"debtToEquity": 45.106,
+"trailingPE": 12.634697
 }
 }
 }

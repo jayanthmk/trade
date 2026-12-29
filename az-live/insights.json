@@ -1,32 +1,38 @@
 {
- "as_of": "2026-12-28",
- "written_at": "2026-12-29T10:17:22+05:30",
+ "as_of": "2026-12-29",
+ "written_at": "2026-12-29T20:31:00+05:30",
  "confidence": "low",
- "maturity": "27 closed trades, 30 open positions.",
- "headline": "Early, cannot conclude: 27 closed trades sit near the 60.5 percentile of the matched backtest, but the live mean is -5.77% a trade and 5 of this month's 20 closed trades won.",
+ "maturity": "27 closed trades, 32 open positions.",
+ "headline": "Early, cannot conclude: 27 closed trades sit near the 58.3 percentile of the matched backtest, but only 6 of them won and this month's live expectancy is -4.5% a trade against 8.26% in the backtest.",
  "points": [
   {
-   "label": "Run-down exits filled",
-   "text": "CDSL and NAUKRI filled at the open for Rs-3,007 together, both full exits on the Supertrend red flip as the rules say. Swing entries are off from 2026-12-28, so exits are now the only swing activity.",
+   "label": "Open against closed",
+   "text": "23 of 32 open positions are green, with a median of +3.0%, while closed trades won 22% of the time. The stop has cut the losers so far; the open winners have not been tested by a red flip yet.",
    "facts": [
-    "swing.today"
+    "strategy_layers.book_shape"
    ]
   },
   {
-   "label": "Unhedged puts",
-   "text": "AUBANK and BEL short puts have been unhedged for 13 days, ABCAPITAL for 7. This is the real exposure in the book, and each has a stop GTT.",
+   "label": "Short puts without a hedge",
+   "text": "BEL has been unhedged for 14 days and ABCAPITAL for 8. This is the real exposure in the book, and each has a stop GTT.",
    "facts": [
-    "behaviour.naked",
-    "options_today.unhedged_puts"
+    "behaviour.naked"
    ]
   },
   {
-   "label": "Expiry-day closes",
-   "text": "5 option contracts closed today for Rs-146 net: three winners, two losers. PNB 130PE was the largest loss at Rs-13,680, offset by its hedge leg and the APARINDS close.",
+   "label": "Expiry-day clean-up paid",
+   "text": "11 option contracts closed today for Rs8,667 net: 7 winners, 4 losers. PNB 130PE was the largest loss at Rs-13,680, offset by its hedge leg.",
    "facts": [
     "options_today.today"
    ]
+  },
+  {
+   "label": "Concentration falling",
+   "text": "Financial Services is 18.9% of deployed capital, down from 30.8% ten refreshes ago, as the run-down exits free money. Swing entries are off, so exits are now the only swing activity.",
+   "facts": [
+    "behaviour.concentration"
+   ]
   }
  ],
- "action": "Hedge or close the three unhedged short puts, and sell or let expire the two orphaned long legs that expire today."
+ "action": "Hedge or close the BEL and ABCAPITAL short puts, and sell or let expire the two orphaned long legs that expire today."
 }

@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-29T10:13:16+05:30",
- "source": "AZ connector portfolio holdings",
+ "fetched_at": "2026-12-29T20:26:24+05:30",
+ "source": "AZ connector holdings (portfolio holdings, limit 500)",
  "holdings": [
   {
    "symbol": "360ONE",
@@ -21,7 +21,7 @@
   {
    "symbol": "ABCAPITAL",
    "qty": 490,
-   "avg_cost": 413.056428,
+   "avg_cost": 413.0564,
    "invested": 202397.65,
    "exchange": "BSE",
    "product": "CNC"
@@ -29,7 +29,7 @@
   {
    "symbol": "ABSLAMC",
    "qty": 24,
-   "avg_cost": 1070.108333,
+   "avg_cost": 1070.1083,
    "invested": 25682.6,
    "exchange": "NSE",
    "product": "CNC"
@@ -45,7 +45,7 @@
   {
    "symbol": "AFFLE",
    "qty": 13,
-   "avg_cost": 1657.407692,
+   "avg_cost": 1657.4077,
    "invested": 21546.3,
    "exchange": "BSE",
    "product": "CNC"
@@ -85,7 +85,7 @@
   {
    "symbol": "ARVIND",
    "qty": 44,
-   "avg_cost": 561.263636,
+   "avg_cost": 561.2636,
    "invested": 24695.6,
    "exchange": "NSE",
    "product": "CNC"
@@ -101,7 +101,7 @@
   {
    "symbol": "ATLANTAELE",
    "qty": 14,
-   "avg_cost": 1837.207142,
+   "avg_cost": 1837.2071,
    "invested": 25720.9,
    "exchange": "NSE",
    "product": "CNC"
@@ -141,7 +141,7 @@
   {
    "symbol": "BAJAJCON",
    "qty": 63,
-   "avg_cost": 531.488095,
+   "avg_cost": 531.4881,
    "invested": 33483.75,
    "exchange": "NSE",
    "product": "CNC"
@@ -165,7 +165,7 @@
   {
    "symbol": "BANDHANBNK",
    "qty": 152,
-   "avg_cost": 188.838815,
+   "avg_cost": 188.8388,
    "invested": 28703.5,
    "exchange": "NSE",
    "product": "CNC"
@@ -181,7 +181,7 @@
   {
    "symbol": "BEL",
    "qty": 55,
-   "avg_cost": 116.80882098587489,
+   "avg_cost": 116.8088,
    "invested": 6424.49,
    "exchange": "NSE",
    "product": "CNC"
@@ -189,7 +189,7 @@
   {
    "symbol": "BELRISE",
    "qty": 98,
-   "avg_cost": 249.701326,
+   "avg_cost": 249.7013,
    "invested": 24470.73,
    "exchange": "NSE",
    "product": "CNC"
@@ -197,7 +197,7 @@
   {
    "symbol": "BEPL",
    "qty": 144,
-   "avg_cost": 129.348472,
+   "avg_cost": 129.3485,
    "invested": 18626.18,
    "exchange": "NSE",
    "product": "CNC"
@@ -221,7 +221,7 @@
   {
    "symbol": "BLUSPRING",
    "qty": 264,
-   "avg_cost": 161.847651,
+   "avg_cost": 161.8477,
    "invested": 42727.78,
    "exchange": "NSE",
    "product": "CNC"
@@ -245,7 +245,7 @@
   {
    "symbol": "BSE",
    "qty": 5,
-   "avg_cost": 1933.6035171102662,
+   "avg_cost": 1933.6035,
    "invested": 9668.02,
    "exchange": "NSE",
    "product": "CNC"
@@ -293,7 +293,7 @@
   {
    "symbol": "CGCL",
    "qty": 162,
-   "avg_cost": 269.262345,
+   "avg_cost": 269.2623,
    "invested": 43620.5,
    "exchange": "BSE",
    "product": "CNC"
@@ -309,7 +309,7 @@
   {
    "symbol": "CHEMBONDCH",
    "qty": 140,
-   "avg_cost": 261.52514285714284,
+   "avg_cost": 261.5251,
    "invested": 36613.52,
    "exchange": "NSE",
    "product": "CNC"
@@ -317,7 +317,7 @@
   {
    "symbol": "CLEANMAX",
    "qty": 22,
-   "avg_cost": 1395.4681818181818,
+   "avg_cost": 1395.4682,
    "invested": 30700.3,
    "exchange": "BSE",
    "product": "CNC"
@@ -341,7 +341,7 @@
   {
    "symbol": "COSMOFIRST",
    "qty": 29,
-   "avg_cost": 906.644827,
+   "avg_cost": 906.6448,
    "invested": 26292.7,
    "exchange": "NSE",
    "product": "CNC"
@@ -349,7 +349,7 @@
   {
    "symbol": "CREDITACC",
    "qty": 13,
-   "avg_cost": 1604.292307,
+   "avg_cost": 1604.2923,
    "invested": 20855.8,
    "exchange": "BSE",
    "product": "CNC"
@@ -373,7 +373,7 @@
   {
    "symbol": "DEEDEV",
    "qty": 61,
-   "avg_cost": 648.609836,
+   "avg_cost": 648.6098,
    "invested": 39565.2,
    "exchange": "NSE",
    "product": "CNC"
@@ -397,7 +397,7 @@
   {
    "symbol": "ELLEN",
    "qty": 94,
-   "avg_cost": 372.996276,
+   "avg_cost": 372.9963,
    "invested": 35061.65,
    "exchange": "NSE",
    "product": "CNC"
@@ -405,7 +405,7 @@
   {
    "symbol": "EMMVEE",
    "qty": 74,
-   "avg_cost": 349.432432,
+   "avg_cost": 349.4324,
    "invested": 25858.0,
    "exchange": "BSE",
    "product": "CNC"
@@ -413,7 +413,7 @@
   {
    "symbol": "EXICOM",
    "qty": 186,
-   "avg_cost": 179.180322,
+   "avg_cost": 179.1803,
    "invested": 33327.54,
    "exchange": "NSE",
    "product": "CNC"
@@ -421,7 +421,7 @@
   {
    "symbol": "EXIDEIND",
    "qty": 70,
-   "avg_cost": 439.81857142857143,
+   "avg_cost": 439.8186,
    "invested": 30787.3,
    "exchange": "NSE",
    "product": "CNC"
@@ -429,7 +429,7 @@
   {
    "symbol": "FSL",
    "qty": 98,
-   "avg_cost": 293.476836,
+   "avg_cost": 293.4768,
    "invested": 28760.73,
    "exchange": "BSE",
    "product": "CNC"
@@ -437,7 +437,7 @@
   {
    "symbol": "GALAPREC",
    "qty": 26,
-   "avg_cost": 1171.261538,
+   "avg_cost": 1171.2615,
    "invested": 30452.8,
    "exchange": "NSE",
    "product": "CNC"
@@ -461,7 +461,7 @@
   {
    "symbol": "GODREJPROP",
    "qty": 17,
-   "avg_cost": 2066.561764,
+   "avg_cost": 2066.5618,
    "invested": 35131.55,
    "exchange": "BSE",
    "product": "CNC"
@@ -469,7 +469,7 @@
   {
    "symbol": "GRANULES",
    "qty": 37,
-   "avg_cost": 880.398648,
+   "avg_cost": 880.3986,
    "invested": 32574.75,
    "exchange": "BSE",
    "product": "CNC"
@@ -477,7 +477,7 @@
   {
    "symbol": "GRASIM",
    "qty": 7,
-   "avg_cost": 3238.157142,
+   "avg_cost": 3238.1571,
    "invested": 22667.1,
    "exchange": "BSE",
    "product": "CNC"
@@ -493,7 +493,7 @@
   {
    "symbol": "GSPLTRANS",
    "qty": 11,
-   "avg_cost": 337.548086,
+   "avg_cost": 337.5481,
    "invested": 3713.03,
    "exchange": "BSE",
    "product": "CNC"
@@ -533,7 +533,7 @@
   {
    "symbol": "HCG",
    "qty": 34,
-   "avg_cost": 736.797058,
+   "avg_cost": 736.7971,
    "invested": 25051.1,
    "exchange": "BSE",
    "product": "CNC"
@@ -541,7 +541,7 @@
   {
    "symbol": "HUHTAMAKI",
    "qty": 94,
-   "avg_cost": 301.986063,
+   "avg_cost": 301.9861,
    "invested": 28386.69,
    "exchange": "NSE",
    "product": "CNC"
@@ -549,7 +549,7 @@
   {
    "symbol": "HYUNDAI",
    "qty": 17,
-   "avg_cost": 2203.605882,
+   "avg_cost": 2203.6059,
    "invested": 37461.3,
    "exchange": "BSE",
    "product": "CNC"
@@ -557,7 +557,7 @@
   {
    "symbol": "IDFCFIRSTB",
    "qty": 1412,
-   "avg_cost": 87.957762,
+   "avg_cost": 87.9578,
    "invested": 124196.36,
    "exchange": "NSE",
    "product": "CNC"
@@ -573,7 +573,7 @@
   {
    "symbol": "IIFL",
    "qty": 55,
-   "avg_cost": 655.336363,
+   "avg_cost": 655.3364,
    "invested": 36043.5,
    "exchange": "BSE",
    "product": "CNC"
@@ -581,7 +581,7 @@
   {
    "symbol": "INDIGOPNTS",
    "qty": 18,
-   "avg_cost": 1140.811111,
+   "avg_cost": 1140.8111,
    "invested": 20534.6,
    "exchange": "NSE",
    "product": "CNC"
@@ -597,7 +597,7 @@
   {
    "symbol": "INDSWFTLAB",
    "qty": 133,
-   "avg_cost": 386.199248,
+   "avg_cost": 386.1992,
    "invested": 51364.5,
    "exchange": "NSE",
    "product": "CNC"
@@ -613,7 +613,7 @@
   {
    "symbol": "INNOVACAP",
    "qty": 26,
-   "avg_cost": 1207.780769,
+   "avg_cost": 1207.7808,
    "invested": 31402.3,
    "exchange": "NSE",
    "product": "CNC"
@@ -629,7 +629,7 @@
   {
    "symbol": "JAYNECOIND",
    "qty": 231,
-   "avg_cost": 101.557835,
+   "avg_cost": 101.5578,
    "invested": 23459.86,
    "exchange": "NSE",
    "product": "CNC"
@@ -653,7 +653,7 @@
   {
    "symbol": "JINDRILL",
    "qty": 41,
-   "avg_cost": 684.17439,
+   "avg_cost": 684.1744,
    "invested": 28051.15,
    "exchange": "NSE",
    "product": "CNC"
@@ -669,7 +669,7 @@
   {
    "symbol": "JSWENERGY",
    "qty": 39,
-   "avg_cost": 568.652564,
+   "avg_cost": 568.6526,
    "invested": 22177.45,
    "exchange": "NSE",
    "product": "CNC"
@@ -685,7 +685,7 @@
   {
    "symbol": "JTLIND",
    "qty": 352,
-   "avg_cost": 90.895596,
+   "avg_cost": 90.8956,
    "invested": 31995.25,
    "exchange": "NSE",
    "product": "CNC"
@@ -701,7 +701,7 @@
   {
    "symbol": "KALYANKJIL",
    "qty": 36,
-   "avg_cost": 610.241666,
+   "avg_cost": 610.2417,
    "invested": 21968.7,
    "exchange": "NSE",
    "product": "CNC"
@@ -781,7 +781,7 @@
   {
    "symbol": "MANAPPURAM",
    "qty": 62,
-   "avg_cost": 353.951612,
+   "avg_cost": 353.9516,
    "invested": 21945.0,
    "exchange": "BSE",
    "product": "CNC"
@@ -805,7 +805,7 @@
   {
    "symbol": "MAYURUNIQ",
    "qty": 43,
-   "avg_cost": 798.676744,
+   "avg_cost": 798.6767,
    "invested": 34343.1,
    "exchange": "NSE",
    "product": "CNC"
@@ -821,7 +821,7 @@
   {
    "symbol": "MEESHO",
    "qty": 230,
-   "avg_cost": 231.22826,
+   "avg_cost": 231.2283,
    "invested": 53182.5,
    "exchange": "BSE",
    "product": "CNC"
@@ -829,7 +829,7 @@
   {
    "symbol": "MRPL",
    "qty": 160,
-   "avg_cost": 180.573062,
+   "avg_cost": 180.5731,
    "invested": 28891.69,
    "exchange": "NSE",
    "product": "CNC"
@@ -853,7 +853,7 @@
   {
    "symbol": "NELCO",
    "qty": 23,
-   "avg_cost": 971.165217,
+   "avg_cost": 971.1652,
    "invested": 22336.8,
    "exchange": "NSE",
    "product": "CNC"
@@ -877,7 +877,7 @@
   {
    "symbol": "NIACL",
    "qty": 164,
-   "avg_cost": 223.234817,
+   "avg_cost": 223.2348,
    "invested": 36610.51,
    "exchange": "BSE",
    "product": "CNC"
@@ -885,7 +885,7 @@
   {
    "symbol": "NMDC",
    "qty": 230,
-   "avg_cost": 86.94913,
+   "avg_cost": 86.9491,
    "invested": 19998.3,
    "exchange": "NSE",
    "product": "CNC"
@@ -893,7 +893,7 @@
   {
    "symbol": "NUVAMA",
    "qty": 17,
-   "avg_cost": 1892.038235,
+   "avg_cost": 1892.0382,
    "invested": 32164.65,
    "exchange": "NSE",
    "product": "CNC"
@@ -917,7 +917,7 @@
   {
    "symbol": "OMNI",
    "qty": 40,
-   "avg_cost": 614.55875,
+   "avg_cost": 614.5588,
    "invested": 24582.35,
    "exchange": "BSE",
    "product": "CNC"
@@ -925,7 +925,7 @@
   {
    "symbol": "PANAMAPET",
    "qty": 77,
-   "avg_cost": 494.125974,
+   "avg_cost": 494.126,
    "invested": 38047.7,
    "exchange": "NSE",
    "product": "CNC"
@@ -933,7 +933,7 @@
   {
    "symbol": "PARACABLES",
    "qty": 428,
-   "avg_cost": 68.113878,
+   "avg_cost": 68.1139,
    "invested": 29152.74,
    "exchange": "NSE",
    "product": "CNC"
@@ -941,7 +941,7 @@
   {
    "symbol": "PARADEEP",
    "qty": 190,
-   "avg_cost": 158.34736842105264,
+   "avg_cost": 158.3474,
    "invested": 30086.0,
    "exchange": "NSE",
    "product": "CNC"
@@ -949,7 +949,7 @@
   {
    "symbol": "PASUPTAC",
    "qty": 541,
-   "avg_cost": 82.140554,
+   "avg_cost": 82.1406,
    "invested": 44438.04,
    "exchange": "NSE",
    "product": "CNC"
@@ -957,7 +957,7 @@
   {
    "symbol": "PERSISTENT",
    "qty": 17,
-   "avg_cost": 6001.411764705882,
+   "avg_cost": 6001.4118,
    "invested": 102024.0,
    "exchange": "BSE",
    "product": "CNC"
@@ -973,7 +973,7 @@
   {
    "symbol": "PIRAMALFIN",
    "qty": 11,
-   "avg_cost": 2195.045454,
+   "avg_cost": 2195.0455,
    "invested": 24145.5,
    "exchange": "BSE",
    "product": "CNC"
@@ -997,7 +997,7 @@
   {
    "symbol": "QUESS",
    "qty": 128,
-   "avg_cost": 359.605468,
+   "avg_cost": 359.6055,
    "invested": 46029.5,
    "exchange": "NSE",
    "product": "CNC"
@@ -1005,7 +1005,7 @@
   {
    "symbol": "RAIN",
    "qty": 131,
-   "avg_cost": 221.530687,
+   "avg_cost": 221.5307,
    "invested": 29020.52,
    "exchange": "NSE",
    "product": "CNC"
@@ -1013,7 +1013,7 @@
   {
    "symbol": "RBLBANK",
    "qty": 72,
-   "avg_cost": 419.298611,
+   "avg_cost": 419.2986,
    "invested": 30189.5,
    "exchange": "NSE",
    "product": "CNC"
@@ -1021,7 +1021,7 @@
   {
    "symbol": "RITCO",
    "qty": 65,
-   "avg_cost": 318.367692,
+   "avg_cost": 318.3677,
    "invested": 20693.9,
    "exchange": "NSE",
    "product": "CNC"
@@ -1029,7 +1029,7 @@
   {
    "symbol": "RML",
    "qty": 21,
-   "avg_cost": 1336.119047,
+   "avg_cost": 1336.119,
    "invested": 28058.5,
    "exchange": "NSE",
    "product": "CNC"
@@ -1037,7 +1037,7 @@
   {
    "symbol": "RPTECH",
    "qty": 34,
-   "avg_cost": 894.558823,
+   "avg_cost": 894.5588,
    "invested": 30415.0,
    "exchange": "NSE",
    "product": "CNC"
@@ -1045,7 +1045,7 @@
   {
    "symbol": "SANDHAR",
    "qty": 33,
-   "avg_cost": 666.668181,
+   "avg_cost": 666.6682,
    "invested": 22000.05,
    "exchange": "NSE",
    "product": "CNC"
@@ -1053,7 +1053,7 @@
   {
    "symbol": "SATIN",
    "qty": 108,
-   "avg_cost": 258.849351,
+   "avg_cost": 258.8494,
    "invested": 27955.73,
    "exchange": "NSE",
    "product": "CNC"
@@ -1061,7 +1061,7 @@
   {
    "symbol": "SBILIFE",
    "qty": 11,
-   "avg_cost": 1889.627272,
+   "avg_cost": 1889.6273,
    "invested": 20785.9,
    "exchange": "BSE",
    "product": "CNC"
@@ -1069,7 +1069,7 @@
   {
    "symbol": "SCI",
    "qty": 73,
-   "avg_cost": 304.34452,
+   "avg_cost": 304.3445,
    "invested": 22217.15,
    "exchange": "NSE",
    "product": "CNC"
@@ -1077,7 +1077,7 @@
   {
    "symbol": "SENORES",
    "qty": 13,
-   "avg_cost": 1512.315384,
+   "avg_cost": 1512.3154,
    "invested": 19660.1,
    "exchange": "NSE",
    "product": "CNC"
@@ -1085,7 +1085,7 @@
   {
    "symbol": "SHANTIGOLD",
    "qty": 91,
-   "avg_cost": 385.821428,
+   "avg_cost": 385.8214,
    "invested": 35109.75,
    "exchange": "NSE",
    "product": "CNC"
@@ -1093,7 +1093,7 @@
   {
    "symbol": "SHRIRAMFIN",
    "qty": 26,
-   "avg_cost": 1062.973076,
+   "avg_cost": 1062.9731,
    "invested": 27637.3,
    "exchange": "NSE",
    "product": "CNC"
@@ -1117,7 +1117,7 @@
   {
    "symbol": "SKIPPER",
    "qty": 39,
-   "avg_cost": 580.579487,
+   "avg_cost": 580.5795,
    "invested": 22642.6,
    "exchange": "NSE",
    "product": "CNC"
@@ -1125,7 +1125,7 @@
   {
    "symbol": "SKMEGGPROD",
    "qty": 69,
-   "avg_cost": 292.265217,
+   "avg_cost": 292.2652,
    "invested": 20166.3,
    "exchange": "BSE",
    "product": "CNC"
@@ -1141,7 +1141,7 @@
   {
    "symbol": "STAR",
    "qty": 23,
-   "avg_cost": 1202.27826,
+   "avg_cost": 1202.2783,
    "invested": 27652.4,
    "exchange": "NSE",
    "product": "CNC"
@@ -1173,7 +1173,7 @@
   {
    "symbol": "SUVEN",
    "qty": 72,
-   "avg_cost": 361.8576388888889,
+   "avg_cost": 361.8576,
    "invested": 26053.75,
    "exchange": "NSE",
    "product": "CNC"
@@ -1189,7 +1189,7 @@
   {
    "symbol": "SYRMA",
    "qty": 19,
-   "avg_cost": 1720.126315,
+   "avg_cost": 1720.1263,
    "invested": 32682.4,
    "exchange": "BSE",
    "product": "CNC"
@@ -1213,7 +1213,7 @@
   {
    "symbol": "THYROCARE",
    "qty": 68,
-   "avg_cost": 602.188235,
+   "avg_cost": 602.1882,
    "invested": 40948.8,
    "exchange": "NSE",
    "product": "CNC"
@@ -1221,7 +1221,7 @@
   {
    "symbol": "TITAGARH",
    "qty": 29,
-   "avg_cost": 899.620689,
+   "avg_cost": 899.6207,
    "invested": 26089.0,
    "exchange": "NSE",
    "product": "CNC"
@@ -1245,7 +1245,7 @@
   {
    "symbol": "TVSMOTOR",
    "qty": 26,
-   "avg_cost": 4418.26923,
+   "avg_cost": 4418.2692,
    "invested": 114875.0,
    "exchange": "NSE",
    "product": "CNC"
@@ -1253,7 +1253,7 @@
   {
    "symbol": "UFBL",
    "qty": 37,
-   "avg_cost": 802.741891,
+   "avg_cost": 802.7419,
    "invested": 29701.45,
    "exchange": "NSE",
    "product": "CNC"
@@ -1261,7 +1261,7 @@
   {
    "symbol": "UJJIVANSFB",
    "qty": 331,
-   "avg_cost": 72.116737,
+   "avg_cost": 72.1167,
    "invested": 23870.64,
    "exchange": "NSE",
    "product": "CNC"
@@ -1277,7 +1277,7 @@
   {
    "symbol": "UNIPARTS",
    "qty": 28,
-   "avg_cost": 902.457142,
+   "avg_cost": 902.4571,
    "invested": 25268.8,
    "exchange": "NSE",
    "product": "CNC"
@@ -1285,7 +1285,7 @@
   {
    "symbol": "USHAMART",
    "qty": 46,
-   "avg_cost": 518.971739,
+   "avg_cost": 518.9717,
    "invested": 23872.7,
    "exchange": "BSE",
    "product": "CNC"
@@ -1309,7 +1309,7 @@
   {
    "symbol": "WELCORP",
    "qty": 14,
-   "avg_cost": 2680.707142,
+   "avg_cost": 2680.7071,
    "invested": 37529.9,
    "exchange": "NSE",
    "product": "CNC"
@@ -1325,7 +1325,7 @@
   {
    "symbol": "ZIMLAB",
    "qty": 317,
-   "avg_cost": 150.13735,
+   "avg_cost": 150.1373,
    "invested": 47593.54,
    "exchange": "NSE",
    "product": "CNC"

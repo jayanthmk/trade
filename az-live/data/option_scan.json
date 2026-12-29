@@ -1,14 +1,14 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2026-12-29T13:19:12+05:30",
+ "fetched_at": "2026-12-29T20:27:06+05:30",
  "inputs": {
-  "positions": "2026-12-29T07:47:36.608223+00:00",
-  "gtts": "2026-12-29T13:18:35+05:30",
-  "orders": "2026-12-29T13:18:35+05:30",
-  "gtt_scan": "2026-12-29T13:18:35+05:30"
+  "positions": "2026-12-29T14:56:40.952267+00:00",
+  "gtts": "2026-12-29T20:26:40+05:30",
+  "orders": "2026-12-29T20:26:31+05:30",
+  "gtt_scan": "2026-12-29T20:26:40+05:30"
  },
  "stale_inputs": [],
- "open_legs": 189,
+ "open_legs": 187,
  "triggered_gtts": 0,
  "findings": [
   {
@@ -22,9 +22,9 @@
   {
    "section": "A",
    "severity": "WARN",
-   "symbol": "APARINDS",
-   "tradingsymbol": "APARINDS26DEC16500CE",
-   "concern": "Long 16500CE (50 qty) no short against it; P&L Rs-7,490, expiry 2026-12-29",
+   "symbol": "ICICILIFE",
+   "tradingsymbol": "ICICILIFE26DEC400PE",
+   "concern": "Long 400PE (1850 qty) no short against it; P&L Rs-4,810, expiry 2026-12-29",
    "action": "Sell it or let it expire"
   },
   {
@@ -33,14 +33,6 @@
    "symbol": "ABCAPITAL",
    "tradingsymbol": "ABCAPITAL27JAN360PE",
    "concern": "Short 360PE: 1550 of 1550 qty has no long put against it (expiry 2027-01-25)",
-   "action": "Buy the hedge put or close the short"
-  },
-  {
-   "section": "B",
-   "severity": "HIGH",
-   "symbol": "AUBANK",
-   "tradingsymbol": "AUBANK27JAN860PE",
-   "concern": "Short 860PE: 1500 of 1500 qty has no long put against it (expiry 2027-01-25)",
    "action": "Buy the hedge put or close the short"
   },
   {
@@ -70,14 +62,6 @@
   {
    "section": "B",
    "severity": "INFO",
-   "symbol": "ADANIENT",
-   "tradingsymbol": "ADANIENT27JAN2900CE",
-   "concern": "Short 2900CE (618 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
    "symbol": "ADANIGREEN",
    "tradingsymbol": "ADANIGREEN27JAN1220CE",
    "concern": "Short 1220CE (1200 qty) is a naked call (by design; covered only by shares you hold)",
@@ -95,8 +79,8 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "ADANIPOWER",
-   "tradingsymbol": "ADANIPOWER27JAN230CE",
-   "concern": "Short 230CE (3550 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "ADANIPOWER27JAN215CE",
+   "concern": "Short 215CE (3550 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -177,6 +161,14 @@
    "symbol": "BAJFINANCE",
    "tradingsymbol": "BAJFINANCE27JAN1190CE",
    "concern": "Short 1190CE (1500 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "BDL",
+   "tradingsymbol": "BDL27JAN1240CE",
+   "concern": "Short 1240CE (425 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -321,6 +313,14 @@
    "symbol": "GODREJCP",
    "tradingsymbol": "GODREJCP27JAN950CE",
    "concern": "Short 950CE (600 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "GODREJPROP",
+   "tradingsymbol": "GODREJPROP27JAN1980CE",
+   "concern": "Short 1980CE (325 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -767,6 +767,14 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "WIPRO",
+   "tradingsymbol": "WIPRO27JAN205CE",
+   "concern": "Short 205CE (3000 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "WIPRO",
    "tradingsymbol": "WIPRO27JAN220CE",
    "concern": "Short 220CE (3000 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
@@ -778,6 +786,14 @@
    "tradingsymbol": "ZYDUSLIFE27JAN1460CE",
    "concern": "Short 1460CE (450 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "F",
+   "severity": "HIGH",
+   "symbol": "ICICILIFE",
+   "tradingsymbol": "ICICILIFE26DEC430PE",
+   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348385051)",
+   "action": "Delete this GTT"
   }
  ]
 }

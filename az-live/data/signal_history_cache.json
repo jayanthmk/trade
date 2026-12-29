@@ -92,7 +92,9 @@
 "05dbbe5093de764c947475cc8292740b98fed6cb": "2026-12-24",
 "74ebebe55ad7c33983ad29ff42792c71ab3bc1c4": "2026-12-24",
 "d2b0c50948d3aaed1277d09cf737ed69ce39441f": "2026-12-24",
-"21fbb9ddf69f2c9bc2f4c949a4a1bd019080a616": "2026-12-28"
+"21fbb9ddf69f2c9bc2f4c949a4a1bd019080a616": "2026-12-28",
+"4c479fc1edeb84e83378375381dfdf9aa064e255": "2026-12-28",
+"5ac97979a9ed30755b1cb14bbd30e243e53851ee": "2026-12-28"
 },
 "days": {
 "2026-11-26": {
@@ -473,20 +475,9 @@
 "addons": []
 },
 "2026-12-28": {
-"hash": "21fbb9ddf69f2c9bc2f4c949a4a1bd019080a616",
+"hash": "4c479fc1edeb84e83378375381dfdf9aa064e255",
 "entries": [],
-"exits": [
-{
-"symbol": "CDSL",
-"cmp": 1337.8,
-"qty": 15
-},
-{
-"symbol": "NAUKRI",
-"cmp": 1149.7,
-"qty": 15
-}
-],
+"exits": [],
 "addons": []
 }
 }

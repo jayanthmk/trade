@@ -1,7 +1,7 @@
 {
  "label": "AZ",
- "as_of": "2026-12-28",
- "generated_at": "2026-12-29T10:24:02+05:30",
+ "as_of": "2026-12-29",
+ "generated_at": "2026-12-29T20:29:10+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
  "rows": {},
  "entry_rows": {}
