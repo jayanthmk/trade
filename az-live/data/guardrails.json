@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T10:17:06+05:30",
+ "generated_at": "2026-12-29T10:24:04+05:30",
  "broker": "az",
  "market_data_date": "2026-12-28",
- "signals_generated_at": "2026-12-29T04:47:01.631555+00:00",
+ "signals_generated_at": "2026-12-29T04:53:59.657282+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {

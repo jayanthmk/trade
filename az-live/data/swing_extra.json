@@ -1,0 +1,8 @@
+{
+ "_note": "Non-F&O stocks the user put in the AZ swing book (user 2026-12-29, option C): the engine tracks them for the Supertrend EXIT only (whole position, red flip after the cut-off). They never get an entry or add-on signal, and the F&O universe is unchanged. Position = the whole AZ holding of the stock (quantity and average cost from the holdings snapshot). entry_date = the day the user bought more at the open (the date of the older shares is not on file).",
+ "added": "2026-12-29",
+ "symbols": {
+  "JAYNECOIND": {"entry_date": "2026-12-29"},
+  "HCG": {"entry_date": "2026-12-29"}
+ }
+}

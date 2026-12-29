@@ -55,8 +55,9 @@ def tier_for(trades):
     return BASE_POSITION_RS + (trades // POSITION_INCREMENT_TRADES) * POSITION_INCREMENT_RS
 
 
-def build(holdings, uni, week52, stmap, rsimap, baseline, trades, today, market_date, sectors, history, aliases=None, moved=None):
+def build(holdings, uni, week52, stmap, rsimap, baseline, trades, today, market_date, sectors, history, aliases=None, moved=None, extra=None):
     aliases = aliases or {}
+    extra = extra or {}      # non-F&O stocks the user put in the swing book (data/swing_extra.json, 2026-12-29): Supertrend EXIT only, never an entry or add-on
     moved = moved or {"symbols": None, "include_baseline_closed": True}
     # renamed stocks: NSE's current symbol -> the symbol the backtester data is keyed by
     for new, old in aliases.items():
@@ -74,9 +75,10 @@ def build(holdings, uni, week52, stmap, rsimap, baseline, trades, today, market_
         except ValueError:
             pass
     scope = None if moved["symbols"] is None else set(moved["symbols"]) | set(trades.get("entry_dates", {}))
-    held = {h["symbol"]: h for h in holdings if h["symbol"] in uni and h.get("qty", 0) > 0 and (scope is None or h["symbol"] in scope)}
+    scope = None if scope is None else scope | set(extra)
+    held = {h["symbol"]: h for h in holdings if (h["symbol"] in uni or h["symbol"] in extra) and h.get("qty", 0) > 0 and (scope is None or h["symbol"] in scope)}
     cutoff = baseline["cutoff_date"]
-    closed = [c for c in (list(baseline["closed"]) if moved.get("include_baseline_closed", True) else []) + list(trades.get("closed", [])) if c["symbol"] in uni]
+    closed = [c for c in (list(baseline["closed"]) if moved.get("include_baseline_closed", True) else []) + list(trades.get("closed", [])) if c["symbol"] in uni or c["symbol"] in extra]
     closed.sort(key=lambda c: c.get("exit_date") or "")
     closed_norm = [{"symbol": c["symbol"], "entry_date": c.get("entry_date"), "exit_date": c.get("exit_date"), "qty": c.get("qty"),
                     "entry_price": c.get("entry"), "exit_price": c.get("exit"), "pl_rs": c["pl_rs"], "pl_pct": c.get("pl_pct"),
@@ -100,7 +102,7 @@ def build(holdings, uni, week52, stmap, rsimap, baseline, trades, today, market_
         unrealised += pl_rs
         invested += qty * avg
         colour = st["color"].lower()
-        entry_date = trades.get("entry_dates", {}).get(sym) or moved.get("entry_dates", {}).get(sym) or baseline["open_dates"].get(sym)
+        entry_date = trades.get("entry_dates", {}).get(sym) or moved.get("entry_dates", {}).get(sym) or baseline["open_dates"].get(sym) or (extra.get(sym) or {}).get("entry_date")
         last_buy = trades.get("last_buy", {}).get(sym) or moved.get("last_buy", {}).get(sym) or baseline["last_buy"].get(sym)
         streak_start = st.get("current_streak_start_date")
         row = {"entry_date": entry_date, "symbol": sym, "qty": qty, "avg_cost": avg, "cmp": cmp_, "pl_pct": pl_pct,
@@ -194,6 +196,7 @@ def main():
     ap.add_argument("--history", default=str(DATA / "equity_history.json"))
     ap.add_argument("--excluded", default=str(DATA / "excluded_symbols.json"))
     ap.add_argument("--moved", default=str(DATA / "moved_from_sheet.json"))
+    ap.add_argument("--extra", default=str(DATA / "swing_extra.json"))
     ap.add_argument("--sectors", default=str(DATA / "equity_sectors.json"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--as-of", default=None)
@@ -221,17 +224,20 @@ def main():
     aliases = load_json(alias_path)["aliases"] if alias_path.exists() else {}
     today = date.fromisoformat(a.as_of) if a.as_of else datetime.now(timezone.utc).date()
     md = sup.get("latest_market_date")
-    out = build(hdoc["holdings"], uni, index_week52(ms), index_supertrend(sup), index_rsi(ms), base, trades, today, md, sectors, hist, aliases, load_json(a.moved) if Path(a.moved).exists() else None)
+    out = build(hdoc["holdings"], uni, index_week52(ms), index_supertrend(sup), index_rsi(ms), base, trades, today, md, sectors, hist, aliases, load_json(a.moved) if Path(a.moved).exists() else None,
+                (load_json(a.extra).get("symbols") or {}) if Path(a.extra).exists() else None)
     out["holdings_fetched_at"] = hdoc.get("fetched_at")
     out["source_generated_at"] = {"supertrend": sup.get("generated_at"), "market_screens": ms.get("generated_at")}   # when the backtester published the prices behind these signals
     out["universe"] = {"month": load_json(a.universe)["month"], "count": len(uni), "excluded": sorted(excluded)}
     out["scope"] = {"moved_from_sheet": load_json(a.moved)["symbols"] if Path(a.moved).exists() else None, "moved_at": load_json(a.moved).get("moved_at") if Path(a.moved).exists() else None}
+    if Path(a.extra).exists() and (load_json(a.extra).get("symbols") or {}):      # only when used, so the output is unchanged without the file
+        out["scope"]["swing_extra"] = sorted(load_json(a.extra)["symbols"])
     out["excluded_holdings"] = [{"symbol": h["symbol"], "qty": h["qty"], "invested": round(h["qty"] * h["avg_cost"], 2)} for h in hdoc["holdings"] if h["symbol"] in excluded and h.get("qty", 0) > 0]
     Path(a.out).write_text(json.dumps(out, indent=2))
     if not a.no_history:
         Path(a.history).write_text(json.dumps(out["equity_curve"], indent=1))
     z = out["sizing"]
-    print(f"universe {len(uni)} F&O stocks | holdings in scope {out['nd252_position_count']} of {out['holdings_count_total']} | "
+    print(f"universe {len(uni)} F&O stocks{(' (+%d extra swing)' % len(out['scope']['swing_extra'])) if out['scope'].get('swing_extra') else ''} | holdings in scope {out['nd252_position_count']} of {out['holdings_count_total']} | "
           f"exits {len(out['exits'])}, add-ons {len(out['addons'])}, entries {len(out['entries'])} | trades {z['total_positions_ever_opened']} -> tier Rs{z['effective_tier_rs']:,} | "
           f"P&L realised {z['realized_pl_rs']:,.0f} unrealised {z['unrealized_pl_rs']:,.0f}")
     if out["reconciliation"]["differences"]:

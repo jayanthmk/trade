@@ -58,6 +58,8 @@
 - **Refresh hygiene:** step 0 of each refresh runs `scripts/recent_refresh.py` (exit 10 recent within 2 hours, exit 11 nothing new: ask once, recommend skip; "force" skips the question). Stale alerts come from `*/scripts/stale_check.py` in the SessionStart hook (tell the user in the first reply). Delta mode (`refresh_delta.py`) skips unchanged groups. **Insights gate:** run `scripts/insights_fresh.py --broker nd|az` before every refresh commit (exit 12 = rewrite the box first, per `.claude/skills/_shared/insights-narrator.md`, then `verify_insights.py`). The hover-chart files (`ha_chart.json`, `swing_chart.json`) are staged once per trading day, only when `as_of` is newer.
 - Guardrails: `docs/rules/guardrails.md`. `scripts/action_items.py` rebuilds the pending list.
 
+- **AZ extra swing stocks (user 2026-12-29):** `az-live/data/swing_extra.json` lists non-F&O stocks kept in the AZ swing book for the Supertrend EXIT only (JAYNECOIND and HCG, whole AZ holding, entry date 2026-12-29). They get no entry or add-on, the F&O universe is unchanged, and they count as positions for the tier. Test: `python az-live/scripts/test_entry_held.py`.
+
 ## MC (Mid & Microcap, `mc-live/`)
 - **Strategy replaced 2026-12-28:** MC now runs the momentum rule in "Momentum sleeves" below on its own universe. The score-80 rules in this section are the earlier strategy and are kept for reference only.
 - Universe: NSE and BSE microcaps, market cap Rs100 to Rs10,000 Cr (`mc_config.json`); candles from the backtester's parquet files (`backfill-checkpoints` branch), the price feed for market cap and fundamentals; `/mc-stock` adds or deletes one stock; `/mc-refresh` rebuilds universe, candles, signals and fundamentals. No broker connector: MC holdings come from the user.
