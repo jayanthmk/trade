@@ -1,8 +1,10 @@
 {
-  "generated_at": "2026-12-29T13:58:20.311271+00:00",
+  "generated_at": "2026-12-29T18:19:23.675697+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
-  "skipped": [],
+  "skipped": [
+    "ELEVATE.NS"
+  ],
   "week52_high": [
     {
       "symbol": "360ONE.NS",
@@ -6136,15 +6138,6 @@
       "date": "2026-12-29"
     },
     {
-      "symbol": "ELEVATE.NS",
-      "close": 275.65,
-      "high_52w": 350.0,
-      "pct_from_high": -21.24,
-      "low_52w": 275.6,
-      "pct_from_low": 0.02,
-      "date": "2026-12-29"
-    },
-    {
       "symbol": "ELGIEQUIP.NS",
       "close": 533.85,
       "high_52w": 642.4,
@@ -12086,12 +12079,12 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12678.0,
+      "close": 12641.0,
       "high_52w": 14064.87,
-      "pct_from_high": -9.86,
+      "pct_from_high": -10.12,
       "low_52w": 10926.34,
-      "pct_from_low": 16.03,
-      "date": "2026-12-28"
+      "pct_from_low": 15.69,
+      "date": "2026-12-29"
     },
     {
       "symbol": "MAHSEAMLES.NS",
@@ -28293,12 +28286,6 @@
       "date": "2026-12-29"
     },
     {
-      "symbol": "ELEVATE.NS",
-      "close": 275.65,
-      "rsi14": 32.2,
-      "date": "2026-12-29"
-    },
-    {
       "symbol": "ELGIEQUIP.NS",
       "close": 533.85,
       "rsi14": 39.7,
@@ -32260,9 +32247,9 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12678.0,
-      "rsi14": 51.0,
-      "date": "2026-12-28"
+      "close": 12641.0,
+      "rsi14": 49.0,
+      "date": "2026-12-29"
     },
     {
       "symbol": "MAHSEAMLES.NS",

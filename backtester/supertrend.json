@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T13:58:25.915198+00:00",
+  "generated_at": "2026-12-29T18:19:29.122457+00:00",
   "latest_market_date": "2026-12-29",
-  "expected_last_session": "2026-12-28",
+  "expected_last_session": "2026-12-29",
   "feed_lag_vs_clock_weekdays": 0,
   "stale_symbols": 1,
   "universe": "nse_fno",
