@@ -1,32 +1,39 @@
 {
- "as_of": "2026-12-28",
- "written_at": "2026-12-29T10:38:21+05:30",
+ "as_of": "2026-12-29",
+ "written_at": "2026-12-29T21:42:00+05:30",
  "confidence": "medium",
- "maturity": "76 closed trades, a fair sample; open book still large.",
- "headline": "Needs attention: the live mean is -8.96% a trade against 5.57% for the full backtest pool, and the bootstrap sits at the 0.1 percentile with 76 closed trades, so the edge is not showing.",
+ "maturity": "79 closed trades, a fair sample; open book still large.",
+ "headline": "Needs attention: the live mean is -9.62% a trade against 5.57% for the full backtest pool, and the bootstrap sits at the 0.1 percentile with 79 closed trades, so the edge is not showing.",
  "points": [
   {
-   "label": "Exits filled, entries cancelled",
-   "text": "NH, QUICKHEAL, SALSTEEL and SBCL exits filled at the open for Rs-5,507 together, and the nine pending entry orders are gone. Four more exit signals have orders waiting for the next fills.",
+   "label": "Run-down exits",
+   "text": "Seven exits filled today for Rs-9,379 together, SBCL the largest at Rs-3,209. Five more exit signals are open (DALMIASUG, KPL, RATNAVEER, SHYAMMETL, STYLEBAAZA) and entries are off, so exits are now the only swing activity.",
    "facts": [
     "swing.today"
    ]
   },
   {
-   "label": "Shorts without protection",
-   "text": "Several option shorts have no stop in the super-order book, and the BOSCHLTD and SOLARINDS put shorts have no hedge. BPCL, ABB, SHRIRAMFIN and DIXON each show a hedge signal.",
+   "label": "Winners missing",
+   "text": "Only 4 of 61 closed trades this month won, with an average loss of -11.07% against -9.0% in the backtest. The book exits losers on time; it has not produced winners yet.",
    "facts": [
-    "risk_daily.discipline_checks",
-    "behaviour.naked"
+    "swing.month_trades",
+    "strategy_layers.book_shape"
    ]
   },
   {
-   "label": "Month so far",
-   "text": "Only 4 of 58 closed trades this month won, a fair sample. The average loss was -10.21%, so the missing piece is winners, not a lack of exits.",
+   "label": "Open book against closed",
+   "text": "69% of the 166 open positions are green with a median of +4.6%, while closed trades won 8% of the time. The stop has only cut losers so far, so the closed record is biased low.",
    "facts": [
-    "swing.month_trades"
+    "strategy_layers.book_shape"
+   ]
+  },
+  {
+   "label": "Naked puts",
+   "text": "BOSCHLTD and SOLARINDS short puts have been unhedged for 6 and 5 days. This is the real option exposure; 16 shorts also have no stop order.",
+   "facts": [
+    "behaviour.naked"
    ]
   }
  ],
- "action": "Hedge or close the BOSCHLTD and SOLARINDS put shorts and add stops on the option shorts after the stock exits are done."
+ "action": "After the five exits are ordered and verified, hedge or close the BOSCHLTD and SOLARINDS puts."
 }

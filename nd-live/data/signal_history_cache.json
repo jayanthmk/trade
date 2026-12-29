@@ -51,7 +51,8 @@
 "234b3a7a350fa7c1ae88daa9f8beb1b141a777e9": "2026-12-23",
 "4e67038c8a716c41de754d27e7031942673de10f": "2026-12-24",
 "74ebebe55ad7c33983ad29ff42792c71ab3bc1c4": "2026-12-24",
-"efbc4bfd67361e01a321861676f76ae7189310cc": "2026-12-28"
+"efbc4bfd67361e01a321861676f76ae7189310cc": "2026-12-28",
+"cf59aabc49df10919685eeaff144430eb732fddc": "2026-12-28"
 },
 "days": {
 "2026-11-25": {
@@ -1747,64 +1748,8 @@
 "addons": []
 },
 "2026-12-28": {
-"hash": "efbc4bfd67361e01a321861676f76ae7189310cc",
-"entries": [
-{
-"symbol": "AERONEU",
-"close": 105.99,
-"qty_to_buy": 23
-},
-{
-"symbol": "FINEORG",
-"close": 7624.5,
-"qty_to_buy": 1
-},
-{
-"symbol": "ISFT",
-"close": 135.46,
-"qty_to_buy": 18
-},
-{
-"symbol": "MKJEWELS",
-"close": 197.74,
-"qty_to_buy": 12
-},
-{
-"symbol": "PRABHATAM",
-"close": 42.59,
-"qty_to_buy": 58
-},
-{
-"symbol": "RAJSEC",
-"close": 74.72,
-"qty_to_buy": 33
-},
-{
-"symbol": "RENTOMOJO",
-"close": 652.6,
-"qty_to_buy": 3
-},
-{
-"symbol": "SANCODE",
-"close": 1707.0,
-"qty_to_buy": 1
-},
-{
-"symbol": "SOBME",
-"close": 237.65,
-"qty_to_buy": 10
-},
-{
-"symbol": "TEMPSENS",
-"close": 607.1,
-"qty_to_buy": 4
-},
-{
-"symbol": "TOTAL",
-"close": 94.04,
-"qty_to_buy": 26
-}
-],
+"hash": "cf59aabc49df10919685eeaff144430eb732fddc",
+"entries": [],
 "exits": [
 {
 "symbol": "HUBTOWN",
@@ -1812,34 +1757,14 @@
 "qty": 18
 },
 {
-"symbol": "NH",
-"cmp": 1929.7,
-"qty": 2
-},
-{
 "symbol": "ONEPOINT",
 "cmp": 75.92,
 "qty": 58
 },
 {
-"symbol": "QUICKHEAL",
-"cmp": 233.39,
-"qty": 16
-},
-{
 "symbol": "RATNAVEER",
 "cmp": 266.85,
 "qty": 2
-},
-{
-"symbol": "SALSTEEL",
-"cmp": 83.57,
-"qty": 49
-},
-{
-"symbol": "SBCL",
-"cmp": 392.7,
-"qty": 4
 },
 {
 "symbol": "SHREEJISPG",

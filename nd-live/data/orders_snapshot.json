@@ -1,46 +1,5 @@
 {
- "fetched_at": "2026-12-29T10:33:47+05:30",
+ "fetched_at": "2026-12-29T21:35:14+05:30",
  "source": "orders list (ND connector)",
- "orders": [
-  {
-   "order_id": "22526122812607",
-   "symbol": "SHREEJISPG",
-   "side": "SELL",
-   "qty": 1,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612288013",
-   "symbol": "RATNAVEER",
-   "side": "SELL",
-   "qty": 2,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812604",
-   "symbol": "ONEPOINT",
-   "side": "SELL",
-   "qty": 58,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612288011",
-   "symbol": "HUBTOWN",
-   "side": "SELL",
-   "qty": 18,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  }
- ]
+ "orders": []
 }

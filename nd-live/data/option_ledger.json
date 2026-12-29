@@ -733,6 +733,21 @@
 "bought_avg": 0.4,
 "buyback_vs_sold": 0.2,
 "reason": "profit target"
+},
+{
+"date": "2026-12-29",
+"contract": "BSE-Jan2027-4800-CE",
+"symbol": "BSE",
+"type": "CE",
+"pnl_rs": 4820.0,
+"colour_at_close": "green",
+"ivp": 6,
+"vix": 13.1,
+"side": "short",
+"sold_avg": 41.4,
+"bought_avg": 17.3,
+"buyback_vs_sold": 0.42,
+"reason": "trend flip"
 }
 ]
 }

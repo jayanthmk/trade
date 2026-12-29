@@ -1,54 +1,51 @@
 {
  "label": "ND",
- "as_of": "2026-12-28",
- "generated_at": "2026-12-29T10:37:51+05:30",
+ "as_of": "2026-12-29",
+ "generated_at": "2026-12-29T21:37:42+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
  "rows": {
-  "HUBTOWN": {
-   "reason": "Supertrend turned red on 2026-12-22; the close 143.53 is under its 205 line. Rule: sell the whole position.",
+  "DALMIASUG": {
+   "reason": "Supertrend turned red on 2026-12-29; the close 473.25 is under its 555.4 line. Rule: sell the whole position.",
    "concerns": [
-    "profit is falling (-43.4%)",
-    "low return on equity (3.7%)"
+    "low return on equity (7.6%)"
    ],
    "tests_passed": 1,
    "figures": {
-    "eps_growth_pct": -43.4,
-    "sales_growth_pct": 126.9,
-    "roe_pct": 3.7,
-    "debt_to_equity_pct": 43.5,
-    "pe": 21.8
+    "eps_growth_pct": 193.4,
+    "sales_growth_pct": 7.3,
+    "roe_pct": 7.6,
+    "debt_to_equity_pct": 17.1,
+    "pe": 17.4
    },
-   "qty": 18,
-   "cmp": 143.53,
-   "pl_pct": -48.1542,
-   "est_value": 2584,
+   "qty": 9,
+   "cmp": 473.25,
+   "pl_pct": -10.5388,
+   "est_value": 4259,
    "exchange": null,
    "shorts_open": [],
-   "sell_ordered": true
+   "sell_ordered": false
   },
-  "ONEPOINT": {
-   "reason": "Supertrend turned red on 2026-12-28; the close 75.92 is under its 103.7 line. Rule: sell the whole position.",
-   "concerns": [
-    "low return on equity (11.8%)"
-   ],
-   "tests_passed": 2,
+  "KPL": {
+   "reason": "Supertrend turned red on 2026-12-29; the close 3550.3 is under its 4207 line. Rule: sell the whole position.",
+   "concerns": [],
+   "tests_passed": 3,
    "figures": {
-    "eps_growth_pct": 89.2,
-    "sales_growth_pct": 146.9,
-    "roe_pct": 11.8,
-    "debt_to_equity_pct": 54.7,
-    "pe": 46.7
+    "eps_growth_pct": 105.4,
+    "sales_growth_pct": 63.2,
+    "roe_pct": 28.5,
+    "debt_to_equity_pct": 38.0,
+    "pe": 42.7
    },
-   "qty": 58,
-   "cmp": 75.92,
-   "pl_pct": -12.6352,
-   "est_value": 4403,
+   "qty": 1,
+   "cmp": 3550.3,
+   "pl_pct": -8.6669,
+   "est_value": 3550,
    "exchange": null,
    "shorts_open": [],
-   "sell_ordered": true
+   "sell_ordered": false
   },
   "RATNAVEER": {
-   "reason": "Supertrend turned red on 2026-12-22; the close 266.85 is under its 367.3 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2026-12-22; the close 240.2 is under its 338.6 line. Rule: sell the whole position.",
    "concerns": [
     "slow profit growth (2.9%)",
     "low return on equity (10.1%)"
@@ -62,34 +59,56 @@
     "pe": 35.2
    },
    "qty": 2,
-   "cmp": 266.85,
-   "pl_pct": -22.5399,
-   "est_value": 534,
+   "cmp": 240.2,
+   "pl_pct": -30.2758,
+   "est_value": 480,
    "exchange": null,
    "shorts_open": [],
-   "sell_ordered": true
+   "sell_ordered": false
   },
-  "SHREEJISPG": {
-   "reason": "Supertrend turned red on 2026-12-28; the close 844.5 is under its 1010 line. Rule: sell the whole position.",
+  "SHYAMMETL": {
+   "reason": "Supertrend turned red on 2026-12-29; the close 1241.5 is under its 1360 line. Rule: sell the whole position.",
    "concerns": [
-    "profit is falling (-18.7%)",
-    "rich P/E (96) for that growth"
+    "low return on equity (10.9%)"
    ],
    "tests_passed": 2,
    "figures": {
-    "eps_growth_pct": -18.7,
-    "sales_growth_pct": 39.5,
-    "roe_pct": 19.4,
-    "debt_to_equity_pct": 32.1,
-    "pe": 96.2
+    "eps_growth_pct": 96.1,
+    "sales_growth_pct": 33.7,
+    "roe_pct": 10.9,
+    "debt_to_equity_pct": 10.3,
+    "pe": 25.9
    },
    "qty": 1,
-   "cmp": 844.5,
-   "pl_pct": -2.4827,
-   "est_value": 844,
+   "cmp": 1241.5,
+   "pl_pct": 2.358,
+   "est_value": 1242,
    "exchange": null,
    "shorts_open": [],
-   "sell_ordered": true
+   "sell_ordered": false
+  },
+  "STYLEBAAZA": {
+   "reason": "Supertrend turned red on 2026-12-29; the close 567.7 is under its 737.9 line. Rule: sell the whole position.",
+   "concerns": [
+    "sales nearly flat (-10.0%)",
+    "low return on equity (-7.2%)",
+    "high debt (215% of equity)"
+   ],
+   "tests_passed": 0,
+   "figures": {
+    "eps_growth_pct": null,
+    "sales_growth_pct": -10.0,
+    "roe_pct": -7.2,
+    "debt_to_equity_pct": 214.5,
+    "pe": null
+   },
+   "qty": 2,
+   "cmp": 567.7,
+   "pl_pct": 21.4721,
+   "est_value": 1135,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
   }
  },
  "entry_rows": {}
