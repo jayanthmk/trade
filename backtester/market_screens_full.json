@@ -1,10 +1,8 @@
 {
-  "generated_at": "2026-12-29T21:04:32.022357+00:00",
+  "generated_at": "2026-12-29T21:36:30.961749+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
-  "skipped": [
-    "ELEVATE.NS"
-  ],
+  "skipped": [],
   "week52_high": [
     {
       "symbol": "360ONE.NS",
@@ -6136,6 +6134,15 @@
       "low_52w": 520.0,
       "pct_from_low": 0.18,
       "date": "2026-12-29"
+    },
+    {
+      "symbol": "ELEVATE.NS",
+      "close": 279.75,
+      "high_52w": 350.0,
+      "pct_from_high": -20.07,
+      "low_52w": 275.6,
+      "pct_from_low": 1.51,
+      "date": "2026-12-28"
     },
     {
       "symbol": "ELGIEQUIP.NS",
@@ -28284,6 +28291,12 @@
       "close": 520.95,
       "rsi14": 27.9,
       "date": "2026-12-29"
+    },
+    {
+      "symbol": "ELEVATE.NS",
+      "close": 279.75,
+      "rsi14": 34.1,
+      "date": "2026-12-28"
     },
     {
       "symbol": "ELGIEQUIP.NS",
