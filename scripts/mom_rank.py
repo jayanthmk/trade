@@ -231,6 +231,16 @@ def ledger_load(broker):
     return L
 
 
+def size_buys(buys, rows, sleeve_pos, sells, slot):
+    """Buy sizing (user 2026-12-29): the rebalance's sale proceeds (the sleeve's own shares of each sell, at the ranking close) divided equally across the new buys;
+    with no sale (first deployment, empty slots) each buy gets the slot (sleeve value / 20). Whole shares. Returns ({symbol: qty}, info)."""
+    proceeds = sum(int(sleeve_pos[x["symbol"]]["qty"]) * rows[x["symbol"]]["close"] for x in sells if x["symbol"] in sleeve_pos and x["symbol"] in rows)
+    basis = "sale proceeds" if proceeds > 0 else "slot"
+    each = (proceeds / len(buys) if proceeds > 0 else slot) if buys else 0.0
+    q = {s: int(each // rows[s]["close"]) for s in buys}
+    return q, {"buy_basis": basis, "sale_proceeds_rs": round(proceeds), "buy_each_rs": round(each), "buy_cost_rs": round(sum(q[s] * rows[s]["close"] for s in buys))}
+
+
 def entry_rank(broker, sym, dt):
     """Rank the buy was based on (user 2026-12-29, Open positions 'Entry rank'): the latest saved plan dated before the fill that lists the stock,
     else the current ranking file when it is dated on or before the fill. Returns {} when unknown (the page shows a dash)."""
@@ -350,12 +360,13 @@ def run(broker, raw, as_of_arg):
         q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
         sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
                     "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
-    sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used),
+    bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
+    sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used), **binfo,
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
-           "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
            "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
     if is_rebalance_day(as_of.date()):    # the rule's plan for the month-end, kept so the Live tracking page can compare it with what was done
@@ -490,6 +501,7 @@ def run_roc(raw, as_of_arg):
     def row(s):
         return {"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "symbol": s, "name": name(s), "sector": sector(s), "roc12_pct": round(rows[s]["roc"], 1),
                 "close": round(rows[s]["close"], 2), "mcap_cr": caps.get(s), "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "held": s in held}
+    bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
         q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
@@ -497,9 +509,9 @@ def run_roc(raw, as_of_arg):
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
            "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
            "held": held, "sleeve_positions": sleeve_pos,
-           "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used),
+           "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
                       "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]},
-           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2)} for s in buys],
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
            "sell": sells, "keep": keeps, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly

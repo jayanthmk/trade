@@ -64,12 +64,12 @@ async function mcToday() {
   const when = rb.placing ? `Weekend: place the orders for ${momDay(rb.order)} open` : rb.days === 0 ? 'Rebalance day: rank after the close' : `Next weekly rebalance ${momDay(rb.last)} (${rb.days} day${rb.days === 1 ? '' : 's'})`;
   const stale = rb.placing && j.as_of < momIso(rb.last) ? ' · ranking is from ' + ndFmtDate(j.as_of) + ', re-run it first' : ' · ranked ' + ndFmtDate(j.as_of) + (j.week_end ? ' (week-end)' : ' (interim look)');
   const sellChips = sells.length ? sells.map(s => todayChip('sell', `${s.symbol}${s.qty ? ' ×' + s.qty : ''}`, s.reason, goMom)).join('') : todayNone(Object.keys(SP).length ? 'No sells: every holding is inside the top ' + (j.rule || {}).sell_below_rank : 'No sleeve holdings yet');
-  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0; return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
+  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
   const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
     todayRow('Weekly ROC rebalance', 'Rank Friday close, orders over the weekend for Monday\'s open', todayNone(when), stale.replace(/^ · /, '')),
     todayRow('Sell', 'Ranked below ' + ((j.rule || {}).sell_below_rank || 40) + ' or under ₹' + ((j.rule || {}).min_traded_cr || 1) + ' Cr a day', sellChips, sells.length ? `${sells.length} to sell` : ''),
-    todayRow('Buy', 'Top ranked, not held, ' + momInr(sl.slot_rs || 0) + ' a slot (5%)', buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
+    todayRow('Buy', 'Top ranked, not held, ' + (sl.buy_basis === 'sale proceeds' ? momInr(sl.buy_each_rs || 0) + ' each from the sale proceeds' : momInr(sl.slot_rs || 0) + ' a slot (5%), no sale'), buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
 }
 
 // ── Nifty 500 vs 200 EMA alert (user 2026-12-29: the momentum strategies hold positions only while the Nifty 500 is above its 200 EMA; shown as an alert on every workspace) ──
