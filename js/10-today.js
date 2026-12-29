@@ -47,21 +47,29 @@ function icToday() {
     todayRow('Buy: 52-week lows', 'Once a week per stock', chips, entries.length ? `₹${icNum(entries.reduce((a, s) => a + (s.cost_at_signal || 0), 0), 0)} to deploy` : ''),
     todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], entries.length + o.n, o.loaded ? '' : 'options loading');
 }
-// MC: the holdings rules of mcHoldBlock (exit: below the EMA and in profit; add: RSI under 30 or a fresh 50 EMA cross) and the Score 80+ buys
-function mcToday() {
+// MC (user 2026-12-29): the Today panel follows the weekly 12-month ROC rule (mc-live/data/mom_rank_roc.json, scripts/mom_rank.py --broker mc --rule roc); the old score-80 rows are retired.
+// Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only on the weekend after a week-end ranking.
+async function mcToday() {
   try { n500Alert(); } catch (e) {}
-  const g = window._mcSig, H = window._mcH; if (!g) return;
-  const R = g.rules || {}, buyAt = R.buy_at_score || 80, sigBy = {}; (g.stocks || []).forEach(x => sigBy[x.symbol] = x);
-  const held = new Set(H ? (H.holdings || []).map(h => h.symbol) : []), mine = H ? (H.holdings || []).filter(h => h.in_mc_universe) : [];
-  const exits = [], adds = [];
-  mine.forEach(h => { const x = sigBy[h.symbol]; if (!x || x.cmp == null || x.ema50 == null) return;
-    if (x.cmp < x.ema50 && x.cmp > h.avg_cost) exits.push(h); else if (x.rsi_low || x.cross7) adds.push({ h, why: x.rsi_low ? 'RSI under ' + R.rsi_below : 'crossed above the ' + R.ema_period + ' EMA' }); });
-  const buys = (g.stocks || []).filter(s => s.score != null && s.score >= buyAt && !held.has(s.symbol)).sort((a, b) => b.score - a.score), cap = 12;
-  const go = "mcSt.score='buy';mcRender();document.getElementById('mc-root').scrollIntoView({behavior:'smooth'})", goPos = "showPage('mcpos',document.querySelector('.app-header .nav-tab[data-page=mcpos]'))";
+  if (typeof momJson !== 'function') return;
+  const now = Date.now(), ok = window._mcRoc && now - window._mcRoc.t < 60000;
+  if (!ok) { const [j, hol] = await Promise.all([momJson(momUrl('mc', 'mom_rank_roc.json')), momJson('market-data/nse_holidays.json')]); window._mcRoc = { t: now, j, hol: new Set((hol || {}).holidays || []) }; }
+  if (WS.id !== 'mc') return;
+  const { j, hol } = window._mcRoc;
+  const goMom = "document.querySelector('.app-header .nav-tab[data-page=momentum]').click()";
+  if (!j) { todayPanel('mc-today', [todayRow('Weekly ROC', 'Rank Friday close, orders for Monday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
+  const rb = momRebalWeek(hol), sl = j.sleeve || {}, SP = j.sleeve_positions || {}, px = {}; (j.table || []).forEach(r => px[r.symbol] = r.close);
+  const fresh = j.as_of >= momIso(rb.last) || (rb.placing ? false : j.as_of >= momIso(momAdd(rb.last, -7)));
+  const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), buys = j.buy || [], cap = 12;
+  const when = rb.placing ? `Weekend: place the orders for ${momDay(rb.order)} open` : rb.days === 0 ? 'Rebalance day: rank after the close' : `Next weekly rebalance ${momDay(rb.last)} (${rb.days} day${rb.days === 1 ? '' : 's'})`;
+  const stale = rb.placing && j.as_of < momIso(rb.last) ? ' · ranking is from ' + ndFmtDate(j.as_of) + ', re-run it first' : ' · ranked ' + ndFmtDate(j.as_of) + (j.week_end ? ' (week-end)' : ' (interim look)');
+  const sellChips = sells.length ? sells.map(s => todayChip('sell', `${s.symbol}${s.qty ? ' ×' + s.qty : ''}`, s.reason, goMom)).join('') : todayNone(Object.keys(SP).length ? 'No sells: every holding is inside the top ' + (j.rule || {}).sell_below_rank : 'No sleeve holdings yet');
+  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0; return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
+  const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
-    todayRow('Sell', 'Closed below the ' + (R.ema_period || 50) + ' EMA, in profit', exits.length ? exits.map(h => todayChip('sell', `${h.symbol} ×${h.qty}`, 'Sell the whole position', goPos)).join('') : todayNone(H ? 'No exits' : 'No holdings pulled yet: run /mc-refresh'), exits.length ? `${exits.length} to sell` : ''),
-    todayRow('Buy: score ' + buyAt + '+', 'Not held, first quantity max(1, Rs500 / price)', buys.length ? buys.slice(0, cap).map(s => todayChip('', `${s.symbol} ${s.score}`, 'Score ' + s.score, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('No stock at a buy score'), buys.length ? `${buys.length} to buy` : ''),
-    todayRow('Add', 'Double the position, no trade in the last 7 days', adds.length ? adds.map(a => todayChip('', `${a.h.symbol} ×${a.h.qty}`, a.why, goPos)).join('') : todayNone(H ? 'No adds' : ''), adds.length ? `${adds.length} to add` : '')], exits.length + buys.length + adds.length);
+    todayRow('Weekly ROC rebalance', 'Rank Friday close, orders over the weekend for Monday\'s open', todayNone(when), stale.replace(/^ · /, '')),
+    todayRow('Sell', 'Ranked below ' + ((j.rule || {}).sell_below_rank || 40) + ' or under ₹' + ((j.rule || {}).min_traded_cr || 1) + ' Cr a day', sellChips, sells.length ? `${sells.length} to sell` : ''),
+    todayRow('Buy', 'Top ranked, not held, ' + momInr(sl.slot_rs || 0) + ' a slot (5%)', buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
 }
 
 // ── Nifty 500 vs 200 EMA alert (user 2026-12-29: the momentum strategies hold positions only while the Nifty 500 is above its 200 EMA; shown as an alert on every workspace) ──
