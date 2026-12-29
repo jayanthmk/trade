@@ -275,6 +275,28 @@
    "pl_rs": -1758.24,
    "pl_pct": -8.89,
    "hold_days": 20
+  },
+  {
+   "symbol": "CDSL",
+   "entry_date": "2026-08-24",
+   "exit_date": "2026-12-29",
+   "qty": 15,
+   "entry": 1404.08,
+   "exit": 1335.5,
+   "pl_rs": -1028.7,
+   "pl_pct": -4.88,
+   "hold_days": 127
+  },
+  {
+   "symbol": "NAUKRI",
+   "entry_date": "2026-12-11",
+   "exit_date": "2026-12-29",
+   "qty": 15,
+   "entry": 1274.3,
+   "exit": 1142.4,
+   "pl_rs": -1978.5,
+   "pl_pct": -10.35,
+   "hold_days": 18
   }
  ],
  "last_buy": {
@@ -288,7 +310,6 @@
   "BHEL": "2026-12-02",
   "NHPC": "2026-12-02",
   "BHARATFORG": "2026-12-09",
-  "NAUKRI": "2026-12-11",
   "SWIGGY": "2026-12-16",
   "CROMPTON": "2026-12-21",
   "PERSISTENT": "2026-12-28"
@@ -304,24 +325,8 @@
   "BHEL": "2026-12-02",
   "NHPC": "2026-12-02",
   "BHARATFORG": "2026-12-09",
-  "NAUKRI": "2026-12-11",
   "SWIGGY": "2026-12-16",
   "CROMPTON": "2026-12-21"
  },
- "pending_exits": [
-  {
-   "symbol": "CDSL",
-   "qty": 15,
-   "avg_cost": 1404.08,
-   "placed": "2026-12-28",
-   "entry_date": "2026-08-24"
-  },
-  {
-   "symbol": "NAUKRI",
-   "qty": 15,
-   "avg_cost": 1274.3,
-   "placed": "2026-12-28",
-   "entry_date": "2026-12-11"
-  }
- ]
+ "pending_exits": []
 }

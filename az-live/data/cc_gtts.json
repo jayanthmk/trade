@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T20:33:21+05:30",
+ "fetched_at": "2026-12-29T10:14:52+05:30",
  "active": {
   "FORCEMOT27JAN24000PE": [
    {
@@ -71,16 +71,6 @@
     "qty": 1500
    }
   ],
-  "PNB26DEC135PE": [
-   {
-    "id": 348385102,
-    "type": "single",
-    "trigger_values": [
-     1.7
-    ],
-    "qty": 16000
-   }
-  ],
   "ICICILIFE26DEC430PE": [
    {
     "id": 348385051,
@@ -99,7 +89,7 @@
    "created_at": "2026-12-28T11:18:37+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "FORCEMOT27JAN24000PE",
-   "last_price": 0,
+   "last_price": 342.5,
    "triggers": [
     1080
    ],
@@ -119,7 +109,7 @@
    "created_at": "2026-12-21T15:54:27+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "ABCAPITAL27JAN360PE",
-   "last_price": 0,
+   "last_price": 1.4,
    "triggers": [
     0.4,
     4.2
@@ -147,7 +137,7 @@
    "created_at": "2026-12-15T19:28:49+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "BEL27JAN380PE",
-   "last_price": 0,
+   "last_price": 1.4,
    "triggers": [
     0.45,
     4.5
@@ -175,7 +165,7 @@
    "created_at": "2026-12-15T19:28:46+05:30",
    "expires_at": "2027-01-26T00:00:00+05:30",
    "tradingsymbol": "AUBANK27JAN860PE",
-   "last_price": 0,
+   "last_price": 7.15,
    "triggers": [
     1.75,
     17.45
@@ -198,32 +188,12 @@
    ]
   },
   {
-   "id": 348385102,
-   "type": "single",
-   "created_at": "2026-12-09T19:49:46+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
-   "tradingsymbol": "PNB26DEC135PE",
-   "last_price": 0,
-   "triggers": [
-    1.7
-   ],
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 16000,
-     "price": 1.7,
-     "product": "NRML",
-     "order_type": "LIMIT"
-    }
-   ]
-  },
-  {
    "id": 348385051,
    "type": "single",
    "created_at": "2026-12-09T19:49:12+05:30",
-   "expires_at": "2027-01-26T00:00:00+05:30",
+   "expires_at": "2026-12-30T00:00:00+05:30",
    "tradingsymbol": "ICICILIFE26DEC430PE",
-   "last_price": 0,
+   "last_price": 2.55,
    "triggers": [
     4.2
    ],
@@ -238,155 +208,6 @@
    ]
   }
  ],
- "triggered": [
-  {
-   "id": 349812200,
-   "type": "two-leg",
-   "tradingsymbol": "TECHM27JAN1100CE",
-   "triggers": [
-    1.35,
-    13.65
-   ],
-   "triggered_at": "2026-12-28T11:12:17+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1200,
-     "price": 1.4
-    },
-    {
-     "side": "BUY",
-     "qty": 1200,
-     "price": 13.8
-    }
-   ]
-  },
-  {
-   "id": 349812206,
-   "type": "two-leg",
-   "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "triggers": [
-    3.3,
-    33.15
-   ],
-   "triggered_at": "2026-12-28T10:20:23+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 175,
-     "price": 3.35
-    },
-    {
-     "side": "BUY",
-     "qty": 175,
-     "price": 33.5
-    }
-   ]
-  },
-  {
-   "id": 349884861,
-   "type": "two-leg",
-   "tradingsymbol": "KEI27JAN4400CE",
-   "triggers": [
-    6.85,
-    68.4
-   ],
-   "triggered_at": "2026-12-28T09:37:48+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 350,
-     "price": 6.95
-    },
-    {
-     "side": "BUY",
-     "qty": 350,
-     "price": 69.1
-    }
-   ]
-  },
-  {
-   "id": 349586451,
-   "type": "two-leg",
-   "tradingsymbol": "CAMS27JAN840CE",
-   "triggers": [
-    2.5,
-    24.75
-   ],
-   "triggered_at": "2026-12-28T09:33:28+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 825,
-     "price": 2.55
-    },
-    {
-     "side": "BUY",
-     "qty": 825,
-     "price": 25
-    }
-   ]
-  },
-  {
-   "id": 348765747,
-   "type": "two-leg",
-   "tradingsymbol": "NATIONALUM27JAN350CE",
-   "triggers": [
-    0.65,
-    6.6
-   ],
-   "triggered_at": "2026-12-28T09:22:42+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 3750,
-     "price": 0.7
-    },
-    {
-     "side": "BUY",
-     "qty": 3750,
-     "price": 6.65
-    }
-   ]
-  },
-  {
-   "id": 348385004,
-   "type": "single",
-   "tradingsymbol": "BANKINDIA26DEC155PE",
-   "triggers": [
-    2.9
-   ],
-   "triggered_at": "2026-12-28T09:18:17+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 5200,
-     "price": 2.95
-    }
-   ]
-  },
-  {
-   "id": 348765713,
-   "type": "two-leg",
-   "tradingsymbol": "COALINDIA27JAN410CE",
-   "triggers": [
-    1.35,
-    13.65
-   ],
-   "triggered_at": "2026-12-28T09:16:15+05:30",
-   "orders": [
-    {
-     "side": "BUY",
-     "qty": 1350,
-     "price": 1.4
-    },
-    {
-     "side": "BUY",
-     "qty": 1350,
-     "price": 13.8
-    }
-   ]
-  }
- ],
- "non_option_gtts": 0
+ "triggered": [],
+ "non_option_gtts": 10
 }

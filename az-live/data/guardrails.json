@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T21:05:58+05:30",
+ "generated_at": "2026-12-29T10:17:06+05:30",
  "broker": "az",
  "market_data_date": "2026-12-28",
- "signals_generated_at": "2026-12-28T15:10:22.708394+00:00",
+ "signals_generated_at": "2026-12-29T04:47:01.631555+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -16,13 +16,13 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, NELCO, TECHM, TVSMOTOR; 1 differ from an independent recompute and were left as published: LICHSGFIN (data/signal_audit.json)"
+   "msg": "signal audit: 4 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, INDUSTOWER, JSWENERGY, TECHM; 1 differ from an independent recompute and were left as published: LICHSGFIN (data/signal_audit.json)"
   },
   {
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "1 open option exit / strike-breach alerts on 1 stocks (CAMS) - see the Options alerts"
+   "msg": "2 open option exit / strike-breach alerts on 2 stocks (CAMS, HAL) - see the Options alerts"
   },
   {
    "id": "P1",

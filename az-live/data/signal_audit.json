@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-28T20:37:19+05:30",
+ "generated_at": "2026-12-29T10:16:25+05:30",
  "market_data_date": "2026-12-28",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 305,
- "skipped_no_bar": 4,
+ "checked": 172,
+ "skipped_no_bar": 138,
  "corrected": [
   {
    "symbol": "BOSCHLTD",
@@ -17,30 +17,6 @@
     "colour": "red",
     "flip_date": "2026-11-09",
     "flip_trading_days_ago": 32
-   }
-  },
-  {
-   "symbol": "GRASIM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-04",
-    "flip_trading_days_ago": 15
-   }
-  },
-  {
-   "symbol": "INDIGO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-24"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-23",
-    "flip_trading_days_ago": 2
    }
   },
   {
@@ -68,30 +44,6 @@
    }
   },
   {
-   "symbol": "LUMAXIND",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "green",
-    "flip_date": "2026-12-23",
-    "flip_trading_days_ago": 2
-   }
-  },
-  {
-   "symbol": "NELCO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-16",
-    "flip_trading_days_ago": 7
-   }
-  },
-  {
    "symbol": "TECHM",
    "published": {
     "colour": "green",
@@ -101,18 +53,6 @@
     "colour": "red",
     "flip_date": "2026-11-09",
     "flip_trading_days_ago": 32
-   }
-  },
-  {
-   "symbol": "TVSMOTOR",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 1
    }
   }
  ],

@@ -1,22 +1,15 @@
 {
- "fired_ok_today": [
-  "TECHM27JAN1100CE",
-  "KEI27JAN4400CE",
-  "CAMS27JAN840CE",
-  "NATIONALUM27JAN350CE",
-  "BANKINDIA26DEC155PE",
-  "COALINDIA27JAN410CE"
- ],
- "fetched_at": "2026-12-28T20:33:21+05:30",
+ "fired_ok_today": [],
+ "fetched_at": "2026-12-29T10:14:53+05:30",
  "inputs": {
-  "positions": "2026-12-28T15:02:13.685815+00:00",
-  "gtts": "2026-12-28T20:33:21+05:30",
-  "orders": "2026-12-28T20:32:13+05:30",
-  "gtt_scan": "2026-12-28T20:33:21+05:30"
+  "positions": "2026-12-29T04:44:02.784167+00:00",
+  "gtts": "2026-12-29T10:14:52+05:30",
+  "orders": "2026-12-29T10:13:58+05:30",
+  "gtt_scan": "2026-12-29T10:14:52+05:30"
  },
  "stale_inputs": [],
- "open_legs": 184,
- "triggered_gtts": 7,
+ "open_legs": 180,
+ "triggered_gtts": 0,
  "findings": [
   {
    "section": "A",
@@ -24,6 +17,14 @@
    "symbol": "ANGELONE",
    "tradingsymbol": "ANGELONE26DEC300PE",
    "concern": "Long 300PE (5000 qty) no short against it; P&L Rs-11,500, expiry 2026-12-29",
+   "action": "Sell it or let it expire"
+  },
+  {
+   "section": "A",
+   "severity": "WARN",
+   "symbol": "APARINDS",
+   "tradingsymbol": "APARINDS26DEC16500CE",
+   "concern": "Long 16500CE (50 qty) no short against it; P&L Rs-7,390, expiry 2026-12-29",
    "action": "Sell it or let it expire"
   },
   {
@@ -133,14 +134,6 @@
   {
    "section": "B",
    "severity": "INFO",
-   "symbol": "APARINDS",
-   "tradingsymbol": "APARINDS26DEC16250CE",
-   "concern": "Short 16250CE (50 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
    "symbol": "ASHOKLEY",
    "tradingsymbol": "ASHOKLEY27JAN165CE",
    "concern": "Short 165CE (5000 qty) is a naked call (by design; covered only by shares you hold)",
@@ -208,14 +201,6 @@
    "symbol": "BHARTIARTL",
    "tradingsymbol": "BHARTIARTL27JAN2120CE",
    "concern": "Short 2120CE (475 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "BHEL",
-   "tradingsymbol": "BHEL26DEC460CE",
-   "concern": "Short 460CE (2625 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -328,6 +313,14 @@
    "symbol": "GODREJCP",
    "tradingsymbol": "GODREJCP27JAN950CE",
    "concern": "Short 950CE (600 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "HAL",
+   "tradingsymbol": "HAL27JAN6200CE",
+   "concern": "Short 6200CE (150 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -745,15 +738,6 @@
    "tradingsymbol": "WIPRO27JAN220CE",
    "concern": "Short 220CE (3000 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "D",
-   "severity": "WARN",
-   "symbol": "TVSMOTOR",
-   "tradingsymbol": "TVSMOTOR27JAN5200CE",
-   "concern": "Profit target fired (buy-back 3.35 vs 11.05 sold) but the order is CANCELLED (0 of 175 filled); the short (175 qty) is still open, not a loss exit",
-   "action": "Hold, or re-place the buy-back by hand in AZ (short calls take no GTT)",
-   "kind": "profit"
   }
  ]
 }

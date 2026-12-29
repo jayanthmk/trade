@@ -1,61 +1,61 @@
 {
- "generated_at": "2026-12-25T19:10:10+05:30",
+ "generated_at": "2026-12-29T10:14:59+05:30",
  "source": "the price feed GC=F / SI=F futures and USDINR, Supertrend(10,3) and Heikin-Ashi 50 EMA on completed daily bars",
  "gold": {
-  "as_of": "2026-12-24",
-  "close": 3646.7,
-  "chg_pct": 0.78,
+  "as_of": "2026-12-28",
+  "close": 3603.1,
+  "chg_pct": -1.2,
   "st": "RED",
   "since": "2026-09-14",
-  "age_td": 72,
+  "age_td": 73,
   "line": 3866.61,
-  "to_flip_pct": 5.69,
-  "ret_20d_pct": 3.14,
+  "to_flip_pct": 6.82,
+  "ret_20d_pct": -1.0,
   "ha": {
-   "colour": "green",
-   "run": 2,
-   "ema": 3842.1,
-   "hc": 3646.7,
+   "colour": "red",
+   "run": 1,
+   "ema": 3832.9,
+   "hc": 3603.1,
    "side": "below",
-   "vs_ema_pct": -5.09,
+   "vs_ema_pct": -6.0,
    "xc": {
     "side": "below",
-    "age": 67,
+    "age": 68,
     "colour": "red",
     "date": "2026-09-21"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-28"
   }
  },
  "silver": {
-  "as_of": "2026-12-24",
-  "close": 42.42,
-  "chg_pct": 2.32,
+  "as_of": "2026-12-28",
+  "close": 41.55,
+  "chg_pct": -2.05,
   "st": "GREEN",
   "since": "2026-12-03",
-  "age_td": 15,
+  "age_td": 16,
   "line": 40.12,
-  "to_flip_pct": 5.75,
-  "ret_20d_pct": 5.92,
+  "to_flip_pct": 3.58,
+  "ret_20d_pct": -3.74,
   "ha": {
-   "colour": "green",
-   "run": 3,
-   "ema": 47.73,
-   "hc": 42.42,
+   "colour": "red",
+   "run": 1,
+   "ema": 47.5,
+   "hc": 41.55,
    "side": "below",
-   "vs_ema_pct": -11.12,
+   "vs_ema_pct": -12.51,
    "xc": {
     "side": "below",
-    "age": 65,
+    "age": 66,
     "colour": "red",
     "date": "2026-09-23"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-28"
   }
  },
- "ratio": 85.96,
- "ratio_chg_20d_pct": -2.63,
- "usdinr": 92.85,
- "gold_inr_10g": 108860,
- "silver_inr_kg": 126643
+ "ratio": 86.71,
+ "ratio_chg_20d_pct": 2.84,
+ "usdinr": 92.84,
+ "gold_inr_10g": 107547,
+ "silver_inr_kg": 124029
 }

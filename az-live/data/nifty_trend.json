@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T20:33:24+05:30",
+ "generated_at": "2026-12-29T10:14:58+05:30",
  "as_of": "2026-12-28",
  "source": "the price feed ^NSEI daily candles, Supertrend(10,3), completed sessions only",
  "close": 25390.65,
@@ -210,14 +210,21 @@
    "colour": "green",
    "date": "2026-11-02"
   },
-  "date": "2026-12-28"
+  "date": "2026-12-28",
+  "prov": {
+   "colour": "red",
+   "side": "above",
+   "vs_ema_pct": 1.36,
+   "cross_today": false,
+   "at": "10:14"
+  }
  },
  "events": [
   {
    "label": "Nifty monthly expiry",
    "date": "2026-12-29",
    "estimated": false,
-   "days": 1
+   "days": 0
   }
  ]
 }
