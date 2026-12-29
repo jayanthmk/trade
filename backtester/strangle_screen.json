@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:03:24.945693+00:00",
+  "generated_at": "2026-12-29T13:58:24.460040+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -35253,7 +35253,7 @@
     {
       "symbol": "HDFCLIFE.NS",
       "month": "2021-02",
-      "return_pct": 3.3,
+      "return_pct": 3.29,
       "status": "Win",
       "rsi_at_start": 55.8
     },
@@ -77953,7 +77953,7 @@
     {
       "symbol": "CUMMINSIND.NS",
       "month": "2017-10",
-      "return_pct": -2.98,
+      "return_pct": -2.99,
       "status": "Win",
       "rsi_at_start": 53.9
     },
@@ -78282,7 +78282,7 @@
     {
       "symbol": "CUMMINSIND.NS",
       "month": "2021-09",
-      "return_pct": -0.8,
+      "return_pct": -0.81,
       "status": "Win",
       "rsi_at_start": 66.9
     },
@@ -148709,7 +148709,7 @@
     {
       "symbol": "SUPREMEIND.NS",
       "month": "2018-12",
-      "return_pct": 17.48,
+      "return_pct": 17.47,
       "status": "Loose",
       "rsi_at_start": 48.1
     },
