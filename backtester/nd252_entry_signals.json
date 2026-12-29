@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T00:04:37.918628+00:00",
+  "generated_at": "2026-12-29T10:03:33.666411+00:00",
   "source_generated_at": {
-    "market_screens": "2026-12-29T00:04:23.346693+00:00",
-    "supertrend": "2026-12-29T00:04:37.770652+00:00"
+    "market_screens": "2026-12-29T10:03:22.204644+00:00",
+    "supertrend": "2026-12-29T10:03:33.510123+00:00"
   },
   "latest_market_date": "2026-12-28",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
   "base_position_rs": 1000,
   "universe_size": 2416,
-  "entry_count": 27,
+  "entry_count": 29,
   "entries": [
     {
       "symbol": "AEGISVOPAK",
@@ -23,10 +23,10 @@
     },
     {
       "symbol": "AERONEU",
-      "close": 105.99,
-      "high_52w": 105.99,
+      "close": 107.5,
+      "high_52w": 107.5,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -42,6 +42,17 @@
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
       "qty_at_base_tier": 2
+    },
+    {
+      "symbol": "BRGIL",
+      "close": 219.55,
+      "high_52w": 219.55,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 4
     },
     {
       "symbol": "CHALET",
@@ -71,6 +82,17 @@
       "high_52w": 12954.0,
       "pct_from_high": 0.0,
       "date": "2026-12-28",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "EIMCOELECO",
+      "close": 2993.0,
+      "high_52w": 2993.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -110,6 +132,17 @@
       "qty_at_base_tier": 1
     },
     {
+      "symbol": "GLOBAL",
+      "close": 184.5,
+      "high_52w": 184.5,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 5
+    },
+    {
       "symbol": "HARSHA",
       "close": 532.0,
       "high_52w": 532.0,
@@ -122,10 +155,10 @@
     },
     {
       "symbol": "ISFT",
-      "close": 135.46,
-      "high_52w": 135.46,
+      "close": 135.96,
+      "high_52w": 135.96,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -155,13 +188,13 @@
     },
     {
       "symbol": "MKJEWELS",
-      "close": 197.74,
-      "high_52w": 197.74,
+      "close": 200.0,
+      "high_52w": 200.0,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
-      "recent_bullish_flip_days_ago": 1,
+      "recent_bullish_flip_days_ago": 2,
       "qty_at_base_tier": 5
     },
     {
@@ -177,10 +210,10 @@
     },
     {
       "symbol": "PRABHATAM",
-      "close": 42.59,
-      "high_52w": 42.59,
+      "close": 42.65,
+      "high_52w": 42.65,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -199,10 +232,10 @@
     },
     {
       "symbol": "RAJSEC",
-      "close": 74.72,
-      "high_52w": 74.72,
+      "close": 74.9,
+      "high_52w": 74.9,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -210,21 +243,32 @@
     },
     {
       "symbol": "RENTOMOJO",
-      "close": 652.6,
-      "high_52w": 652.6,
+      "close": 676.5,
+      "high_52w": 676.5,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": 2,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "SAAKSHI",
+      "close": 390.15,
+      "high_52w": 390.15,
       "pct_from_high": 0.0,
       "date": "2026-12-28",
       "supertrend_color": "green",
       "flipped_today": false,
-      "recent_bullish_flip_days_ago": 1,
-      "qty_at_base_tier": 1
+      "recent_bullish_flip_days_ago": 4,
+      "qty_at_base_tier": 2
     },
     {
       "symbol": "SANCODE",
       "close": 1707.0,
       "high_52w": 1707.0,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -243,10 +287,10 @@
     },
     {
       "symbol": "SOBME",
-      "close": 237.65,
-      "high_52w": 237.65,
+      "close": 249.5,
+      "high_52w": 249.5,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -273,28 +317,6 @@
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
       "qty_at_base_tier": 1
-    },
-    {
-      "symbol": "TEMPSENS",
-      "close": 607.1,
-      "high_52w": 607.1,
-      "pct_from_high": 0.0,
-      "date": "2026-12-28",
-      "supertrend_color": "green",
-      "flipped_today": false,
-      "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 1
-    },
-    {
-      "symbol": "TOTAL",
-      "close": 94.04,
-      "high_52w": 94.04,
-      "pct_from_high": 0.0,
-      "date": "2026-12-28",
-      "supertrend_color": "green",
-      "flipped_today": false,
-      "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 10
     },
     {
       "symbol": "UNIVPHOTO",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:04:16.069212+00:00",
+  "generated_at": "2026-12-29T10:03:16.475259+00:00",
   "universe": "nse_fno",
   "universe_size": 213,
   "skipped": [],
@@ -188,12 +188,12 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 447.25,
+      "close": 450.0,
       "high_52w": 522.35,
-      "pct_from_high": -14.38,
+      "pct_from_high": -13.85,
       "low_52w": 407.0,
-      "pct_from_low": 9.89,
-      "date": "2026-12-24"
+      "pct_from_low": 10.57,
+      "date": "2026-12-28"
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -476,12 +476,12 @@
     },
     {
       "symbol": "HDFCLIFE.NS",
-      "close": 589.9,
+      "close": 585.6,
       "high_52w": 775.09,
-      "pct_from_high": -23.89,
+      "pct_from_high": -24.45,
       "low_52w": 513.6,
-      "pct_from_low": 14.86,
-      "date": "2026-12-28"
+      "pct_from_low": 14.02,
+      "date": "2026-12-29"
     },
     {
       "symbol": "ICICIBANK.NS",
@@ -728,12 +728,12 @@
     },
     {
       "symbol": "APLAPOLLO.NS",
-      "close": 1595.0,
+      "close": 1581.8,
       "high_52w": 2272.05,
-      "pct_from_high": -29.8,
+      "pct_from_high": -30.38,
       "low_52w": 1476.0,
-      "pct_from_low": 8.06,
-      "date": "2026-12-28"
+      "pct_from_low": 7.17,
+      "date": "2026-12-29"
     },
     {
       "symbol": "ASHOKLEY.NS",
@@ -755,12 +755,12 @@
     },
     {
       "symbol": "ATHERENERG.NS",
-      "close": 2160.0,
+      "close": 2169.0,
       "high_52w": 2205.0,
-      "pct_from_high": -2.04,
+      "pct_from_high": -1.63,
       "low_52w": 601.35,
-      "pct_from_low": 259.19,
-      "date": "2026-12-28"
+      "pct_from_low": 260.69,
+      "date": "2026-12-29"
     },
     {
       "symbol": "AUBANK.NS",
@@ -971,12 +971,12 @@
     },
     {
       "symbol": "CUMMINSIND.NS",
-      "close": 4347.0,
+      "close": 4305.0,
       "high_52w": 5977.92,
-      "pct_from_high": -27.28,
+      "pct_from_high": -27.98,
       "low_52w": 3878.35,
-      "pct_from_low": 12.08,
-      "date": "2026-12-28"
+      "pct_from_low": 11.0,
+      "date": "2026-12-29"
     },
     {
       "symbol": "DABUR.NS",
@@ -998,12 +998,12 @@
     },
     {
       "symbol": "DIXON.NS",
-      "close": 12325.0,
+      "close": 12100.0,
       "high_52w": 14978.47,
-      "pct_from_high": -17.72,
+      "pct_from_high": -19.22,
       "low_52w": 9665.56,
-      "pct_from_low": 27.51,
-      "date": "2026-12-28"
+      "pct_from_low": 25.19,
+      "date": "2026-12-29"
     },
     {
       "symbol": "DLF.NS",
@@ -1466,12 +1466,12 @@
     },
     {
       "symbol": "MFSL.NS",
-      "close": 1402.3,
+      "close": 1413.0,
       "high_52w": 1870.0,
-      "pct_from_high": -25.01,
+      "pct_from_high": -24.44,
       "low_52w": 1176.7,
-      "pct_from_low": 19.17,
-      "date": "2026-12-28"
+      "pct_from_low": 20.08,
+      "date": "2026-12-29"
     },
     {
       "symbol": "MOTHERSON.NS",
@@ -1583,12 +1583,12 @@
     },
     {
       "symbol": "PATANJALI.NS",
-      "close": 294.95,
-      "high_52w": 570.55,
+      "close": 294.05,
+      "high_52w": 568.74,
       "pct_from_high": -48.3,
-      "low_52w": 294.95,
+      "low_52w": 294.05,
       "pct_from_low": 0.0,
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
       "symbol": "PAYTM.NS",
@@ -1835,12 +1835,12 @@
     },
     {
       "symbol": "SUPREMEIND.NS",
-      "close": 2930.0,
+      "close": 2898.0,
       "high_52w": 4009.1,
-      "pct_from_high": -26.92,
+      "pct_from_high": -27.71,
       "low_52w": 2891.9,
-      "pct_from_low": 1.32,
-      "date": "2026-12-28"
+      "pct_from_low": 0.21,
+      "date": "2026-12-29"
     },
     {
       "symbol": "SUZLON.NS",
@@ -2045,9 +2045,9 @@
     },
     {
       "symbol": "PATANJALI.NS",
-      "close": 294.95,
-      "rsi14": 23.6,
-      "date": "2026-12-28"
+      "close": 294.05,
+      "rsi14": 23.4,
+      "date": "2026-12-29"
     },
     {
       "symbol": "ASTRAL.NS",
@@ -2185,9 +2185,9 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 447.25,
-      "rsi14": 42.1,
-      "date": "2026-12-24"
+      "close": 450.0,
+      "rsi14": 44.4,
+      "date": "2026-12-28"
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -2377,9 +2377,9 @@
     },
     {
       "symbol": "HDFCLIFE.NS",
-      "close": 589.9,
-      "rsi14": 52.2,
-      "date": "2026-12-28"
+      "close": 585.6,
+      "rsi14": 49.8,
+      "date": "2026-12-29"
     },
     {
       "symbol": "ICICIBANK.NS",
@@ -2545,9 +2545,9 @@
     },
     {
       "symbol": "APLAPOLLO.NS",
-      "close": 1595.0,
-      "rsi14": 36.6,
-      "date": "2026-12-28"
+      "close": 1581.8,
+      "rsi14": 35.4,
+      "date": "2026-12-29"
     },
     {
       "symbol": "ASHOKLEY.NS",
@@ -2563,9 +2563,9 @@
     },
     {
       "symbol": "ATHERENERG.NS",
-      "close": 2160.0,
-      "rsi14": 67.3,
-      "date": "2026-12-28"
+      "close": 2169.0,
+      "rsi14": 68.0,
+      "date": "2026-12-29"
     },
     {
       "symbol": "AUBANK.NS",
@@ -2707,9 +2707,9 @@
     },
     {
       "symbol": "CUMMINSIND.NS",
-      "close": 4347.0,
-      "rsi14": 53.6,
-      "date": "2026-12-28"
+      "close": 4305.0,
+      "rsi14": 50.8,
+      "date": "2026-12-29"
     },
     {
       "symbol": "DABUR.NS",
@@ -2725,9 +2725,9 @@
     },
     {
       "symbol": "DIXON.NS",
-      "close": 12325.0,
-      "rsi14": 42.8,
-      "date": "2026-12-28"
+      "close": 12100.0,
+      "rsi14": 39.5,
+      "date": "2026-12-29"
     },
     {
       "symbol": "DLF.NS",
@@ -3037,9 +3037,9 @@
     },
     {
       "symbol": "MFSL.NS",
-      "close": 1402.3,
-      "rsi14": 50.8,
-      "date": "2026-12-28"
+      "close": 1413.0,
+      "rsi14": 52.9,
+      "date": "2026-12-29"
     },
     {
       "symbol": "MOTHERSON.NS",
@@ -3115,9 +3115,9 @@
     },
     {
       "symbol": "PATANJALI.NS",
-      "close": 294.95,
-      "rsi14": 23.6,
-      "date": "2026-12-28"
+      "close": 294.05,
+      "rsi14": 23.4,
+      "date": "2026-12-29"
     },
     {
       "symbol": "PAYTM.NS",
@@ -3283,9 +3283,9 @@
     },
     {
       "symbol": "SUPREMEIND.NS",
-      "close": 2930.0,
-      "rsi14": 35.4,
-      "date": "2026-12-28"
+      "close": 2898.0,
+      "rsi14": 33.3,
+      "date": "2026-12-29"
     },
     {
       "symbol": "SUZLON.NS",
