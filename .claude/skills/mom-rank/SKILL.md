@@ -54,3 +54,6 @@ No stock is in two universes. Backtests with the liquidity rule and the 504-clos
 ## Output rules
 Follow `CLAUDE.md` > "Output rules" (tables only, Stock column first, no ids, compact confirm tickets, one-line result after an action, `Your actions` block for operational replies, one `Next step:` line).
 <!-- /shared:output-rules -->
+
+## Fresh money
+`python scripts/mom_rank.py --broker az|nd|mc --deposit AMOUNT` records it (never profit, raises the slot). The next ranking carries a `deploy` list (the deposit split equally in rupees over every stock in the book after the sells and buys; shown on the Open positions page). After the user places the orders: `python scripts/mom_rank.py --broker <b> --deposit-done`.

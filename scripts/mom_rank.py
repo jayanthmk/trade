@@ -231,6 +231,38 @@ def ledger_load(broker):
     return L
 
 
+def pending_deposit(L):
+    """Fresh money not yet deployed: positive deposits other than the initial sleeve capital that are not marked deployed."""
+    return sum(d["amount"] for d in L["deposits"] if d["amount"] > 0 and d.get("note") != "initial sleeve capital" and not d.get("deployed"))
+
+
+def deploy_list(broker, keeps, buys, rows, sleeve_pos):
+    """Deploy fresh money (user 2026-12-29): after the normal sells and buys, split the undeployed deposit equally in rupees across every stock in the book
+    (kept holdings and new buys), whole shares, never into a stock being sold. Winners stay bigger: this scales the book, it does not average down.
+    Empty when there is no pending deposit or the sleeve holds nothing yet (the first deployment is sized by the slot)."""
+    L = ledger_load(broker)
+    pend = pending_deposit(L)
+    book = [k["symbol"] for k in keeps if k["symbol"] in sleeve_pos] + list(buys)
+    if pend <= 0 or not sleeve_pos or not book:
+        return {"pending_rs": round(pend), "rows": [], "each_rs": 0, "leftover_rs": round(pend)}
+    each = pend / len(book)
+    out = []
+    for s in book:
+        q = int(each // rows[s]["close"])
+        out.append({"symbol": s, "rank": rows[s]["rank"], "close": round(rows[s]["close"], 2), "kind": "new buy" if s in buys else "held", "qty": q, "value": round(q * rows[s]["close"])})
+    return {"pending_rs": round(pend), "each_rs": round(each), "rows": out, "leftover_rs": round(pend - sum(r["value"] for r in out))}
+
+
+def mark_deposits_deployed(broker):
+    L = ledger_load(broker)
+    n = 0
+    for d in L["deposits"]:
+        if d["amount"] > 0 and d.get("note") != "initial sleeve capital" and not d.get("deployed"):
+            d["deployed"] = True; n += 1
+    ledger_save(broker, L)
+    print(f"{broker.upper()}: {n} deposit(s) marked as deployed")
+
+
 def size_buys(buys, rows, sleeve_pos, sells, slot):
     """Buy sizing (user 2026-12-29): the rebalance's sale proceeds (the sleeve's own shares of each sell, at the ranking close) divided equally across the new buys;
     with no sale (first deployment, empty slots) each buy gets the slot (sleeve value / 20). Whole shares. Returns ({symbol: qty}, info)."""
@@ -361,9 +393,10 @@ def run(broker, raw, as_of_arg):
         sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
                     "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
+    dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used), **binfo,
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
-    out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
+    out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
@@ -502,11 +535,12 @@ def run_roc(raw, as_of_arg):
         return {"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "symbol": s, "name": name(s), "sector": sector(s), "roc12_pct": round(rows[s]["roc"], 1),
                 "close": round(rows[s]["close"], 2), "mcap_cr": caps.get(s), "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "held": s in held}
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
+    dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
         q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
         sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
-    out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
+    out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
            "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
            "held": held, "sleeve_positions": sleeve_pos,
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
@@ -566,9 +600,15 @@ def main():
     ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
     ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the sleeve record (needs --broker az|nd|mc)")
     ap.add_argument("--deposit", type=float, metavar="AMOUNT", help="fresh money into the sleeve (negative = withdrawal); raises the base, never counted as profit (needs --broker az|nd|mc)")
+    ap.add_argument("--deposit-done", action="store_true", help="mark every pending deposit as deployed (after you placed the top-up orders from the Open positions page)")
     ap.add_argument("--deposit-date", metavar="YYYY-MM-DD")
     ap.add_argument("--deposit-note")
     a = ap.parse_args()
+    if a.deposit_done:
+        if a.broker not in BROKERS:
+            sys.exit("REFUSED: --deposit-done needs --broker az, nd or mc")
+        mark_deposits_deployed(a.broker)
+        return
     if a.deposit is not None:
         if a.broker not in BROKERS:
             sys.exit("REFUSED: --deposit needs --broker az, nd or mc")
