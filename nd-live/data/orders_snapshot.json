@@ -1,122 +1,12 @@
 {
- "fetched_at": "2026-12-28T21:31:56+05:30",
+ "fetched_at": "2026-12-29T10:33:47+05:30",
  "source": "orders list (ND connector)",
  "orders": [
-  {
-   "order_id": "2352612288016",
-   "symbol": "SOBME",
-   "side": "BUY",
-   "qty": 10,
-   "order_type": "LIMIT",
-   "price": 238,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812627",
-   "symbol": "RAJSEC",
-   "side": "BUY",
-   "qty": 33,
-   "order_type": "LIMIT",
-   "price": 75,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812626",
-   "symbol": "PRABHATAM",
-   "side": "BUY",
-   "qty": 58,
-   "order_type": "LIMIT",
-   "price": 43,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812625",
-   "symbol": "TOTAL",
-   "side": "BUY",
-   "qty": 26,
-   "order_type": "LIMIT",
-   "price": 95,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812624",
-   "symbol": "TEMPSENS",
-   "side": "BUY",
-   "qty": 4,
-   "order_type": "LIMIT",
-   "price": 618,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612288015",
-   "symbol": "RENTOMOJO",
-   "side": "BUY",
-   "qty": 3,
-   "order_type": "LIMIT",
-   "price": 661,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812623",
-   "symbol": "MKJEWELS",
-   "side": "BUY",
-   "qty": 12,
-   "order_type": "LIMIT",
-   "price": 202,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612288014",
-   "symbol": "ISFT",
-   "side": "BUY",
-   "qty": 18,
-   "order_type": "LIMIT",
-   "price": 138,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812620",
-   "symbol": "AERONEU",
-   "side": "BUY",
-   "qty": 23,
-   "order_type": "LIMIT",
-   "price": 106,
-   "status": "PENDING",
-   "amo": true
-  },
   {
    "order_id": "22526122812607",
    "symbol": "SHREEJISPG",
    "side": "SELL",
    "qty": 1,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812606",
-   "symbol": "SBCL",
-   "side": "SELL",
-   "qty": 4,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812605",
-   "symbol": "SALSTEEL",
-   "side": "SELL",
-   "qty": 49,
    "order_type": "MARKET",
    "price": null,
    "status": "PENDING",
@@ -133,30 +23,10 @@
    "amo": true
   },
   {
-   "order_id": "2352612288012",
-   "symbol": "QUICKHEAL",
-   "side": "SELL",
-   "qty": 16,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
    "order_id": "22526122812604",
    "symbol": "ONEPOINT",
    "side": "SELL",
    "qty": 58,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "22526122812603",
-   "symbol": "NH",
-   "side": "SELL",
-   "qty": 2,
    "order_type": "MARKET",
    "price": null,
    "status": "PENDING",

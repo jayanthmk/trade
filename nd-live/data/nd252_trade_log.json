@@ -3465,6 +3465,46 @@
       "value": 37638.0,
       "source": "nd_mcp_tradebook",
       "order_id": "2352612257186"
+    },
+    {
+      "symbol": "QUICKHEAL",
+      "date": "2026-12-29",
+      "action": "SELL",
+      "qty": 16,
+      "price": 233.39,
+      "value": 3734.24,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612288012"
+    },
+    {
+      "symbol": "NH",
+      "date": "2026-12-29",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1938.8,
+      "value": 3877.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526122812603"
+    },
+    {
+      "symbol": "SALSTEEL",
+      "date": "2026-12-29",
+      "action": "SELL",
+      "qty": 49,
+      "price": 83.57,
+      "value": 4094.93,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526122812605"
+    },
+    {
+      "symbol": "SBCL",
+      "date": "2026-12-29",
+      "action": "SELL",
+      "qty": 4,
+      "price": 392.7,
+      "value": 1570.8,
+      "source": "nd_mcp_tradebook",
+      "order_id": "22526122812606"
     }
   ],
   "initial_capital": 5000000,

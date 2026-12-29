@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T21:18:24+05:30",
+ "fetched_at": "2026-12-29T10:37:56+05:30",
  "stale_inputs": [],
  "open_legs": 45,
  "shorts": 28,
@@ -155,7 +155,7 @@
    "severity": "WARN",
    "symbol": "BANKINDIA",
    "leg": "BANKINDIA 185CE 2027-01-25",
-   "concern": "No super order matches this short (5200 @ 0.73, premium 0.67)",
+   "concern": "No super order matches this short (5200 @ 0.73, premium 0.55)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -163,7 +163,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 2625PE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 18, premium 47.7)",
+   "concern": "No super order matches this short (300 @ 18, premium 28.2)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -171,7 +171,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 3200CE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 13, premium 13.5)",
+   "concern": "No super order matches this short (300 @ 13, premium 19.05)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -179,7 +179,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 3250CE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 15.78, premium 11.1)",
+   "concern": "No super order matches this short (300 @ 15.78, premium 15.7)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -187,7 +187,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4400CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 113.3, premium 100.45)",
+   "concern": "No super order matches this short (200 @ 113.3, premium 90.65)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -195,7 +195,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4800CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 41.4, premium 27.5)",
+   "concern": "No super order matches this short (200 @ 41.4, premium 23)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -211,7 +211,7 @@
    "severity": "WARN",
    "symbol": "DIXON",
    "leg": "DIXON 14000CE 2027-01-25",
-   "concern": "No super order matches this short (50 @ 61.9, premium 61.15)",
+   "concern": "No super order matches this short (50 @ 61.9, premium 51.65)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -219,7 +219,7 @@
    "severity": "WARN",
    "symbol": "DIXON",
    "leg": "DIXON 15000CE 2027-01-25",
-   "concern": "No super order matches this short (100 @ 98.35, premium 22.8)",
+   "concern": "No super order matches this short (100 @ 98.35, premium 18.1)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -227,7 +227,7 @@
    "severity": "WARN",
    "symbol": "HCLTECH",
    "leg": "HCLTECH 1600CE 2027-01-25",
-   "concern": "No super order matches this short (400 @ 7.25, premium 8.35)",
+   "concern": "No super order matches this short (400 @ 7.25, premium 5.95)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -235,7 +235,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4650CE 2027-01-25",
-   "concern": "No super order matches this short (450 @ 38.38, premium 12.31)",
+   "concern": "No super order matches this short (450 @ 38.38, premium 9.61)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -243,7 +243,7 @@
    "severity": "WARN",
    "symbol": "SOLARINDS",
    "leg": "SOLARINDS 18000PE 2027-01-25",
-   "concern": "No super order matches this short (25 @ 159.3, premium 145)",
+   "concern": "No super order matches this short (25 @ 159.3, premium 138)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -251,7 +251,7 @@
    "severity": "WARN",
    "symbol": "SOLARINDS",
    "leg": "SOLARINDS 23000CE 2027-01-25",
-   "concern": "No super order matches this short (25 @ 62.35, premium 67.1)",
+   "concern": "No super order matches this short (25 @ 62.35, premium 56)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {

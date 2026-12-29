@@ -1,164 +1,15 @@
 {
- "generated_at": "2026-12-28T15:47:32.853554+00:00",
+ "generated_at": "2026-12-29T05:07:43.824037+00:00",
  "market_data_date": "2026-12-28",
  "feed_last_bars": [
   "2026-12-28"
  ],
- "bars_after_signal_date_ignored": [],
- "checked": 19,
- "flagged": 4,
+ "bars_after_signal_date_ignored": [
+  "2026-12-29"
+ ],
+ "checked": 4,
+ "flagged": 0,
  "results": [
-  {
-   "symbol": "AERONEU",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 105.99,
-   "published_close": 105.99,
-   "closing_high_252": 105.99,
-   "intraday_high_252": 106.42,
-   "flip_bars_ago": 39,
-   "pct_from_intraday_high": -0.4,
-   "flagged": false
-  },
-  {
-   "symbol": "FINEORG",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 7624.5,
-   "published_close": 7624.5,
-   "closing_high_252": 7624.5,
-   "intraday_high_252": 7699.0,
-   "flip_bars_ago": 23,
-   "pct_from_intraday_high": -0.97,
-   "flagged": false
-  },
-  {
-   "symbol": "ISFT",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 135.46,
-   "published_close": 135.46,
-   "closing_high_252": 135.46,
-   "intraday_high_252": 140.0,
-   "flip_bars_ago": 67,
-   "pct_from_intraday_high": -3.24,
-   "flagged": false
-  },
-  {
-   "symbol": "MKJEWELS",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "note": "recent listing: only 37 sessions of history (closing high taken over those)",
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 197.74,
-   "published_close": 197.74,
-   "closing_high_252": 197.74,
-   "intraday_high_252": 211.79,
-   "flip_bars_ago": 1,
-   "pct_from_intraday_high": -6.63,
-   "flagged": false
-  },
-  {
-   "symbol": "PRABHATAM",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [
-    "not enough the price feed history to verify"
-   ],
-   "flagged": true
-  },
-  {
-   "symbol": "RAJSEC",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [
-    "not enough the price feed history to verify"
-   ],
-   "flagged": true
-  },
-  {
-   "symbol": "RENTOMOJO",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "note": "recent listing: only 69 sessions of history (closing high taken over those)",
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 652.6,
-   "published_close": 652.6,
-   "closing_high_252": 652.6,
-   "intraday_high_252": 661.0,
-   "flip_bars_ago": 1,
-   "pct_from_intraday_high": -1.27,
-   "flagged": false
-  },
-  {
-   "symbol": "SANCODE",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [
-    "not enough the price feed history to verify"
-   ],
-   "flagged": true
-  },
-  {
-   "symbol": "SOBME",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [
-    "not enough the price feed history to verify"
-   ],
-   "flagged": true
-  },
-  {
-   "symbol": "TEMPSENS",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "note": "recent listing: only 82 sessions of history (closing high taken over those)",
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 607.1,
-   "published_close": 607.1,
-   "closing_high_252": 607.1,
-   "intraday_high_252": 634.85,
-   "flip_bars_ago": 13,
-   "pct_from_intraday_high": -4.37,
-   "flagged": false
-  },
-  {
-   "symbol": "TOTAL",
-   "kind": "entry",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "green",
-   "recomputed_colour": "green",
-   "feed_last_bar": "2026-12-28",
-   "close": 94.04,
-   "published_close": 94.04,
-   "closing_high_252": 94.04,
-   "intraday_high_252": 94.95,
-   "flip_bars_ago": 117,
-   "pct_from_intraday_high": -0.96,
-   "flagged": false
-  },
   {
    "symbol": "HUBTOWN",
    "kind": "exit",
@@ -173,22 +24,6 @@
    "intraday_high_252": 286.15,
    "flip_bars_ago": 41,
    "pct_from_intraday_high": -49.84,
-   "flagged": false
-  },
-  {
-   "symbol": "NH",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-28",
-   "close": 1929.7,
-   "published_close": 1929.7,
-   "closing_high_252": 2115.9,
-   "intraday_high_252": 2135.0,
-   "flip_bars_ago": 38,
-   "pct_from_intraday_high": -9.62,
    "flagged": false
   },
   {
@@ -208,22 +43,6 @@
    "flagged": false
   },
   {
-   "symbol": "QUICKHEAL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-28",
-   "close": 233.39,
-   "published_close": 233.39,
-   "closing_high_252": 317.47,
-   "intraday_high_252": 329.9,
-   "flip_bars_ago": 39,
-   "pct_from_intraday_high": -29.25,
-   "flagged": false
-  },
-  {
    "symbol": "RATNAVEER",
    "kind": "exit",
    "ok": true,
@@ -240,42 +59,17 @@
    "flagged": false
   },
   {
-   "symbol": "SALSTEEL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-28",
-   "close": 83.57,
-   "published_close": 83.57,
-   "closing_high_252": 101.33,
-   "intraday_high_252": 103.5,
-   "flip_bars_ago": 33,
-   "pct_from_intraday_high": -19.26,
-   "flagged": false
-  },
-  {
-   "symbol": "SBCL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-28",
-   "close": 392.7,
-   "published_close": 392.7,
-   "closing_high_252": 1263.2,
-   "intraday_high_252": 1284.4,
-   "flip_bars_ago": 18,
-   "pct_from_intraday_high": -69.43,
-   "flagged": false
-  },
-  {
    "symbol": "SHREEJISPG",
    "kind": "exit",
    "ok": true,
    "reasons": [],
+   "nd_bars_added": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28"
+   ],
    "published_colour": "red",
    "recomputed_colour": "red",
    "feed_last_bar": "2026-12-28",

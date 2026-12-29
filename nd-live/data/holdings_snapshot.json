@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-28T21:14:36+05:30",
- "source": "holdings (ND connector)",
+ "fetched_at": "2026-12-29T10:33:15+05:30",
+ "source": "ND connector portfolio holdings",
  "holdings": [
   {
    "symbol": "INFY",
@@ -357,12 +357,6 @@
    "invested": 774.21
   },
   {
-   "symbol": "63MOONS",
-   "qty": 4,
-   "avg_cost": 1004.6,
-   "invested": 4018.4
-  },
-  {
    "symbol": "PDSL",
    "qty": 2,
    "avg_cost": 411.95,
@@ -373,12 +367,6 @@
    "qty": 8,
    "avg_cost": 611.06,
    "invested": 4888.5
-  },
-  {
-   "symbol": "BAJAJHLDNG",
-   "qty": 1,
-   "avg_cost": 11876.0,
-   "invested": 11876.0
   },
   {
    "symbol": "BSE",
@@ -525,12 +513,6 @@
    "invested": 1440.2
   },
   {
-   "symbol": "VINYLINDIA",
-   "qty": 15,
-   "avg_cost": 318.99,
-   "invested": 4784.85
-  },
-  {
    "symbol": "ZENTEC",
    "qty": 2,
    "avg_cost": 2046.5,
@@ -639,10 +621,16 @@
    "invested": 4891.68
   },
   {
+   "symbol": "ASTRAMICRO",
+   "qty": 2,
+   "avg_cost": 1903.0,
+   "invested": 3806.0
+  },
+  {
    "symbol": "SBCL",
-   "qty": 4,
+   "qty": 12,
    "avg_cost": 398.33,
-   "invested": 1593.33
+   "invested": 4780.0
   },
   {
    "symbol": "NYKAA",
@@ -757,12 +745,6 @@
    "qty": 19,
    "avg_cost": 101.15,
    "invested": 1921.85
-  },
-  {
-   "symbol": "TVSMOTOR",
-   "qty": 1,
-   "avg_cost": 4505.9,
-   "invested": 4505.9
   },
   {
    "symbol": "DALMIASUG",
@@ -957,12 +939,6 @@
    "invested": 1805.25
   },
   {
-   "symbol": "ADANIPORTS",
-   "qty": 1,
-   "avg_cost": 1951.2,
-   "invested": 1951.2
-  },
-  {
    "symbol": "MCX",
    "qty": 37,
    "avg_cost": 3292.97,
@@ -1041,12 +1017,6 @@
    "invested": 1499.9
   },
   {
-   "symbol": "HCLTECH",
-   "qty": 27,
-   "avg_cost": 1596.41,
-   "invested": 43103.0
-  },
-  {
    "symbol": "LUMAXTECH",
    "qty": 1,
    "avg_cost": 2359.2,
@@ -1057,12 +1027,6 @@
    "qty": 13,
    "avg_cost": 363.15,
    "invested": 4720.95
-  },
-  {
-   "symbol": "SPORTKING",
-   "qty": 18,
-   "avg_cost": 263.4,
-   "invested": 4741.2
   },
   {
    "symbol": "GOKEX",

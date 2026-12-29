@@ -2496,39 +2496,39 @@
 }
 },
 "BBOX": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 195359113216,
+"marketCap": 174269218816,
 "returnOnEquity": 0.20944999,
 "profitMargins": 0.03469,
 "earningsGrowth": 0.258,
 "revenueGrowth": 0.222,
 "debtToEquity": 109.552,
-"trailingPE": 79.25072
+"trailingPE": 70.695244
 }
 },
 "DIACABS": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 248827445248,
+"marketCap": 240663789568,
 "returnOnEquity": 11.51781,
 "profitMargins": 0.09823,
 "earningsGrowth": 2.528,
 "revenueGrowth": 1.354,
 "debtToEquity": 259.046,
-"trailingPE": 81.57843
+"trailingPE": 78.90196
 }
 },
 "ENGINERSIN": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 170607951872,
+"marketCap": 193679802368,
 "returnOnEquity": 0.29681,
 "profitMargins": 0.23733,
 "earningsGrowth": 1.349,
 "revenueGrowth": -0.105,
 "debtToEquity": 0.468,
-"trailingPE": 19.019423
+"trailingPE": 21.591478
 }
 },
 "JSWSTEEL": {
@@ -2568,27 +2568,27 @@
 }
 },
 "ZENTEC": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 168204599296,
+"marketCap": 164525686784,
 "returnOnEquity": 0.12149,
 "profitMargins": 0.24957001,
 "earningsGrowth": 0.509,
 "revenueGrowth": 0.988,
 "debtToEquity": 1.392,
-"trailingPE": 79.8122
+"trailingPE": 76.69182
 }
 },
 "HCLTECH": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 3914051092480,
+"marketCap": 3793606410240,
 "returnOnEquity": 0.24648,
 "profitMargins": 0.13247,
 "earningsGrowth": 0.108,
 "revenueGrowth": 0.022,
 "debtToEquity": 7.905,
-"trailingPE": 21.395178
+"trailingPE": 20.736795
 }
 },
 "AJAXENGG": {
@@ -2880,15 +2880,15 @@
 }
 },
 "BLISSGVS": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 79902375936,
+"marketCap": 79162875904,
 "returnOnEquity": 0.13321,
 "profitMargins": 0.15006,
 "earningsGrowth": 0.894,
 "revenueGrowth": 0.282,
 "debtToEquity": 1.694,
-"trailingPE": 50.50101
+"trailingPE": 50.033627
 }
 },
 "CENTUM": {
@@ -2904,111 +2904,111 @@
 }
 },
 "CHALET": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 201693593600,
+"marketCap": 205701185536,
 "returnOnEquity": 0.15943,
 "profitMargins": 0.27301002,
 "earningsGrowth": 0.396,
 "revenueGrowth": -0.317,
 "debtToEquity": 69.95,
-"trailingPE": 33.872746
+"trailingPE": 34.545788
 }
 },
 "GRAPHITE": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 169586016256,
+"marketCap": 152627412992,
 "returnOnEquity": 0.038259998,
 "profitMargins": 0.07433,
 "earningsGrowth": 0.251,
 "revenueGrowth": 0.133,
 "debtToEquity": 4.576,
-"trailingPE": 67.391304
+"trailingPE": 65.647064
 }
 },
 "HUBTOWN": {
-"t": 1797779283.5591123,
+"t": 1798520763.1027927,
 "d": {
-"marketCap": 46935617536,
+"marketCap": 21888600064,
 "returnOnEquity": 0.036930002,
 "profitMargins": 0.11314,
 "earningsGrowth": -0.434,
 "revenueGrowth": 1.269,
 "debtToEquity": 43.503,
-"trailingPE": 46.24374
+"trailingPE": 21.820944
 }
 },
 "SEDEMAC": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 162539732992,
+"marketCap": 169041330176,
 "returnOnEquity": null,
 "profitMargins": 0.10187,
 "earningsGrowth": 0.273,
 "revenueGrowth": 0.398,
 "debtToEquity": 67.445,
-"trailingPE": 126.85537
+"trailingPE": 131.92958
 }
 },
 "SOLARA": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 38462271488,
+"marketCap": 36640501760,
 "returnOnEquity": 0.0274,
 "profitMargins": 0.02406,
 "earningsGrowth": null,
 "revenueGrowth": 0.331,
 "debtToEquity": 41.101,
-"trailingPE": 106.26667
+"trailingPE": 101.23333
 }
 },
 "UNIMECH": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 102313009152,
+"marketCap": 99253805056,
 "returnOnEquity": 0.11715999,
 "profitMargins": 0.25461,
 "earningsGrowth": 1.026,
 "revenueGrowth": 0.984,
 "debtToEquity": 22.279,
-"trailingPE": 116.184975
+"trailingPE": 112.71099
 }
 },
 "UNIVPHOTO": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 6896360448,
+"marketCap": 7519769600,
 "returnOnEquity": 0.013660001,
 "profitMargins": 0.71828,
 "earningsGrowth": null,
 "revenueGrowth": -0.58,
 "debtToEquity": null,
-"trailingPE": 59.266228
+"trailingPE": 64.62371
 }
 },
 "VSSL": {
-"t": 1797779283.5591123,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 39109357568,
+"marketCap": 40904597504,
 "returnOnEquity": 0.12663999,
 "profitMargins": 0.08166,
 "earningsGrowth": 0.506,
 "revenueGrowth": 0.388,
 "debtToEquity": 12.191,
-"trailingPE": 24.907637
+"trailingPE": 25.390156
 }
 },
 "BELRISE": {
-"t": 1797861982.1427274,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 270657470464,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 45.4302
+"marketCap": 282601816064,
+"returnOnEquity": 0.08934,
+"profitMargins": 0.053049996,
+"earningsGrowth": 0.074,
+"revenueGrowth": 0.167,
+"debtToEquity": 20.305,
+"trailingPE": 46.977497
 }
 },
 "DYNAMATECH": {
@@ -3036,15 +3036,15 @@
 }
 },
 "HALDYNGL": {
-"t": 1797861982.1427274,
+"t": 1798520887.8439643,
 "d": {
-"marketCap": 8834092032,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 25.091602
+"marketCap": 9154990080,
+"returnOnEquity": 0.14869,
+"profitMargins": 0.06906,
+"earningsGrowth": 0.88,
+"revenueGrowth": 0.219,
+"debtToEquity": 46.753,
+"trailingPE": 26.003054
 }
 },
 "HARSHA": {

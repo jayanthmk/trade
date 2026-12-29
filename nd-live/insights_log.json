@@ -676,6 +676,38 @@
     "exits_ordered": 8,
     "entries_ordered": 9
    }
+  },
+  {
+   "as_of": "2026-12-28",
+   "written_at": "2026-12-29T10:38:21+05:30",
+   "confidence": "medium",
+   "maturity": "76 closed trades, a fair sample; open book still large.",
+   "headline": "Needs attention: the live mean is -8.96% a trade against 5.57% for the full backtest pool, and the bootstrap sits at the 0.1 percentile with 76 closed trades, so the edge is not showing.",
+   "points": [
+    {
+     "label": "Exits filled, entries cancelled",
+     "text": "NH, QUICKHEAL, SALSTEEL and SBCL exits filled at the open for Rs-5,507 together, and the nine pending entry orders are gone. Four more exit signals have orders waiting for the next fills.",
+     "facts": [
+      "swing.today"
+     ]
+    },
+    {
+     "label": "Shorts without protection",
+     "text": "Several option shorts have no stop in the super-order book, and the BOSCHLTD and SOLARINDS put shorts have no hedge. BPCL, ABB, SHRIRAMFIN and DIXON each show a hedge signal.",
+     "facts": [
+      "risk_daily.discipline_checks",
+      "behaviour.naked"
+     ]
+    },
+    {
+     "label": "Month so far",
+     "text": "Only 4 of 58 closed trades this month won, a fair sample. The average loss was -10.21%, so the missing piece is winners, not a lack of exits.",
+     "facts": [
+      "swing.month_trades"
+     ]
+    }
+   ],
+   "action": "Hedge or close the BOSCHLTD and SOLARINDS put shorts and add stops on the option shorts after the stock exits are done."
   }
  ]
 }

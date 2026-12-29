@@ -1,8 +1,8 @@
 {
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
- "as_of": "2026-12-28",
- "positions_fetched_at": "2026-12-28T21:15:28.526544+05:30",
+ "as_of": "2026-12-29",
+ "positions_fetched_at": "2026-12-29T10:34:31.295606+05:30",
  "open": {
   "DIXON|2027-01-25|11000PE": {
    "symbol": "DIXON",
@@ -18,7 +18,7 @@
    "level": 12550.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 403.5483,
+   "atr": 405.052,
    "spot_at_first_seen": 12570.0,
    "ha_colour": "red",
    "ivp": 68,
@@ -51,7 +51,7 @@
    "level": 13812.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 403.5483,
+   "atr": 405.052,
    "spot_at_first_seen": 12570.0,
    "ha_colour": "red",
    "ivp": 68,
@@ -86,7 +86,7 @@
    "level": 288.05,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 6.4777,
+   "atr": 6.7413,
    "spot_at_first_seen": 300.6,
    "ha_colour": "red",
    "ivp": 63,
@@ -169,7 +169,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "CGPOWER|2027-01-25|940CE": {
    "symbol": "CGPOWER",
@@ -383,7 +385,7 @@
    "level": 7808.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 171.6366,
+   "atr": 175.5317,
    "spot_at_first_seen": 7573.0,
    "ha_colour": "green",
    "ivp": 29,
@@ -416,7 +418,7 @@
    "level": 6855.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 171.6366,
+   "atr": 175.5317,
    "spot_at_first_seen": 7573.0,
    "ha_colour": "green",
    "ivp": 29,
@@ -680,7 +682,7 @@
    "level": 20765.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 537.2276,
+   "atr": 545.4758,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -713,7 +715,7 @@
    "level": 18050.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 537.2276,
+   "atr": 545.4758,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -812,7 +814,7 @@
    "level": 13812.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 403.5483,
+   "atr": 405.052,
    "spot_at_first_seen": 12325.0,
    "ha_colour": "red",
    "ivp": 35,
@@ -880,7 +882,7 @@
    "level": 312.5,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 6.4777,
+   "atr": 6.7413,
    "spot_at_first_seen": 292.8,
    "ha_colour": "green",
    "ivp": 11,
