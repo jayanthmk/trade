@@ -65,7 +65,7 @@ function momRender() {
   if (!c.rank) body = '<div class="a2-pending"><b>No ranking file for ' + ndEsc(WORKSPACES[ws].label) + ' yet.</b><br>Run /mom-rank to write ' + ndEsc(momUrl(ws, 'mom_rank.json')) + '.</div>';
   else body = momSt.tab === 'universe' ? momUniverse(c, rb) : momSt.tab === 'positions' ? momPositions(c, rb, hol) : momPerformance(c);
   root.innerHTML = '<div class="ndm-tabs" role="tablist" style="margin-bottom:12px">' + tabs.map(t => '<button class="ndm-tab' + (momSt.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (momSt.tab === t[0]) + '" onclick="momTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>'
-    + (c.rank ? momAlertHtml(rb, c.rank) : '') + body;
+    + (typeof n500Html === 'function' ? n500Html() : '') + (c.rank ? momAlertHtml(rb, c.rank) : '') + body;
   momNavBadge(rb);
 }
 function momNavBadge(rb) {

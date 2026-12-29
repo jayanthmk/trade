@@ -24,6 +24,7 @@ function todayPanel(id, rows, total, extra) {
 }
 // ND and AZ: the Options row of the existing panel (its other rows are drawn by d2RenderActions)
 function todayRefresh() {
+  try { n500Alert(); } catch (e) {}
   if (WS.id === 'nd' || WS.id === 'az') {
     const o = todayOpt(), set = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
     set('d2-r-opt', o.html); set('d2-r-opt-s', o.st);
@@ -38,6 +39,7 @@ function todayAfterCc() {
   todayRefresh();
 }
 function icToday() {
+  try { n500Alert(); } catch (e) {}
   const S = (window._ic && window._ic.stocks) || [];
   const entries = S.filter(s => s.signal === 'ENTRY'), o = todayOpt();
   const chips = entries.length ? entries.map(s => todayChip('', `${s.symbol} ×${s.qty_to_buy}`, `New 52-week closing low: about ₹${icNum(s.cost_at_signal, 0)}`, "document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})")).join('') : todayNone('No stock closed at a new 52-week low');
@@ -47,6 +49,7 @@ function icToday() {
 }
 // MC: the holdings rules of mcHoldBlock (exit: below the EMA and in profit; add: RSI under 30 or a fresh 50 EMA cross) and the Score 80+ buys
 function mcToday() {
+  try { n500Alert(); } catch (e) {}
   const g = window._mcSig, H = window._mcH; if (!g) return;
   const R = g.rules || {}, buyAt = R.buy_at_score || 80, sigBy = {}; (g.stocks || []).forEach(x => sigBy[x.symbol] = x);
   const held = new Set(H ? (H.holdings || []).map(h => h.symbol) : []), mine = H ? (H.holdings || []).filter(h => h.in_mc_universe) : [];
@@ -59,4 +62,29 @@ function mcToday() {
     todayRow('Sell', 'Closed below the ' + (R.ema_period || 50) + ' EMA, in profit', exits.length ? exits.map(h => todayChip('sell', `${h.symbol} ×${h.qty}`, 'Sell the whole position', goPos)).join('') : todayNone(H ? 'No exits' : 'No holdings pulled yet: run /mc-refresh'), exits.length ? `${exits.length} to sell` : ''),
     todayRow('Buy: score ' + buyAt + '+', 'Not held, first quantity max(1, Rs500 / price)', buys.length ? buys.slice(0, cap).map(s => todayChip('', `${s.symbol} ${s.score}`, 'Score ' + s.score, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('No stock at a buy score'), buys.length ? `${buys.length} to buy` : ''),
     todayRow('Add', 'Double the position, no trade in the last 7 days', adds.length ? adds.map(a => todayChip('', `${a.h.symbol} ×${a.h.qty}`, a.why, goPos)).join('') : todayNone(H ? 'No adds' : ''), adds.length ? `${adds.length} to add` : '')], exits.length + buys.length + adds.length);
+}
+
+// ── Nifty 500 vs 200 EMA alert (user 2026-12-29: the momentum strategies hold positions only while the Nifty 500 is above its 200 EMA; shown as an alert on every workspace) ──
+// market-data/n500_regime.json (scripts/n500_regime.py, run by each refresh). Information only: nothing is sold or blocked by it.
+const n500St = { j: null, asked: false };
+function n500Ensure() {
+  if (n500St.asked) return; n500St.asked = true;
+  fetch('market-data/n500_regime.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).then(j => { n500St.j = j; n500Alert(); try { if (typeof momRender === 'function' && document.getElementById('mom-root') && document.getElementById('mom-root').offsetParent) momRender(); } catch (e) {} }).catch(() => { n500St.asked = false; });
+}
+function n500Html() {
+  const j = n500St.j; if (!j) { n500Ensure(); return ''; }
+  const below = j.state === 'below', d = x => new Date(x + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const stale = (Date.now() - new Date(j.as_of + 'T00:00:00').getTime()) / 864e5 > 5;
+  const head = below ? 'Nifty 500 is BELOW its 200 EMA: momentum cash signal' : 'Nifty 500 is above its 200 EMA: momentum positions allowed';
+  const body = (below ? 'Below since ' : 'Above since ') + d(j.since) + ' (' + j.age_td + ' session' + (j.age_td === 1 ? '' : 's') + ') · close ' + Math.round(j.close).toLocaleString('en-IN') + ' vs EMA ' + Math.round(j.ema200).toLocaleString('en-IN') + ' (' + (j.vs_ema_pct >= 0 ? '+' : '') + j.vs_ema_pct.toFixed(1) + '%) · ' + j.crossings_12m + ' crossings in 12 months'
+    + (below ? '. The backtests hold no momentum positions in this state; information only, nothing is sold for you.' : '.') + (stale ? ' Data is from ' + d(j.as_of) + ': run the refresh.' : '');
+  return '<div class="mom-alert ' + (below ? 'mom-alert-on' : '') + '" role="status"><b>' + (below ? '● ' : '') + ndEsc(head) + '</b><span>' + ndEsc(body) + '</span></div>';
+}
+// Dashboard: one banner just above this workspace's Today panel (ND / AZ: d2-actions, IC: ic-today, MC: mc-today)
+function n500Alert() {
+  const target = document.getElementById(WS.id === 'ic' ? 'ic-today' : WS.id === 'mc' ? 'mc-today' : 'd2-actions'); if (!target) return;
+  let el = document.getElementById('n500-alert');
+  if (!el) { el = document.createElement('div'); el.id = 'n500-alert'; }
+  if (el.nextElementSibling !== target) target.parentNode.insertBefore(el, target);
+  el.innerHTML = n500Html();
 }

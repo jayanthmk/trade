@@ -140,6 +140,7 @@ function wsApply() {
     if (t.dataset.page === 'covcall') t.style.display = WS.id === 'mc' ? 'none' : '';   // MC has no Options tab (user, 2026-12-27)   // IC (user, 2026-12-07): Dashboard, Universe and Options only, no swing trading
   });
   if (typeof momNavInit === 'function') momNavInit();   // rebalance-week badge on the Momentum tab
+  if (typeof n500Alert === 'function') n500Alert();   // Nifty 500 vs 200 EMA banner sits above this workspace's Today panel
   const sig = document.getElementById('signal-run-info'); // "Signals: …" comes from the sheet feed only
   if (sig) sig.style.visibility = WS.id === 'az' ? '' : 'hidden';
   const cur = wsActivePageId();
