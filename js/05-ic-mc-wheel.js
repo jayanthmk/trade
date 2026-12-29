@@ -25,39 +25,23 @@ async function mcEnsure() {
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC data.</b><br>' + ndEsc(e.message) + ' — run python mc-live/scripts/build_mc_universe.py and build_mc_signals.py to generate it.</div>'; }
 }
 const mcSt = { q: '', ex: 'all', band: 'all', sig: 'all', score: 'buy', rsiMax: '', vsMin: '', vsMax: '', sort: 'score', dir: -1 };
-function mcHoldBlock(g, withOther) {
-  const R = g.rules || {};
-  // Your MC holdings (holdings_snapshot.json) against the strategy: exit above average cost below the 50 EMA, add on RSI under 30 or a 50 EMA cross within 7 sessions. Information only.
-  const sigBy = {}; (g.stocks || []).forEach(x => sigBy[x.symbol] = x);
-  const H = window._mcH, mine = H ? (H.holdings || []).filter(h => h.in_mc_universe) : [], other = H ? (H.holdings || []).length - mine.length : 0;
-  const money = n => (n < 0 ? '−' : '') + 'Rs' + Math.round(Math.abs(n)).toLocaleString('en-IN');
-  const FU = (window._mcF && window._mcF.stocks) || {};
-  const fcell = s => { const f = FU[s]; if (!f) return '<td class="txt" style="opacity:.55">Not pulled</td>';
-    const c = f.verdict === 'Sound' ? 'var(--green)' : f.verdict === 'Watch' ? 'var(--amber)' : 'var(--red)', n = (v, d) => v == null ? '–' : v.toFixed(d);
-    return '<td class="txt" title="P/E ' + n(f.pe, 1) + ' (industry ' + n(f.industry_pe, 1) + ') · P/B ' + n(f.pb, 1) + ' · ROE ' + n(f.roe, 1) + '% · D/E ' + n(f.de, 1) + ' · EPS ' + n(f.eps, 1) + ' · mcap Rs' + (f.mcap_cr || 0).toLocaleString('en-IN') + ' Cr"><b style="color:' + c + '">' + f.verdict + '</b>' + (f.flags.length ? '<div style="font-size:11px;opacity:.75">' + ndEsc(f.flags.join('; ')) + '</div>' : '') + '</td>'; };
-  const hrows = mine.map(h => { const x = sigBy[h.symbol], inv = h.qty * h.avg_cost;
-    if (!x) return '<tr><td><b>' + ndEsc(h.symbol) + '</b></td><td style="text-align:right">' + h.qty + '</td><td style="text-align:right">' + h.avg_cost + '</td><td colspan="8" class="txt" style="opacity:.6">No candle data for this stock yet</td></tr>';
-    const val = h.qty * x.cmp, pl = val - inv, pc = pl / inv * 100, below = x.cmp < x.ema50, inProfit = x.cmp > h.avg_cost;
-    const st = below && inProfit ? ['var(--red)', 'Exit: closed below the ' + R.ema_period + ' EMA in profit. Sell all ' + h.qty]
-      : (x.rsi_low || x.cross7) ? ['var(--green)', 'Add ' + h.qty + ' (' + (x.rsi_low ? 'RSI under ' + R.rsi_below : 'crossed above the ' + R.ema_period + ' EMA') + '), if no buy in the last 7 days']
-      : below ? ['var(--amber)', 'Hold: below the EMA but in loss, no exit'] : ['inherit', 'Hold'];
-    return '<tr><td><b class="stk">' + ndEsc(h.symbol) + '</b></td><td style="text-align:right">' + h.qty + '</td><td style="text-align:right">' + h.avg_cost.toLocaleString('en-IN') + '</td><td style="text-align:right">' + x.cmp.toLocaleString('en-IN') + '</td><td style="text-align:right">' + money(inv) + '</td><td style="text-align:right">' + money(val) + '</td><td style="text-align:right;color:' + (pl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pl >= 0 ? '+' : '−') + money(Math.abs(pl)) + '</td><td style="text-align:right;color:' + (pl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pc >= 0 ? '+' : '−') + Math.abs(pc).toFixed(1) + '%</td><td style="text-align:right">' + x.ema50.toLocaleString('en-IN') + '</td><td style="text-align:right">' + x.rsi.toFixed(1) + '</td>' + fcell(h.symbol) + '<td class="txt" style="color:' + st[0] + ';font-weight:600">' + st[1] + '</td></tr>'; }).join('');
-  const holdBlock = '<div style="margin:14px 0 6px;font-weight:600">Your MC holdings' + (H ? ' <span style="font-weight:400;opacity:.65;font-size:12px">Pulled ' + (wsFmtT(H.fetched_at, true) || '') + ' IST · ' + wsAgo(H.fetched_at) + '</span>' : '') + '</div>'
-    + (!H ? '<div style="font-size:12px;opacity:.7">No holdings pulled yet: run /mc-refresh.</div>'
-      : !mine.length ? '<div style="font-size:12px;opacity:.7">You hold no MC stock right now' + (other ? ' (' + other + ' other holding' + (other > 1 ? 's' : '') + ' ignored)' : '') + '. Buy at a score of ' + (R.buy_at_score || 80) + ' or more.</div>'
-      : '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th style="text-align:right">Qty</th><th style="text-align:right">Avg cost</th><th style="text-align:right">CMP</th><th style="text-align:right">Invested</th><th style="text-align:right">Value</th><th style="text-align:right">P&amp;L</th><th style="text-align:right">P&amp;L %</th><th style="text-align:right">' + R.ema_period + ' EMA</th><th style="text-align:right">RSI</th><th class="txt">Fundamentals</th><th class="txt">Rule</th></tr></thead><tbody>' + hrows + '</tbody></table></div><div style="font-size:11px;opacity:.6;margin-top:4px">Add = same quantity as the current position. The 7-day no-buy check is yours to confirm (buy dates are not available). Information only: nothing is placed.</div>');
-  if (!withOther || !H) return holdBlock;
-  const others = (H.holdings || []).filter(h => !h.in_mc_universe);
-  return holdBlock + (others.length ? '<div style="margin:18px 0 6px;font-weight:600">Other holdings <span style="font-weight:400;opacity:.65;font-size:12px">not MC stocks, shown for reference</span></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th class="txt">Name</th><th style="text-align:right">Qty</th><th style="text-align:right">Avg cost</th><th style="text-align:right">Invested</th></tr></thead><tbody>'
-    + others.map(h => '<tr style="opacity:.8"><td><b>' + ndEsc(h.symbol) + '</b></td><td class="txt">' + ndEsc(h.name || '') + '</td><td style="text-align:right">' + h.qty + '</td><td style="text-align:right">' + h.avg_cost.toLocaleString('en-IN') + '</td><td style="text-align:right">' + money(h.qty * h.avg_cost) + '</td></tr>').join('') + '</tbody></table></div>' : '');
-}
+// MC Open positions page (user 2026-12-29): the old add / exit rows (50 EMA, RSI under 30) are retired with the score-80 strategy. This page lists every holding of the MC account with its rank on the weekly 12-month ROC ranking; the sleeve view with entry rank and the sell / buy list is on the Momentum Investing tab.
 async function mcposEnsure() {
   const root = document.getElementById('mcpos-root'); if (!root) return;
   try {
-    if (!window._mc || !window._mcSig) await mcEnsure();
-    else { try { const h = await fetch(WORKSPACES.mc.holdingsUrl + '?t=' + Date.now()); window._mcH = h.ok ? await h.json() : null; } catch (e) {} try { const f = await fetch(WORKSPACES.mc.holdingsUrl.replace('holdings_snapshot', 'holdings_fundamentals') + '?t=' + Date.now()); window._mcF = f.ok ? await f.json() : null; } catch (e) { window._mcF = null; } }
-    const g = window._mcSig; if (!g) { root.innerHTML = '<div class="a2-pending"><b>No MC signals yet.</b><br>Run python mc-live/scripts/build_mc_signals.py.</div>'; return; }
-    root.innerHTML = mcHoldBlock(g, true).replace('margin:14px 0 6px', 'margin:4px 0 6px');
+    try { const h = await fetch(WORKSPACES.mc.holdingsUrl + '?t=' + Date.now()); window._mcH = h.ok ? await h.json() : null; } catch (e) { window._mcH = null; }
+    await mcToday();   // loads mom_rank_roc.json into window._mcRoc
+    const H = window._mcH, R = window._mcRoc && window._mcRoc.j, tb = {}; ((R && R.table) || []).forEach(r => tb[r.symbol] = r);
+    const SP = (R && R.sleeve_positions) || {}, sb = ((R || {}).rule || {}).sell_below_rank || 40, money = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+    if (!H) { root.innerHTML = '<div class="a2-pending"><b>No holdings pulled yet.</b><br>Run /mc-refresh.</div>'; return; }
+    const hs = (H.holdings || []).slice().sort((a, b) => b.qty * b.avg_cost - a.qty * a.avg_cost);
+    const rows = hs.map(h => { const t = tb[h.symbol], cmp = t ? t.close : null, inv = h.qty * h.avg_cost, val = cmp == null ? null : h.qty * cmp, pl = val == null ? null : val - inv, sp = SP[h.symbol];
+      const rk = !t ? '<span style="opacity:.55" title="Not in the ROC universe: under ₹1,000 Cr, an ETF, or short history">not ranked</span>' : t.rank == null ? '<b style="color:var(--red)">illiquid</b>' : '<span style="' + (t.rank > sb ? 'color:var(--red);font-weight:600' : t.rank > sb - 10 ? 'color:var(--amber);font-weight:600' : '') + '">#' + t.rank + '</span>';
+      return '<tr><td class="txt"><b class="stk">' + ndEsc(h.symbol) + '</b></td><td class="txt">' + ndEsc(h.name || '') + '</td><td>' + h.qty + '</td><td>' + h.avg_cost.toLocaleString('en-IN') + '</td><td>' + (cmp == null ? '—' : cmp.toLocaleString('en-IN')) + '</td><td>' + money(inv) + '</td><td>' + (val == null ? '—' : money(val)) + '</td>'
+        + '<td style="' + (pl == null ? '' : momCol(pl)) + '">' + (pl == null ? '—' : momSigned(pl)) + '</td><td style="' + (pl == null ? '' : momCol(pl)) + '">' + (pl == null ? '—' : momPct(100 * pl / inv)) + '</td><td>' + rk + '</td><td class="txt">' + (sp ? 'Sleeve ×' + sp.qty : '<span style="opacity:.55">outside the sleeve</span>') + '</td></tr>'; }).join('');
+    root.innerHTML = '<div style="margin:4px 0 6px;font-weight:600">Your holdings <span style="font-weight:400;opacity:.65;font-size:12px">Pulled ' + (wsFmtT(H.fetched_at, true) || '') + ' IST · ' + wsAgo(H.fetched_at) + (R ? ' · ranking of ' + ndFmtDate(R.as_of) : '') + '. CMP is the ranking day\'s close.</span></div>'
+      + (hs.length ? '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th class="txt">Name</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>Invested</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th title="Rank on the weekly 12-month ROC ranking. Amber from ' + (sb - 9) + ', red below rank ' + sb + '">Rank now</th><th class="txt">Sleeve</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div style="font-size:12px;opacity:.7">No holdings in the last pull.</div>')
+      + '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Entry rank, the sell and buy list and performance are on the Momentum Investing tab. Information only.</div>';
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC positions.</b><br>' + ndEsc(e.message) + '</div>'; }
 }
 // the price feed fundamentals of the Score 80+ stocks (build_mc_fundamentals.py): Sound / Watch / Weak from loss-making, ROE under 10%, debt-to-equity over 1. Information only.
