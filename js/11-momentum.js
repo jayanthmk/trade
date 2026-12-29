@@ -191,5 +191,29 @@ function momPerformance(c) {
   return '<div style="margin-bottom:10px">' + sw + '<div class="d2-hint" style="margin-top:8px">' + note + ' Rs ' + (P.capital / 1e5).toFixed(0) + ' lakh sleeve · generated ' + ndEsc((P.generated_at || '').slice(0, 10)) + ' · prices to ' + ndEsc(P.as_of) + ' · ' + ndEsc(P.costs) + '.</div></div>'
     + k1 + '<div class="mom-grid3">' + tAll + tW + tL + '</div><div style="margin-top:13px">' + rk + '</div>' + ch1 + ch2 + yr + chk + gr + dd + cav;
 }
+// Hover candle chart (user, 2026-12-29: 'in momentum investing tab I don't see the candle chart while I hover'): any stock name in the page shows its last 126 daily candles with the 50 EMA.
+// Data: <ws>-live/data/mom_chart.json (scripts/mom_rank.py): the liquid top 100 ranks and the held stocks only; the same drawing as the MC tab (mcChartSvg).
+(function momChartInit() {
+  let pop = null, shown = null; const cache = {};
+  const el = () => pop || (pop = Object.assign(document.body.appendChild(document.createElement('div')), { className: 'cc-hapop' }));
+  const hide = () => { shown = null; if (pop) pop.style.display = 'none'; };
+  const load = ws => cache[ws] || (cache[ws] = momJson(momUrl(ws, 'mom_chart.json')));
+  document.addEventListener('mouseover', e => {
+    const t = e.target && e.target.closest ? e.target.closest('b.stk') : null;
+    if (!t || !t.closest('#mom-root')) return;
+    const sym = t.textContent.trim(); if (shown === sym) return;
+    load(momWs()).then(j => {
+      const c = j && j.chart && j.chart[sym]; if (!c || !t.matches(':hover')) return;
+      const p = el(), mc = (momCache[momWs()] || {}).rank, row = mc && (mc.table || []).find(x => x.symbol === sym);
+      p.innerHTML = '<div class="hd"><b>' + ndEsc(sym) + '</b><span>Daily candles · last ' + c.c.length + ' sessions · <b style="color:var(--accent)">50 EMA ' + c.e[c.e.length - 1] + '</b>' + (row ? ' · rank ' + (row.rank == null ? '—' : row.rank) + ' · score ' + row.score : '') + '</span></div>' + mcChartSvg(sym, c);
+      p.style.display = 'block'; shown = sym;
+      const r = t.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
+      p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.right + 12)) + 'px';
+      p.style.top = Math.max(8, Math.min(window.innerHeight - ph - 8, r.top - 20)) + 'px';
+    });
+  });
+  document.addEventListener('mouseout', e => { const t = e.target && e.target.closest ? e.target.closest('b.stk') : null; if (t && t.closest('#mom-root')) hide(); });
+  document.addEventListener('scroll', hide, true);
+})();
 // the nav badge needs the calendar only: paint it once the page has loaded and after each workspace switch
 setTimeout(() => { try { momNavInit(); } catch (e) {} }, 800);

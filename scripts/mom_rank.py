@@ -190,6 +190,31 @@ def sector_name_maps(broker):
     return sector, (lambda s: nm.get(s) or bn.get(s, ""))
 
 
+CHART_TOP, CHART_BARS = 100, 126
+
+
+def write_chart(broker, raw, as_of, syms):
+    """Daily candles + 50 EMA for the hover chart on the Momentum page (user 2026-12-29: 'no candle chart while I hover').
+    Only the liquid top CHART_TOP ranks and the held stocks carry one: the full table has up to 2,000 rows."""
+    out = {}
+    for s in dict.fromkeys(syms):
+        f = price_file(raw, s)
+        if f is None:
+            continue
+        d = pd.read_parquet(f)
+        d = d[~d.index.duplicated()].sort_index()
+        d = d[d.index <= as_of].dropna(subset=["Open", "High", "Low", "Close"])
+        if len(d) < 20:
+            continue
+        e = d["Close"].ewm(span=50, adjust=False).mean().tail(CHART_BARS)
+        d = d.tail(CHART_BARS)
+        out[s] = {"t": [int(x.strftime("%Y%m%d")) for x in d.index], "o": [round(float(v), 2) for v in d["Open"]],
+                  "h": [round(float(v), 2) for v in d["High"]], "l": [round(float(v), 2) for v in d["Low"]],
+                  "c": [round(float(v), 2) for v in d["Close"]], "e": [round(float(v), 2) for v in e]}
+    (ROOT / f"{broker}-live" / "data" / "mom_chart.json").write_text(
+        json.dumps({"as_of": str(as_of.date()), "bars": CHART_BARS, "chart": out}, separators=(",", ":")) + "\n")
+
+
 def run(broker, raw, as_of_arg):
     syms, desc = universe(broker, raw)
     rows, warn = {}, {"no_price_file": [], "excluded": {}, "blanked": {}}
@@ -254,6 +279,7 @@ def run(broker, raw, as_of_arg):
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
            "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
+    write_chart(broker, raw, as_of, [s for s in ranked[:CHART_TOP]] + [s for s in held if s in rows])
     return out
 
 
