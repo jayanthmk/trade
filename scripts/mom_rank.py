@@ -480,6 +480,12 @@ def run_roc(raw, as_of_arg):
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2)} for s in buys],
            "sell": sells, "keep": keeps, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
+    if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
+        L = ledger_load(broker)
+        L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "weekly": True, "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells],
+                                                                                     "buy": [x["symbol"] for x in out["buy"]], "slot_rs": round(slot), "equity": round(cap)}]
+        L["plans"] = L["plans"][-60:]
+        ledger_save(broker, L)
     return out
 
 
