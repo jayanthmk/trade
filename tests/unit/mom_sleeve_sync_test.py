@@ -51,6 +51,13 @@ def main():
         log, _, sl = S.mirror("mc"); assert sl["AAA"]["qty"] == 9 and sl["AAA"]["date"] == d0, sl
         (m / "holdings_snapshot.json").write_text(json.dumps({"holdings": []}))
         log, _, sl = S.mirror("mc"); assert not sl and log, log
+        # MC follows its weekly ROC ranking once mom_rank_roc.json exists (user 2026-12-29): a stock only in that universe is recorded, and the ROC file is the one kept in step
+        (m / "mom_rank_roc.json").write_text(json.dumps({"table": [{"symbol": "CCC", "close": 10.0}], "held": [], "sleeve_positions": {}}))
+        (m / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "CCC", "qty": 4, "avg_cost": 9.0}, {"symbol": "AAA", "qty": 2, "avg_cost": 5.0}]}))
+        log, _, sl = S.mirror("mc")
+        assert set(sl) == {"CCC"} and sl["CCC"]["qty"] == 4, (log, sl)
+        assert json.loads((m / "mom_rank_roc.json").read_text())["sleeve_positions"]["CCC"]["qty"] == 4
+        assert "CCC" not in json.loads((m / "mom_rank.json").read_text()).get("sleeve_positions", {})
 
         # ---- ledger: deposits, closed trades with realised profit, value log with a deposit-proof index, compounding equity, tradebook upload ----
         import mom_rank as MR

@@ -45,6 +45,11 @@ def data(broker):
     return ROOT / f"{broker}-live" / "data"
 
 
+def rf(broker, d):
+    """The ranking file this sleeve follows: MC reads its weekly ROC ranking (mom_rank_roc.json, user 2026-12-29) once it exists, every other sleeve and an MC without that file use mom_rank.json."""
+    return "mom_rank_roc.json" if broker == "mc" and (d / "mom_rank_roc.json").exists() else "mom_rank.json"
+
+
 def jload(f, default):
     try:
         return json.loads(Path(f).read_text())
@@ -73,7 +78,7 @@ def lsave(broker, L):
 
 def sync(broker, fills, dry=False, is_loose=False):
     d = data(broker)
-    rank = jload(d / "mom_rank.json", {})
+    rank = jload(d / rf(broker, d), {})
     universe = {r["symbol"] for r in rank.get("table", [])}
     skip = set()
     if broker == "nd":
@@ -135,14 +140,14 @@ def sync(broker, fills, dry=False, is_loose=False):
         if rank:   # keep the page's view in step until the next /mom-rank run (sell / keep / buy lists are not recomputed here)
             rank["sleeve_positions"] = sleeve
             rank["held"] = sorted(set(rank.get("held", [])) | set(sleeve))
-            (d / "mom_rank.json").write_text(json.dumps(rank, indent=1) + "\n")
+            (d / rf(broker, d)).write_text(json.dumps(rank, indent=1) + "\n")
     return log, ambiguous, sleeve
 
 
 def mirror(broker, dry=False):
     """MC only: sleeve = holdings of the ranked universe, from the holdings snapshot (state sync, safe to repeat)."""
     d = data(broker)
-    rank = jload(d / "mom_rank.json", {})
+    rank = jload(d / rf(broker, d), {})
     universe = {r["symbol"] for r in rank.get("table", [])}
     close = {r["symbol"]: r["close"] for r in rank.get("table", []) if r.get("close") is not None}
     pf = jload(d / "mom_portfolio.json", {})
@@ -179,7 +184,7 @@ def mirror(broker, dry=False):
     if rank:
         rank["sleeve_positions"] = new
         rank["held"] = sorted(set(rank.get("held", [])) | set(new))
-        (d / "mom_rank.json").write_text(json.dumps(rank, indent=1) + "\n")
+        (d / rf(broker, d)).write_text(json.dumps(rank, indent=1) + "\n")
     return log, [], new
 
 
@@ -198,7 +203,7 @@ def snapshot_nav(broker, when=None):
     L = lget(broker)
     if not L["deposits"]:
         return None
-    rank = jload(d / "mom_rank.json", {})
+    rank = jload(d / rf(broker, d), {})
     close = {r["symbol"]: r["close"] for r in rank.get("table", []) if r.get("close") is not None}
     live = jload(d / "mom_live_prices.json", {})
     lp = live.get("prices") or {} if (live.get("fetched_at") or "")[:10] >= (rank.get("as_of") or "") else {}
