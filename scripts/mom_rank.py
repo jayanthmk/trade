@@ -62,20 +62,30 @@ def refresh_lists():
     industry = {r["Symbol"].strip(): r.get("Industry", "").strip() for r in r500 + rmic}
     fno = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
     out = {"fetched_at": datetime.now(IST).isoformat(timespec="seconds"),
-           "source": "NSE archive ind_nifty500list.csv and ind_niftymicrocap250_list.csv (public); F&O = the monthly list in the AZ workspace on the fetch date",
+           "source": "NSE archive ind_nifty500list.csv and ind_niftymicrocap250_list.csv (public); the F&O list here is a snapshot for the backtests only; the ranking reads the live AZ list",
            "fno_month": fno.get("month"), "nifty500": sorted(n500), "microcap250": sorted(micro), "fno": sorted(fno["symbols"]),
            "names": dict(sorted(names.items())), "industry": dict(sorted(industry.items()))}
     LISTS.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"lists saved: Nifty 500 {len(n500)}, Microcap 250 {len(micro)}, F&O {len(out['fno'])} ({out['fno_month']})")
+    print(f"lists saved: Nifty 500 {len(n500)}, Microcap 250 {len(micro)}, F&O snapshot {len(out['fno'])} ({out['fno_month']}; the ranking reads the live list)")
+
+
+def fno_live():
+    """The F&O list straight from the AZ workspace (user 2026-12-29: one source, no copy). Refuses a list from an earlier month than today:
+    the monthly F&O revision is downloaded by the first /az-refresh of each month, so run that first."""
+    d = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
+    now = datetime.now(IST).strftime("%Y-%m")
+    if (d.get("month") or "") < now:
+        sys.exit(f"REFUSED: the F&O list is from {d.get('month')} but it is {now}. Run /az-refresh first (it downloads the monthly list), then rerun this.")
+    return d
 
 
 def universe(broker):
     """Symbols of one sleeve plus a short description."""
     if broker == "az":
-        d = json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())
+        d = fno_live()
         return sorted(set(d["symbols"])), f"Nifty F&O ({d.get('month')})"
     L = json.loads(LISTS.read_text())
-    n500, fno = set(L["nifty500"]), set(L["fno"])
+    n500, fno = set(L["nifty500"]), set(fno_live()["symbols"])
     if broker == "nd":
         return sorted(n500 - fno), f"Nifty 500 less F&O (lists fetched {L['fetched_at'][:10]})"
     stocks = json.loads((ROOT / "mc-live" / "data" / "mc_universe_400.json").read_text())["stocks"]
