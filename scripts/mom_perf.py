@@ -27,19 +27,27 @@ ROOT = MR.ROOT
 STT = 0.001
 RF = 0.06                                   # yearly risk-free rate for Sharpe / Sortino
 LIST_FEE = {"az": 0.0015, "nd": 0.0025, "mc": 0.0035}
-PIT_BAND = {"az": (0, 200, 0.0015), "nd": (200, 500, 0.0035), "mc": (500, 900, 0.0035)}
-PIT_TITLE = {"az": "top 200 by traded value", "nd": "ranks 201 to 500 by traded value", "mc": "ranks 501 to 900 by traded value"}
+# Point-in-time proxies (user 2026-12-29): AZ = the 200 most traded stocks; ND = the top 13% of the non-F&O, non-ETF stocks by traded value (about the
+# depth of the Nifty 500 less F&O); MC = the rest of them. Traded value = trailing 126-session median of close x volume, ranked at every month-end.
+ND_SHARE = 0.13
+PIT_FEE = {"az": 0.0015, "nd": 0.0035, "mc": 0.0035}
+PIT_TITLE = {"az": "the 200 most traded stocks", "nd": f"the top {int(ND_SHARE * 100)}% of non-F&O stocks by traded value (about the Nifty 500 less F&O in depth)",
+             "mc": f"the other {100 - int(ND_SHARE * 100)}% of non-F&O stocks by traded value (the everything-else bucket)"}
 HOLD, KEEP = MR.RULE["hold"], MR.RULE["sell_below_rank"]
 
 
 def load_all(raw):
     cl, tv = {}, {}
-    for f in sorted(glob.glob(str(Path(raw) / "*_NS.parquet"))):
+    files = {}
+    for f in sorted(glob.glob(str(Path(raw) / "*_BO.parquet"))):
+        files[Path(f).name[:-len("_BO.parquet")]] = f
+    for f in sorted(glob.glob(str(Path(raw) / "*_NS.parquet"))):             # the NSE file wins when a stock has both
+        files[Path(f).name[:-len("_NS.parquet")]] = f
+    for s, f in sorted(files.items()):
         d = pd.read_parquet(f, columns=["Close", "Volume"]).dropna(subset=["Close"])
         d = d[~d.index.duplicated()]
         if len(d) < 260:
             continue
-        s = Path(f).name[:-len("_NS.parquet")]
         cl[s] = d["Close"]; tv[s] = d["Close"] * d["Volume"]
     df = pd.concat(cl, axis=1).sort_index()
     TV = pd.concat(tv, axis=1).sort_index().reindex(df.index)
@@ -248,9 +256,9 @@ def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, b
     return m
 
 
-def run(broker, df, TV, C, bars, scores, liq_rank, draws):
+def run(broker, raw, df, TV, C, bars, scores, liq_rank, LIQ, pool_pct, draws):
     cap = MR.SLEEVE_CAPITAL[broker]
-    syms, desc = MR.universe(broker)
+    syms, desc = MR.universe(broker, raw)
     col = {s: i for i, s in enumerate(df.columns)}
     in_list = np.array([s in set(syms) for s in df.columns])
     T, S = C.shape
@@ -260,13 +268,18 @@ def run(broker, df, TV, C, bars, scores, liq_rank, draws):
     extra = [("RSI 1, 3, 6 months", scores["short"]), ("12-month return skipping the last month", scores["ret"])]
     names = list(df.columns)
     fee = np.full(S, STT + LIST_FEE[broker])
-    sc = scenario("list", "Backtest on today's list", f"{desc}; {int(in_list.sum())} stocks with enough history", df, C, fee, reb, scores["rule"], in_list, cap, names, draws, in_list, extra)
+    in_liq = in_list[None, :] & LIQ                                   # the liquidity rule: rank, skip stocks under Rs 1 Cr a day, count liquid stocks only
+    sc = scenario("list", "Backtest on today's list", f"{desc}; {int(in_list.sum())} stocks with enough history; Rs 1 Cr a day liquidity rule", df, C, fee, reb, scores["rule"], in_liq, cap, names, draws, in_liq, extra)
     if sc:
         out["scenarios"].append(sc)
-    lo, hi, slip = PIT_BAND[broker]
-    sel = (liq_rank >= lo) & (liq_rank < hi)
-    fee2 = np.full(S, STT + slip)
-    sp = scenario("pit", "Point-in-time, no curated list", f"The universe is picked by rule at each month-end: {PIT_TITLE[broker]} (trailing 6-month median traded value) over every listed stock in the price files", df, C, fee2, reb, scores["rule"], sel, cap, names, draws, sel, extra)
+    if broker == "az":
+        sel = (liq_rank < 200) & LIQ
+    elif broker == "nd":
+        sel = (pool_pct > 1 - ND_SHARE) & LIQ
+    else:
+        sel = (pool_pct <= 1 - ND_SHARE) & ~np.isnan(pool_pct) & LIQ
+    fee2 = np.full(S, STT + PIT_FEE[broker])
+    sp = scenario("pit", "Point-in-time, no curated list", f"The universe is picked by rule at each month-end: {PIT_TITLE[broker]} (trailing 6-month median traded value); Rs 1 Cr a day liquidity rule", df, C, fee2, reb, scores["rule"], sel, cap, names, draws, sel, extra)
     if sp:
         out["scenarios"].append(sp)
     (ROOT / f"{broker}-live" / "data" / "mom_perf.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
@@ -290,10 +303,15 @@ def main():
         row = liq[t]; ok = ~np.isnan(row)
         if ok.sum() > 50:
             o = np.argsort(-row[ok]); rr = np.empty(ok.sum()); rr[o] = np.arange(ok.sum()); liq_rank[t, ok] = rr
+    LIQ = (TV.rolling(60, min_periods=30).median().values >= MR.LIQ_MIN_CR * 1e7)      # known at each month-end close
+    fno = set(MR.fno_live()["symbols"])
+    pool = np.array([(s not in fno) and not MR.is_etf(s) for s in df.columns])
+    tvm = TV.rolling(126, min_periods=60).median().values.copy(); tvm[:, ~pool] = np.nan
+    pool_pct = pd.DataFrame(tvm).rank(axis=1, pct=True).values
     ret = np.full((T, S), np.nan); ret[252:] = C[231:T - 21] / C[:T - 252] - 1; ret[bars <= 252] = np.nan
     scores = {"rule": rsi_avg(df, MR.PERIODS, 253), "short": rsi_avg(df, (21, 63, 126), 127), "ret": ret}
     for b in (MR.BROKERS if a.broker == "all" else [a.broker]):
-        o = run(b, df, TV, C, bars, scores, liq_rank, a.draws)
+        o = run(b, raw, df, TV, C, bars, scores, liq_rank, LIQ, pool_pct, a.draws)
         for s in o["scenarios"]:
             print(f"{b.upper()} {s['key']:4s} CAGR {s['cagr_pct']}%  maxDD {s['max_dd_pct']}%  trades {s['all_trades']['count']}  win {s['winners']['share_pct']}%  "
                   f"bench {s['benchmark']['cagr_pct']}%  random median {s['random_null']['median_cagr_pct']}%  {s['start']} to {s['end']}", flush=True)

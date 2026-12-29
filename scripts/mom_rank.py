@@ -4,12 +4,14 @@
 One rule set, three separate universes (no stock is in two of them):
   AZ  Nifty F&O                                         (az-live/data/fno_universe.json, AZ's own list)
   ND  Nifty 500 less F&O                                (market-data/mom_lists.json)
-  MC  Microcap 250 + the MC microcap bucket (MICRO in mc-live/data/mc_universe_400.json), less Nifty 500 and F&O
-Rule (backtested in mc-live/scripts/backtest_mom_robust.py; rule-based tests say plan on 15-25%, not the 28-35% of today's lists):
+  MC  everything else (user 2026-12-29): every stock in the backtester's price files that is not F&O, not in the Nifty 500 and not an ETF
+Rule (backtested in mc-live/scripts/backtest_mom_robust.py and the 2026-12-29 universe tests; rule-based tests say plan on 15-25%, not the 28-35% of today's lists):
   score = average of Wilder RSI(63), RSI(126), RSI(252) on daily closes (about 3, 6 and 12 months), needs 253 closes;
   rank on the last trading day of each month; orders (by hand) at the next session's close;
   hold the top 20 at equal weight, whole shares; sell a holding whose rank is below 40; fill each empty slot with the
-  best-ranked stock not held. No stops, no market filter, no 200 EMA filter, no liquidity filter.
+  best-ranked stock not held. No stops, no market filter, no 200 EMA filter.
+  Liquidity (user 2026-12-29, all three sleeves): rank everyone, then skip any stock under Rs 1 Cr a day (median of the last 60 sessions' close x volume);
+  the buy list and the sell-below-40 test use the rank among the liquid stocks only, so a holding that turns illiquid is sold.
 Data hygiene as in the backtest: a single-day close move beyond +-60% is treated as a bad print (circuits are 20%) and blanked.
 
   python scripts/mom_rank.py --refresh-lists        # download the Nifty 500 and Microcap 250 lists, snapshot F&O -> market-data/mom_lists.json
@@ -39,7 +41,10 @@ NSE = "https://nsearchives.nseindia.com/content/indices/"
 REPO, BRANCH = "https://github.com/jayanthmk/trade", "backfill-checkpoints"
 ALIAS = {"ICICILIFE": "ICICIPRULI"}  # renamed stock: the price file still carries the old symbol
 RULE = {"score": "mean of Wilder RSI over 63, 126, 252 sessions", "rebalance": "last trading day of the month, orders at the next session's close",
-        "hold": 20, "sell_below_rank": 40, "min_closes": 253, "bad_move_blank_pct": 60, "weights": "equal"}
+        "hold": 20, "sell_below_rank": 40, "min_closes": 253, "bad_move_blank_pct": 60, "weights": "equal",
+        "min_traded_cr": 1.0, "liquidity": "after ranking, skip a stock under Rs 1 Cr a day (60-session median traded value); ranks and the sell-below-40 test count liquid stocks only"}
+LIQ_MIN_CR = RULE["min_traded_cr"]
+NON_STOCKS = {"GOLDBEES", "LIQUIDCASE", "MIDCAPETF", "NIFTYIETF", "SMALLCAP"}   # ETFs that sit in the backtester's price files; any symbol ending BEES / ETF is skipped too
 PERIODS = (63, 126, 252)
 BROKERS = ("az", "nd", "mc")
 SLEEVE_CAPITAL = {"az": 2_000_000, "nd": 2_000_000, "mc": 200_000}   # user 2026-12-28: AZ Rs20 lakh, ND Rs20 lakh, MC Rs2 lakh; 20 positions at 5% each
@@ -79,7 +84,21 @@ def fno_live():
     return d
 
 
-def universe(broker):
+def is_etf(s):
+    return s in NON_STOCKS or s.endswith("BEES") or s.endswith("ETF")
+
+
+def price_file(raw, s):
+    """The stock's parquet file: the NSE file, else the BSE-only one. None when there is none."""
+    s = ALIAS.get(s, s)
+    for suf in ("_NS", "_BO"):
+        f = raw / f"{s}{suf}.parquet"
+        if f.exists():
+            return f
+    return None
+
+
+def universe(broker, raw=None):
     """Symbols of one sleeve plus a short description."""
     if broker == "az":
         d = fno_live()
@@ -88,9 +107,11 @@ def universe(broker):
     n500, fno = set(L["nifty500"]), set(fno_live()["symbols"])
     if broker == "nd":
         return sorted(n500 - fno), f"Nifty 500 less F&O (lists fetched {L['fetched_at'][:10]})"
-    stocks = json.loads((ROOT / "mc-live" / "data" / "mc_universe_400.json").read_text())["stocks"]
-    bucket_b = {s["symbol"] for s in stocks if s["bucket"] == "MICRO"}
-    return sorted((set(L["microcap250"]) | bucket_b) - n500 - fno), f"Microcap 250 + MC microcap bucket, less Nifty 500 and F&O (lists fetched {L['fetched_at'][:10]})"
+    if raw is None:
+        sys.exit("REFUSED: the MC universe is read from the price files; pass the checkpoints folder")
+    stems = {f.name[:-len(".parquet")][:-3] for f in raw.glob("*.parquet")}
+    return sorted(s for s in stems if s not in n500 and s not in fno and not is_etf(s)), \
+        f"Everything else: price-file stocks not in F&O or the Nifty 500, no ETFs (Nifty 500 fetched {L['fetched_at'][:10]})"
 
 
 def sync_checkpoints(dest):
@@ -121,9 +142,12 @@ def is_rebalance_day(d):
 
 def score_stock(f, as_of):
     """(row, warning). row = dict(score, rsi63, rsi126, rsi252, close, last) or None."""
-    c = pd.read_parquet(f, columns=["Close"])["Close"].dropna()
-    c = c[~c.index.duplicated()].sort_index()
-    c = c[c.index <= as_of]
+    d = pd.read_parquet(f, columns=["Close", "Volume"])
+    d = d[~d.index.duplicated()].sort_index()
+    d = d[d.index <= as_of]
+    c = d["Close"].dropna()
+    tv = (d["Close"] * d["Volume"]).dropna().tail(60)
+    tv_cr = float(tv.median() / 1e7) if len(tv) else 0.0
     if len(c) < 2:
         return None, "no bars"
     blanked = 0
@@ -138,7 +162,7 @@ def score_stock(f, as_of):
     if any(np.isnan(v) for v in r.values()):
         return None, "RSI undefined"
     row = {"score": float(np.mean(list(r.values()))), "rsi63": float(r[63]), "rsi126": float(r[126]), "rsi252": float(r[252]),
-           "close": float(c.iloc[-1]), "last": str(c.index[-1].date())}
+           "close": float(c.iloc[-1]), "last": str(c.index[-1].date()), "tv_cr": tv_cr}
     return row, (f"{blanked} bad-move close(s) blanked" if blanked else None)
 
 
@@ -162,20 +186,21 @@ def sector_name_maps(broker):
             if v:
                 return v
         return ""
-    return sector, (lambda s: nm.get(s, ""))
+    bn = json.loads((ROOT / "backtester" / "data" / "equity_names.json").read_text()) if (ROOT / "backtester" / "data" / "equity_names.json").exists() else {}
+    return sector, (lambda s: nm.get(s) or bn.get(s, ""))
 
 
 def run(broker, raw, as_of_arg):
-    syms, desc = universe(broker)
+    syms, desc = universe(broker, raw)
     rows, warn = {}, {"no_price_file": [], "excluded": {}, "blanked": {}}
     as_of = pd.Timestamp(as_of_arg) if as_of_arg else None
     if as_of is None:
-        newest = max(pd.read_parquet(raw / f"{ALIAS.get(s, s)}_NS.parquet", columns=["Close"]).dropna().index[-1]
-                     for s in syms[:15] if (raw / f"{ALIAS.get(s, s)}_NS.parquet").exists())
+        newest = max(pd.read_parquet(price_file(raw, s), columns=["Close"]).dropna().index[-1]
+                     for s in syms[:15] if price_file(raw, s))
         as_of = newest
     for s in syms:
-        f = raw / f"{ALIAS.get(s, s)}_NS.parquet"
-        if not f.exists():
+        f = price_file(raw, s)
+        if f is None:
             warn["no_price_file"].append(s); continue
         row, w = score_stock(f, as_of)
         if row is None:
@@ -184,9 +209,14 @@ def run(broker, raw, as_of_arg):
             rows[s] = row
             if w:
                 warn["blanked"][s] = w
-    ranked = sorted(rows, key=lambda s: (-rows[s]["score"], s))
+    ranked_all = sorted(rows, key=lambda s: (-rows[s]["score"], s))
+    for i, s in enumerate(ranked_all, 1):
+        rows[s]["rank_all"] = i
+    ranked = [s for s in ranked_all if rows[s]["tv_cr"] >= LIQ_MIN_CR]          # liquid stocks only: the rules below count these
     for i, s in enumerate(ranked, 1):
         rows[s]["rank"] = i
+    for s in ranked_all:
+        rows[s].setdefault("rank", None)
     pf_file = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
     pf = json.loads(pf_file.read_text()) if pf_file.exists() else {}
     sleeve_pos = {s: v for s, v in (pf.get("sleeve") or {}).items() if (v or {}).get("qty")}
@@ -195,7 +225,9 @@ def run(broker, raw, as_of_arg):
     sells, keeps = [], []
     for s in held:
         rk = rows[s]["rank"] if s in rows else None
-        if rk is None:
+        if s in rows and rk is None:
+            sells.append({"symbol": s, "rank": None, "reason": f"under Rs {LIQ_MIN_CR:g} Cr a day ({rows[s]['tv_cr']:.2f}): sell"})
+        elif rk is None:
             sells.append({"symbol": s, "rank": None, "reason": "not rankable: review by hand"})
         elif rk > sell_rank:
             sells.append({"symbol": s, "rank": rk, "reason": f"rank {rk} is below {sell_rank}"})
@@ -206,9 +238,9 @@ def run(broker, raw, as_of_arg):
     top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
     sector, name = sector_name_maps(broker)
     cap = SLEEVE_CAPITAL[broker]; slot = cap / hold_n
-    table = [{"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "close": round(rows[s]["close"], 2),
+    table = [{"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "symbol": s, "name": name(s), "sector": sector(s), "close": round(rows[s]["close"], 2),
               "rsi63": round(rows[s]["rsi63"], 1), "rsi126": round(rows[s]["rsi126"], 1), "rsi252": round(rows[s]["rsi252"], 1),
-              "score": round(rows[s]["score"], 2), "held": s in held} for s in ranked]
+              "score": round(rows[s]["score"], 2), "held": s in held} for s in ranked_all]
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
         q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
@@ -217,7 +249,7 @@ def run(broker, raw, as_of_arg):
     sleeve = {"capital": cap, "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used),
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
-           "universe_size": len(syms), "ranked": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
+           "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
            "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
@@ -248,7 +280,7 @@ def tag_sleeve(broker, sets, clears):
 def show(o):
     flag = "REBALANCE DAY" if o["rebalance_day"] else "not a month-end: interim look, no trades due"
     print(f"\n## {o['broker'].upper()} momentum ranking, as of {o['as_of']} ({flag}) - information only")
-    print(f"Universe: {o['universe']}; {o['ranked']} ranked of {o['universe_size']}")
+    print(f"Universe: {o['universe']}; {o['ranked']} ranked of {o['universe_size']}, {o['tradable']} liquid enough (Rs {o['rule']['min_traded_cr']:g} Cr a day)")
     print("\n| Rank | Stock | RSI avg | RSI 3m | RSI 6m | RSI 12m | Close | Held |\n|---|---|---|---|---|---|---|---|")
     for t in o["top"][:o["rule"]["hold"]]:
         print(f"| {t['rank']} | {t['symbol']} | {t['score']} | {t['rsi63']} | {t['rsi126']} | {t['rsi252']} | {t['close']} | {'yes' if t['held'] else ''} |")

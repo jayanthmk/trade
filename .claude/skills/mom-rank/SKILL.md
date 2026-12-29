@@ -15,15 +15,16 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 | Hold | Top 20, equal weight, whole shares |
 | Sell | A holding whose rank is below 40 |
 | Buy | Each empty slot gets the best-ranked stock not held |
-| Not used | No stops, no market filter, no 200 EMA filter, no liquidity filter |
+| Liquidity (user 2026-12-29) | Rank everyone, then skip any stock under Rs 1 Cr a day (60-session median of close x volume). The buy list and the sell-below-40 test count liquid stocks only, so an illiquid holding is sold. The page greys skipped rows. |
+| Not used | No stops, no market filter, no 200 EMA filter |
 
 | Sleeve | Universe |
 |---|---|
 | AZ | Nifty F&O (`az-live/data/fno_universe.json`) |
 | ND | Nifty 500 less F&O |
-| MC | Microcap 250 plus the MC microcap bucket, less Nifty 500 and F&O |
+| MC | Everything else (user 2026-12-29): every stock in the price files that is not F&O, not in the Nifty 500 and not an ETF (about 2,000 stocks, about 900 liquid enough) |
 
-No stock is in two universes. Backtests (today's lists, flattered by hindsight): AZ about 35%, ND about 29%, MC about 28% a year; rule-based tests say plan on roughly 20 to 23%, 20 to 21% and 13 to 19%, with drawdowns of 36 to 45% or more. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
+No stock is in two universes. Backtests with the liquidity rule (Dec 2017 to Dec 2026): AZ 38.7% on today's list / 25.8% point in time, ND 30.3% / 12.5%, MC 14.3% / 20.5%; drawdowns 37 to 57%. The list views have hindsight (ND flattered, MC understated because stocks that later joined the Nifty 500 are outside it), the point-in-time views are proxies by traded value: plan on a range, roughly AZ 25%, ND 15 to 20%, MC 14 to 20%, with drawdowns of 40 to 55%. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
 
 ## Steps
 1. **Prep.** `git status`, `git pull --ff-only`. Stop if the tree has unrelated uncommitted changes.
