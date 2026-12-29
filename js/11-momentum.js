@@ -135,6 +135,46 @@ function momPositions(c, rb, hol) {
   return a + act + oth;
 }
 
+// ---- Live tracking (user 2026-12-29): the sleeve's own open positions, from <ws>-live/data/mom_portfolio.json via mom_rank.json (sleeve_positions: qty, avg_cost, date) priced at the last close in the ranking;
+// the curve is rebuilt from mom_chart.json (126 sessions of closes for every held stock) from each stock's entry date. Information only.
+async function momChartData(ws) { const c = momCache[ws]; if (!c.chartP) c.chartP = momJson(momUrl(ws, 'mom_chart.json')); return c.chartP; }
+function momLive(c) {
+  const R = c.rank, sl = R.sleeve || {}, rule = R.rule || {}, SP = R.sleeve_positions || {}, tb = {}; (R.table || []).forEach(r => tb[r.symbol] = r);
+  const syms = Object.keys(SP).sort(), cap = sl.capital || 0;
+  const hol = new Set(((c.hol || {}).holidays) || []), rb = momRebal(hol);
+  if (!syms.length) return '<div class="a2-pending"><b>No sleeve positions recorded yet, so there is nothing to track.</b><br>The sleeve starts at the first rebalance, ' + momDay(rb.last) + ' (orders at the close of ' + momDay(rb.order) + '). After you place the orders, tell /mom-rank which stocks you bought and the entry date; this view then follows them: value, profit and loss, weight, rank drift and the curve since entry.</div>';
+  const rows = syms.map(s => { const p = SP[s], t = tb[s], qty = p.qty, avg = p.avg_cost, cmp = t ? t.close : null, cost = avg != null ? avg * qty : null, val = cmp != null ? cmp * qty : null;
+    return { s, p, t, qty, avg, cmp, cost, val, pl: cost != null && val != null ? val - cost : null, plp: cost ? 100 * (val / cost - 1) : null, rank: t ? t.rank : null, score: t ? t.score : null, date: p.date || null, sell: (R.sell || []).find(x => x.symbol === s) }; });
+  const inv = rows.reduce((a, r) => a + (r.cost || 0), 0), val = rows.reduce((a, r) => a + (r.val || 0), 0), pl = val - inv, cash = cap - inv, tot = val + cash;
+  const win = rows.filter(r => r.pl != null && r.pl > 0).length, known = rows.filter(r => r.pl != null);
+  const best = known.slice().sort((a, b) => b.plp - a.plp)[0], worst = known.slice().sort((a, b) => a.plp - b.plp)[0];
+  const atRisk = rows.filter(r => r.sell || (r.rank != null && r.rank > (rule.sell_below_rank || 40) - 10)).length;
+  const kpi = (l, v, sub, st) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
+  const k = '<div class="d2-kpis d2-kpis8">' + kpi('Positions', rows.length + ' of ' + (sl.positions || 20), 'sleeve base ' + momCr(cap))
+    + kpi('Invested', momCr(inv), inv && cap ? (100 * inv / cap).toFixed(1) + '% of the base' : '') + kpi('Value now', momCr(val), 'closes of ' + ndFmtDate(R.as_of))
+    + kpi('Open profit', momSigned(pl), inv ? momPct(100 * pl / inv, 2) + ' on cost' : '', momCol(pl)) + kpi('Winners', win + ' of ' + known.length, 'positions in profit')
+    + kpi('Best', best ? ndEsc(best.s) : '—', best ? momPct(best.plp) : '', 'color:var(--green)') + kpi('Worst', worst ? ndEsc(worst.s) : '—', worst ? momPct(worst.plp) : '', 'color:var(--red)')
+    + kpi('Rank watch', atRisk, 'sell now or ranked ' + ((rule.sell_below_rank || 40) - 9) + '+ (sell line ' + (rule.sell_below_rank || 40) + ')', atRisk ? 'color:var(--amber)' : '') + '</div>';
+  const body = rows.map(r => { const w = val && r.val != null ? 100 * r.val / val : null, held = r.date ? Math.round((new Date(momIso(momTodayIst())) - new Date(r.date)) / 864e5) : null;
+    const st = r.sell ? '<b style="color:var(--red)">SELL</b> <span style="opacity:.7">' + ndEsc(r.sell.reason) + '</span>' : r.rank != null && r.rank > (rule.sell_below_rank || 40) - 10 ? '<span style="color:var(--amber)">Watch: ' + ((rule.sell_below_rank || 40) - r.rank) + ' places above the sell line</span>' : 'Hold';
+    return '<tr><td class="txt"><b class="stk">' + ndEsc(r.s) + '</b></td><td class="txt">' + (r.date ? ndFmtDate(r.date) : '<span style="opacity:.6" title="Record it with --sleeve-date">not set</span>') + '</td><td>' + (held == null ? '—' : held) + '</td><td>' + r.qty + '</td><td>' + (r.avg == null ? '—' : r.avg.toLocaleString('en-IN')) + '</td><td>' + (r.cmp == null ? '—' : r.cmp.toLocaleString('en-IN')) + '</td><td>' + momInr(r.val) + '</td><td style="' + momCol(r.pl) + '">' + momSigned(r.pl) + '</td><td style="' + momCol(r.plp) + '">' + momPct(r.plp) + '</td><td>' + (w == null ? '—' : w.toFixed(1) + '%') + '</td><td>' + (r.rank == null ? (r.t ? 'illiquid' : '—') : r.rank) + '</td><td>' + (r.score == null ? '—' : r.score.toFixed(1)) + '</td><td class="txt">' + st + '</td></tr>'; }).join('');
+  const tot_row = '<tr style="font-weight:600"><td class="txt">Total</td><td></td><td></td><td></td><td></td><td></td><td>' + momInr(val) + '</td><td style="' + momCol(pl) + '">' + momSigned(pl) + '</td><td style="' + momCol(pl) + '">' + (inv ? momPct(100 * pl / inv) : '—') + '</td><td>' + (cap ? (100 * val / cap).toFixed(1) + '% of base' : '') + '</td><td></td><td></td><td></td></tr>';
+  const tbl = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Open sleeve positions</div><div class="d2-hint">Priced at the closes of ' + ndFmtDate(R.as_of) + ' (the last /mom-rank run), not live. Cash left in the sleeve: ' + momInr(cash) + '; value with cash ' + momInr(tot) + ' (' + momPct(cap ? 100 * (tot / cap - 1) : null, 2) + ' on the base). Rank is today\'s liquid rank; the rule sells below ' + (rule.sell_below_rank || 40) + ' at the next month-end.</div></div></div>'
+    + '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th class="txt">Entry</th><th>Days</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>Weight</th><th>Rank</th><th>Avg RSI</th><th class="txt">Status</th></tr></thead><tbody>' + body + tot_row + '</tbody></table></div></section>';
+  const ws = momWs();
+  momChartData(ws).then(j => { const el = document.getElementById('mom-live-curve'); if (!el || momWs() !== ws) return;
+    const ch = j && j.chart; if (!ch || rows.some(r => !r.date || !ch[r.s])) { el.innerHTML = '<div class="a2-pending" style="margin:12px">The curve needs an entry date and candles for every position' + (rows.some(r => !r.date) ? ' (set the date with <code>--sleeve-date</code>)' : '') + '.</div>'; return; }
+    const dates = [...new Set(rows.flatMap(r => ch[r.s].t))].sort().map(d => String(d)).filter(d => rows.some(r => momIso(new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)))) >= r.date));
+    const lab = dates.map(d => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)), vv = [], cc = [];
+    lab.forEach(l => { let v = 0, cs = 0; rows.forEach(r => { if (l < r.date) return; const T = ch[r.s].t.map(String), i = T.indexOf(l.replace(/-/g, '')); const px = i >= 0 ? ch[r.s].c[i] : (T.filter(x => x <= l.replace(/-/g, '')).length ? ch[r.s].c[T.filter(x => x <= l.replace(/-/g, '')).length - 1] : null); if (px == null) return; v += px * r.qty; cs += (r.avg != null ? r.avg : px) * r.qty; }); vv.push(v); cc.push(cs); });
+    if (lab.length < 2) { el.innerHTML = '<div class="a2-pending" style="margin:12px">Only one session since entry: the curve starts tomorrow.</div>'; return; }
+    const pct = vv.map((v, i) => cc[i] ? 100 * (v / cc[i] - 1) : 0), lo = Math.min(0, ...pct), hi = Math.max(0, ...pct), tk = [lo, 0, hi].map(x => Math.round(x * 10) / 10);
+    el.innerHTML = momLine([{ v: pct, c: 'var(--accent)', area: true }, { v: pct.map(() => 0), c: 'var(--text-muted)', dash: true, w: 1 }], lab, { lo, hi, ticks: tk, fmt: x => (x > 0 ? '+' : '') + x + '%', label: 'Open profit and loss on cost since entry' });
+  });
+  const curve = '<section class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">Open profit on cost since entry</div><div class="d2-hint">All open sleeve positions together, each from its own entry date, at daily closes (last 126 sessions). Zero line = break-even; sells already made are not in this view.</div></div></div><div id="mom-live-curve" style="padding:6px 10px"><div class="a2-pending" style="margin:12px">Loading the candles…</div></div></section>';
+  return k + tbl + curve;
+}
+
 // ---- Performance tab ----
 function momScen(k) { momSt.scen = k; momRender(); }
 function momLine(series, labels, o) {
@@ -152,8 +192,9 @@ function momLine(series, labels, o) {
 function momPerformance(c) {
   const P = c.perf, R = c.rank;
   if (!P || !P.scenarios || !P.scenarios.length) return '<div class="a2-pending"><b>No performance file yet.</b><br>Run python scripts/mom_perf.py --broker ' + momWs() + ' to write ' + ndEsc(momUrl(momWs(), 'mom_perf.json')) + '.</div>';
-  const S = P.scenarios.find(s => s.key === momSt.scen) || P.scenarios[0], L = P.scenarios.find(s => s.key === 'list'), PT = P.scenarios.find(s => s.key === 'pit');
-  const sw = '<div class="mom-seg" role="tablist">' + P.scenarios.slice().sort((a, b) => a.key === 'pit' ? -1 : 1).map(s => '<button class="ndm-tab' + (s.key === S.key ? ' active' : '') + '" onclick="momScen(\'' + s.key + '\')"><b>' + (s.key === 'pit' ? 'Point-in-time' : 'Today\'s list') + '</b> · ' + s.cagr_pct + '% a year</button>').join('') + '</div>';
+  const live = momSt.scen === 'live', S = P.scenarios.find(s => s.key === momSt.scen) || P.scenarios[0], L = P.scenarios.find(s => s.key === 'list'), PT = P.scenarios.find(s => s.key === 'pit');
+  const sw = '<div class="mom-seg" role="tablist">' + P.scenarios.slice().sort((a, b) => a.key === 'pit' ? -1 : 1).map(s => '<button class="ndm-tab' + (s.key === S.key && !live ? ' active' : '') + '" onclick="momScen(\'' + s.key + '\')"><b>' + (s.key === 'pit' ? 'Point-in-time' : 'Today\'s list') + '</b> · ' + s.cagr_pct + '% a year</button>').join('') + '<button class="ndm-tab' + (live ? ' active' : '') + '" onclick="momScen(\'live\')"><b>Live tracking</b> · my open positions</button></div>';
+  if (live) return '<div style="margin-bottom:10px">' + sw + '</div>' + momLive(c);
   const note = S.key === 'pit' ? 'No curated list: at each month-end the universe is picked by rule, ' + ndEsc(S.universe.replace('The universe is picked by rule at each month-end: ', '')) + '. This is a proxy, not the exact list: read it together with the Today\'s list view; a live book should land between the two.'
     : ndEsc(S.universe) + '. The list is fixed to today\'s membership, so it has hindsight' + (PT ? (S.cagr_pct >= PT.cagr_pct ? ': members that rose are in and those that fell out are missing, so it flatters the result by about ' + (S.cagr_pct - PT.cagr_pct).toFixed(0) + ' points a year here' : ': stocks that later rose into the index are left out of this slice, so it reads about ' + (PT.cagr_pct - S.cagr_pct).toFixed(0) + ' points a year below the point-in-time view here') : '') + '.';
   const kpi = (l, v, sub, st) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';

@@ -283,7 +283,7 @@ def run(broker, raw, as_of_arg):
     return out
 
 
-def tag_sleeve(broker, sets, clears):
+def tag_sleeve(broker, sets, clears, when=None):
     """Record the sleeve's own shares of a stock (user 2026-12-28, overlap tag): the swing exit then sells only the rest.
     sets: ["SYM=QTY@AVGCOST", "SYM=QTY"]; clears: ["SYM", ...]. Writes <broker>-live/data/mom_portfolio.json."""
     f = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
@@ -294,7 +294,10 @@ def tag_sleeve(broker, sets, clears):
         qty, _, cost = rest.partition("@")
         if not sym or not qty.isdigit() or int(qty) < 1:
             sys.exit(f"REFUSED: '{item}' is not SYM=QTY or SYM=QTY@AVGCOST with a whole quantity")
-        sl[sym.strip().upper()] = {"qty": int(qty), "avg_cost": float(cost) if cost else None}
+        sym = sym.strip().upper()
+        # entry date (user 2026-12-29, live tracking): the date the sleeve bought it; a re-set of the same stock keeps its first date
+        sl[sym] = {"qty": int(qty), "avg_cost": float(cost) if cost else None,
+                   "date": when or (sl.get(sym) or {}).get("date") or datetime.now(IST).date().isoformat()}
     for sym in clears:
         sl.pop(sym.strip().upper(), None)
     pf["holdings"] = sorted(sl)
@@ -326,13 +329,14 @@ def main():
     ap.add_argument("--broker", choices=list(BROKERS) + ["all"])
     ap.add_argument("--as-of")
     ap.add_argument("--checkpoints")
+    ap.add_argument("--sleeve-date", metavar="YYYY-MM-DD", help="entry date for the stocks named by --sleeve-set (default today IST)")
     ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
     ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the sleeve record (needs --broker az|nd|mc)")
     a = ap.parse_args()
     if a.sleeve_set or a.sleeve_clear:
         if a.broker not in BROKERS:
             sys.exit("REFUSED: --sleeve-set / --sleeve-clear need --broker az, nd or mc")
-        tag_sleeve(a.broker, a.sleeve_set or [], a.sleeve_clear or [])
+        tag_sleeve(a.broker, a.sleeve_set or [], a.sleeve_clear or [], a.sleeve_date)
         return
     if a.refresh_lists:
         refresh_lists()
