@@ -215,6 +215,65 @@ def write_chart(broker, raw, as_of, syms):
         json.dumps({"as_of": str(as_of.date()), "bars": CHART_BARS, "chart": out}, separators=(",", ":")) + "\n")
 
 
+# ---- sleeve ledger (user 2026-12-29): deposits, closed trades, fills, daily value log and the rebalance plans, one file per workspace ----
+def ledger_path(broker):
+    return ROOT / f"{broker}-live" / "data" / "mom_ledger.json"
+
+
+def ledger_load(broker):
+    f = ledger_path(broker)
+    try:
+        L = json.loads(f.read_text())
+    except (OSError, ValueError):
+        L = {}
+    for k in ("deposits", "closed", "fills", "nav", "plans"):
+        L.setdefault(k, [])
+    return L
+
+
+def ledger_save(broker, L):
+    L["updated"] = datetime.now(IST).isoformat(timespec="seconds")
+    ledger_path(broker).write_text(json.dumps(L, indent=1) + "\n")
+
+
+def ledger_init(broker, L, when):
+    """The sleeve's starting capital is the first deposit, dated the first fill (or the date given)."""
+    if not L["deposits"]:
+        L["deposits"].append({"date": when, "amount": SLEEVE_CAPITAL[broker], "note": "initial sleeve capital"})
+
+
+def ledger_totals(L):
+    return sum(d["amount"] for d in L["deposits"]), sum((c.get("pnl") or 0) for c in L["closed"])
+
+
+def sleeve_equity(broker, closes):
+    """Compounding slots (user 2026-12-29): the sleeve's value now = deposits + realised profit + open profit; next slot = this / 20.
+    closes = {symbol: last close}. Before the first deposit is recorded the fixed starting capital applies."""
+    L = ledger_load(broker)
+    if not L["deposits"]:
+        return float(SLEEVE_CAPITAL[broker])
+    dep, real = ledger_totals(L)
+    pf_file = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
+    try:
+        sl = json.loads(pf_file.read_text()).get("sleeve") or {}
+    except (OSError, ValueError):
+        sl = {}
+    unreal = sum(v["qty"] * (closes[s] - v["avg_cost"]) for s, v in sl.items()
+                 if (v or {}).get("qty") and v.get("avg_cost") is not None and s in closes)
+    return float(dep + real + unreal)
+
+
+def add_deposit(broker, amount, when=None, note=""):
+    """Fresh money (or a withdrawal when negative): it raises the sleeve base and is NOT counted as profit."""
+    L = ledger_load(broker)
+    when = when or datetime.now(IST).date().isoformat()
+    ledger_init(broker, L, when)
+    L["deposits"].append({"date": when, "amount": float(amount), "note": note or ("deposit" if amount >= 0 else "withdrawal")})
+    ledger_save(broker, L)
+    dep, real = ledger_totals(L)
+    print(f"{broker.upper()} sleeve capital: deposits {dep:,.0f}, realised {real:,.0f}")
+
+
 def run(broker, raw, as_of_arg):
     syms, desc = universe(broker, raw)
     rows, warn = {}, {"no_price_file": [], "excluded": {}, "blanked": {}}
@@ -262,7 +321,7 @@ def run(broker, raw, as_of_arg):
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
     top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
     sector, name = sector_name_maps(broker)
-    cap = SLEEVE_CAPITAL[broker]; slot = cap / hold_n
+    cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n   # compounding slots: the sleeve's value now / 20
     table = [{"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "symbol": s, "name": name(s), "sector": sector(s), "close": round(rows[s]["close"], 2),
               "rsi63": round(rows[s]["rsi63"], 1), "rsi126": round(rows[s]["rsi126"], 1), "rsi252": round(rows[s]["rsi252"], 1),
               "score": round(rows[s]["score"], 2), "held": s in held} for s in ranked_all]
@@ -271,7 +330,7 @@ def run(broker, raw, as_of_arg):
         q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
         sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
                     "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
-    sleeve = {"capital": cap, "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used),
+    sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used),
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
@@ -279,6 +338,11 @@ def run(broker, raw, as_of_arg):
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2)} for s in buys],
            "sell": sells, "keep": keeps, "top": top, "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
+    if is_rebalance_day(as_of.date()):    # the rule's plan for the month-end, kept so the Live tracking page can compare it with what was done
+        L = ledger_load(broker)
+        L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells], "buy": [x["symbol"] for x in out["buy"]], "slot_rs": round(slot), "equity": round(cap)}]
+        L["plans"] = L["plans"][-24:]
+        ledger_save(broker, L)
     write_chart(broker, raw, as_of, [s for s in ranked[:CHART_TOP]] + [s for s in held if s in rows])
     return out
 
@@ -332,7 +396,15 @@ def main():
     ap.add_argument("--sleeve-date", metavar="YYYY-MM-DD", help="entry date for the stocks named by --sleeve-set (default today IST)")
     ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
     ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the sleeve record (needs --broker az|nd|mc)")
+    ap.add_argument("--deposit", type=float, metavar="AMOUNT", help="fresh money into the sleeve (negative = withdrawal); raises the base, never counted as profit (needs --broker az|nd|mc)")
+    ap.add_argument("--deposit-date", metavar="YYYY-MM-DD")
+    ap.add_argument("--deposit-note")
     a = ap.parse_args()
+    if a.deposit is not None:
+        if a.broker not in BROKERS:
+            sys.exit("REFUSED: --deposit needs --broker az, nd or mc")
+        add_deposit(a.broker, a.deposit, a.deposit_date, a.deposit_note or "")
+        return
     if a.sleeve_set or a.sleeve_clear:
         if a.broker not in BROKERS:
             sys.exit("REFUSED: --sleeve-set / --sleeve-clear need --broker az, nd or mc")

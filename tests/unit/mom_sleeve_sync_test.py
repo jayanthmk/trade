@@ -12,7 +12,7 @@ import mom_sleeve_sync as S  # noqa: E402
 def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t); d = t / "nd-live" / "data"; d.mkdir(parents=True)
-        S.ROOT = t
+        S.ROOT = t; S.MR.ROOT = t
         (d / "mom_rank.json").write_text(json.dumps({"table": [{"symbol": x} for x in ("AAA", "BBB", "CCC")], "held": [], "sleeve_positions": {}}))
         (d / "cc_config.json").write_text(json.dumps({"universe": {"CCC": {}}}))
         (d / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "AAA", "qty": 15}, {"symbol": "BBB", "qty": 12}]}))
@@ -51,6 +51,42 @@ def main():
         log, _, sl = S.mirror("mc"); assert sl["AAA"]["qty"] == 9 and sl["AAA"]["date"] == d0, sl
         (m / "holdings_snapshot.json").write_text(json.dumps({"holdings": []}))
         log, _, sl = S.mirror("mc"); assert not sl and log, log
+
+        # ---- ledger: deposits, closed trades with realised profit, value log with a deposit-proof index, compounding equity, tradebook upload ----
+        import mom_rank as MR
+        l = t / "az-live" / "data"; l.mkdir(parents=True)
+        S.ROOT = t; MR.ROOT = t
+        (l / "mom_rank.json").write_text(json.dumps({"as_of": "2027-01-04", "table": [{"symbol": "AAA", "close": 120.0}, {"symbol": "BBB", "close": 60.0}], "held": [], "sleeve_positions": {}}))
+        (l / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "AAA", "qty": 100}, {"symbol": "BBB", "qty": 50}]}))
+        F = [{"symbol": "AAA", "date": "2027-01-01", "action": "BUY", "qty": 100, "price": 100, "order_id": "a1"},
+             {"symbol": "BBB", "date": "2027-01-01", "action": "BUY", "qty": 50, "price": 50, "order_id": "a2"}]
+        S.sync("az", F)
+        L = MR.ledger_load("az")
+        assert L["deposits"][0]["amount"] == MR.SLEEVE_CAPITAL["az"] and L["deposits"][0]["date"] == "2027-01-01" and len(L["fills"]) == 2, L
+        r = S.snapshot_nav("az", "2027-01-01")
+        assert r["index"] == 100.0 and r["value"] == MR.SLEEVE_CAPITAL["az"] + 2500, r
+        assert abs(MR.sleeve_equity("az", {"AAA": 120.0, "BBB": 60.0}) - (MR.SLEEVE_CAPITAL["az"] + 100 * 20 + 50 * 10)) < 1e-6            # compounding: deposits + open profit
+        MR.add_deposit("az", 500000, "2027-01-04", "fresh money")
+        r = S.snapshot_nav("az", "2027-01-04")                                                                                           # prices: ranking closes (+2,500 open profit)
+        assert r["deposits"] == MR.SLEEVE_CAPITAL["az"] + 500000 and r["profit"] == 2500, r
+        assert abs(r["index"] - 100.0) < 0.01 and r["value"] == MR.SLEEVE_CAPITAL["az"] + 500000 + 2500, r                                  # the deposit is a flow, not a return
+        # a pure-sleeve sale books the realised profit
+        (l / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "BBB", "qty": 50}]}))
+        S.sync("az", [{"symbol": "AAA", "date": "2027-01-29", "action": "SELL", "qty": 100, "price": 130, "order_id": "a3"}])
+        L = MR.ledger_load("az")
+        c = L["closed"][0]
+        assert c["symbol"] == "AAA" and c["pnl"] == 3000 and c["pnl_pct"] == 30.0 and c["days"] == 28, c
+        assert MR.ledger_totals(L)[1] == 3000
+        # a tradebook CSV: one order in two partial trades merges, and a trade already booked from the connector is skipped
+        csvf = t / "tb.csv"
+        csvf.write_text("symbol,isin,trade_date,exchange,segment,series,trade_type,auction,quantity,price,trade_id,order_id\n"
+                        "BBB,X,2027-02-26,NSE,EQ,EQ,sell,false,20,70,1,o9\nBBB,X,2027-02-26,NSE,EQ,EQ,sell,false,30,80,2,o9\n"
+                        "AAA,X,2027-01-29,NSE,EQ,EQ,sell,false,100,130,3,a3\nZZZ,X,2027-02-26,NSE,EQ,EQ,buy,false,5,9,4,o10\n")
+        fl, bad = S.read_tradebook(csvf)
+        assert [f for f in fl if f["symbol"] == "BBB"][0]["qty"] == 50 and abs([f for f in fl if f["symbol"] == "BBB"][0]["price"] - 76.0) < 1e-6, fl
+        log, amb, sl = S.sync("az", fl, is_loose=True)
+        assert len(log) == 1 and "BBB" in log[0] and not sl, (log, sl)                                                                   # AAA a3 already booked; ZZZ outside the universe
+        assert len(MR.ledger_load("az")["closed"]) == 2
     print("mom_sleeve_sync: all checks passed")
 
 
