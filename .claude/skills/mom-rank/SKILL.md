@@ -1,6 +1,6 @@
 ---
 name: mom-rank
-description: Monthly momentum ranking for the AZ, ND and MC sleeves (user, 2026-12-28) - ranks each sleeve's own universe by the average of the 3, 6 and 12 month RSI, shows the top 20, the sell list (rank below 40) and the buy list against the stocks the user holds, from the backtester's price bars. Information only: places nothing and reads no broker. Use when the user says "mom rank", "/mom-rank", "momentum ranking", "month-end ranking", "rebalance list", or asks what to buy or sell in the momentum sleeves.
+description: Momentum ranking for the AZ, ND and MC sleeves (user, 2026-12-28; MC switched to a weekly 12-month ROC ranking 2026-12-29 via --rule roc) - ranks each sleeve's own universe by the average of the 3, 6 and 12 month RSI, shows the top 20, the sell list (rank below 40) and the buy list against the stocks the user holds, from the backtester's price bars. Information only: places nothing and reads no broker. Use when the user says "mom rank", "/mom-rank", "momentum ranking", "month-end ranking", "rebalance list", or asks what to buy or sell in the momentum sleeves.
 ---
 
 # mom-rank - monthly momentum ranking (information only)
@@ -23,6 +23,8 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 | AZ | Nifty F&O (`az-live/data/fno_universe.json`) |
 | ND | Nifty 500 less F&O |
 | MC | Everything else (user 2026-12-29): every stock in the price files that is not F&O, not in the Nifty 500 and not an ETF (about 2,000 stocks, about 900 liquid enough) |
+
+**MC runs a different rule from 2026-12-29 (user, step by step): weekly 12-month ROC.** `python scripts/mom_rank.py --broker mc --rule roc [--checkpoints <dir>]` writes `mc-live/data/mom_rank_roc.json` (the MC Momentum tab reads it; `--broker all` and the monthly RSI file are unchanged for AZ and ND). Universe: NSE stocks of Rs 1,000 Cr and above (overlaps AZ and ND), Rs 1 Cr a day, 504 closes. Score = close / close 252 sessions earlier - 1. Rank on the last trading day of each week (`week_end` in the file); sell a holding ranked below 40, refill from the top 20; sell and buy orders are placed by hand over the weekend as AMO for Monday's open. 5% slots of the sleeve's value. The Nifty 500 200 EMA is an alert only (`scripts/n500_regime.py`). `/mc-refresh` step 3b3 runs it. On a non-week-end day say "interim look, no trades due". The MC rows of the report show `Rank | Stock | ROC 12m | Close | Held` instead of the RSI columns. Detail: CLAUDE.md > Momentum sleeves > MC weekly ROC.
 
 No stock is in two universes. Backtests with the liquidity rule and the 504-close rule (30 Nov 2018 to Dec 2026): AZ 34.8% on today's list / 27.8% point in time, ND 37.6% / 21.3%, MC 23.0% / 28.6%; drawdowns 34 to 46% (under the older 253-close rule from Dec 2017 they were 37 to 57%). The list views have hindsight (ND flattered, MC understated because stocks that later joined the Nifty 500 are outside it), the point-in-time views are proxies by traded value: plan on a range, roughly AZ 25%, ND 15 to 20%, MC 14 to 20%, with drawdowns of 40 to 55%. Say so if the user asks what to expect; never quote the backtest figures as a forecast.
 
