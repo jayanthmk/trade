@@ -2,7 +2,7 @@
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
  "as_of": "2026-12-29",
- "positions_fetched_at": "2026-12-29T04:44:02.784167+00:00",
+ "positions_fetched_at": "2026-12-29T07:47:36.608223+00:00",
  "open": {
   "ICICILIFE26DEC430PE": {
    "symbol": "ICICILIFE",
@@ -135,7 +135,8 @@
     "rule_age": 0
    },
    "last_alerts": [
-    "spread 2x loss"
+    "spread 2x loss",
+    "beyond strike"
    ]
   },
   "ADANIENT27JAN2900CE": {
@@ -268,7 +269,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "AUBANK27JAN1100CE": {
    "symbol": "AUBANK",
@@ -996,7 +999,9 @@
     "rule_size": "full",
     "rule_age": 0
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "MAHABANK27JAN105CE": {
    "symbol": "MAHABANK",
@@ -3141,7 +3146,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "FORCEMOT27JAN24000PE": {
    "symbol": "FORCEMOT",
@@ -3636,7 +3643,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "ANGELONE27JAN330PE": {
    "symbol": "ANGELONE",
@@ -3695,6 +3704,237 @@
     "parts": {
      "flip": 0,
      "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "360ONE27JAN1160PE": {
+   "symbol": "360ONE",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 1160.0,
+   "expiry": "2027-01-25",
+   "qty": 1000,
+   "spread": true,
+   "sold_avg": 7.75,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 1157.7,
+   "level_src": "ha_sup",
+   "level_override": null,
+   "atr": 34.5877,
+   "spot_at_first_seen": 1270.0,
+   "ha_colour": "red",
+   "ivp": 26,
+   "v2": {
+    "side": "CS",
+    "score": 79,
+    "parts": {
+     "flip": 30,
+     "loc": 18,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "CDSL27JAN1500CE": {
+   "symbol": "CDSL",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1500.0,
+   "expiry": "2027-01-25",
+   "qty": 475,
+   "spread": false,
+   "sold_avg": 6.4,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 1511.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 37.8646,
+   "spot_at_first_seen": 1337.8,
+   "ha_colour": "red",
+   "ivp": 23,
+   "v2": {
+    "side": "CS",
+    "score": 44,
+    "parts": {
+     "flip": 20,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "NAUKRI27JAN1320CE": {
+   "symbol": "NAUKRI",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1320.0,
+   "expiry": "2027-01-25",
+   "qty": 550,
+   "spread": false,
+   "sold_avg": 5.05,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 1306.4,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 36.9528,
+   "spot_at_first_seen": 1149.7,
+   "ha_colour": "red",
+   "ivp": 71,
+   "v2": {
+    "side": "CS",
+    "score": 0,
+    "parts": {
+     "flip": 0,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "PNB27JAN125PE": {
+   "symbol": "PNB",
+   "type": "PE",
+   "label": "BPS",
+   "strike": 125.0,
+   "expiry": "2027-01-25",
+   "qty": 8000,
+   "spread": true,
+   "sold_avg": 0.7,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 137.85,
+   "level_src": "ha_sup",
+   "level_override": null,
+   "atr": 4.3266,
+   "spot_at_first_seen": 144.4,
+   "ha_colour": "red",
+   "ivp": 72,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "PNB27JAN165CE": {
+   "symbol": "PNB",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 165.0,
+   "expiry": "2027-01-25",
+   "qty": 8000,
+   "spread": false,
+   "sold_avg": 0.51,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 154.95,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 4.3266,
+   "spot_at_first_seen": 144.4,
+   "ha_colour": "red",
+   "ivp": 72,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 15
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "TATACONSUM27JAN1180CE": {
+   "symbol": "TATACONSUM",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1180.0,
+   "expiry": "2027-01-25",
+   "qty": 550,
+   "spread": false,
+   "sold_avg": 3.9,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 1181.9,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 27.3114,
+   "spot_at_first_seen": 1124.8,
+   "ha_colour": "red",
+   "ivp": 39,
+   "v2": {
+    "side": "CS",
+    "score": 56,
+    "parts": {
+     "flip": 20,
+     "loc": 0,
+     "stru": 25
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "ZYDUSLIFE27JAN1460CE": {
+   "symbol": "ZYDUSLIFE",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1460.0,
+   "expiry": "2027-01-25",
+   "qty": 450,
+   "spread": false,
+   "sold_avg": 4.3,
+   "first_seen": "2026-12-29",
+   "legacy": true,
+   "level": 1357.1,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 31.9487,
+   "spot_at_first_seen": 1300.7,
+   "ha_colour": "red",
+   "ivp": 68,
+   "v2": {
+    "side": "CS",
+    "score": 35,
+    "parts": {
+     "flip": 20,
+     "loc": 8,
      "stru": 0
     },
     "size": "none",

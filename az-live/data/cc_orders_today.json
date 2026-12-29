@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-29T10:13:58+05:30",
+ "fetched_at": "2026-12-29T13:18:35+05:30",
  "orders": [
   {
-   "order_id": "261229150216755",
+   "order_id": "1",
    "tradingsymbol": "PNB26DEC135PE",
    "side": "BUY",
    "qty": 16000,
@@ -16,7 +16,7 @@
    "time": "2026-12-29T09:35:36+05:30"
   },
   {
-   "order_id": "261229150217731",
+   "order_id": "2",
    "tradingsymbol": "PNB26DEC130PE",
    "side": "SELL",
    "qty": 16000,
@@ -30,7 +30,7 @@
    "time": "2026-12-29T09:35:47+05:30"
   },
   {
-   "order_id": "261229150226746",
+   "order_id": "3",
    "tradingsymbol": "ANGELONE26DEC300PE",
    "side": "SELL",
    "qty": 5000,
@@ -44,7 +44,7 @@
    "time": "2026-12-29T09:37:06+05:30"
   },
   {
-   "order_id": "261229150234142",
+   "order_id": "4",
    "tradingsymbol": "BHEL26DEC460CE",
    "side": "BUY",
    "qty": 2625,
@@ -58,7 +58,7 @@
    "time": "2026-12-29T09:38:22+05:30"
   },
   {
-   "order_id": "261229150235367",
+   "order_id": "5",
    "tradingsymbol": "BHEL26DEC470CE",
    "side": "SELL",
    "qty": 2625,
@@ -72,7 +72,7 @@
    "time": "2026-12-29T09:38:35+05:30"
   },
   {
-   "order_id": "261229150265559",
+   "order_id": "6",
    "tradingsymbol": "HAL27JAN6200CE",
    "side": "SELL",
    "qty": 150,
@@ -86,7 +86,7 @@
    "time": "2026-12-29T09:44:03+05:30"
   },
   {
-   "order_id": "261229150268852",
+   "order_id": "7",
    "tradingsymbol": "ICICILIFE26DEC430PE",
    "side": "BUY",
    "qty": 1850,
@@ -100,7 +100,7 @@
    "time": "2026-12-29T09:44:47+05:30"
   },
   {
-   "order_id": "261229150211400",
+   "order_id": "8",
    "tradingsymbol": "APARINDS26DEC16250CE",
    "side": "BUY",
    "qty": 50,
@@ -112,6 +112,174 @@
    "message": "",
    "gtt": false,
    "time": "2026-12-29T09:58:53+05:30"
+  },
+  {
+   "order_id": "9",
+   "tradingsymbol": "CDSL27JAN1500CE",
+   "side": "SELL",
+   "qty": 475,
+   "filled": 475,
+   "pending": 0,
+   "price": 6.4,
+   "avg": 6.4,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:26:57+05:30"
+  },
+  {
+   "order_id": "10",
+   "tradingsymbol": "NAUKRI27JAN1320CE",
+   "side": "SELL",
+   "qty": 550,
+   "filled": 550,
+   "pending": 0,
+   "price": 5,
+   "avg": 5.05,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:28:49+05:30"
+  },
+  {
+   "order_id": "11",
+   "tradingsymbol": "360ONE27JAN1160PE",
+   "side": "SELL",
+   "qty": 1000,
+   "filled": 1000,
+   "pending": 0,
+   "price": 7.55,
+   "avg": 7.75,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:38:51+05:30"
+  },
+  {
+   "order_id": "12",
+   "tradingsymbol": "360ONE27JAN1120PE",
+   "side": "BUY",
+   "qty": 1000,
+   "filled": 1000,
+   "pending": 0,
+   "price": 4.7,
+   "avg": 4.3,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:39:19+05:30"
+  },
+  {
+   "order_id": "13",
+   "tradingsymbol": "ZYDUSLIFE27JAN1460CE",
+   "side": "SELL",
+   "qty": 450,
+   "filled": 450,
+   "pending": 0,
+   "price": 4.3,
+   "avg": 4.3,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:46:33+05:30"
+  },
+  {
+   "order_id": "14",
+   "tradingsymbol": "TATACONSUM27JAN1180CE",
+   "side": "SELL",
+   "qty": 550,
+   "filled": 550,
+   "pending": 0,
+   "price": 3.9,
+   "avg": 3.9,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T10:53:03+05:30"
+  },
+  {
+   "order_id": "15",
+   "tradingsymbol": "PNB27JAN165CE",
+   "side": "SELL",
+   "qty": 8000,
+   "filled": 8000,
+   "pending": 0,
+   "price": 0.51,
+   "avg": 0.51,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:09:27+05:30"
+  },
+  {
+   "order_id": "16",
+   "tradingsymbol": "PNB27JAN125PE",
+   "side": "SELL",
+   "qty": 8000,
+   "filled": 8000,
+   "pending": 0,
+   "price": 0.7,
+   "avg": 0.7,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:09:43+05:30"
+  },
+  {
+   "order_id": "17",
+   "tradingsymbol": "PNB27JAN123PE",
+   "side": "BUY",
+   "qty": 8000,
+   "filled": 8000,
+   "pending": 0,
+   "price": 0.58,
+   "avg": 0.58,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:09:56+05:30"
+  },
+  {
+   "order_id": "18",
+   "tradingsymbol": "NIFTY28DEC22000PE",
+   "side": "BUY",
+   "qty": 65,
+   "filled": 65,
+   "pending": 0,
+   "price": 399.45,
+   "avg": 399.45,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:18:47+05:30"
+  },
+  {
+   "order_id": "19",
+   "tradingsymbol": "NIFTY28DEC23000PE",
+   "side": "SELL",
+   "qty": 65,
+   "filled": 65,
+   "pending": 0,
+   "price": 525,
+   "avg": 525,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:19:03+05:30"
+  },
+  {
+   "order_id": "20",
+   "tradingsymbol": "NIFTY28DEC21000PE",
+   "side": "BUY",
+   "qty": 65,
+   "filled": 0,
+   "pending": 65,
+   "price": 292.05,
+   "avg": 0,
+   "status": "CANCELLED",
+   "message": "",
+   "gtt": false,
+   "time": "2026-12-29T11:20:22+05:30"
   }
  ]
 }
