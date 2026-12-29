@@ -231,6 +231,26 @@ def ledger_load(broker):
     return L
 
 
+def entry_rank(broker, sym, dt):
+    """Rank the buy was based on (user 2026-12-29, Open positions 'Entry rank'): the latest saved plan dated before the fill that lists the stock,
+    else the current ranking file when it is dated on or before the fill. Returns {} when unknown (the page shows a dash)."""
+    for pl in sorted(ledger_load(broker)["plans"], key=lambda x: x["as_of"], reverse=True):
+        r = (pl.get("ranks") or {}).get(sym)
+        if r and pl["as_of"] < dt:
+            return {"entry_rank": r["rank"], "entry_score": r["score"], "entry_rank_date": pl["as_of"]}
+    d = ROOT / f"{broker}-live" / "data"
+    f = d / ("mom_rank_roc.json" if broker == "mc" and (d / "mom_rank_roc.json").exists() else "mom_rank.json")
+    try:
+        R = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return {}
+    if str(R.get("as_of", "9999")) <= dt:
+        for r in R.get("table", []):
+            if r["symbol"] == sym and r.get("rank") is not None:
+                return {"entry_rank": r["rank"], "entry_score": r.get("score", r.get("roc12_pct")), "entry_rank_date": R["as_of"]}
+    return {}
+
+
 def ledger_save(broker, L):
     L["updated"] = datetime.now(IST).isoformat(timespec="seconds")
     ledger_path(broker).write_text(json.dumps(L, indent=1) + "\n")
@@ -340,7 +360,7 @@ def run(broker, raw, as_of_arg):
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
     if is_rebalance_day(as_of.date()):    # the rule's plan for the month-end, kept so the Live tracking page can compare it with what was done
         L = ledger_load(broker)
-        L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells], "buy": [x["symbol"] for x in out["buy"]], "slot_rs": round(slot), "equity": round(cap)}]
+        L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells], "buy": [x["symbol"] for x in out["buy"]], "ranks": {x["symbol"]: {"rank": x["rank"], "score": x.get("score", x.get("roc12_pct"))} for x in out["buy"]}, "slot_rs": round(slot), "equity": round(cap)}]
         L["plans"] = L["plans"][-24:]
         ledger_save(broker, L)
     write_chart(broker, raw, as_of, [s for s in ranked[:CHART_TOP]] + [s for s in held if s in rows])
@@ -360,8 +380,10 @@ def tag_sleeve(broker, sets, clears, when=None):
             sys.exit(f"REFUSED: '{item}' is not SYM=QTY or SYM=QTY@AVGCOST with a whole quantity")
         sym = sym.strip().upper()
         # entry date (user 2026-12-29, live tracking): the date the sleeve bought it; a re-set of the same stock keeps its first date
+        prev = sl.get(sym) or {}
         sl[sym] = {"qty": int(qty), "avg_cost": float(cost) if cost else None,
-                   "date": when or (sl.get(sym) or {}).get("date") or datetime.now(IST).date().isoformat()}
+                   "date": when or prev.get("date") or datetime.now(IST).date().isoformat()}
+        sl[sym].update({k: prev[k] for k in ("entry_rank", "entry_score", "entry_rank_date") if k in prev} or entry_rank(broker, sym, sl[sym]["date"]))
     for sym in clears:
         sl.pop(sym.strip().upper(), None)
     pf["holdings"] = sorted(sl)
@@ -483,7 +505,7 @@ def run_roc(raw, as_of_arg):
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
         L = ledger_load(broker)
         L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "weekly": True, "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells],
-                                                                                     "buy": [x["symbol"] for x in out["buy"]], "slot_rs": round(slot), "equity": round(cap)}]
+                                                                                     "buy": [x["symbol"] for x in out["buy"]], "ranks": {x["symbol"]: {"rank": x["rank"], "score": x.get("score", x.get("roc12_pct"))} for x in out["buy"]}, "slot_rs": round(slot), "equity": round(cap)}]
         L["plans"] = L["plans"][-60:]
         ledger_save(broker, L)
     return out

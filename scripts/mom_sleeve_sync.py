@@ -76,6 +76,9 @@ def lsave(broker, L):
     MR.ledger_save(broker, L)
 
 
+EK = ("entry_rank", "entry_score", "entry_rank_date")
+
+
 def sync(broker, fills, dry=False, is_loose=False):
     d = data(broker)
     rank = jload(d / rf(broker, d), {})
@@ -103,9 +106,9 @@ def sync(broker, fills, dry=False, is_loose=False):
             if o:
                 oq = int(o["qty"]); oa = o.get("avg_cost")
                 na = round((oa * oq + px * q) / (oq + q), 4) if oa is not None and px else oa
-                sleeve[s] = {"qty": oq + q, "avg_cost": na, "date": o.get("date") or dt}
+                sleeve[s] = {"qty": oq + q, "avg_cost": na, "date": o.get("date") or dt, **{k: o[k] for k in EK if k in o}}
             else:
-                sleeve[s] = {"qty": q, "avg_cost": round(px, 4) if px else None, "date": dt}
+                sleeve[s] = {"qty": q, "avg_cost": round(px, 4) if px else None, "date": dt, **MR.entry_rank(broker, s, dt)}
             log.append(f"{dt} BUY  {s} +{q} @ {px:g} -> sleeve {sleeve[s]['qty']}")
         elif act == "SELL" and s in sleeve:
             o = sleeve[s]; oq = int(o["qty"]); hn = hold.get(s, 0)   # a fully sold stock is gone from the holdings
@@ -161,7 +164,7 @@ def mirror(broker, dry=False):
         if s not in universe or q < 1:
             continue
         o = old.get(s) or {}
-        new[s] = {"qty": q, "avg_cost": h.get("avg_cost"), "date": o.get("date") or today}
+        new[s] = {"qty": q, "avg_cost": h.get("avg_cost"), "date": o.get("date") or today, **({k: o[k] for k in EK if k in o} if o else MR.entry_rank(broker, s, today))}
         oq = o.get("qty", 0)
         if oq != q:
             log.append(f"{s}: sleeve {oq} -> {q}")

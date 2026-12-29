@@ -13,7 +13,8 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t); d = t / "nd-live" / "data"; d.mkdir(parents=True)
         S.ROOT = t; S.MR.ROOT = t
-        (d / "mom_rank.json").write_text(json.dumps({"table": [{"symbol": x} for x in ("AAA", "BBB", "CCC")], "held": [], "sleeve_positions": {}}))
+        (d / "mom_rank.json").write_text(json.dumps({"as_of": "2026-12-30", "table": [{"symbol": x, "rank": i + 1, "score": 60.0 - i} for i, x in enumerate(("AAA", "BBB", "CCC"))], "held": [], "sleeve_positions": {}}))
+        (d / "mom_ledger.json").write_text(json.dumps({"plans": [{"as_of": "2026-12-30", "buy": ["AAA"], "sell": [], "ranks": {"AAA": {"rank": 3, "score": 61.5}}}]}))
         (d / "cc_config.json").write_text(json.dumps({"universe": {"CCC": {}}}))
         (d / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "AAA", "qty": 15}, {"symbol": "BBB", "qty": 12}]}))
         fills = [{"symbol": "AAA", "date": "2026-12-31", "action": "BUY", "qty": 10, "price": 100, "order_id": "1"},
@@ -25,7 +26,8 @@ def main():
         log, amb, sl = S.sync("nd", fills)
         assert not amb and len(log) == 3, log
         assert sl["AAA"]["qty"] == 15 and abs(sl["AAA"]["avg_cost"] - 104.0) < 1e-6 and sl["AAA"]["date"] == "2026-12-31", sl
-        assert sl["BBB"] == {"qty": 12, "avg_cost": 50.0, "date": "2027-01-01"} and set(sl) == {"AAA", "BBB"}, sl
+        assert sl["AAA"]["entry_rank"] == 3 and sl["AAA"]["entry_score"] == 61.5 and sl["AAA"]["entry_rank_date"] == "2026-12-30", sl      # from the saved plan, kept on the add
+        assert sl["BBB"] == {"qty": 12, "avg_cost": 50.0, "date": "2027-01-01", "entry_rank": 2, "entry_score": 59.0, "entry_rank_date": "2026-12-30"} and set(sl) == {"AAA", "BBB"}, sl   # no plan: the ranking file
         pf = json.loads((d / "mom_portfolio.json").read_text())
         assert pf["holdings"] == ["AAA", "BBB"] and json.loads((d / "mom_rank.json").read_text())["sleeve_positions"]["AAA"]["qty"] == 15
         log, amb, sl = S.sync("nd", fills)                                                                              # same day again: nothing doubles
