@@ -446,9 +446,10 @@ def tag_sleeve(broker, sets, clears, when=None):
 
 
 # ---- MC weekly 12-month ROC ranking (user 2026-12-29, step-by-step change of the MC strategy; ranking only, the page and the live RSI file are untouched) ----
-ROC_RULE = {"score": "12-month rate of change: close / close 252 sessions earlier - 1", "rebalance": "last trading day of each week; sell and replacement-buy orders placed over the weekend for Monday's open",
-            "hold": 20, "sell_below_rank": 40, "min_closes": 504, "bad_move_blank_pct": 60, "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
-            "min_mcap_cr": 1000.0, "min_traded_cr": 1.0, "lookback": 252,
+ROC_RULE = {"score": "12-month rate of change: latest close / close on the same calendar date one year earlier (previous trading day if that is a holiday) - 1", "rebalance": "last trading day of each week; sell and replacement-buy orders placed over the weekend for Monday's open",
+            "hold": 20, "sell_below_rank": 40, "min_closes": 1, "bad_move_blank_pct": 60, "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
+            "min_mcap_cr": 1000.0, "min_traded_cr": 1.0, "min_median_volume": 20000, "base_tolerance_days": 7, "min_sessions_before_base": 60,
+            "provenance": {"score / calendar one-year base": "user 2026-12-30", "weekly rebalance, hold 20, sell below 40, 5% slots": "user 2026-12-28/29", "market cap 1,000 Cr, turnover 1 Cr a day": "user 2026-12-29", "plain EQ series, red-flag and ASM exclusions, weekly re-check": "user 2026-12-30", "base at least 60 sessions after listing (option B)": "user 2026-12-30, number 60 is the assistant's", "last bar within 10 days": "user 2026-12-30", "base tolerance 7 days": "user 2026-12-30", "bad-print blanking at 60%": "user 2026-12-30", "turnover = median of the last 60 sessions": "user 2026-12-30", "median daily share volume at least 20,000 (60 sessions), on top of Rs 1 Cr": "user 2026-12-30", "move flag beyond 40% a day": "user 2026-12-30", "exclusion re-check every 8 days": "user 2026-12-30"},
             "universe": "NSE stocks with market cap of at least Rs 1,000 Cr (overlaps AZ and ND by design: user 2026-12-29), liquid ones only",
             "index_filter": "Nifty 500 above its 200 EMA is an ALERT on the dashboards only; the ranking never reads it"}
 
@@ -480,6 +481,18 @@ def roc_universe(raw):
     return out, caps
 
 
+def roc_base(c, tol=None):
+    """Calendar base for the 12-month ROC (user 2026-12-30): the last close on or before the same calendar date one year before the latest close
+    (a holiday or weekend falls back to the previous trading day). None when the nearest close is more than `tol` days before that date, i.e. the price
+    file has a gap there and no honest 12-month figure exists. Returns (date, close)."""
+    tol = ROC_RULE["base_tolerance_days"] if tol is None else tol
+    target = c.index[-1] - pd.DateOffset(years=1)
+    prior = c[c.index <= target]
+    if len(prior) <= ROC_RULE["min_sessions_before_base"] or (target - prior.index[-1]).days > tol:
+        return None             # listed too recently (base inside the first sessions after listing) or a gap at the base date
+    return prior.index[-1], float(prior.iloc[-1])
+
+
 def score_roc(f, as_of):
     d = pd.read_parquet(f, columns=["Close", "Volume"])
     d = d[~d.index.duplicated()].sort_index(); d = d[d.index <= as_of]
@@ -494,17 +507,117 @@ def score_roc(f, as_of):
         return None, f"stale: last bar {c.index[-1].date()}"
     if len(c) < ROC_RULE["min_closes"]:
         return None, f"short history: {len(c)} closes"
-    L = ROC_RULE["lookback"]
-    return {"roc": float(c.iloc[-1] / c.iloc[-1 - L] - 1) * 100, "close": float(c.iloc[-1]), "last": str(c.index[-1].date()),
-            "tv_cr": float(tv.median() / 1e7) if len(tv) else 0.0}, (f"{blanked} bad-move close(s) blanked" if blanked else None)
+    b = roc_base(c)
+    if b is None:
+        return None, f"no close within {ROC_RULE['base_tolerance_days']} days of the same date a year earlier (price file has a gap)"
+    return {"roc": float(c.iloc[-1] / b[1] - 1) * 100, "close": float(c.iloc[-1]), "last": str(c.index[-1].date()), "base_date": str(b[0].date()), "base_close": float(b[1]),
+            "tv_cr": float(tv.median() / 1e7) if len(tv) else 0.0,
+            "med_vol": float(d["Volume"].dropna().tail(60).median()) if len(d) else 0.0}, (f"{blanked} bad-move close(s) blanked" if blanked else None)
+
+
+MOVE_FLAG_PCT = 40.0            # a one-day move beyond this, inside the 12-month window, on a held or top-40 stock is flagged (report only, user 2026-12-30)
+MOVE_LABELS = ROOT / "mc-live" / "data" / "move_flag_labels.json"
+
+
+def big_moves(d, as_of, window_days=365, pct=MOVE_FLAG_PCT):
+    """One-day closing moves beyond pct inside the last `window_days` calendar days up to as_of (the 12-month ROC window). d = frame with Close and optionally 'Stock Splits'
+    (the price library's own split / bonus ratio, which it already adjusts for). Returns [{date, move_pct, close, split_ratio}]."""
+    d = d[~d.index.duplicated()].sort_index(); d = d[d.index <= as_of]
+    c = d["Close"].dropna(); r = (c / c.shift(1) - 1); r = r[r.index > c.index[-1] - pd.Timedelta(days=window_days)]
+    out = []
+    for dt, v in r[r.abs() > pct / 100].items():
+        sp = float(d["Stock Splits"].get(dt, 0) or 0) if "Stock Splits" in d else 0.0
+        out.append({"date": str(dt.date()), "move_pct": round(float(v) * 100, 1), "close": round(float(c.loc[dt]), 2), "split_ratio": sp})
+    return out
+
+
+def label_move(m, sym, labels):
+    """Label one flagged move. A split / bonus ratio on the price library's own record is a known, already-adjusted action. Otherwise the label comes from
+    the hand-kept web-search file (written by the weekly run, never guessed); with none it stays unchecked."""
+    if m["split_ratio"] > 0:
+        return {"label": "split / bonus", "detail": f"ratio {m['split_ratio']:g} on the price library's own record, already adjusted: not a crash", "source": "price library"}
+    x = labels.get(f"{sym}|{m['date']}")
+    return dict(x) if x else {"label": "unchecked", "detail": "no split or bonus on record: web-search it (demerger, merger, halt-and-resume) before acting", "source": ""}
+
+
+def move_flags(raw, syms, as_of, labels=None):
+    labels = labels if labels is not None else (json.loads(MOVE_LABELS.read_text()) if MOVE_LABELS.exists() else {})
+    out = []
+    for s in syms:
+        f = raw / f"{s}_NS.parquet"
+        if not f.exists():
+            continue
+        for m in big_moves(pd.read_parquet(f, columns=["Close", "Stock Splits"]), as_of):
+            out.append({"symbol": s, **m, **label_move(m, s, labels)})
+    return sorted(out, key=lambda x: (x["label"] != "unchecked", x["symbol"], x["date"]))
+
+
+SERIES_FILE = ROOT / "mc-live" / "data" / "nse_series.json"
+RED_FLAGS = ROOT / "mc-live" / "data" / "red_flags.json"
+
+
+def fetch_series(as_of, tries=6):
+    """NSE trading series of every symbol from the official daily file on the latest session at or before as_of (nsearchives is reachable from here).
+    Saved to mc-live/data/nse_series.json. Returns {"date", "series": {SYMBOL: SERIES}} or the stored copy when the fetch fails (None if there is none)."""
+    import io
+    import urllib.request
+    for i in range(tries):
+        d = pd.Timestamp(as_of) - pd.Timedelta(days=i)
+        if d.dayofweek > 4:
+            continue
+        try:
+            req = urllib.request.Request(f"https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{d:%d%m%Y}.csv", headers={"User-Agent": "Mozilla/5.0"})
+            df = pd.read_csv(io.BytesIO(urllib.request.urlopen(req, timeout=40).read()), skipinitialspace=True, usecols=["SYMBOL", "SERIES"]).drop_duplicates("SYMBOL")
+            out = {"date": str(d.date()), "series": dict(zip(df.SYMBOL, df.SERIES))}
+            SERIES_FILE.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+            return out
+        except Exception:
+            continue
+    return json.loads(SERIES_FILE.read_text()) if SERIES_FILE.exists() else None
+
+
+def stale_flags(flags, as_of, max_days=8):
+    """Exclusions whose last web-search check is older than max_days: the weekly run must re-check them (an ASM listing in particular can be lifted)."""
+    out = []
+    for sym, f in flags.items():
+        if f.get("action", "exclude") != "exclude":
+            continue
+        try:
+            if (pd.Timestamp(as_of) - pd.Timestamp(f["checked"])).days > max_days:
+                out.append(sym)
+        except Exception:
+            out.append(sym)
+    return sorted(out)
+
+
+def screen_reason(sym, series, flags):
+    """Why a stock is kept out of the MC ranking, or None (user 2026-12-30: decent, liquid NSE stocks only). Only the plain EQ series is allowed: BE (trade-for-trade,
+    delivery-only, tight price bands), SM / ST (SME) and the rest are out, and so is a symbol that did not trade on the latest NSE day. red_flags.json holds the
+    hand-kept findings (liquidity, management, bad news) written from web search; they exclude the stock."""
+    if series:
+        ser = series["series"].get(sym)
+        if ser is None:
+            return f"no NSE trade on {series['date']}"
+        if ser != "EQ":
+            return f"series {ser}, not plain EQ (trade-for-trade or SME: delivery-only, tight price bands)"
+    f = flags.get(sym)
+    return f"red flag: {f['reason']}" if f and f.get("action", "exclude") == "exclude" else None      # action "watch" is a note only
 
 
 def run_roc(raw, as_of_arg):
     broker = "mc"
     syms, caps = roc_universe(raw)
     as_of = pd.Timestamp(as_of_arg) if as_of_arg else max(pd.read_parquet(raw / f"{s}_NS.parquet", columns=["Close"]).dropna().index[-1] for s in syms[:15])
-    rows, warn = {}, {"excluded": {}, "blanked": {}}
+    rows, warn = {}, {"excluded": {}, "blanked": {}, "screened": {}}
+    series = fetch_series(as_of); flags = json.loads(RED_FLAGS.read_text()) if RED_FLAGS.exists() else {}
+    warn["recheck_flags"] = stale_flags(flags, as_of)
+    if series is None:
+        warn["series_filter"] = "NOT APPLIED: the NSE series file could not be fetched and none is stored"
     for s in syms:
+        why = screen_reason(s, series, flags)
+        if why:
+            warn["screened"][s] = why
+            continue
         r, w = score_roc(raw / f"{s}_NS.parquet", as_of)
         if r is None:
             warn["excluded"][s] = w
@@ -515,7 +628,7 @@ def run_roc(raw, as_of_arg):
     ranked_all = sorted(rows, key=lambda s: (-rows[s]["roc"], s))
     for i, s in enumerate(ranked_all, 1):
         rows[s]["rank_all"] = i
-    ranked = [s for s in ranked_all if rows[s]["tv_cr"] >= ROC_RULE["min_traded_cr"]]       # liquid stocks only: the rules below count these
+    ranked = [s for s in ranked_all if rows[s]["tv_cr"] >= ROC_RULE["min_traded_cr"] and rows[s].get("med_vol", 0) >= ROC_RULE["min_median_volume"]]       # liquid stocks only: the rules below count these
     for i, s in enumerate(ranked, 1):
         rows[s]["rank"] = i
     for s in ranked_all:
@@ -529,7 +642,7 @@ def run_roc(raw, as_of_arg):
     for s in held:
         rk = rows[s]["rank"] if s in rows else None
         if s in rows and rk is None:
-            sells.append({"symbol": s, "rank": None, "reason": f"under Rs {ROC_RULE['min_traded_cr']:g} Cr a day ({rows[s]['tv_cr']:.2f}): sell"})
+            sells.append({"symbol": s, "rank": None, "reason": f"under Rs {ROC_RULE['min_traded_cr']:g} Cr a day ({rows[s]['tv_cr']:.2f}) or under {ROC_RULE['min_median_volume']:,} shares a day: sell"})
         elif rk is None:
             sells.append({"symbol": s, "rank": None, "reason": "not rankable here (cap under Rs 1,000 Cr, short history or stale): review by hand"})
         elif rk > sell_rank:
@@ -538,6 +651,8 @@ def run_roc(raw, as_of_arg):
             keeps.append({"symbol": s, "rank": rk})
     kept = {k["symbol"] for k in keeps}
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
+    flag_syms = sorted(set(held) | {x for x in ranked if rows[x]["rank"] <= sell_rank})
+    flags = move_flags(raw, flag_syms, as_of)
     sector, name = sector_name_maps(broker)
     cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n
     def row(s):
@@ -555,7 +670,7 @@ def run_roc(raw, as_of_arg):
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
                       "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]},
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
-           "sell": sells, "keep": keeps, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
+           "sell": sells, "keep": keeps, "move_flags": flags, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
         L = ledger_load(broker)
@@ -578,6 +693,21 @@ def show_roc(o):
         print(f"| SELL | {s['symbol']} | {s['rank'] or '-'} | {s['reason']} |")
     for b in o["buy"]:
         print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']} |")
+    sc = (o.get("warnings") or {}).get("screened") or {}
+    be = sorted(x for x, w in sc.items() if w.startswith(("series", "no NSE")))
+    rf = {x: w for x, w in sc.items() if w.startswith("red flag")}
+    print(f"\nScreened out (user 2026-12-30): {len(be)} not plain EQ or not traded; {len(rf)} red flags" + (": " + "; ".join(f"{x} ({w[10:]})" for x, w in rf.items()) if rf else ""))
+    if (o.get("warnings") or {}).get("recheck_flags"):
+        print("RE-CHECK DUE (last web-search check over 8 days old, an ASM listing may be lifted): " + ", ".join(o["warnings"]["recheck_flags"]))
+    if (o.get("warnings") or {}).get("series_filter"):
+        print("WARNING: series filter " + o["warnings"]["series_filter"])
+    mf = o.get("move_flags") or []
+    print(f"\nMove flags: held and top-40 stocks with a one-day move beyond {MOVE_FLAG_PCT:g}% in the 12-month window (report only, never changes the ranking)")
+    print("\n| Stock | Date | Move % | Label | Detail |\n|---|---|---|---|---|")
+    for m in mf:
+        print(f"| {m['symbol']} | {m['date']} | {m['move_pct']} | {m['label']} | {m['detail']} |")
+    if not mf:
+        print("| None | | | | |")
     s = o["sleeve"]; print(f"\nSleeve Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; unbuyable at one slot: {', '.join(s['unbuyable']) or 'none'}")
 
 

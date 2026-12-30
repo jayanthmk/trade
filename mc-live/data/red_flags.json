@@ -1,0 +1,107 @@
+{
+ "INDSWFTLAB": {
+  "action": "exclude",
+  "reason": "bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale; also ASM long-term stage 1 since 2026-08-12",
+  "source": "web search 2026-12-30 (NSE filing index, Screener)",
+  "checked": "2026-12-30",
+  "type": "pledge invoked"
+ },
+ "CUPID": {
+  "action": "watch",
+  "reason": "SEBI warning letter (Apr 2026) and a SEBI settlement order (Jun 2026) on trades without pre-clearance; three non-executive / independent director exits in Jan-Mar 2026; promoter-group pledge cut from 36% to 20% (Dec 2025); an auditor resignation in the results belongs to a related entity, not confirmed for Cupid",
+  "source": "web search 2026-12-30",
+  "checked": "2026-12-30"
+ },
+ "WHEELS": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-09-10",
+  "checked": "2026-12-30"
+ },
+ "HFCL": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-08-31",
+  "checked": "2026-12-30"
+ },
+ "WELCORP": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-08-24",
+  "checked": "2026-12-30"
+ },
+ "ACUTAAS": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-06-09",
+  "checked": "2026-12-30"
+ },
+ "YASHO": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-06-15",
+  "checked": "2026-12-30"
+ },
+ "BODALCHEM": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-09-03",
+  "checked": "2026-12-30"
+ },
+ "MTARTECH": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-06-22",
+  "checked": "2026-12-30"
+ },
+ "NGLFINE": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-06-15",
+  "checked": "2026-12-30"
+ },
+ "MACPOWER": {
+  "action": "watch",
+  "reason": "NSE surveillance query on price movement (11 Aug 2026), company replied; no ASM listing found",
+  "source": "web search 2026-12-30",
+  "checked": "2026-12-30"
+ },
+ "RUBICON": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM short-term stage 1 since 16 Jun 2026); tracker lists it as current",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-06-16",
+  "checked": "2026-12-30"
+ },
+ "CPPLUS": {
+  "action": "exclude",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1 since 3 Jun 2026); tracker lists it as current; also a SEBI administrative warning for an insider-trading compliance lapse (7 May 2026)",
+  "source": "web search 2026-12-30 (Trendlyne ASM page, Screener: verify on NSE)",
+  "asm_since": "2026-06-03",
+  "checked": "2026-12-30"
+ },
+ "KSHINTL": {
+  "action": "watch",
+  "reason": "ASM long-term stage 1 from 29 May 2026; one listing shows it exited on 4 Sep 2026, another still says current: conflicting, re-check next run",
+  "source": "web search 2026-12-30",
+  "checked": "2026-12-30"
+ }
+}
