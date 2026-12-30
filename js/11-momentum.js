@@ -402,7 +402,7 @@ function momPerformance(c) {
     load(momWs()).then(j => {
       const c = j && j.chart && j.chart[sym]; if (!c || !t.matches(':hover')) return;
       const p = el(), mc = (momCache[momWs()] || {}).rank, row = mc && (mc.table || []).find(x => x.symbol === sym);
-      p.innerHTML = '<div class="hd"><b>' + ndEsc(sym) + '</b><span>Daily candles · last ' + c.c.length + ' sessions · <b style="color:var(--accent)">50 EMA ' + c.e[c.e.length - 1] + '</b>' + (row ? ' · rank ' + (row.rank == null ? '—' : row.rank) + ' · score ' + row.score : '') + '</span></div>' + mcChartSvg(sym, c);
+      p.innerHTML = '<div class="hd"><b>' + ndEsc(sym) + '</b><span>Daily candles · last ' + c.c.length + ' sessions · <b style="color:var(--accent)">50 EMA ' + c.e[c.e.length - 1] + '</b>' + (row ? ' · rank ' + (row.rank == null ? '—' : row.rank) + (row.roc12_pct != null ? ' · ROC 12m ' + row.roc12_pct + '%' : ' · score ' + row.score) : '') + '</span></div>' + mcChartSvg(sym, c);
       p.style.display = 'block'; shown = sym;
       const r = t.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
       p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.right + 12)) + 'px';

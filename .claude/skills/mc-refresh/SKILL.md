@@ -39,7 +39,7 @@ Run from the repo root on `main`. Everything MC lives under `mc-live/`; MC impor
 | Exclusions changed | Added or lifted this run, and any `RE-CHECK DUE` |
 | Move flags | Held and top-40 stocks with a move beyond 40%, with label |
 
-9. **Commit and push the data refresh** (standing permission): stage only `mc-live/data/mc_universe.json`, `mom_rank_roc.json`, `nse_series.json`, `red_flags.json`, `move_flag_labels.json`, `holdings_snapshot.json`, `mom_portfolio.json`, `mom_ledger.json` and `market-data/n500_regime.json` (those that changed), message `MC refresh <date>`. Never code or skill edits without "push"; never `.playwright-mcp/`.
+9. **Commit and push the data refresh** (standing permission): stage only `mc-live/data/mc_universe.json`, `mom_rank_roc.json`, `mom_chart.json` (hover candles, written by the ranking), `nse_series.json`, `red_flags.json`, `move_flag_labels.json`, `holdings_snapshot.json`, `mom_portfolio.json`, `mom_ledger.json` and `market-data/n500_regime.json` (those that changed), message `MC refresh <date>`. Never code or skill edits without "push"; never `.playwright-mcp/`.
 
 Step feed: follow `.claude/skills/_shared/step-feed.md` (`scripts/step_log.py mc <step#> "<name>" start|ok|warn|fail|skip`), one timestamped line before and after every step; print the run table (`# | Step | What | Tool | Status`) at the start and end.
 
