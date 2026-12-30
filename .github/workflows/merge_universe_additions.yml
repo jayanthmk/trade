@@ -10,9 +10,12 @@ name: Merge Universe Additions
 # is also always runnable on demand via "Run workflow" for something more
 # immediate.
 
+# DISABLED 2026-12-30 (user): the schedule is off. The sheet script URL is a placeholder in this repo (scrubbed on migration), so every hourly run failed with
+# MissingSchema, and no current strategy reads the "ADD STOCK" queue. To re-enable: put the real URL in backtester/scripts/merge_universe_additions.py (or read it
+# from a secret), then restore the cron below.
 on:
-  schedule:
-    - cron: "15 * * * *"  # hourly, 15 past
+  # schedule:
+  #   - cron: "15 * * * *"  # hourly, 15 past
   workflow_dispatch: {}
 
 permissions:
