@@ -1,41 +1,69 @@
 {
- "fetched_at": "2026-12-27T21:29:56+05:30",
+ "fetched_at": "2026-12-30T13:23:14+05:30",
  "source": "the price feed yfinance info (current trailing figures)",
  "buy_at_score": 80,
  "stocks": {
-  "PRSMJOHNSN": {
+  "NSLNISP": {
    "mcap_cr": null,
-   "pe": 27.634287,
+   "pe": 37.5618,
    "industry_pe": null,
-   "pb": 2.6499357,
-   "roe": 12.522,
-   "de": 0.46641,
-   "eps": 3.5,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Basic Materials"
-  },
-  "UEL": {
-   "mcap_cr": null,
-   "pe": 797.05884,
-   "industry_pe": null,
-   "pb": 18.788132,
-   "roe": 7.2119996,
-   "de": 0.25377,
-   "eps": 0.17,
+   "pb": 0.73106194,
+   "roe": 1.9720000000000002,
+   "de": 0.36479,
+   "eps": 0.89,
    "div_yield": null,
    "verdict": "Watch",
    "flags": [
-    "ROE 7.2% (under 10%)"
+    "ROE 2.0% (under 10%)"
    ],
-   "sector": "Technology"
+   "sector": "Basic Materials"
+  },
+  "SBCL": {
+   "mcap_cr": null,
+   "pe": 57.95796,
+   "industry_pe": null,
+   "pb": 12.436368,
+   "roe": 23.674,
+   "de": 0.17858000000000002,
+   "eps": 6.66,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Industrials"
+  },
+  "GENUSPOWER": {
+   "mcap_cr": null,
+   "pe": 8.7805395,
+   "industry_pe": null,
+   "pb": 2.2503994,
+   "roe": 29.864,
+   "de": 0.96797,
+   "eps": 23.74,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Industrials"
+  },
+  "ALOKINDS": {
+   "mcap_cr": null,
+   "pe": null,
+   "industry_pe": null,
+   "pb": -0.15882367,
+   "roe": null,
+   "de": null,
+   "eps": -1.53,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "loss-making (EPS -1.53)"
+   ],
+   "sector": "Consumer Cyclical"
   },
   "VIPIND": {
    "mcap_cr": null,
    "pe": null,
    "industry_pe": null,
-   "pb": 14.858057,
+   "pb": 14.568045,
    "roe": -79.078,
    "de": 3.8967,
    "eps": -19.72,
@@ -48,100 +76,68 @@
    ],
    "sector": "Consumer Cyclical"
   },
-  "PRINCEPIPE": {
-   "mcap_cr": null,
-   "pe": 19.82829,
-   "industry_pe": null,
-   "pb": 1.563709,
-   "roe": 8.184,
-   "de": 0.06,
-   "eps": 12.23,
-   "div_yield": null,
-   "verdict": "Watch",
-   "flags": [
-    "ROE 8.2% (under 10%)"
-   ],
-   "sector": "Industrials"
-  },
-  "HIRECT": {
-   "mcap_cr": null,
-   "pe": 65.546005,
-   "industry_pe": null,
-   "pb": 3.337177,
-   "roe": 8.158,
-   "de": 0.6633100000000001,
-   "eps": 9.89,
-   "div_yield": null,
-   "verdict": "Watch",
-   "flags": [
-    "ROE 8.2% (under 10%)"
-   ],
-   "sector": "Industrials"
-  },
-  "BHAGCHEM": {
-   "mcap_cr": null,
-   "pe": 74.05661,
-   "industry_pe": null,
-   "pb": 2.8262317,
-   "roe": 3.904,
-   "de": 0.5184000000000001,
-   "eps": 2.12,
-   "div_yield": null,
-   "verdict": "Watch",
-   "flags": [
-    "ROE 3.9% (under 10%)"
-   ],
-   "sector": "Basic Materials"
-  },
-  "INDIAGLYCO": {
-   "mcap_cr": null,
-   "pe": 7.1337185,
-   "industry_pe": null,
-   "pb": 1.2496065,
-   "roe": 11.542,
-   "de": 0.65669,
-   "eps": 32.83,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Basic Materials"
-  },
-  "EMSLIMITED": {
-   "mcap_cr": null,
-   "pe": 22.807018,
-   "industry_pe": null,
-   "pb": 1.3193349,
-   "roe": 5.9720002,
-   "de": 0.15782,
-   "eps": 11.4,
-   "div_yield": null,
-   "verdict": "Watch",
-   "flags": [
-    "ROE 6.0% (under 10%)"
-   ],
-   "sector": "Industrials"
-  },
-  "SDBL": {
+  "BAJAJELEC": {
    "mcap_cr": null,
    "pe": null,
    "industry_pe": null,
-   "pb": 1.7525858,
-   "roe": -5.8509998,
-   "de": 0.37954,
-   "eps": -2.69,
+   "pb": 1.7511084,
+   "roe": -1.611,
+   "de": 0.97872,
+   "eps": -3.05,
    "div_yield": null,
    "verdict": "Weak",
    "flags": [
-    "loss-making (EPS -2.69)",
-    "ROE -5.9% (under 10%)"
+    "loss-making (EPS -3.05)",
+    "ROE -1.6% (under 10%)"
    ],
-   "sector": "Consumer Defensive"
+   "sector": "Consumer Cyclical"
+  },
+  "MUTHOOTMF": {
+   "mcap_cr": null,
+   "pe": 7.042983,
+   "industry_pe": null,
+   "pb": 0.7469737,
+   "roe": 11.3120005,
+   "de": null,
+   "eps": 19.31,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Financial Services"
+  },
+  "SOMANYCERA": {
+   "mcap_cr": null,
+   "pe": 13.193755,
+   "industry_pe": null,
+   "pb": 2.0688062,
+   "roe": 14.191999999999998,
+   "de": 0.41593,
+   "eps": 34.27,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Industrials"
+  },
+  "IKIO": {
+   "mcap_cr": null,
+   "pe": 24.0062,
+   "industry_pe": null,
+   "pb": 1.9188776,
+   "roe": 8.606,
+   "de": 0.14237,
+   "eps": 6.45,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 8.6% (under 10%)"
+   ],
+   "sector": "Technology"
   },
   "ALLCARGO": {
    "mcap_cr": null,
-   "pe": 25.151514,
+   "pe": 24.575756,
    "industry_pe": null,
-   "pb": 2.241426,
+   "pb": 2.190116,
    "roe": 6.140000000000001,
    "de": 1.15677,
    "eps": 0.33,
@@ -153,112 +149,103 @@
    ],
    "sector": "Industrials"
   },
-  "JAYBARMARU": {
+  "RIIL": {
    "mcap_cr": null,
-   "pe": 8.160237,
+   "pe": 79.10941,
    "industry_pe": null,
-   "pb": 1.6029844,
-   "roe": 22.584999,
-   "de": 0.71111,
-   "eps": 13.48,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Consumer Cyclical"
-  },
-  "JYOTISTRUC": {
-   "mcap_cr": null,
-   "pe": 15.758622,
-   "industry_pe": null,
-   "pb": 2.5179064,
-   "roe": 14.877,
-   "de": 5.01987,
-   "eps": 0.58,
+   "pb": 2.0312562,
+   "roe": 2.5420000000000003,
+   "de": null,
+   "eps": 7.86,
    "div_yield": null,
    "verdict": "Watch",
    "flags": [
-    "debt/equity 5.0 (over 1)"
+    "ROE 2.5% (under 10%)"
    ],
    "sector": "Industrials"
   },
-  "MONTECARLO": {
+  "ESTER": {
    "mcap_cr": null,
-   "pe": 10.34642,
+   "pe": 32.58294,
    "industry_pe": null,
-   "pb": 1.0592669,
-   "roe": 10.453,
-   "de": 0.96933,
-   "eps": 43.3,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Consumer Cyclical"
-  },
-  "BCLIND": {
-   "mcap_cr": null,
-   "pe": 6.426768,
-   "industry_pe": null,
-   "pb": 0.79052,
-   "roe": 13.718,
-   "de": 0.53024,
-   "eps": 3.96,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Consumer Defensive"
-  },
-  "ONIDA": {
-   "mcap_cr": null,
-   "pe": null,
-   "industry_pe": null,
-   "pb": 3.7405903,
-   "roe": -64.82,
-   "de": 0.36152999999999996,
-   "eps": -3.1,
-   "div_yield": null,
-   "verdict": "Weak",
-   "flags": [
-    "loss-making (EPS -3.1)",
-    "ROE -64.8% (under 10%)"
-   ],
-   "sector": "Consumer Cyclical"
-  },
-  "KAMATHOTEL": {
-   "mcap_cr": null,
-   "pe": 12.15229,
-   "industry_pe": null,
-   "pb": 1.8224478,
-   "roe": 16.072,
-   "de": 0.6654300000000001,
-   "eps": 16.81,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Consumer Cyclical"
-  },
-  "VAKRANGEE": {
-   "mcap_cr": null,
-   "pe": 52.777775,
-   "industry_pe": null,
-   "pb": 2.1950092,
-   "roe": 4.3740000000000006,
-   "de": 0.01794,
-   "eps": 0.09,
+   "pb": 0.8097857,
+   "roe": 2.6099999,
+   "de": 0.84356,
+   "eps": 2.11,
    "div_yield": null,
    "verdict": "Watch",
    "flags": [
-    "ROE 4.4% (under 10%)"
+    "ROE 2.6% (under 10%)"
+   ],
+   "sector": "Basic Materials"
+  },
+  "THEMISMED": {
+   "mcap_cr": null,
+   "pe": 13.974591,
+   "industry_pe": null,
+   "pb": 1.659447,
+   "roe": 12.579,
+   "de": 0.18254,
+   "eps": 5.51,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Healthcare"
+  },
+  "INNOVANA": {
+   "mcap_cr": null,
+   "pe": 20.705187,
+   "industry_pe": null,
+   "pb": 1.6694056,
+   "roe": 8.181,
+   "de": 0.21291000000000002,
+   "eps": 10.99,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 8.2% (under 10%)"
    ],
    "sector": "Technology"
   },
+  "MUNJALSHOW": {
+   "mcap_cr": null,
+   "pe": 14.609475,
+   "industry_pe": null,
+   "pb": 0.6701909,
+   "roe": 4.5900002,
+   "de": null,
+   "eps": 7.81,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 4.6% (under 10%)"
+   ],
+   "sector": "Consumer Cyclical"
+  },
+  "OSWALGREEN": {
+   "mcap_cr": null,
+   "pe": null,
+   "industry_pe": null,
+   "pb": 0.16248664,
+   "roe": -2.3440002,
+   "de": null,
+   "eps": -2.29,
+   "div_yield": null,
+   "verdict": "Weak",
+   "flags": [
+    "loss-making (EPS -2.29)",
+    "ROE -2.3% (under 10%)"
+   ],
+   "sector": "Financial Services"
+  },
   "APTECHT": {
    "mcap_cr": null,
-   "pe": 14.925373,
+   "pe": 14.447035,
    "industry_pe": null,
-   "pb": 1.7008042,
+   "pb": 1.6568263,
    "roe": 11.3900006,
    "de": 0.10484,
-   "eps": 4.69,
+   "eps": 4.72,
    "div_yield": null,
    "verdict": "Sound",
    "flags": [],
@@ -266,9 +253,9 @@
   },
   "SIGMA": {
    "mcap_cr": null,
-   "pe": 12.407286,
+   "pe": 11.682118,
    "industry_pe": null,
-   "pb": 4.202557,
+   "pb": 3.956931,
    "roe": 40.794000000000004,
    "de": 0.017150000000000002,
    "eps": 3.02,
@@ -277,11 +264,26 @@
    "flags": [],
    "sector": "Technology"
   },
+  "URJA": {
+   "mcap_cr": null,
+   "pe": 197.33334,
+   "industry_pe": null,
+   "pb": 1.7756448,
+   "roe": 0.53100004,
+   "de": 0.04916,
+   "eps": 0.03,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 0.5% (under 10%)"
+   ],
+   "sector": "Technology"
+  },
   "INDOTHAI": {
    "mcap_cr": null,
-   "pe": 14.965986,
+   "pe": 13.605442,
    "industry_pe": null,
-   "pb": 1.0667702,
+   "pb": 0.96979105,
    "roe": 7.423,
    "de": null,
    "eps": 1.47,
@@ -292,49 +294,78 @@
    ],
    "sector": "Financial Services"
   },
-  "ORIENTPPR": {
+  "APOLSINHOT": {
    "mcap_cr": null,
-   "pe": null,
+   "pe": 32.427277,
    "industry_pe": null,
-   "pb": 0.19460455,
-   "roe": -4.630999999999999,
-   "de": 0.25098,
-   "eps": -3.26,
-   "div_yield": null,
-   "verdict": "Weak",
-   "flags": [
-    "loss-making (EPS -3.26)",
-    "ROE -4.6% (under 10%)"
-   ],
-   "sector": "Basic Materials"
-  },
-  "RCOM": {
-   "mcap_cr": null,
-   "pe": 4.1875,
-   "industry_pe": null,
-   "pb": -0.0017310604,
-   "roe": null,
-   "de": null,
-   "eps": 0.16,
-   "div_yield": null,
-   "verdict": "Sound",
-   "flags": [],
-   "sector": "Communication Services"
-  },
-  "AMJLAND": {
-   "mcap_cr": null,
-   "pe": 8.563537,
-   "industry_pe": null,
-   "pb": 0.5108851,
-   "roe": 6.034,
-   "de": null,
-   "eps": 3.62,
+   "pb": 1.6837252,
+   "roe": 5.045999999999999,
+   "de": 0.5958100000000001,
+   "eps": 31.97,
    "div_yield": null,
    "verdict": "Watch",
    "flags": [
-    "ROE 6.0% (under 10%)"
+    "ROE 5.0% (under 10%)"
    ],
-   "sector": "Real Estate"
+   "sector": "Industrials"
+  },
+  "ALMONDZ": {
+   "mcap_cr": null,
+   "pe": 6.7395835,
+   "industry_pe": null,
+   "pb": 0.7637372,
+   "roe": 12.909001,
+   "de": null,
+   "eps": 1.92,
+   "div_yield": null,
+   "verdict": "Sound",
+   "flags": [],
+   "sector": "Financial Services"
+  },
+  "DYNPRO": {
+   "mcap_cr": null,
+   "pe": 10.748336,
+   "industry_pe": null,
+   "pb": 0.94411737,
+   "roe": 9.1809995,
+   "de": 0.31717,
+   "eps": 18.04,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 9.2% (under 10%)"
+   ],
+   "sector": "Basic Materials"
+  },
+  "LOTUSEYE": {
+   "mcap_cr": null,
+   "pe": 345.60867,
+   "industry_pe": null,
+   "pb": 2.7176995,
+   "roe": 0.77600004,
+   "de": 0.50036,
+   "eps": 0.23,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 0.8% (under 10%)"
+   ],
+   "sector": "Healthcare"
+  },
+  "MURUDCERA": {
+   "mcap_cr": null,
+   "pe": 17.20438,
+   "industry_pe": null,
+   "pb": 0.3790547,
+   "roe": 2.243,
+   "de": 0.38299,
+   "eps": 1.37,
+   "div_yield": null,
+   "verdict": "Watch",
+   "flags": [
+    "ROE 2.2% (under 10%)"
+   ],
+   "sector": "Industrials"
   }
  }
 }
