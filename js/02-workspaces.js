@@ -56,9 +56,9 @@ const WORKSPACES = {
              copy: { refreshCmd: '/ic-refresh' },
              alt: { dashboard: { el: 'page-dashboard-ic', fn: 'icEnsure' } },   // IC has its own Dashboard (universe, dividends, entry signals)
              pages: { dashboard: 'v2', icuniverse: true, covcall: true } },     // no Swing Trading / Performance / Analysis: a dividend-only portfolio
-  mc:      { id: 'mc',       label: 'MC',      strategy: 'Microcap (rules not defined yet)', source: 'NSE + the price feed', status: 'live',
-             snapshotUrl: 'mc-live/data/mc_universe.json', signalsUrl: 'mc-live/data/mc_signals.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/mc-refresh' },
-             alt: { dashboard: { el: 'page-dashboard-mc', fn: 'mcEnsure' } },   // MC has its own Dashboard (the microcap universe); no other tabs yet (user, 2026-12-27)
+  mc:      { id: 'mc',       label: 'MC',      strategy: 'Microcap · weekly 12-month ROC momentum', source: 'NSE + the price feed', status: 'live',
+             snapshotUrl: 'mc-live/data/mc_universe.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/mc-refresh' },
+             alt: { dashboard: { el: 'page-dashboard-mc', fn: 'mcEnsure' } },   // MC has its own Dashboard (the weekly ROC book), Open positions and Momentum Investing (user, 2026-12-30)
              pages: { dashboard: 'v2', mcpos: true, momentum: true } },
 };
 const WS_PAGE_ORDER = ['dashboard', 'momentum', 'mcpos', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];

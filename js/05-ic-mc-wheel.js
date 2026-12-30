@@ -8,23 +8,12 @@ async function icLoad(force) {
   try { const hr = await fetch(((WORKSPACES.ic || {}).holdingsUrl) + '?t=' + Date.now()); window._icH = hr.ok ? await hr.json() : null; } catch (e) { window._icH = null; }   // the holdings income file is optional
   return window._ic;
 }
-// ── MC (microcap) Dashboard (user, 2026-12-27). Reads mc-live/data/mc_universe.json (build_mc_universe.py) and mc-live/data/mc_signals.json (build_mc_signals.py: daily RSI, 50 EMA, CMP from the backtester's candles).
-// Lists ONLY the stocks with daily RSI below 30 or a close that crossed above its 50 EMA in the last 3 sessions (user, 2026-12-27: 'I do not need all in the dashboard'); hover a stock for its candle chart. Information only: no rule, signal or order. ──
+// ── MC (microcap) Dashboard (user 2026-12-30). The weekly 12-month ROC book at a glance under the Today panel; reads mc-live/data/mom_rank_roc.json through mcToday (js/10-today.js). The retired score-80 / RSI / 50 EMA panels, their fundamentals column and the signal hover chart are gone (mc_signals.json and candidate_fundamentals.json are no longer read). Information only: no rule, signal or order. ──
 async function mcEnsure() {
   const root = document.getElementById('mc-root'); if (!root) return;
-  try {
-    if (!window._mc) {
-      const [a, b] = await Promise.all([fetch(WORKSPACES.mc.snapshotUrl + '?t=' + Date.now()), fetch(WORKSPACES.mc.signalsUrl + '?t=' + Date.now())]);
-      if (!a.ok) throw new Error('universe HTTP ' + a.status);
-      window._mc = await a.json(); window._mcSig = b.ok ? await b.json() : null;
-    }
-    try { const c = await fetch(WORKSPACES.mc.holdingsUrl.replace('holdings_snapshot', 'candidate_fundamentals') + '?t=' + Date.now()); window._mcC = c.ok ? await c.json() : null; } catch (e) { window._mcC = null; }
-    try { const h = await fetch(WORKSPACES.mc.holdingsUrl + '?t=' + Date.now()); window._mcH = h.ok ? await h.json() : null; } catch (e) { window._mcH = null; }
-    try { const f = await fetch(WORKSPACES.mc.holdingsUrl.replace('holdings_snapshot', 'holdings_fundamentals') + '?t=' + Date.now()); window._mcF = f.ok ? await f.json() : null; } catch (e) { window._mcF = null; }
-    mcRender();
-  } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC data.</b><br>' + ndEsc(e.message) + ' — run python mc-live/scripts/build_mc_universe.py and build_mc_signals.py to generate it.</div>'; }
+  try { await mcRender(); }
+  catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC ranking.</b><br>' + ndEsc(e.message) + ' — run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc) to generate it.</div>'; }
 }
-const mcSt = { q: '', ex: 'all', band: 'all', sig: 'all', score: 'buy', rsiMax: '', vsMin: '', vsMax: '', sort: 'score', dir: -1 };
 // MC Open positions page (user 2026-12-29): the old add / exit rows (50 EMA, RSI under 30) are retired with the score-80 strategy. This page lists every holding of the MC account with its rank on the weekly 12-month ROC ranking; the sleeve view with entry rank and the sell / buy list is on the Momentum Investing tab.
 async function mcposEnsure() {
   const root = document.getElementById('mcpos-root'); if (!root) return;
@@ -44,11 +33,6 @@ async function mcposEnsure() {
       + '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Entry rank, the sell and buy list and performance are on the Momentum Investing tab. Information only.</div>';
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC positions.</b><br>' + ndEsc(e.message) + '</div>'; }
 }
-// the price feed fundamentals of the Score 80+ stocks (build_mc_fundamentals.py): Sound / Watch / Weak from loss-making, ROE under 10%, debt-to-equity over 1. Information only.
-function mcCandF(sym) {
-  const f = window._mcC && window._mcC.stocks && window._mcC.stocks[sym]; if (!f) return '<td class="txt" style="opacity:.45">–</td>';
-  const c = f.verdict === 'Sound' ? 'var(--green)' : f.verdict === 'Watch' ? 'var(--amber)' : f.verdict === 'Weak' ? 'var(--red)' : 'inherit', n = (v, d) => v == null ? '–' : v.toFixed(d);
-  return '<td class="txt" title="P/E ' + n(f.pe, 1) + ' · P/B ' + n(f.pb, 1) + ' · ROE ' + n(f.roe, 1) + '% · D/E ' + n(f.de, 1) + ' · EPS ' + n(f.eps, 1) + (f.sector ? ' · ' + ndEsc(f.sector) : '') + ' (the price feed, current)"><b style="color:' + c + '">' + f.verdict + '</b>' + (f.flags && f.flags.length ? '<div style="font-size:11px;opacity:.75">' + ndEsc(f.flags.join('; ')) + '</div>' : '') + '</td>'; }
 // MC Dashboard (user 2026-12-29): the score-80 / RSI table and its KPIs are retired with that strategy; the page now shows the weekly 12-month ROC book at a glance under the Today panel.
 async function mcRender() {
   const root = document.getElementById('mc-root'); if (!root) return;
@@ -64,7 +48,6 @@ async function mcRender() {
     + kpi('Holdings', (R.held || []).length + ' of ' + (sl.positions || 20), 'sell below rank ' + (rule.sell_below_rank || 40))
     + '</div><div style="margin:12px 0;font-size:12.5px;opacity:.8">Weekly 12-month ROC: rank on Thursday\'s close, orders for Friday\'s open. The full ranking, positions and performance are on the Momentum Investing tab. Information only.</div>';
 }
-function mcSort(k) { if (mcSt.sort === k) mcSt.dir = -mcSt.dir; else { mcSt.sort = k; mcSt.dir = (k === 'symbol' || k === 'name' || k === 'exchange' || k === 'rsi') ? 1 : -1; } mcRender(); }
 function mcChartSvg(sym, b) {
   const W = 620, H = 330, ml = 8, mr = 52, mt = 10, mb = 22, n = b.c.length;
   const vals = b.h.concat(b.l, b.e), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.05;
@@ -72,33 +55,11 @@ function mcChartSvg(sym, b) {
   let g = '';
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, yy = y(v); g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-width="0.5"/><text x="' + (W - mr + 4) + '" y="' + (yy + 4) + '" font-size="11" fill="var(--text-muted)">' + (v >= 1000 ? Math.round(v) : v.toFixed(1)) + '</text>'; }
   let pm = null; for (let i = 0; i < n; i++) { const m = Math.floor(b.t[i] / 100) % 100; if (m !== pm) { if (pm !== null) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="11" fill="var(--text-muted)" text-anchor="middle">' + ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m] + '</text>'; pm = m; } }
-  // major weekly / monthly levels (mc_levels.py), very light dotted lines, only those inside the visible price range
-  ((window._mcSig && window._mcSig.levels && window._mcSig.levels[sym]) || []).forEach(L => { const v = L[0]; if (v < lo - pad || v > hi + pad) return; const yy = y(v);
-    g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/><text x="' + (ml + 2) + '" y="' + (yy - 3) + '" font-size="9" fill="var(--text-muted)" fill-opacity="0.7">' + L[3] + ' ' + (v >= 1000 ? Math.round(v) : v.toFixed(1)) + '</text>'; });
   for (let i = 0; i < n; i++) { const up = b.c[i] >= b.o[i], col = up ? 'var(--green)' : 'var(--red)', top = y(Math.max(b.o[i], b.c[i])), bot = y(Math.min(b.o[i], b.c[i]));
     g += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + y(b.h[i]) + '" y2="' + y(b.l[i]) + '" stroke="' + col + '" stroke-width="1"/><rect x="' + (x(i) - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + Math.max(1, bot - top) + '" fill="' + col + '"/>'; }
   g += '<polyline points="' + b.e.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="1.6"/>';
   return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + g + '</svg>';
 }
-(function mcChartInit() {
-  let pop = null, shown = null;
-  const el = () => pop || (pop = Object.assign(document.body.appendChild(document.createElement('div')), { className: 'cc-hapop' }));
-  const hide = () => { shown = null; if (pop) pop.style.display = 'none'; };
-  document.addEventListener('mouseover', e => {
-    const t = e.target && e.target.closest ? e.target.closest('b.stk') : null;
-    if (!t || !t.closest('#mc-root')) return;
-    const sym = t.textContent.trim(), c = window._mcSig && window._mcSig.chart && window._mcSig.chart[sym], row = ((window._mcSig || {}).stocks || []).find(s => s.symbol === sym);
-    if (!c || shown === sym) return;
-    const p = el();
-    p.innerHTML = '<div class="hd"><b>' + ndEsc(sym) + '</b><span>Daily candles · last ' + c.c.length + ' sessions · <b style="color:var(--accent)">50 EMA ' + c.e[c.e.length - 1] + '</b>' + (row ? ' · RSI ' + row.rsi : '') + ' · dotted = major weekly (W) / monthly (M) levels</span></div>' + mcChartSvg(sym, c);
-    p.style.display = 'block'; shown = sym;
-    const r = t.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
-    p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.right + 12)) + 'px';
-    p.style.top = Math.max(8, Math.min(window.innerHeight - ph - 8, r.top - 20)) + 'px';
-  });
-  document.addEventListener('mouseout', e => { const t = e.target && e.target.closest ? e.target.closest('b.stk') : null; if (t && t.closest('#mc-root')) hide(); });
-  document.addEventListener('scroll', hide, true);
-})();
 function icEnsure() {
   icLoad(false).then(icRender).catch(e => { const r = document.getElementById('ic-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load IC data.</b><br>${ndEsc(e.message)} — run /ic-refresh to generate ic-live/ic_live_signals.json.</div>`; console.error('IC load error:', e); });
 }
@@ -342,8 +303,8 @@ function icRender(d) {
 // Header ↻ — refresh whatever the active workspace/page is showing
 async function wsRefresh() {
   if (window._strategy === 'fno') return refreshFnoData();
-  if (WS.id === 'mc') {   // MC reads its own universe file
-    try { window._mc = null; await mcEnsure(); if (typeof showToast === 'function') showToast('Refreshed MC data', 'green'); }
+  if (WS.id === 'mc') {   // MC reads its own ranking file
+    try { window._mcRoc = null; await mcEnsure(); if (typeof showToast === 'function') showToast('Refreshed MC data', 'green'); }
     catch (e) { if (typeof showToast === 'function') showToast('Refresh failed: ' + e.message, 'red'); }
     return;
   }

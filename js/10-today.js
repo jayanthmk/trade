@@ -1,7 +1,7 @@
 // ── TODAY (Phase 4d, user 2026-12-28): one decision queue per workspace ──
 // Each workspace's Dashboard opens with a 'Today' panel built ONLY from that workspace's own loaded data (no cross-broker view, per the separation rule):
 //   ND / AZ: swing exits, entries, add-ons (existing d2RenderActions rows, now first on the page) + the Options tabs' own counts (Exit, Fix, Hedge, Entry); ND also shares sell / buy.
-//   IC: new 52-week-low entries + the Options counts.   MC: Score 80+ buys, exits (below the 50 EMA in profit) and adds on the MC holdings.
+//   IC: new 52-week-low entries + the Options counts.   MC: the weekly ROC sells and buys.
 // Counts come from the same functions the tabs use (window._ccSegs, mcHoldBlock's rules), so the queue and the tabs cannot disagree. Information only: nothing is placed.
 const TODAY_OPT = [['exit', 'Exit'], ['fix', 'Fix'], ['hedge', 'Hedge'], ['entry', 'Entry']];
 const todayAsked = {};
