@@ -97,7 +97,8 @@
 "5ac97979a9ed30755b1cb14bbd30e243e53851ee": "2026-12-28",
 "b83f3e507abfc1f5ec8e89991396f9e0b0a9c478": "2026-12-29",
 "824bc8c9b8a1e2b2f5bc79f5c8aa07ef58e7886a": "2026-12-29",
-"772878e64e13c1c2a94d6ebdcbd5c74b724e0640": "2026-12-30"
+"772878e64e13c1c2a94d6ebdcbd5c74b724e0640": "2026-12-30",
+"5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a": "2026-12-30"
 },
 "days": {
 "2026-11-26": {
@@ -490,19 +491,9 @@
 "addons": []
 },
 "2026-12-30": {
-"hash": "772878e64e13c1c2a94d6ebdcbd5c74b724e0640",
+"hash": "5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a",
 "entries": [],
 "exits": [
-{
-"symbol": "BHARATFORG",
-"cmp": 1770.0,
-"qty": 10
-},
-{
-"symbol": "HAL",
-"cmp": 5247.5,
-"qty": 3
-},
 {
 "symbol": "JAYNECOIND",
 "cmp": 85.11,

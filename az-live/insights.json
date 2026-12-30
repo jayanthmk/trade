@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-30",
- "written_at": "2026-12-30T23:34:00+05:30",
+ "written_at": "2026-12-30T23:40:36+05:30",
  "confidence": "low",
  "maturity": "27 closed trades, 28 open swing positions.",
  "headline": "Early, cannot conclude: 27 closed trades won 22% of the time and this month's live expectancy is -4.5% a trade, while the 28 open positions are 79% green with a median of +3.9%.",
@@ -34,5 +34,5 @@
    ]
   }
  ],
- "action": "Place the 2 swing exits with /az-order; hedge or close the BEL and ABCAPITAL short puts later."
+ "action": "2 swing exits placed as AMO for the 31 Dec open; after the open run /az-refresh to record the fills."
 }

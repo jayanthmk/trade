@@ -53284,10 +53284,10 @@
 "n": 32
 },
 "2026-12-30": {
-"hash": "772878e64e13c1c2a94d6ebdcbd5c74b724e0640",
+"hash": "5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a",
 "sector": {
 "Financial Services": 139158,
-"Industrials": 67410,
+"Industrials": 102892,
 "Consumer Cyclical": 105337,
 "Real Estate": 40416,
 "Healthcare": 101943,
@@ -53296,7 +53296,7 @@
 "Consumer Defensive": 20090,
 "Utilities": 19796
 },
-"n": 28
+"n": 30
 }
 }
 }

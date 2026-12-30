@@ -1,11 +1,11 @@
 {
  "broker": "AZ",
- "generated_at": "2026-12-30T23:33:59+05:30",
+ "generated_at": "2026-12-30T23:40:36+05:30",
  "as_of": "2026-12-30",
  "scope": "AZ swing shares and AZ stock options; Nifty index options are outside by decision",
  "adherence_leakage": {
   "first_ledger_date": "2026-11-12",
-  "signals_total": 37,
+  "signals_total": 35,
   "by_kind": {
    "entry": {
     "signals": 16,
@@ -28,10 +28,10 @@
     "missed_avg_move_since_signal_pct": null
    },
    "exit": {
-    "signals": 20,
+    "signals": 18,
     "filled": 16,
     "missed": 0,
-    "pending": 4,
+    "pending": 2,
     "fill_rate_pct": 100.0,
     "decided_n": 16,
     "tier": "weak",
@@ -57,6 +57,34 @@
    }
   },
   "ledger_tail": [
+   {
+    "date": "2026-12-15",
+    "kind": "entry",
+    "symbol": "SWIGGY",
+    "side": "BUY",
+    "ref_price": 216.02,
+    "signal_qty": 92,
+    "outcome": "filled",
+    "fill_date": "2026-12-16",
+    "fill_price": null,
+    "fill_qty": null,
+    "slip_pct": null,
+    "delay_days": 1
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "exit",
+    "symbol": "GAIL",
+    "side": "SELL",
+    "ref_price": 186.65,
+    "signal_qty": 113,
+    "outcome": "filled",
+    "fill_date": "2026-12-16",
+    "fill_price": null,
+    "fill_qty": 113,
+    "slip_pct": null,
+    "delay_days": 1
+   },
    {
     "date": "2026-12-16",
     "kind": "exit",
@@ -210,24 +238,6 @@
     "fill_qty": 429,
     "slip_pct": null,
     "delay_days": 1
-   },
-   {
-    "date": "2026-12-30",
-    "kind": "exit",
-    "symbol": "BHARATFORG",
-    "side": "SELL",
-    "ref_price": 1770.0,
-    "signal_qty": 10,
-    "outcome": "pending"
-   },
-   {
-    "date": "2026-12-30",
-    "kind": "exit",
-    "symbol": "HAL",
-    "side": "SELL",
-    "ref_price": 5247.5,
-    "signal_qty": 3,
-    "outcome": "pending"
    },
    {
     "date": "2026-12-30",
@@ -1300,8 +1310,8 @@
    },
    {
     "check": "every exit signal has an order",
-    "pass": false,
-    "detail": "JAYNECOIND, JINDALSTEL"
+    "pass": true,
+    "detail": "all ordered"
    },
    {
     "check": "every short option has a stop",
@@ -1319,7 +1329,7 @@
     "detail": "1 exposed"
    }
   ],
-  "checks_passed": 1,
+  "checks_passed": 2,
   "checks_total": 5,
   "guardrail_status": "WARN",
   "guardrail_top": [
@@ -1580,10 +1590,10 @@
    "snapshots": 30,
    "today": {
     "date": "2026-12-30",
-    "invested_rs": 657553,
+    "invested_rs": 693035,
     "top_sector": "Financial Services",
-    "top_share_pct": 21.2,
-    "positions": 28
+    "top_share_pct": 20.1,
+    "positions": 30
    },
    "five_snapshots_ago": {
     "date": "2026-12-22",
@@ -1599,9 +1609,9 @@
     "top_share_pct": 31.4,
     "positions": 44
    },
-   "top_share_change_5_pts": 0.6,
-   "top_share_change_10_pts": -10.2,
-   "deployed_change_10_pct": -27.0,
+   "top_share_change_5_pts": -0.5,
+   "top_share_change_10_pts": -11.3,
+   "deployed_change_10_pct": -23.0,
    "peak_top_share": {
     "date": "2026-11-25",
     "sector": "Financial Services",
@@ -1645,8 +1655,8 @@
     },
     {
      "date": "2026-12-30",
-     "top_share_pct": 21.2,
-     "invested_rs": 657553
+     "top_share_pct": 20.1,
+     "invested_rs": 693035
     }
    ],
    "limit_pct": 40,
