@@ -48,7 +48,7 @@ function mfRender() {
   const asof = document.getElementById('mf-asof'), F = J.funds || [], below = F.filter(f => f.below).sort((a, b) => a.pct_vs_ema - b.pct_vs_ema), ema = J.ema_days || 50;
   if (asof) asof.textContent = 'NAV of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at);
   const kpi = (l, v, sub, cls) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value"' + (cls ? ' style="color:var(--' + cls + ')"' : '') + '>' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
-  const chip = f => '<div class="mf-chip"><b>' + ndEsc(f.short) + '</b><span>NAV ' + mfNum(f.latest_nav, 2) + ' · EMA ' + mfNum(f.ema, 2) + '</span><span style="color:var(--red);font-weight:700">' + mfPct(f.pct_vs_ema) + ' · ' + f.days_below + ' day' + (f.days_below === 1 ? '' : 's') + ' below</span><span class="mf-buy">Buy ' + mfRs(f.buy_rs) + '</span></div>';
+  const chip = f => '<div class="mf-chip"><b class="mf-hv" data-f="' + J.funds.indexOf(f) + '">' + ndEsc(f.short) + '</b><span>NAV ' + mfNum(f.latest_nav, 2) + ' · EMA ' + mfNum(f.ema, 2) + '</span><span style="color:var(--red);font-weight:700">' + mfPct(f.pct_vs_ema) + ' · ' + f.days_below + ' day' + (f.days_below === 1 ? '' : 's') + ' below</span><span class="mf-buy">Buy ' + mfRs(f.buy_rs) + '</span></div>';
   const stale = F.filter(f => f.stale), short = F.filter(f => !f.enough_history);
   let h = '<div class="d2-kpis d2-kpis4">' + kpi('Funds', F.length, 'Direct plan, Growth option')
     + kpi('Below ' + ema + '-day EMA', below.length, below.length ? 'buy this weekend' : 'nothing to buy', below.length ? 'red' : 'green')
@@ -58,7 +58,7 @@ function mfRender() {
   h += '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Buy this weekend</div><div class="d2-hint">' + (below.length ? below.length + ' fund' + (below.length === 1 ? '' : 's') + ' below the ' + ema + '-day EMA, deepest first · ' + mfRs(J.buy_total_rs) + ' in total' : 'No fund is below its ' + ema + '-day EMA: nothing to buy') + '</div></div></div>'
     + '<div class="mf-chips">' + (below.length ? below.map(chip).join('') : '<span class="d2-none">None</span>') + '</div></section>';
   if (stale.length || short.length) h += '<div class="a2-pending" style="margin-bottom:13px">' + (stale.length ? '<b>Stale NAV:</b> ' + stale.map(f => ndEsc(f.short) + ' (' + ndFmtDate(f.latest_date) + ')').join(', ') + '. ' : '') + (short.length ? '<b>Under ' + ema + ' NAV days, no EMA yet:</b> ' + short.map(f => ndEsc(f.short)).join(', ') + '.' : '') + '</div>';
-  const rows = F.slice().sort((a, b) => (a.pct_vs_ema == null) - (b.pct_vs_ema == null) || a.pct_vs_ema - b.pct_vs_ema).map(f => '<tr><td class="txt"><b>' + ndEsc(f.short) + '</b></td><td class="txt">' + ndEsc(f.category || '') + '</td><td>' + mfNum(f.latest_nav, 4) + '</td><td>' + mfNum(f.ema, 4) + '</td><td style="font-weight:700;color:var(--' + (f.below ? 'red' : 'green') + ')">' + mfPct(f.pct_vs_ema) + '</td><td>' + (f.below ? f.days_below : '–') + '</td><td style="font-weight:700">' + (f.below ? mfRs(f.buy_rs) : '–') + '</td><td class="txt">' + (f.enough_history ? (f.below ? '<b style="color:var(--red)">Below EMA: buy</b>' : 'Above EMA') : 'No EMA yet') + '</td><td>' + ndFmtDate(f.latest_date) + '</td></tr>').join('');
+  const rows = F.slice().sort((a, b) => (a.pct_vs_ema == null) - (b.pct_vs_ema == null) || a.pct_vs_ema - b.pct_vs_ema).map(f => '<tr><td class="txt"><b class="mf-hv" data-f="' + J.funds.indexOf(f) + '">' + ndEsc(f.short) + '</b></td><td class="txt">' + ndEsc(f.category || '') + '</td><td>' + mfNum(f.latest_nav, 4) + '</td><td>' + mfNum(f.ema, 4) + '</td><td style="font-weight:700;color:var(--' + (f.below ? 'red' : 'green') + ')">' + mfPct(f.pct_vs_ema) + '</td><td>' + (f.below ? f.days_below : '–') + '</td><td style="font-weight:700">' + (f.below ? mfRs(f.buy_rs) : '–') + '</td><td class="txt">' + (f.enough_history ? (f.below ? '<b style="color:var(--red)">Below EMA: buy</b>' : 'Above EMA') : 'No EMA yet') + '</td><td>' + ndFmtDate(f.latest_date) + '</td></tr>').join('');
   h += '<div style="overflow-x:auto;margin-bottom:13px"><table class="a2-t"><thead><tr><th class="txt">Fund</th><th class="txt">Category</th><th>NAV</th><th>' + ema + '-day EMA</th><th>NAV vs EMA</th><th>Days below</th><th>Buy</th><th class="txt">Signal</th><th>NAV date</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   } else {
   h += '<div class="mf-range" role="group" aria-label="Chart range">' + Object.keys(MF_RANGES).map(r => '<button class="d2-chip d2-chip-btn' + (r === mfSt.range ? ' mf-on' : '') + '" onclick="mfSetRange(\'' + r + '\')" aria-pressed="' + (r === mfSt.range) + '">' + r + '</button>').join('') + '<span class="mf-key"><i style="background:var(--text-primary)"></i>NAV <i style="background:var(--accent)"></i>' + ema + '-day EMA <i style="background:var(--red);opacity:.4"></i>NAV below EMA</span></div>';
@@ -67,6 +67,25 @@ function mfRender() {
   h += '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Direct plan, Growth option. NAV is the day\'s published close (AMFI), so it never moves intraday. ' + ema + '-day EMA of the daily NAV, seeded with the average of the first ' + ema + ' NAVs. Weekend buy by depth below the EMA: ' + (J.buy_tiers || []).map((t, i, a) => (t.max_below_pct == null ? 'over ' + a[i - 1].max_below_pct + '%' : (i ? 'over ' + a[i - 1].max_below_pct + ' to ' : 'up to ') + t.max_below_pct + '%') + ' ' + mfRs(t.amount_rs)).join(', ') + '. Information only: nothing is placed.</div>';
   root.innerHTML = h;
 }
+// Hover a fund name (buy list or table): the NAV + 50-day EMA chart pops up beside it (user 2026-12-30: 'in MF list, why can't you give chart hover as well'). Uses the selected range.
+(function mfPopInit() {
+  let pop = null, shown = null;
+  const el = () => pop || (pop = Object.assign(document.body.appendChild(document.createElement('div')), { className: 'cc-hapop' }));
+  const hide = () => { shown = null; if (pop) pop.style.display = 'none'; };
+  const at = e => { const t = e.target && e.target.closest ? e.target.closest('b.mf-hv') : null; return t && t.closest('#mf-root') ? t : null; };
+  document.addEventListener('mouseover', e => {
+    const t = at(e); if (!t || !mfSt.j) return;
+    const i = +t.dataset.f, f = mfSt.j.funds[i]; if (!f || !f.series || shown === i) return;
+    const p = el(); shown = i;
+    p.innerHTML = '<div class="hd"><b>' + ndEsc(f.name) + '</b><span>' + ndFmtDate(f.latest_date) + ' · NAV ' + mfNum(f.latest_nav, 4) + (f.ema == null ? '' : ' · EMA ' + mfNum(f.ema, 4) + ' · ' + mfPct(f.pct_vs_ema)) + ' · ' + mfSt.range + '</span></div><div style="width:460px;max-width:86vw">' + mfChart(f, i).replace('class="mf-chart"', 'class="mf-pop"') + '</div>';
+    p.style.display = 'block';
+    const r = t.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
+    p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.right + 14)) + 'px';
+    p.style.top = Math.max(8, Math.min(window.innerHeight - ph - 8, r.top - ph / 2)) + 'px';
+  });
+  document.addEventListener('mouseout', e => { if (at(e)) hide(); });
+  document.addEventListener('scroll', hide, true);
+})();
 (function mfHoverInit() {
   const at = e => { const s = e.target && e.target.closest ? e.target.closest('svg.mf-chart') : null; return s; };
   document.addEventListener('mousemove', e => {
