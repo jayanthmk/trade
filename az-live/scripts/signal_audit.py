@@ -73,10 +73,14 @@ def main():
     import yfinance as yf
     ok = corrected = skipped = 0
     fixed, unexplained = [], []
-    for i in range(0, len(syms), 40):
-        ch = syms[i:i + 40]
+    for i in range(0, len(syms), 100):      # threaded batches (was 40 stocks at a time, one after another: 52 s on ND); a stock the threaded call lost is retried alone below
+        ch = syms[i:i + 100]
         try:
-            df = yf.download([s + ".NS" for s in ch], period="15mo", auto_adjust=False, progress=False, group_by="ticker", threads=False)
+            df = yf.download([s + ".NS" for s in ch], period="15mo", auto_adjust=False, progress=False, group_by="ticker", threads=True)
+            lost = [s for s in ch if (s + ".NS") not in df.columns.get_level_values(0) or df[s + ".NS"].dropna(subset=["Close"]).empty]
+            if lost:
+                import pandas as pd
+                df = pd.concat([df.drop(columns=[s + ".NS" for s in lost if (s + ".NS") in df.columns.get_level_values(0)], level=0), yf.download([s + ".NS" for s in lost], period="15mo", auto_adjust=False, progress=False, group_by="ticker", threads=False)], axis=1)
         except Exception as e:
             print("  batch failed:", e)
             skipped += len(ch)

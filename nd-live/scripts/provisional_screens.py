@@ -91,11 +91,15 @@ def main():
     print(f"provisional: rolling {len(syms)} symbols from {base} to {tgt} with the price feed bars")
 
     rolled = {}
-    for i in range(0, len(syms), 40):
-        ch = syms[i:i + 40]
+    for i in range(0, len(syms), 100):      # threaded batches (was 40 at a time, one after another); a stock the threaded call lost is retried alone
+        ch = syms[i:i + 100]
         try:
             df = yf.download([s + ".NS" for s in ch], period="15mo", auto_adjust=False, progress=False,
-                             group_by="ticker", threads=False)
+                             group_by="ticker", threads=True)
+            lost = [s for s in ch if (s + ".NS") not in df.columns.get_level_values(0) or df[s + ".NS"].dropna(subset=["Close"]).empty]
+            if lost:
+                import pandas as pd
+                df = pd.concat([df.drop(columns=[s + ".NS" for s in lost if (s + ".NS") in df.columns.get_level_values(0)], level=0), yf.download([s + ".NS" for s in lost], period="15mo", auto_adjust=False, progress=False, group_by="ticker", threads=False)], axis=1)
         except Exception as e:                      # a failed batch just leaves those symbols on the old date
             print("  batch failed:", e)
             continue
