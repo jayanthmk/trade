@@ -1,13 +1,13 @@
 {
  "as_of": "2026-12-30",
- "written_at": "2026-12-30T23:28:04+05:30",
+ "written_at": "2026-12-30T23:34:00+05:30",
  "confidence": "low",
  "maturity": "27 closed trades, 28 open swing positions.",
  "headline": "Early, cannot conclude: 27 closed trades won 22% of the time and this month's live expectancy is -4.5% a trade, while the 28 open positions are 79% green with a median of +3.9%.",
  "points": [
   {
-   "label": "Exit signals held back by the data check",
-   "text": "4 swing exits are signalled, but 2 rest on a price captured before the close settled and the cross-check blocks them. The other 2 agree on the official close. Orders wait for the settled data.",
+   "label": "Exit signals on the broker's close",
+   "text": "4 exits were signalled on a last-traded price; on the broker's official close 2 turn green, so 2 swing exits stand. The broker's candle is now final for the signal day.",
    "facts": [
     "swing.today"
    ]
@@ -34,5 +34,5 @@
    ]
   }
  ],
- "action": "Re-run the AZ refresh before 09:00 IST on 31 Dec so the two real exits can be ordered once the settled prices are in."
+ "action": "Place the 2 swing exits with /az-order; hedge or close the BEL and ABCAPITAL short puts later."
 }
