@@ -1,4 +1,4 @@
-"""Refresh the IC 50-day EMA view (user 2026-12-30): the two long-term ETFs and the wheel stocks.
+"""Refresh the IC 50-day EMA view (user 2026-12-30): the two long-term ETFs (NIFTYIETF is judged on the Nifty 50 index closes) and the wheel stocks.
 
     python ic-live/scripts/refresh_ic_ema.py
 
@@ -11,6 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +27,7 @@ def load(p):
 
 
 def fetch(feed, tries=4):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{feed}?range=2y&interval=1d"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(feed)}?range=2y&interval=1d"
     last = None
     for i in range(tries):
         try:
@@ -57,6 +58,9 @@ def main():
     hold = {r["symbol"]: r for r in load("holdings_income.json")["rows"]}
     hold_asof = load("holdings_income.json").get("holdings_as_of")
     feeds = {s: (sig.get(s) or {}).get("feed_symbol") or f"{s}.NS" for s in uni}
+    over = R.get("etf_signal_feed", {})          # an ETF whose signal is judged on its index (user 2026-12-30)
+    for s, o in over.items():
+        feeds[s] = o["feed"]
     with ThreadPoolExecutor(8) as ex:
         res = dict(zip(uni, ex.map(lambda s: fetch(feeds[s]), uni)))
     today = date.today()
@@ -76,6 +80,8 @@ def main():
                "depth_pct": None if depth is None else round(depth, 2), "below": below, "days_below": days, "enough_history": em is not None,
                "stale": (today - date.fromisoformat(d[-1])).days > R["stale_after_days"], "sessions": len(c),
                "series": {"d": d[k:], "c": c[k:], "e": [None if v is None else round(v, 2) for v in e[k:]]}}
+        if s in over:
+            row["signal_source"] = over[s]["label"]
         if is_etf:
             row["buy_rs"] = etf_buy_rs(depth, R["etf_buy_tiers"]) if below else None
             etfs.append(row)
