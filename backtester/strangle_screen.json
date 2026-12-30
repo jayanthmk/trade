@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T18:48:35.669428+00:00",
+  "generated_at": "2026-12-30T20:33:09.337209+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -14169,7 +14169,7 @@
     {
       "symbol": "BAJAJ-AUTO.NS",
       "month": "2020-04",
-      "return_pct": 31.17,
+      "return_pct": 31.16,
       "status": "Loose",
       "rsi_at_start": 32.4
     },
@@ -123957,7 +123957,7 @@
     {
       "symbol": "NBCC.NS",
       "month": "2023-07",
-      "return_pct": 15.38,
+      "return_pct": 15.37,
       "status": "Loose",
       "rsi_at_start": 39.3
     },
