@@ -1,12 +1,12 @@
 {
-  "last_run_started_utc": "2026-12-30T13:00:47.515841+00:00",
-  "last_run_finished_utc": "2026-12-30T13:12:24.633305+00:00",
+  "last_run_started_utc": "2026-12-30T17:52:00.699646+00:00",
+  "last_run_finished_utc": "2026-12-30T18:01:25.545972+00:00",
   "latest_trading_date": "2026-12-30",
   "newest_date_any_symbol": "2026-12-30",
-  "symbols_behind_newest_date": 49,
+  "symbols_behind_newest_date": 48,
   "last_date_coverage": {
-    "2026-12-30": 2368,
-    "2026-12-29": 47,
+    "2026-12-30": 2369,
+    "2026-12-29": 46,
     "2026-12-15": 1,
     "2026-11-23": 1
   },
@@ -24,8 +24,8 @@
   "pending": 0,
   "incremental": {
     "attempted": 2317,
-    "updated": 2273,
-    "unchanged": 44,
+    "updated": 1,
+    "unchanged": 2316,
     "failed": 0
   },
   "full_refresh": {

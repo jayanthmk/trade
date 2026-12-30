@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:13:07.455742+00:00",
+  "generated_at": "2026-12-30T18:01:48.123053+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
   "skipped": [],
@@ -12005,12 +12005,12 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12641.0,
+      "close": 12510.0,
       "high_52w": 14064.87,
-      "pct_from_high": -10.12,
+      "pct_from_high": -11.05,
       "low_52w": 10926.34,
-      "pct_from_low": 15.69,
-      "date": "2026-12-29"
+      "pct_from_low": 14.49,
+      "date": "2026-12-30"
     },
     {
       "symbol": "MAHSEAMLES.NS",
@@ -33331,9 +33331,9 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12641.0,
-      "rsi14": 49.0,
-      "date": "2026-12-29"
+      "close": 12510.0,
+      "rsi14": 42.6,
+      "date": "2026-12-30"
     },
     {
       "symbol": "MAHSEAMLES.NS",
