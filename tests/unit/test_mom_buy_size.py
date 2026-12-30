@@ -15,6 +15,8 @@ def main():
     assert q == {"B1": 50} and i["buy_basis"] == "slot", (q, i)
     q, i = M.size_buys(["B1"], rows, {}, [{"symbol": "S1"}], 1500)  # a sell that is not sleeve stock brings no proceeds
     assert i["buy_basis"] == "slot", i
+    q, i = M.size_buys(["B2"], rows, {}, [], 500)            # one share dearer than the slot is still bought: 1 share (user 2026-12-30)
+    assert q == {"B2": 1}, q
     q, i = M.size_buys([], rows, sp, [{"symbol": "S1"}], 1000)
     assert q == {} and i["buy_each_rs"] == 0, (q, i)
     print("mom_buy_size: all checks passed")

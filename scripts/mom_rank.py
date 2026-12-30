@@ -47,7 +47,7 @@ LIQ_MIN_CR = RULE["min_traded_cr"]
 NON_STOCKS = {"GOLDBEES", "LIQUIDCASE", "MIDCAPETF", "NIFTYIETF", "SMALLCAP"}   # ETFs that sit in the backtester's price files; any symbol ending BEES / ETF is skipped too
 PERIODS = (63, 126, 252)
 BROKERS = ("az", "nd", "mc")
-SLEEVE_CAPITAL = {"az": 2_000_000, "nd": 2_000_000, "mc": 200_000}   # user 2026-12-28: AZ Rs20 lakh, ND Rs20 lakh, MC Rs2 lakh; 20 positions at 5% each
+SLEEVE_CAPITAL = {"az": 200_000, "nd": 200_000, "mc": 200_000}   # user 2026-12-30: all three sleeves start at Rs2 lakh (was AZ and ND Rs20 lakh, 2026-12-28) and grow by deposits (--deposit); 20 positions at 5% each, a Rs10,000 slot
 
 
 def fetch_rows(name):
@@ -278,7 +278,7 @@ def size_buys(buys, rows, sleeve_pos, sells, slot):
     proceeds = sum(int(sleeve_pos[x["symbol"]]["qty"]) * rows[x["symbol"]]["close"] for x in sells if x["symbol"] in sleeve_pos and x["symbol"] in rows)
     basis = "sale proceeds" if proceeds > 0 else "slot"
     each = (proceeds / len(buys) if proceeds > 0 else slot) if buys else 0.0
-    q = {s: int(each // rows[s]["close"]) for s in buys}
+    q = {s: max(1, int(each // rows[s]["close"])) for s in buys}   # user 2026-12-30: a share dearer than the slot is still bought, one share (round up)
     return q, {"buy_basis": basis, "sale_proceeds_rs": round(proceeds), "buy_each_rs": round(each), "buy_cost_rs": round(sum(q[s] * rows[s]["close"] for s in buys))}
 
 
@@ -398,13 +398,13 @@ def run(broker, raw, as_of_arg):
               "score": round(rows[s]["score"], 2), "held": s in held} for s in ranked_all]
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
-        q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
+        q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
         sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
                     "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used), **binfo,
-              "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]}
+              "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "over_slot": [x["symbol"] for x in sug if x["value"] > slot]}
     out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
@@ -670,13 +670,13 @@ def run_roc(raw, as_of_arg):
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
-        q = int(slot // rows[s]["close"]); v = q * rows[s]["close"]; used += v
+        q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
         sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
     out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
            "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
            "held": held, "sleeve_positions": sleeve_pos,
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
-                      "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]},
+                      "over_slot": [x["symbol"] for x in sug if x["value"] > slot]},
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s], "watch": watch.get(s)} for s in buys],
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps],
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": json.loads(RED_FLAGS.read_text())[x].get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None)],
@@ -726,7 +726,7 @@ def show_roc(o):
         print(f"| {m['symbol']} | {m['date']} | {m['move_pct']} | {m['label']} | {m['detail']} |")
     if not mf:
         print("| None | | | | |")
-    s = o["sleeve"]; print(f"\nSleeve Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; unbuyable at one slot: {', '.join(s['unbuyable']) or 'none'}")
+    s = o["sleeve"]; print(f"\nSleeve Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; one share dearer than the slot (bought as one share): {', '.join(s['over_slot']) or 'none'}")
 
 
 def show(o):
