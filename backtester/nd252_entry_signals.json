@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T21:36:38.803614+00:00",
+  "generated_at": "2026-12-30T09:53:53.975947+00:00",
   "source_generated_at": {
-    "market_screens": "2026-12-29T21:36:30.961749+00:00",
-    "supertrend": "2026-12-29T21:36:38.690737+00:00"
+    "market_screens": "2026-12-30T09:53:42.599217+00:00",
+    "supertrend": "2026-12-30T09:53:53.831017+00:00"
   },
   "latest_market_date": "2026-12-29",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
   "base_position_rs": 1000,
   "universe_size": 2416,
-  "entry_count": 38,
+  "entry_count": 40,
   "entries": [
     {
       "symbol": "360ONE",
@@ -36,6 +36,17 @@
       "symbol": "AETHER",
       "close": 2097.0,
       "high_52w": 2097.0,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
+      "symbol": "AIMTRON",
+      "close": 1999.2,
+      "high_52w": 1999.2,
       "pct_from_high": 0.0,
       "date": "2026-12-29",
       "supertrend_color": "green",
@@ -275,6 +286,17 @@
       "qty_at_base_tier": 1
     },
     {
+      "symbol": "NXST",
+      "close": 166.96,
+      "high_52w": 166.96,
+      "pct_from_high": 0.0,
+      "date": "2026-12-29",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 5
+    },
+    {
       "symbol": "PGIL",
       "close": 1776.9,
       "high_52w": 1776.9,
@@ -309,13 +331,13 @@
     },
     {
       "symbol": "SAAKSHI",
-      "close": 390.15,
-      "high_52w": 390.15,
+      "close": 398.3,
+      "high_52w": 398.3,
       "pct_from_high": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "supertrend_color": "green",
       "flipped_today": false,
-      "recent_bullish_flip_days_ago": 4,
+      "recent_bullish_flip_days_ago": 5,
       "qty_at_base_tier": 2
     },
     {
