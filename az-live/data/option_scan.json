@@ -1,14 +1,14 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2026-12-30T09:52:05+05:30",
+ "fetched_at": "2026-12-30T23:22:02+05:30",
  "inputs": {
-  "positions": "2026-12-30T04:21:02.192319+00:00",
-  "gtts": "2026-12-30T09:52:04+05:30",
-  "orders": "2026-12-30T09:50:56+05:30",
-  "gtt_scan": "2026-12-30T09:52:04+05:30"
+  "positions": "2026-12-30T17:51:44.570314+00:00",
+  "gtts": "2026-12-30T23:22:01+05:30",
+  "orders": "2026-12-30T23:21:09+05:30",
+  "gtt_scan": "2026-12-30T23:22:01+05:30"
  },
  "stale_inputs": [],
- "open_legs": 185,
+ "open_legs": 191,
  "triggered_gtts": 0,
  "findings": [
   {
@@ -79,16 +79,16 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "AMBER",
-   "tradingsymbol": "AMBER27JAN7200CE",
-   "concern": "Short 7200CE (200 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "AMBER27JAN7000CE",
+   "concern": "Short 7000CE (100 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
    "section": "B",
    "severity": "INFO",
    "symbol": "AMBER",
-   "tradingsymbol": "AMBER27JAN7600CE",
-   "concern": "Short 7600CE (100 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "AMBER27JAN7200CE",
+   "concern": "Short 7200CE (200 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -231,8 +231,8 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "CANBK",
-   "tradingsymbol": "CANBK27JAN145CE",
-   "concern": "Short 145CE (6750 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "CANBK27JAN139CE",
+   "concern": "Short 139CE (6750 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -262,9 +262,25 @@
   {
    "section": "B",
    "severity": "INFO",
+   "symbol": "COROMANDEL",
+   "tradingsymbol": "COROMANDEL27JAN2200CE",
+   "concern": "Short 2200CE (300 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
    "symbol": "CUB",
    "tradingsymbol": "CUB27JAN240CE",
    "concern": "Short 240CE (2325 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "DIXON",
+   "tradingsymbol": "DIXON27JAN13000CE",
+   "concern": "Short 13000CE (50 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -335,8 +351,8 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "INDIANB",
-   "tradingsymbol": "INDIANB27JAN1040CE",
-   "concern": "Short 1040CE (1000 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "INDIANB27JAN970CE",
+   "concern": "Short 970CE (1000 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -406,6 +422,14 @@
   {
    "section": "B",
    "severity": "INFO",
+   "symbol": "LAURUSLABS",
+   "tradingsymbol": "LAURUSLABS27JAN3200CE",
+   "concern": "Short 3200CE (425 qty) is a naked call (by design; covered only by shares you hold)",
+   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
    "symbol": "LODHA",
    "tradingsymbol": "LODHA27JAN1400CE",
    "concern": "Short 1400CE (625 qty) is a naked call (by design; covered only by shares you hold)",
@@ -455,8 +479,8 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "MAZDOCK",
-   "tradingsymbol": "MAZDOCK27JAN2200CE",
-   "concern": "Short 2200CE (675 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "MAZDOCK27JAN2100CE",
+   "concern": "Short 2100CE (675 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -753,14 +777,6 @@
    "symbol": "WIPRO",
    "tradingsymbol": "WIPRO27JAN205CE",
    "concern": "Short 205CE (3000 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "WIPRO",
-   "tradingsymbol": "WIPRO27JAN220CE",
-   "concern": "Short 220CE (3000 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {

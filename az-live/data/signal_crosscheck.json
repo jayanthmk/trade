@@ -1,9 +1,114 @@
 {
- "generated_at": "2026-12-30T04:22:54.025645+00:00",
- "market_data_date": "2026-12-29",
- "feed_last_bars": [],
+ "generated_at": "2026-12-30T17:54:04.951730+00:00",
+ "market_data_date": "2026-12-30",
+ "feed_last_bars": [
+  "2026-12-30"
+ ],
  "bars_after_signal_date_ignored": [],
- "checked": 0,
- "flagged": 0,
- "results": []
+ "checked": 4,
+ "flagged": 2,
+ "results": [
+  {
+   "symbol": "BHARATFORG",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [
+    "close 1795.80 differs from the signal's 1770.0",
+    "Supertrend is GREEN on complete data (signal says red) - not an exit"
+   ],
+   "az_bars_added": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "green",
+   "feed_last_bar": "2026-12-30",
+   "close": 1795.8,
+   "published_close": 1770.0,
+   "closing_high_252": 2265.2,
+   "intraday_high_252": 2295.0,
+   "flip_bars_ago": 15,
+   "pct_from_intraday_high": -21.75,
+   "flagged": true
+  },
+  {
+   "symbol": "HAL",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [
+    "close 5388.50 differs from the signal's 5247.5",
+    "Supertrend is GREEN on complete data (signal says red) - not an exit"
+   ],
+   "az_bars_added": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "green",
+   "feed_last_bar": "2026-12-30",
+   "close": 5388.5,
+   "published_close": 5247.5,
+   "closing_high_252": 5762.5,
+   "intraday_high_252": 5965.0,
+   "flip_bars_ago": 21,
+   "pct_from_intraday_high": -9.66,
+   "flagged": true
+  },
+  {
+   "symbol": "JAYNECOIND",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "az_bars_added": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-30",
+   "close": 85.2,
+   "published_close": 85.11,
+   "closing_high_252": 115.24,
+   "intraday_high_252": 117.0,
+   "flip_bars_ago": 15,
+   "pct_from_intraday_high": -27.18,
+   "flagged": false
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "az_bars_added": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-30",
+   "close": 1072.6,
+   "published_close": 1075.6,
+   "closing_high_252": 1288.8,
+   "intraday_high_252": 1306.2,
+   "flip_bars_ago": 38,
+   "pct_from_intraday_high": -17.88,
+   "flagged": false
+  }
+ ]
 }

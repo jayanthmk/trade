@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-30T09:53:11+05:30",
+ "generated_at": "2026-12-30T23:24:08+05:30",
  "broker": "az",
- "market_data_date": "2026-12-29",
- "signals_generated_at": "2026-12-30T04:22:53.507005+00:00",
- "status": "WARN",
- "global_block": false,
+ "market_data_date": "2026-12-30",
+ "signals_generated_at": "2026-12-30T17:54:04.225959+00:00",
+ "status": "BLOCK",
+ "global_block": true,
  "counts": {
-  "block": 0,
+  "block": 1,
   "warn": 2,
   "info": 0
  },
@@ -16,13 +16,19 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 5 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, INDIGO, INDUSTOWER, JSWENERGY, TVSMOTOR; 2 differ from an independent recompute and were left as published: COSMOFIRST, RADICO (data/signal_audit.json)"
+   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR (data/signal_audit.json)"
+  },
+  {
+   "id": "F5",
+   "level": "BLOCK",
+   "symbol": null,
+   "msg": "the cross-check disagrees with 2 of 4 signals - prices are suspect (a partial same-day bar while the market is open, a hole in the price history, or a bad feed). Do not order until the close-of-day data is published and the refresh re-run."
   },
   {
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "3 open option exit / strike-breach alerts on 3 stocks (BAJFINANCE, HAL, LAURUSLABS) - see the Options alerts"
+   "msg": "10 open option exit / strike-breach alerts on 7 stocks (ACUTAAS, ASHOKLEY, CAMS, HAL, LAURUSLABS, POWERINDIA, RVNL) - see the Options alerts"
   }
  ]
 }

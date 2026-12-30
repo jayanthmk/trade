@@ -1,11 +1,13 @@
 {
- "generated_at": "2026-12-30T09:52:17+05:30",
- "market_data_date": "2026-12-29",
+ "generated_at": "2026-12-30T23:23:52+05:30",
+ "market_data_date": "2026-12-30",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 201,
- "skipped_no_bar": 108,
+ "requested": 306,
+ "no_data": 0,
+ "checked": 302,
+ "skipped_no_bar": 4,
  "corrected": [
   {
    "symbol": "BOSCHLTD",
@@ -16,7 +18,19 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 33
+    "flip_trading_days_ago": 34
+   }
+  },
+  {
+   "symbol": "GRASIM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-04",
+    "flip_trading_days_ago": 17
    }
   },
   {
@@ -28,7 +42,7 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-23",
-    "flip_trading_days_ago": 3
+    "flip_trading_days_ago": 4
    }
   },
   {
@@ -40,7 +54,7 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-22",
-    "flip_trading_days_ago": 4
+    "flip_trading_days_ago": 5
    }
   },
   {
@@ -52,7 +66,43 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-11-30",
-    "flip_trading_days_ago": 20
+    "flip_trading_days_ago": 21
+   }
+  },
+  {
+   "symbol": "LUMAXIND",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "green",
+    "flip_date": "2026-12-23",
+    "flip_trading_days_ago": 4
+   }
+  },
+  {
+   "symbol": "TECHM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-09",
+    "flip_trading_days_ago": 34
+   }
+  },
+  {
+   "symbol": "TITAGARH",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-30",
+    "flip_trading_days_ago": 0
    }
   },
   {
@@ -64,33 +114,10 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 2
+    "flip_trading_days_ago": 3
    }
   }
  ],
- "unexplained": [
-  {
-   "symbol": "COSMOFIRST",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "RADICO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   }
-  }
- ],
+ "unexplained": [],
  "dry_run": false
 }

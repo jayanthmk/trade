@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T09:52:04+05:30",
+ "fetched_at": "2026-12-30T23:22:01+05:30",
  "active": {
   "FORCEMOT27JAN24000PE": [
    {
@@ -131,5 +131,5 @@
   }
  ],
  "triggered": [],
- "non_option_gtts": 10
+ "non_option_gtts": 7
 }

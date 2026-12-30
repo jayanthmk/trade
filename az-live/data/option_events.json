@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T06:18:51.474114+00:00",
- "as_of": "2026-12-28",
+ "generated_at": "2026-12-30T17:53:07.164325+00:00",
+ "as_of": "2026-12-30",
  "source": "yfinance (the price feed)",
  "stocks": {
   "360ONE": {
@@ -550,7 +550,7 @@
    "last_ex_div": "2026-05-22"
   },
   "HCLTECH": {
-   "earnings": "2027-01-11",
+   "earnings": "2027-01-12",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-01-16",
    "ex_div_estimated": true,
@@ -620,21 +620,21 @@
    "last_ex_div": "2026-08-05"
   },
   "ICICIBANK": {
-   "earnings": "2027-01-14",
+   "earnings": "2027-01-16",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-08-03",
    "ex_div_estimated": true,
    "last_ex_div": "2026-08-03"
   },
   "ICICIGI": {
-   "earnings": "2027-01-12",
+   "earnings": "2027-01-13",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-05-29",
    "ex_div_estimated": true,
    "last_ex_div": "2026-10-23"
   },
   "ICICILIFE": {
-   "earnings": "2027-01-12",
+   "earnings": "2027-01-13",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-06-05",
    "ex_div_estimated": true,
@@ -648,7 +648,7 @@
    "last_ex_div": "2016-09-22"
   },
   "IDFCFIRSTB": {
-   "earnings": "2027-01-23",
+   "earnings": "2027-01-20",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-08-07",
    "ex_div_estimated": true,
@@ -676,7 +676,7 @@
    "last_ex_div": "2025-08-13"
   },
   "INDUSINDBK": {
-   "earnings": "2027-01-21",
+   "earnings": "2027-01-23",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-06-25",
    "ex_div_estimated": true,
@@ -706,8 +706,8 @@
   "IOC": {
    "earnings": "2027-02-04",
    "earnings_source": "the price feed calendar",
-   "ex_div": "2027-03-12",
-   "ex_div_estimated": true,
+   "ex_div": "2026-12-30",
+   "ex_div_estimated": false,
    "last_ex_div": "2026-08-14"
   },
   "IRFC": {
@@ -746,7 +746,7 @@
    "last_ex_div": "2026-06-05"
   },
   "JSWSTEEL": {
-   "earnings": "2027-01-22",
+   "earnings": "2027-01-29",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-07-07",
    "ex_div_estimated": true,
@@ -949,7 +949,7 @@
    "last_ex_div": "2026-01-30"
   },
   "MPHASIS": {
-   "earnings": "2027-01-28",
+   "earnings": "2027-01-21",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-07-08",
    "ex_div_estimated": true,
@@ -1217,8 +1217,8 @@
   "RVNL": {
    "earnings": null,
    "earnings_source": null,
-   "ex_div": "2027-02-11",
-   "ex_div_estimated": true,
+   "ex_div": "2026-12-31",
+   "ex_div_estimated": false,
    "last_ex_div": "2026-08-18"
   },
   "SAGILITY": {
@@ -1362,7 +1362,7 @@
    "last_ex_div": "2026-06-12"
   },
   "TCS": {
-   "earnings": "2027-01-11",
+   "earnings": "2027-01-12",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-01-16",
    "ex_div_estimated": true,

@@ -954,9 +954,11 @@
    "source": "first_seen"
   },
   "PGEL": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-12-10",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-30"
   },
   "SBICARD": {
    "entry_colour": "red",
@@ -1024,9 +1026,11 @@
    "restamped": "2026-12-21"
   },
   "VOLTAS": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-12-18",
-   "source": "first_seen"
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-30"
   },
   "ACUTAAS": {
    "entry_colour": "green",
@@ -1076,8 +1080,15 @@
    "source": "first_seen"
   },
   "TATACONSUM": {
-   "entry_colour": "green",
+   "entry_colour": "red",
    "first_seen": "2026-12-29",
+   "source": "restamped",
+   "was": "green",
+   "restamped": "2026-12-30"
+  },
+  "COROMANDEL": {
+   "entry_colour": "green",
+   "first_seen": "2026-12-30",
    "source": "first_seen"
   }
  }

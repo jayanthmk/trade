@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T09:49:47+05:30",
- "source": "AZ connector portfolio holdings (full)",
+ "fetched_at": "2026-12-30T23:20:12+05:30",
+ "source": "AZ connector portfolio holdings",
  "holdings": [
   {
    "symbol": "360ONE",
@@ -187,14 +187,6 @@
    "product": "CNC"
   },
   {
-   "symbol": "BELRISE",
-   "qty": 98,
-   "avg_cost": 249.701326,
-   "invested": 24470.73,
-   "exchange": "BSE",
-   "product": "CNC"
-  },
-  {
    "symbol": "BEPL",
    "qty": 144,
    "avg_cost": 129.348472,
@@ -279,14 +271,6 @@
    "qty": 69,
    "avg_cost": 376.75,
    "invested": 25995.75,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "CENTUM",
-   "qty": 10,
-   "avg_cost": 4586.89,
-   "invested": 45868.9,
    "exchange": "NSE",
    "product": "CNC"
   },
@@ -431,14 +415,6 @@
    "qty": 98,
    "avg_cost": 293.476836,
    "invested": 28760.73,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "GALAPREC",
-   "qty": 26,
-   "avg_cost": 1171.261538,
-   "invested": 30452.8,
    "exchange": "NSE",
    "product": "CNC"
   },

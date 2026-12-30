@@ -1,38 +1,38 @@
 {
- "as_of": "2026-12-29",
- "written_at": "2026-12-30T09:53:47+05:30",
+ "as_of": "2026-12-30",
+ "written_at": "2026-12-30T23:28:04+05:30",
  "confidence": "low",
- "maturity": "27 closed trades, 32 open positions.",
- "headline": "Early, cannot conclude: 27 closed trades sit near the 58.3 percentile of the matched backtest, but only 6 of them won and this month's live expectancy is -4.5% a trade against 8.26% in the backtest.",
+ "maturity": "27 closed trades, 28 open swing positions.",
+ "headline": "Early, cannot conclude: 27 closed trades won 22% of the time and this month's live expectancy is -4.5% a trade, while the 28 open positions are 79% green with a median of +3.9%.",
  "points": [
   {
+   "label": "Exit signals held back by the data check",
+   "text": "4 swing exits are signalled, but 2 rest on a price captured before the close settled and the cross-check blocks them. The other 2 agree on the official close. Orders wait for the settled data.",
+   "facts": [
+    "swing.today"
+   ]
+  },
+  {
    "label": "Open against closed",
-   "text": "23 of 32 open positions are green, with a median of +3.0%, while closed trades won 22% of the time. The stop has cut the losers so far; the open winners have not been tested by a red flip yet.",
+   "text": "21 positions older than 30 days are 95% green with a median of +6.5%, while closed trades won 22% of the time. The stop has cut the losers so far; the open winners have not met a red flip yet.",
    "facts": [
     "strategy_layers.book_shape"
    ]
   },
   {
-   "label": "Short puts without a hedge",
-   "text": "BEL has been unhedged for 14 days and ABCAPITAL for 8. This is the real exposure in the book; each carries a stop GTT, and both are in the 27 Jan series.",
-   "facts": [
-    "behaviour.naked"
-   ]
-  },
-  {
    "label": "Stops against targets",
-   "text": "38 stops lost Rs318,932 against 148 profit targets that earned Rs783,863. One stop erases 1.6 target wins, so every unhedged short is paid for by that ratio.",
+   "text": "38 stops lost Rs318,932 against 153 profit targets that earned Rs807,757. One stop erases 1.6 target wins, so every unhedged short is paid for by that ratio.",
    "facts": [
     "behaviour.exit_types"
    ]
   },
   {
-   "label": "Concentration falling",
-   "text": "Financial Services is 18.9% of deployed capital, down from 30.8% ten refreshes ago, as the run-down exits free money. Swing entries are off, so exits are the only swing activity.",
+   "label": "Short puts without a hedge",
+   "text": "BEL and ABCAPITAL still carry no hedge put. Each has a stop GTT, and both are in the 27 Jan series.",
    "facts": [
-    "behaviour.concentration"
+    "behaviour.naked"
    ]
   }
  ],
- "action": "No swing exits today; hedge or close the BEL and ABCAPITAL short puts once the market closes."
+ "action": "Re-run the AZ refresh before 09:00 IST on 31 Dec so the two real exits can be ordered once the settled prices are in."
 }
