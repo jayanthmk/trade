@@ -43,7 +43,7 @@ DEFAULTS = {
     "settlement_window_days": 3, "crosscheck_block_ratio": 0.25, "crosscheck_min_signals": 4, "pl_tolerance_pct": 0.05, "fill_price_dev_warn_pct": 25,
     "max_entries_warn": 60, "mass_exit_min": 5, "mass_exit_pct_of_positions": 20,
     "single_stock_warn_pct": 20, "sector_warn_pct": 40, "deployed_warn_pct_of_base": 100, "pending_buy_warn_pct_of_base": 25,
-    "expiry_week_days": 5, "add_trigger_pct": -6.0, "add_cooldown_days": 7, "entry_max_pct_below_high": 0.5,
+    "audit_max_no_data_pct": 12, "expiry_week_days": 5, "add_trigger_pct": -6.0, "add_cooldown_days": 7, "entry_max_pct_below_high": 0.5,
 }
 RULES = json.loads((DATA / "rules.json").read_text())   # single source of the trading numbers (data/rules.json)
 RULE_CFG = {"add_trigger_pct": RULES["add_trigger_pct"], "add_cooldown_days": RULES["add_cooldown_days"]}
@@ -148,6 +148,11 @@ def evaluate(ctx, now):
         if _unex:
             _msg.append(f"{len(_unex)} differ from an independent recompute and were left as published: {', '.join(_unex[:10])}")
         out.append(f("WARN", "F7", "signal audit: " + "; ".join(_msg) + " (data/signal_audit.json)"))
+    _req = _aud.get("requested") or 0   # F8: did the audit's price download come back complete? (user 2026-12-30, after the downloads went parallel; a feed that drops stocks silently would hide a bad row)
+    if _req and not _aud.get("dry_run"):
+        _no = _aud.get("no_data", 0); _lim = cfg["audit_max_no_data_pct"]
+        if _aud.get("checked", 0) == 0 or 100.0 * _no / _req > _lim:
+            out.append(f("WARN", "F8", f"signal audit price download incomplete: {_no} of {_req} stocks returned no bars ({100.0 * _no / _req:.0f}%, limit {_lim}%), {_aud.get('checked', 0)} judged. The price feed may be rate-limiting: re-run the refresh before trusting the audit (data/signal_audit.json)."))
     hf = to_date(sig.get("holdings_fetched_at") or ctx.get("holdings_fetched_at"))
     if hf is None:
         out.append(f("WARN", "F2", "holdings snapshot has no fetched_at"))

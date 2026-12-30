@@ -71,7 +71,7 @@ def main():
     rows = {strip(e["symbol"]): e for e in st.get("entries", [])}
     syms = sorted(s for s in matter_symbols(ms) if s in rows)
     import yfinance as yf
-    ok = corrected = skipped = 0
+    ok = corrected = skipped = nodata = 0
     fixed, unexplained = [], []
     for i in range(0, len(syms), 100):      # threaded batches (was 40 stocks at a time, one after another: 52 s on ND); a stock the threaded call lost is retried alone below
         ch = syms[i:i + 100]
@@ -84,6 +84,7 @@ def main():
         except Exception as e:
             print("  batch failed:", e)
             skipped += len(ch)
+            nodata += len(ch)
             continue
         for s in ch:
             e = rows[s]
@@ -91,6 +92,11 @@ def main():
                 d = df[s + ".NS"].dropna(subset=["Close"])
             except Exception:
                 skipped += 1
+                nodata += 1                               # the stock is missing from the download altogether
+                continue
+            if d.empty:
+                skipped += 1
+                nodata += 1                               # present but no bars (delisted, or lost by the feed)
                 continue
             d = d[[str(t.date()) <= str(e.get("date")) for t in d.index]]     # judge the row on the bars it was built on
             if len(d) < 100 or str(d.index[-1].date()) != str(e.get("date")):
@@ -115,7 +121,7 @@ def main():
                 unexplained.append({"symbol": s, "published": {"colour": pc, "flip_date": pf}, "recomputed": {"colour": b["colour"], "flip_date": b["flip_date"]}})
     checked = ok + corrected + len(unexplained)
     doc = {"generated_at": now.isoformat(timespec="seconds"), "market_data_date": st.get("latest_market_date"), "special_sessions": sd,
-           "checked": checked, "skipped_no_bar": skipped, "corrected": fixed, "unexplained": unexplained, "dry_run": args.dry_run}
+           "requested": len(syms), "no_data": nodata, "checked": checked, "skipped_no_bar": skipped, "corrected": fixed, "unexplained": unexplained, "dry_run": args.dry_run}
     if not args.dry_run:
         st["audit"] = {"special_sessions": sd, "corrected": [f["symbol"] for f in fixed], "at": doc["generated_at"]}
         json.dump(st, open(sp, "w"))

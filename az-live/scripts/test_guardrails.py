@@ -55,6 +55,15 @@ def check(name, cond):
 c = base()
 check("clean input: no BLOCK/WARN", [x for x in run(c) if x["level"] in ("BLOCK", "WARN")] == [])
 
+# F8: the signal audit's price download must be complete
+c = base(); c["audit"] = {"requested": 300, "no_data": 10, "checked": 280, "corrected": [], "unexplained": []}
+check("F8 3% of the audit stocks without bars = quiet", not has(run(c), "F8"))
+c = base(); c["audit"] = {"requested": 300, "no_data": 60, "checked": 230, "corrected": [], "unexplained": []}
+check("F8 20% of the audit stocks without bars = WARN", has(run(c), "F8", "WARN"))
+c = base(); c["audit"] = {"requested": 300, "no_data": 0, "checked": 0, "corrected": [], "unexplained": []}
+check("F8 nothing judged = WARN", has(run(c), "F8", "WARN"))
+c = base(); c["audit"] = {"corrected": [], "unexplained": []}
+check("F8 an old audit file without the counters = quiet", not has(run(c), "F8"))
 # H1
 c = base(); c["halt"] = {"halt": True, "reason": "test"}
 check("H1 halt blocks everything", has(run(c), "H1", "BLOCK") and [x for x in run(c) if x["id"] == "H1"][0]["symbol"] is None)
