@@ -617,6 +617,7 @@ def run_roc(raw, as_of_arg):
     rows, warn = {}, {"excluded": {}, "blanked": {}, "screened": {}}
     series = fetch_series(as_of); flags = json.loads(RED_FLAGS.read_text()) if RED_FLAGS.exists() else {}
     warn["recheck_flags"] = stale_flags(flags, as_of)
+    watch = {x: f["reason"] for x, f in flags.items() if f.get("action") == "watch"}       # watch stocks stay in the ranking and the buy list; the reason travels with them (user 2026-12-30)
     if series is None:
         warn["series_filter"] = "NOT APPLIED: the NSE series file could not be fetched and none is stored"
     for s in syms:
@@ -663,7 +664,8 @@ def run_roc(raw, as_of_arg):
     cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n
     def row(s):
         return {"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "symbol": s, "name": name(s), "sector": sector(s), "roc12_pct": round(rows[s]["roc"], 1),
-                "close": round(rows[s]["close"], 2), "mcap_cr": caps.get(s), "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "held": s in held}
+                "close": round(rows[s]["close"], 2), "mcap_cr": caps.get(s), "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "held": s in held,
+                "watch": watch.get(s)}
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sug, used = [], 0.0
@@ -675,8 +677,10 @@ def run_roc(raw, as_of_arg):
            "held": held, "sleeve_positions": sleeve_pos,
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
                       "unbuyable": [x["symbol"] for x in sug if x["qty"] == 0]},
-           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
-           "sell": sells, "keep": keeps, "move_flags": flags, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s], "watch": watch.get(s)} for s in buys],
+           "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps],
+           "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": json.loads(RED_FLAGS.read_text())[x].get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None)],
+           "move_flags": flags, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
         L = ledger_load(broker)
@@ -698,7 +702,7 @@ def show_roc(o):
     for s in o["sell"]:
         print(f"| SELL | {s['symbol']} | {s['rank'] or '-'} | {s['reason']} |")
     for b in o["buy"]:
-        print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']} |")
+        print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']}" + (f", WATCH: {b['watch']}" if b.get("watch") else "") + " |")
     sc = (o.get("warnings") or {}).get("screened") or {}
     be = sorted(x for x, w in sc.items() if w.startswith(("series", "no NSE")))
     rf = {x: w for x, w in sc.items() if w.startswith("red flag")}
@@ -707,6 +711,13 @@ def show_roc(o):
         print("RE-CHECK DUE (last web-search check over 8 days old, an ASM listing may be lifted): " + ", ".join(o["warnings"]["recheck_flags"]))
     if (o.get("warnings") or {}).get("series_filter"):
         print("WARNING: series filter " + o["warnings"]["series_filter"])
+    wl = o.get("watch") or []
+    print("\nWatch list (stays in the ranking and the buy list, the reason is for your judgement; remove or exclude in mc-live/data/red_flags.json)")
+    print("\n| Stock | Rank | Held | Reason |\n|---|---|---|---|")
+    for w in wl:
+        print(f"| {w['symbol']} | {w['rank'] if w['rank'] else '-'} | {'yes' if w['held'] else ''} | {w['reason']} |")
+    if not wl:
+        print("| None | | | |")
     mf = o.get("move_flags") or []
     print(f"\nMove flags: held and top-40 stocks with a one-day move beyond {MOVE_FLAG_PCT:g}% in the 12-month window (report only, never changes the ranking)")
     print("\n| Stock | Date | Move % | Label | Detail |\n|---|---|---|---|---|")
