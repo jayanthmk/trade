@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T18:01:51.395044+00:00",
+  "generated_at": "2026-12-30T18:48:35.669428+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -112463,7 +112463,7 @@
     {
       "symbol": "LTM.NS",
       "month": "2025-08",
-      "return_pct": 0.81,
+      "return_pct": 0.82,
       "status": "Win",
       "rsi_at_start": 39.3
     },
@@ -123957,7 +123957,7 @@
     {
       "symbol": "NBCC.NS",
       "month": "2023-07",
-      "return_pct": 15.37,
+      "return_pct": 15.38,
       "status": "Loose",
       "rsi_at_start": 39.3
     },
