@@ -1165,6 +1165,20 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .mom-tag.mom-watch { border-color:var(--amber); color:var(--amber); font-weight:700; }
 /* MF workspace (user 2026-12-30) */
 .d2-kpis.d2-kpis4 { grid-template-columns:repeat(4,1fr); }
+.icx-list { border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); overflow:hidden; margin-bottom:10px; }
+.icx-lh, .icx-row { display:grid; grid-template-columns:150px 210px 210px minmax(240px,1fr); gap:14px; align-items:center; padding:9px 14px; }
+.icx-lh { font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); background:var(--surface2); border-bottom:1px solid var(--border); }
+.icx-row { border-bottom:1px solid var(--border); font-size:12.5px; } .icx-row:last-child { border-bottom:0; }
+.icx-row.icx-breach { box-shadow:inset 3px 0 var(--red); } .icx-row.icx-sell { box-shadow:inset 3px 0 var(--amber); } .icx-row.icx-open { box-shadow:inset 3px 0 var(--green); }
+.icx-s { display:flex; flex-direction:column; gap:1px; } .icx-s span { color:var(--text-muted); font-size:11.5px; }
+.icx-meter, .icx-gauge { display:flex; flex-direction:column; gap:4px; } .icx-meter span, .icx-gauge span { font-size:11.5px; color:var(--text-muted); } .icx-meter span b { color:var(--text-primary); } .icx-meter em { font-style:normal; margin-left:4px; }
+.icx-bar, .icx-gbar { position:relative; height:8px; border-radius:4px; background:var(--surface2); border:1px solid var(--border); overflow:hidden; }
+.icx-bar i { display:block; height:100%; background:var(--amber); } .icx-bar i.icx-full { background:var(--green); }
+.icx-gbar { overflow:visible; } .icx-gf { position:absolute; left:0; top:0; bottom:0; background:var(--red); opacity:.35; border-radius:4px 0 0 4px; }
+.icx-t { position:absolute; top:-2px; bottom:-2px; width:1px; background:var(--text-muted); opacity:.55; } .icx-mk { position:absolute; top:-3px; bottom:-3px; width:3px; margin-left:-1px; background:var(--red); border-radius:2px; z-index:1; }
+.icx-dim { color:var(--text-muted); font-size:12px; } .icx-hv { cursor:default; border-bottom:1px dotted var(--text-muted); }
+.icx-stages b { margin-left:3px; }
+@media (max-width:900px) { .icx-lh { display:none; } .icx-row { grid-template-columns:1fr 1fr; } .icx-do { grid-column:1 / -1; } }
 .mf-chips { display:flex; flex-wrap:wrap; gap:8px; padding:4px 2px 2px; }
 .mf-chip { display:flex; flex-direction:column; gap:2px; border:1px solid var(--red); border-radius:var(--r-md); padding:7px 11px; font-size:12.5px; min-width:190px; }
 .nf-alert { border:1px solid var(--border); border-radius:10px; padding:11px 14px; margin-bottom:13px; font-size:14px; background:var(--surface); }
@@ -1461,7 +1475,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div>
       <div class="d2-eyebrow">Dividend portfolio · <span>IC</span> workspace</div>
       <h1>Dashboard</h1>
-      <div class="d2-sub">Add about ₹1 lakh whenever a stock in the universe closes at a new 52-week low (once a week per stock): averaging in at the bottom improves the dividend yield.</div>
+      <div class="d2-sub">Long-term ETFs (NIFTYIETF, GOLDBEES) are bought when they close below their 50-day EMA; every other dividend stock runs the wheel: a fraction of one lot a week while below its 50-day EMA, then a covered call about 5% out of the money. Information only.</div>
     </div>
     <div class="d2-filters">
       <span class="d2-chip d2-chip-soft" id="ic-asof">—</span>
@@ -1470,6 +1484,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   </div>
 
   <section class="d2-panel" id="ic-today" style="margin-bottom:13px;display:none"></section>
+  <div id="ic-chart-alert"></div>
   <div id="ic-root"><div class="a2-pending">Loading IC data…</div></div>
 </div>
 
@@ -1551,7 +1566,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div>
       <div class="d2-eyebrow">Dividend portfolio · <span>IC</span> workspace</div>
       <h1>Universe</h1>
-      <div class="d2-sub">Every stock in the IC universe: 52-week closing low, yield, ex-dividend dates and entry signals.</div>
+      <div class="d2-sub">Every stock in the IC universe: yield, dividends, ex-dividend dates, Supertrend and RSI.</div>
     </div>
     <div class="d2-filters">
       <span class="d2-chip d2-chip-soft" id="ic-asof2">—</span>
@@ -4347,17 +4362,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=42f2552c"></script>
+<script src="js/02-workspaces.js?v=8e820b38"></script>
 <script src="js/03-swing.js?v=545389ec"></script>
 <script src="js/04-dashboard.js?v=5411ea02"></script>
-<script src="js/05-ic-mc-wheel.js?v=0ad5e8f2"></script>
+<script src="js/05-ic-mc-wheel.js?v=a293f975"></script>
 <script src="js/06-options.js?v=c558368b"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=fc8aedf7"></script>
+<script src="js/10-today.js?v=60d7c079"></script>
 <script src="js/11-momentum.js?v=395210e1"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=eba2c47f"></script>
+<script src="js/14-ic-dash.js?v=b4e3e26f"></script>
 </body>
 </html>

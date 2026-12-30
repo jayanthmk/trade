@@ -1,0 +1,29 @@
+{
+  "workspace": "IC",
+  "decided": "user 2026-12-30",
+  "strategy": "Long-term ETFs (NIFTYIETF, GOLDBEES) are bought when below their 50-day EMA, like the MF workspace. Every other dividend stock is a wheel stock: bought a fraction of one F&O lot per week while below its 50-day EMA until one full lot is held, then a covered call about 5% out of the money is sold on it. Shares are never sold automatically: only if the call is breached and the user chooses to roll out. Information only.",
+  "replaces": "the 52-week closing-low entry (Rs 1,00,000 once a week); not yet removed from the Universe tab or the Today panel",
+  "rules": {
+    "ema_days": 50,
+    "alert": "latest close strictly below its 50-day EMA; depth = (1 - close / EMA) x 100, not rounded",
+    "etfs": ["NIFTYIETF", "GOLDBEES"],
+    "etf_buy_tiers_basis": "the MF tiers (user 2026-12-30); a boundary belongs to the lower tier; the amount applies every weekend the ETF is flagged",
+    "etf_buy_tiers": [
+      {"max_below_pct": 3.0, "amount_rs": 5000},
+      {"max_below_pct": 5.0, "amount_rs": 10000},
+      {"max_below_pct": 10.0, "amount_rs": 15000},
+      {"max_below_pct": null, "amount_rs": 20000}
+    ],
+    "wheel_bands_basis": "tenths of ONE F&O lot per week by depth below the 50-day EMA (user 2026-12-30); a depth between two steps takes the lower step (assumed, not yet confirmed); whole shares rounded down, at least 1 (assumed), capped at the shares still missing to one lot; no buy once a full lot is held",
+    "wheel_bands": [
+      {"from_pct": 5, "tenths": 1},
+      {"from_pct": 10, "tenths": 2},
+      {"from_pct": 15, "tenths": 3},
+      {"from_pct": 20, "tenths": 4}
+    ],
+    "call_otm_pct": 5,
+    "call_note": "once a full lot is held a covered call about 5% out of the money is sold (by hand); shares are sold only if the call is breached and the user chooses to roll out",
+    "no_lot_note": "a stock without an F&O lot (no options) cannot run the wheel: shown as hold only, no weekly buy",
+    "stale_after_days": 5
+  }
+}

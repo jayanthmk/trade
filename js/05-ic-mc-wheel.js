@@ -236,38 +236,19 @@ function icRender(d) {
   const best = payers.slice().sort((a, b) => b.div_yield_pct - a.div_yield_pct)[0];
   const cost = entries.reduce((a, s) => a + (s.cost_at_signal || 0), 0);
   const kpis = a2Metrics([
-    ['Entry signals today', entries.length, entries.length ? 'New 52-week closing low · ₹' + icNum(cost, 0) + ' to deploy' : 'No stock closed at a new 52-week low', entries.length ? 'pos' : ''],
     ['Universe', S.length, `${S.filter(s => s.has_options).length} have options · ${S.filter(s => (s.div_ttm || 0) > 0).length} pay a dividend`],
     ['Average yield', ((d.summary || {}).avg_yield_pct != null ? d.summary.avg_yield_pct + '%' : '—'), 'Trailing 12-month dividends ÷ price (stocks with history)'],
     ['Highest yield', best ? best.div_yield_pct + '%' : '—', best ? best.symbol + (best.div_yield_pct > 12 ? ' · check for a one-off dividend' : '') : '', best && best.div_yield_pct > 12 ? 'neg' : ''],
-    ['Within 10% of a low', near.length, near.slice().sort((a, b) => a.pct_above_low - b.pct_above_low).slice(0, 3).map(s => s.symbol + ' +' + s.pct_above_low.toFixed(1) + '%').join(' · ') || 'None'],
   ]);
-  // entry banner: the thing to act on, highlighted
-  let banner;
-  if (entries.length) {
-    banner = `<div class="d2-panel" style="border:2px solid var(--green);background:var(--green-soft)"><div class="d2-panel-head"><div><div class="d2-title" style="color:var(--green)">ENTRY SIGNAL${entries.length > 1 ? 'S' : ''} · ${entries.length}</div>`
-      + `<div class="d2-hint">Each stock closed at a new 52-week low: add a ₹${icNum(tier, 0)} position (at most once a week per stock). Averaging in at the bottom lifts the dividend yield.</div></div></div>`
-      + `<div class="p2-scroll" tabindex="0"><table class="p2-table a2-t"><thead><tr><th class="txt">Stock</th><th class="num">Price</th><th class="num">Buy qty</th><th class="num">Cost</th><th class="num">Yield now</th><th class="num">Yield on the new cost</th><th class="txt">Last buy</th></tr></thead><tbody>`
-      + entries.map(s => `<tr><td class="txt"><b class="stk">${ndEsc(s.symbol)}</b></td><td class="num">₹${icNum(s.price)}</td><td class="num">${s.qty_to_buy}</td><td class="num">₹${icNum(s.cost_at_signal, 0)}</td><td class="num">${s.div_yield_pct != null ? s.div_yield_pct + '%' : '—'}</td><td class="num">${s.div_ttm ? icNum(s.div_ttm / s.price * 100) + '%' : '—'}</td><td class="txt">${s.last_buy ? ndFmtDate(s.last_buy) : 'none recorded'}</td></tr>`).join('')
-      + `</tbody></table></div>${cool.length ? `<div class="d2-edge-foot" style="border:0">In cooldown (recent recorded buy): ${cool.map(s => ndEsc(s.symbol)).join(', ')}</div>` : ''}</div>`;
-  } else {
-    const nearest = S.filter(s => !s.short_history_days).slice().sort((a, b) => a.pct_above_low - b.pct_above_low).slice(0, 5);
-    banner = `<div class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">No entry signal today</div><div class="d2-hint">A signal needs a close at a new 52-week closing low. Nearest to one: `
-      + nearest.map(s => `<b>${ndEsc(s.symbol)}</b> +${s.pct_above_low.toFixed(1)}%`).join(' · ') + `.</div></div></div></div>`;
-  }
   const dueSoon = S.filter(s => s.next_exdiv_est).slice().sort((a, b) => a.next_exdiv_est.localeCompare(b.next_exdiv_est));
   const tbl = ccTbl('ic_uni', {
-    title: 'Universe', hint: 'All stocks in the IC universe. ENTRY rows first. Yield = trailing 12-month dividends ÷ price; next ex-dividend is the same date a year later (an estimate). Prices are unadjusted closes.',
-    rows: S, search: s => s.symbol, empty: 'No data.', sort: [2, 1], rowCls: s => s.signal === 'ENTRY' ? 'row-green' : '',
-    group: s => s.signal === 'ENTRY' ? 'sig' : 'rest', groups: [{ key: 'sig', label: 'Entry signals today' }, { key: 'rest', label: 'Universe' }],
-    filters: [['all', 'All stocks', () => true], ['entry', 'Entry signal', s => s.signal === 'ENTRY'], ['near', 'Within 10% of the low', s => !s.short_history_days && s.pct_above_low <= 10],
+    title: 'Universe', hint: 'All stocks in the IC universe. Yield = trailing 12-month dividends ÷ price; next ex-dividend is the same date a year later (an estimate). Prices are unadjusted closes.',
+    rows: S, search: s => s.symbol, empty: 'No data.', sort: [0, 1],
+    filters: [['all', 'All stocks', () => true], 
       ['div', 'Pays a dividend', s => (s.div_ttm || 0) > 0], ['opt', 'Has options', s => s.has_options], ['ex', 'Ex-dividend within 30 days', s => { const x = s.next_exdiv_est; return !!x && (new Date(x) - new Date()) / 86400000 <= 30; }]],
     cols: [
       { h: 'Stock', txt: true, v: s => s.symbol, c: s => `<b class="stk">${ndEsc(s.symbol)}</b>${s.feed_symbol && /\.BO$/.test(s.feed_symbol) ? ' <span title="Priced from BSE: the price feed has no NSE price" style="color:var(--text-muted)">(BSE)</span>' : ''}` },
       { h: 'Price', num: true, v: s => s.price, c: s => '₹' + icNum(s.price) },
-      { h: '52w low (above it)', num: true, v: s => s.pct_above_low, c: s => s.low_52w_close != null ? '₹' + icNum(s.low_52w_close) + (s.pct_above_low != null ? ` <span class="${s.pct_above_low <= 5 ? 'neg' : ''}" style="${s.pct_above_low <= 5 ? '' : 'color:var(--text-muted)'}">(${s.pct_above_low.toFixed(1)}%)</span>` : '') : '—' },
-      { h: 'Shares for ₹' + icL(IC_ADD_RS), num: true, v: s => s.price > 0 ? Math.max(1, Math.floor(IC_ADD_RS / s.price)) : null, c: s => { if (!(s.price > 0)) return '—'; const q = Math.max(1, Math.floor(IC_ADD_RS / s.price)); return `<span title="${q} × ₹${icNum(s.price)} = ₹${icNum(q * s.price, 0)}">${icNum(q, 0)}</span>`; } },
-      { h: '% below high', num: true, v: s => s.pct_below_high, c: s => s.pct_below_high != null ? s.pct_below_high.toFixed(1) + '%' : '—' },
       { h: 'Yield', num: true, v: s => s.div_yield_pct, c: s => s.div_yield_pct == null ? '—' : (s.div_yield_pct > 12 ? `<span class="neg" title="Unusually high: check for a one-off or special dividend">${s.div_yield_pct}% ⚠</span>` : s.div_yield_pct + '%') },
       { h: 'Dividend / yr', num: true, v: s => s.div_ttm, c: s => s.div_ttm ? '₹' + icNum(s.div_ttm) + (s.div_count_12m ? ` <span style="color:var(--text-muted)">(${s.div_count_12m}×)</span>` : '') : '—' },
       { h: '₹/yr on ' + (tier >= 100000 ? '₹' + (tier / 100000) + 'L' : '₹' + (tier / 1000) + 'k'), num: true, v: s => s.div_yield_pct == null ? null : s.div_yield_pct * tier / 100, c: s => s.div_yield_pct == null ? '—' : '₹' + icNum(s.div_yield_pct * tier / 100, 0) },
@@ -278,7 +259,6 @@ function icRender(d) {
       { h: 'Supertrend (days)', txt: true, v: s => s.flip_date || '', c: s => icStCell(s.colour, s.flip_date, d.market_data_date) },
       { h: 'RSI', num: true, v: s => s.rsi, c: s => s.rsi == null ? '—' : s.rsi.toFixed(1) },
       { h: 'Options', txt: true, v: s => s.has_options ? 1 : 0, c: s => s.has_options ? 'Yes' + (s.lot ? ` <span style="color:var(--text-muted)">lot ${s.lot}</span>` : '') : '—' },
-      { h: 'Signal', txt: true, v: s => s.signal === 'ENTRY' ? 0 : s.signal === 'COOLDOWN' ? 1 : 2, c: s => icSigPill(s) },
     ],
   });
   const cal = dueSoon.length ? a2Panel('Next ex-dividend dates', 'Estimates: last year\'s ex-dividend date moved forward. Confirm the real date before relying on it.',
@@ -290,12 +270,12 @@ function icRender(d) {
   if ((sm.short_history || []).length) notes.push(`${sm.short_history.join(', ')}: too little price history on the price feed, so no 52-week low or signal`);
   if (S.some(s => /\.BO$/.test(s.feed_symbol || ''))) notes.push(`${S.filter(s => /\.BO$/.test(s.feed_symbol || '')).map(s => s.symbol).join(', ')}: priced from BSE (no NSE price on the price feed)`);
   if ((d.failed || []).length) notes.push('no data: ' + d.failed.join(', '));
-  const foot = `<div class="d2-edge-foot" style="border:0">Signal rule: today's close is the lowest close of the last ${R.window_sessions || 252} sessions (unadjusted prices), one ₹${icNum(tier, 0)} add per stock per weekend refresh (trades are placed on weekends, from the latest snapshot). Source: the price feed (daily bars and dividend history)${notes.length ? ' · ' + ndEsc(notes.join(' · ')) : ''}. Holdings and tradebook uploads are not connected yet, so positions and the weekly cooldown are not tracked automatically.</div>`;
-  root.innerHTML = '<div id="ic-chart-alert"></div>' + icHoldingsBlock(window._icH) + (entries.length ? banner : '');   // Dashboard: holdings and dividends, plus the green entry banner when there is a signal
+  const foot = `<div class="d2-edge-foot" style="border:0">The 52-week-low entry rule is retired (user 2026-12-30): ETF and wheel buys follow the 50-day EMA on the Dashboard. Source: the price feed (daily bars and dividend history)${notes.length ? ' · ' + ndEsc(notes.join(' · ')) : ''}. Holdings and tradebook uploads are not connected yet, so positions and the weekly cooldown are not tracked automatically.</div>`;
+  window._icDivHtml = icHoldingsBlock(window._icH);   // the Dividends tab of the IC Dashboard (js/14-ic-dash.js); the 52-week-low entry banner is retired from the Dashboard (user 2026-12-30)
+  icxEnsure();
   const uroot = document.getElementById('ic-uni-root');
-  if (uroot) uroot.innerHTML = (entries.length ? '' : banner) + kpis + tbl + cal + foot;   // Universe tab
+  if (uroot) uroot.innerHTML = kpis + tbl + cal + foot;   // Universe tab
   fetch('ic-live/data/ha_chart_asof.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const a = ccChartAlert(j && j.as_of), el = document.getElementById('ic-chart-alert'); if (el && a) el.innerHTML = `<div class="nd-stale" role="alert" style="padding:8px 14px;margin-bottom:10px;font-size:12.5px"><b>⚠ ${ndEsc(a.title)}</b> <span style="color:var(--text-secondary)">${ndEsc(a.text)} Run <code>/ic-refresh</code> after the close.</span></div>`; });
-  if (CC_T.ic_hold) ccTblApply('ic_hold');
   ccTblApply('ic_uni');
   icToday();   // the Today queue (js/10-today.js)
 }

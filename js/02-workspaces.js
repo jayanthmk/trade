@@ -51,7 +51,7 @@ const WORKSPACES = {
                      entryRule: 'Enter on a fresh Supertrend flip to green (within the last 3 trading days)', lossTitle: 'Positions in loss' },
              // 'sheet' = the old legacy-sheet dashboard, kept as one tab; every other page reads the MCP snapshot
              pages: { sheet: false, live: true, covcall: true, wheel: true, dashboard: 'v2', performance: 'v2', analysis: 'v2', momentum: true } },
-  ic:   { id: 'ic',   label: 'IC',      strategy: 'Dividend · 52-week-low averaging', source: 'the price feed + uploads', status: 'live',
+  ic:   { id: 'ic',   label: 'IC',      strategy: 'Dividend · ETFs and wheel, bought below the 50-day EMA', source: 'the price feed + uploads', status: 'live',
              snapshotUrl: 'ic-live/ic_live_signals.json', holdingsUrl: 'ic-live/data/holdings_income.json', ccUrl: 'ic-live/covered_call_signals.json', banUrl: 'ic-live/data/fno_ban.json',
              copy: { refreshCmd: '/ic-refresh' },
              alt: { dashboard: { el: 'page-dashboard-ic', fn: 'icEnsure' } },   // IC has its own Dashboard (universe, dividends, entry signals)

@@ -40,12 +40,13 @@ function todayAfterCc() {
 }
 function icToday() {
   try { n500Alert(); } catch (e) {}
-  const S = (window._ic && window._ic.stocks) || [];
-  const entries = S.filter(s => s.signal === 'ENTRY'), o = todayOpt();
-  const chips = entries.length ? entries.map(s => todayChip('', `${s.symbol} ×${s.qty_to_buy}`, `New 52-week closing low: about ₹${icNum(s.cost_at_signal, 0)}`, "document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})")).join('') : todayNone('No stock closed at a new 52-week low');
+  const o = todayOpt(), J = (typeof icx !== 'undefined') && icx.j, go = "document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})";
+  const E = J ? (J.etfs || []).filter(r => r.below) : [], W = J ? (J.wheel || []).filter(r => r.plan.status === 'buy') : [];
+  const chips = !J ? todayNone('Loading the 50-day EMA data') : (E.length || W.length) ? E.map(r => todayChip('', `${r.symbol} ₹${Math.round(r.buy_rs).toLocaleString('en-IN')}`, `ETF ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('')
+    + W.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing is below its 50-day EMA by enough to buy');
   todayPanel('ic-today', [
-    todayRow('Buy: 52-week lows', 'Once a week per stock', chips, entries.length ? `₹${icNum(entries.reduce((a, s) => a + (s.cost_at_signal || 0), 0), 0)} to deploy` : ''),
-    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], entries.length + o.n, o.loaded ? '' : 'options loading');
+    todayRow('Buy: ETFs and wheel', 'Weekend, below the 50-day EMA', chips, J ? `${E.length} ETF${E.length === 1 ? '' : 's'} · ${W.length} wheel` : ''),
+    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], E.length + W.length + o.n, o.loaded ? '' : 'options loading');
 }
 // MC (user 2026-12-29): the Today panel follows the weekly 12-month ROC rule (mc-live/data/mom_rank_roc.json, scripts/mom_rank.py --broker mc --rule roc); the old score-80 rows are retired.
 // Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only after a Thursday (rebalance-day) ranking, for the next open.
