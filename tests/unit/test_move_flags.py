@@ -32,6 +32,8 @@ def main():
     cc3 = cc[(cc.index < "2025-06-01") | (cc.index > "2026-03-01")]; assert M.roc_base(cc3) is None            # a hole around the base date: no honest figure
     cc4 = cc[cc.index >= "2025-12-24"]; assert M.roc_base(cc4) is None                                         # first bar 3 sessions before the base date: too recent
     cc5 = cc[cc.index >= "2025-09-01"]; b = M.roc_base(cc5); assert b is not None and str(b[0].date()) == "2025-12-29"   # over 60 sessions before the base: allowed
+    from datetime import date as _d                                                                              # weekly rebalance day = Thursday, or the last trading day before it
+    assert M.is_week_end(_d(2026, 12, 31)) and not M.is_week_end(_d(2026, 12, 30)) and not M.is_week_end(_d(2027, 1, 1)) and not M.is_week_end(_d(2027, 1, 2))
     raw = Path(__file__).parent / "_none"
     assert M.move_flags(raw, ["NOFILE"], idx[-1], {}) == []                                                      # missing price file is skipped, not an error
     # screen: only plain EQ trades, a symbol absent from the NSE day is out, a hand-kept red flag excludes

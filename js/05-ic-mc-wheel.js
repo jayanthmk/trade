@@ -62,7 +62,7 @@ async function mcRender() {
     + kpi('Ranked', (R.ranked || 0).toLocaleString('en-IN'), (R.tradable || 0).toLocaleString('en-IN') + ' pass ₹' + (rule.min_traded_cr || 1) + ' Cr a day')
     + kpi('Sleeve value', momCr(sl.capital || 0), 'slot ' + momInr(sl.slot_rs || 0) + ' (5%)')
     + kpi('Holdings', (R.held || []).length + ' of ' + (sl.positions || 20), 'sell below rank ' + (rule.sell_below_rank || 40))
-    + '</div><div style="margin:12px 0;font-size:12.5px;opacity:.8">Weekly 12-month ROC: rank on Friday\'s close, orders over the weekend for Monday\'s open. The full ranking, positions and performance are on the Momentum Investing tab. Information only.</div>';
+    + '</div><div style="margin:12px 0;font-size:12.5px;opacity:.8">Weekly 12-month ROC: rank on Thursday\'s close, orders for Friday\'s open. The full ranking, positions and performance are on the Momentum Investing tab. Information only.</div>';
 }
 function mcSort(k) { if (mcSt.sort === k) mcSt.dir = -mcSt.dir; else { mcSt.sort = k; mcSt.dir = (k === 'symbol' || k === 'name' || k === 'exchange' || k === 'rsi') ? 1 : -1; } mcRender(); }
 function mcChartSvg(sym, b) {

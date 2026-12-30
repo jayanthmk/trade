@@ -48,7 +48,7 @@ function icToday() {
     todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], entries.length + o.n, o.loaded ? '' : 'options loading');
 }
 // MC (user 2026-12-29): the Today panel follows the weekly 12-month ROC rule (mc-live/data/mom_rank_roc.json, scripts/mom_rank.py --broker mc --rule roc); the old score-80 rows are retired.
-// Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only on the weekend after a week-end ranking.
+// Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only after a Thursday (rebalance-day) ranking, for the next open.
 async function mcToday() {
   try { n500Alert(); } catch (e) {}
   if (typeof momJson !== 'function') return;
@@ -57,7 +57,7 @@ async function mcToday() {
   if (WS.id !== 'mc') return;
   const { j, hol } = window._mcRoc;
   const goMom = "document.querySelector('.app-header .nav-tab[data-page=momentum]').click()";
-  if (!j) { todayPanel('mc-today', [todayRow('Weekly ROC', 'Rank Friday close, orders for Monday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
+  if (!j) { todayPanel('mc-today', [todayRow('Weekly ROC', 'Rank Thursday close, orders for Friday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
   const rb = momRebalWeek(hol), sl = j.sleeve || {}, SP = j.sleeve_positions || {}, px = {}; (j.table || []).forEach(r => px[r.symbol] = r.close);
   const fresh = j.as_of >= momIso(rb.last) || (rb.placing ? false : j.as_of >= momIso(momAdd(rb.last, -7)));
   const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), buys = j.buy || [], cap = 12;
@@ -67,7 +67,7 @@ async function mcToday() {
   const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
   const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
-    todayRow('Weekly ROC rebalance', 'Rank Friday close, orders over the weekend for Monday\'s open', todayNone(when), stale.replace(/^ · /, '')),
+    todayRow('Weekly ROC rebalance', 'Rank Thursday close, orders for Friday\'s open', todayNone(when), stale.replace(/^ · /, '')),
     todayRow('Sell', 'Ranked below ' + ((j.rule || {}).sell_below_rank || 40) + ' or under ₹' + ((j.rule || {}).min_traded_cr || 1) + ' Cr a day', sellChips, sells.length ? `${sells.length} to sell` : ''),
     todayRow('Buy', 'Top ranked, not held, ' + (sl.buy_basis === 'sale proceeds' ? momInr(sl.buy_each_rs || 0) + ' each from the sale proceeds' : momInr(sl.slot_rs || 0) + ' a slot (5%), no sale'), buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
 }

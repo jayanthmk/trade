@@ -6,14 +6,14 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2026-12-30T12:28:56+05:30",
+ "generated_at": "2026-12-30T12:44:27+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2026-12-29",
  "week_end": false,
  "rule": {
   "score": "12-month rate of change: latest close / close on the same calendar date one year earlier (previous trading day if that is a holiday) - 1",
-  "rebalance": "last trading day of each week; sell and replacement-buy orders placed over the weekend for Monday's open",
+  "rebalance": "last trading day up to Thursday of each week (Thursday close); sell and replacement-buy orders placed after the close or on Friday morning for Friday's open",
   "hold": 20,
   "sell_below_rank": 40,
   "min_closes": 1,

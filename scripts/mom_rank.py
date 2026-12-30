@@ -446,7 +446,7 @@ def tag_sleeve(broker, sets, clears, when=None):
 
 
 # ---- MC weekly 12-month ROC ranking (user 2026-12-29, step-by-step change of the MC strategy; ranking only, the page and the live RSI file are untouched) ----
-ROC_RULE = {"score": "12-month rate of change: latest close / close on the same calendar date one year earlier (previous trading day if that is a holiday) - 1", "rebalance": "last trading day of each week; sell and replacement-buy orders placed over the weekend for Monday's open",
+ROC_RULE = {"score": "12-month rate of change: latest close / close on the same calendar date one year earlier (previous trading day if that is a holiday) - 1", "rebalance": "last trading day up to Thursday of each week (Thursday close); sell and replacement-buy orders placed after the close or on Friday morning for Friday's open",
             "hold": 20, "sell_below_rank": 40, "min_closes": 1, "bad_move_blank_pct": 60, "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
             "min_mcap_cr": 1000.0, "min_traded_cr": 1.0, "min_median_volume": 20000, "base_tolerance_days": 7, "min_sessions_before_base": 60,
             "provenance": {"score / calendar one-year base": "user 2026-12-30", "weekly rebalance, hold 20, sell below 40, 5% slots": "user 2026-12-28/29", "market cap 1,000 Cr, turnover 1 Cr a day": "user 2026-12-29", "plain EQ series, red-flag and ASM exclusions, weekly re-check": "user 2026-12-30", "base at least 60 sessions after listing (option B)": "user 2026-12-30, number 60 is the assistant's", "last bar within 10 days": "user 2026-12-30", "base tolerance 7 days": "user 2026-12-30", "bad-print blanking at 60%": "user 2026-12-30", "turnover = median of the last 60 sessions": "user 2026-12-30", "median daily share volume at least 20,000 (60 sessions), on top of Rs 1 Cr": "user 2026-12-30", "move flag beyond 40% a day": "user 2026-12-30", "exclusion re-check every 8 days": "user 2026-12-30"},
@@ -455,12 +455,18 @@ ROC_RULE = {"score": "12-month rate of change: latest close / close on the same 
 
 
 def is_week_end(d):
-    """True when d is the last trading day of its ISO week (weekends and the NSE holiday list)."""
+    """True when d is the weekly rebalance day: the last trading day on or before the Thursday of its ISO week
+    (user 2026-12-30: rank Thursday's close, orders for Friday's open; a Thursday holiday moves it to Wednesday)."""
     hol = set(json.loads(HOLIDAYS.read_text()).get("holidays", [])) if HOLIDAYS.exists() else set()
+    thu = d + timedelta(days=3 - d.weekday())
+    if d > thu:
+        return False                                  # Friday to Sunday: an interim look
     n = d + timedelta(days=1)
-    while n.weekday() >= 5 or n.isoformat() in hol:
+    while n <= thu:
+        if n.weekday() < 5 and n.isoformat() not in hol:
+            return False                              # a later trading day up to Thursday exists
         n += timedelta(days=1)
-    return n.isocalendar()[:2] != d.isocalendar()[:2]
+    return True
 
 
 def roc_universe(raw):
@@ -682,7 +688,7 @@ def run_roc(raw, as_of_arg):
 
 
 def show_roc(o):
-    flag = "WEEK-END: orders for Monday's open" if o["week_end"] else "not a week-end: interim look, no trades due"
+    flag = "REBALANCE DAY: orders for the next session's open" if o["week_end"] else "not the Thursday rebalance day: interim look, no trades due"
     print(f"\n## MC weekly 12-month ROC ranking, as of {o['as_of']} ({flag}) - information only")
     print(f"Universe: {o['rule']['universe']}; {o['universe_size']} stocks, {o['ranked']} ranked, {o['tradable']} liquid (Rs {o['rule']['min_traded_cr']:g} Cr a day)")
     print("\n| Rank | Stock | ROC 12m % | Close | Mcap Cr | Held |\n|---|---|---|---|---|---|")
