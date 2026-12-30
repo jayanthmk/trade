@@ -1,4 +1,4 @@
-"""Sleeve auto-recording from fills (run: python tests/unit/mom_sleeve_sync_test.py)."""
+"""Sleeve auto-recording from fills (run: python tests/unit/test_mom_sleeve_sync.py)."""
 import json
 import sys
 import tempfile

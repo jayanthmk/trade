@@ -1,4 +1,4 @@
-"""Buy sizing from sale proceeds (run: python tests/unit/mom_buy_size_test.py)."""
+"""Buy sizing from sale proceeds (run: python tests/unit/test_mom_buy_size.py)."""
 import sys
 from pathlib import Path
 

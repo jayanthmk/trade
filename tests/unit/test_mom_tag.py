@@ -1,4 +1,4 @@
-"""Momentum-sleeve overlap tag: the swing view takes the sleeve's shares out of the holdings (run: python tests/unit/mom_tag_test.py)."""
+"""Momentum-sleeve overlap tag: the swing view takes the sleeve's shares out of the holdings (run: python tests/unit/test_mom_tag.py)."""
 import importlib.util
 import json
 import sys

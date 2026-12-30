@@ -1,4 +1,4 @@
-"""Deploy-deposit list (run: python tests/unit/mom_deploy_test.py)."""
+"""Deploy-deposit list (run: python tests/unit/test_mom_deploy.py)."""
 import sys
 import tempfile
 from pathlib import Path

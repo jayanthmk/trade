@@ -1,4 +1,4 @@
-"""Momentum ranking: the liquidity skip and the MC universe (run: python tests/unit/mom_rank_liq_test.py)."""
+"""Momentum ranking: the liquidity skip and the MC universe (run: python tests/unit/test_mom_rank_liq.py)."""
 import sys, tempfile
 from pathlib import Path
 import numpy as np, pandas as pd
