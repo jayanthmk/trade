@@ -22,7 +22,7 @@ Step feed: follow `.claude/skills/_shared/step-feed.md` (`python scripts/step_lo
 ## Rules
 - Information only. Never place or suggest placing an order through any tool; the buy amount (units or rupees) is not set yet: do not invent one, ask once if the user wants it recorded.
 - Never invent a NAV; a fund whose source failed keeps its stored NAV and is marked with its date.
-- The fund list changes only on the user's word (edit `mf-live/data/rules.json`, then run the refresh; match the new fund to its AMFI scheme code and show the match first).
+- The fund list changes only on the user's word, through `/mf-fund` (it finds the scheme code, shows the match and edits `mf-live/data/rules.json`); never edit the list by hand here.
 
 <!-- shared:output-rules -->
 ## Output rules
