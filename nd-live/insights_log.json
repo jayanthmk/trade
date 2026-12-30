@@ -795,7 +795,7 @@
    "points": [
     {
      "label": "Run-down exits",
-     "text": "9 swing exits are placed for the 31 Dec open and all 9 closes match ND's last trade. Entries are off, so exits are the only swing activity.",
+     "text": "9 swing exits are placed for the 31 Dec open. Entries are off, so exits are the only swing activity.",
      "facts": [
       "swing.today"
      ]
@@ -822,7 +822,7 @@
      ]
     }
    ],
-   "action": "9 swing exits are placed as AMO for the 31 Dec open; after the open run /nd-refresh to record the fills, then hedge or close the BOSCHLTD and SOLARINDS puts."
+   "action": "9 swing exits are placed for the 31 Dec open; after it run /nd-refresh to record fills, then hedge or close the BOSCHLTD and SOLARINDS puts."
   }
  ]
 }
