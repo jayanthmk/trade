@@ -257,7 +257,7 @@ def deploy_list(broker, keeps, buys, rows, sleeve_pos):
     each = pend / len(book)
     out = []
     for s in book:
-        q = int(each // rows[s]["close"])
+        q = max(1, int(each // rows[s]["close"]))   # user 2026-12-30: one share even where it costs more than the rupee share (round up)
         out.append({"symbol": s, "rank": rows[s]["rank"], "close": round(rows[s]["close"], 2), "kind": "new buy" if s in buys else "held", "qty": q, "value": round(q * rows[s]["close"])})
     return {"pending_rs": round(pend), "each_rs": round(each), "rows": out, "leftover_rs": round(pend - sum(r["value"] for r in out))}
 

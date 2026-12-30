@@ -23,6 +23,9 @@ def main():
         assert M.deploy_list("mc", keeps, ["C"], rows, {})["rows"] == []                              # empty sleeve: the slot sizes the first buys
         M.mark_deposits_deployed("mc")
         assert M.deploy_list("mc", keeps, ["C", "D"], rows, sp)["pending_rs"] == 0
+        M.add_deposit("mc", 1000, "2027-04-01")                   # Rs 250 each: D costs 900, still one share (user 2026-12-30); A, B, C get 2, 1, 6
+        r = M.deploy_list("mc", keeps, ["C", "D"], rows, sp)
+        assert [x["qty"] for x in r["rows"]] == [2, 1, 6, 1], r
     print("mom_deploy: all checks passed")
 
 
