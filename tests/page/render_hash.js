@@ -10,7 +10,7 @@ const INIT = `(() => { const F = ${FIXED}; const RD = Date; class D extends RD {
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
 (async () => {
   const browser = await chromium.launch(); const res = {};
-  for (const id of ['az', 'nd', 'ic', 'mc']) {
+  for (const id of ['az', 'nd', 'ic', 'mc', 'mf']) {
     const page = await (await browser.newContext({ viewport: { width: 1500, height: 900 } })).newPage();
     const errs = [], missing = [];
     page.on('pageerror', e => errs.push(String(e).slice(0, 160)));

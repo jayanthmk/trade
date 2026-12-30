@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const fs=require('fs'),path=require(
 const ROOT=process.argv[2]||process.cwd(), OUT=process.argv[3]||'axe.json';
 const axeSrc=fs.readFileSync('node_modules/axe-core/axe.min.js','utf8');
 (async()=>{const b=await chromium.launch();const res={};
-for(const theme of ['dark','light']){for(const id of ['az','nd','ic','mc']){
+for(const theme of ['dark','light']){for(const id of ['az','nd','ic','mc','mf']){
  const page=await (await b.newContext({viewport:{width:1400,height:900}})).newPage();
  await page.route('**/*',route=>{const u=new URL(route.request().url());let rel=decodeURIComponent(u.pathname).replace(/^\/(jayanthmk\/trade\/[^/]+\/|trade\/)?/,'');if(!rel)rel='index.html';const f=path.join(ROOT,rel);if(fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});return route.abort();});
  await page.goto('http://app.local/index.html');await page.waitForTimeout(1200);

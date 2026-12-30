@@ -90,6 +90,7 @@ function n500Html() {
 }
 // Dashboard: one banner just above this workspace's Today panel (ND / AZ: d2-actions, IC: ic-today, MC: mc-today)
 function n500Alert() {
+  if (WS.id === 'mf') { const a = document.getElementById('n500-alert'); if (a) a.innerHTML = ''; return; }   // MF is a mutual-fund workspace: no Nifty 500 regime banner
   const target = document.getElementById(WS.id === 'ic' ? 'ic-today' : WS.id === 'mc' ? 'mc-today' : 'd2-actions'); if (!target) return;
   let el = document.getElementById('n500-alert');
   if (!el) { el = document.createElement('div'); el.id = 'n500-alert'; }

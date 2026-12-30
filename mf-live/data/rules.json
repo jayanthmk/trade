@@ -1,0 +1,67 @@
+{
+  "workspace": "MF",
+  "strategy": "Accumulate units when a fund is down: alert whenever a fund's latest NAV is below its 50-day EMA, buy a fixed amount at the weekend",
+  "decided": "user 2026-12-30",
+  "rules": {
+    "plan": "Direct",
+    "option": "Growth",
+    "ema_days": 50,
+    "ema_seed": "simple average of the first 50 stored NAVs, then the standard recursive EMA (alpha 2/(n+1)); the last 1000 NAV days are stored, so the value is fully converged",
+    "alert": "latest NAV strictly below its 50-day EMA",
+    "buy": "fixed amount at the weekend (the amount is not set yet: user to say units or rupees)",
+    "min_nav_days": 50,
+    "stale_after_days": 5,
+    "orders": "none: information only, the user buys in their own app"
+  },
+  "funds": [
+    {
+      "code": 120403,
+      "short": "Invesco Mid Cap",
+      "name": "Invesco India Mid Cap Fund",
+      "isin": "INF205K01MV6",
+      "category": "Mid cap"
+    },
+    {
+      "code": 149383,
+      "short": "Axis Multicap",
+      "name": "Axis Multicap Fund",
+      "isin": "INF846K013E0",
+      "category": "Multi cap"
+    },
+    {
+      "code": 145137,
+      "short": "Invesco Small Cap",
+      "name": "Invesco India Small Cap Fund",
+      "isin": "INF205K013T3",
+      "category": "Small cap"
+    },
+    {
+      "code": 120821,
+      "short": "Quant Multi Asset",
+      "name": "Quant Multi Asset Allocation Fund",
+      "isin": "INF966L01580",
+      "category": "Multi asset"
+    },
+    {
+      "code": 120334,
+      "short": "ICICI Multi Asset",
+      "name": "ICICI Prudential Multi Asset Allocation Fund",
+      "isin": "INF109K015K4",
+      "category": "Multi asset"
+    },
+    {
+      "code": 149185,
+      "short": "Kotak Multi Cap",
+      "name": "Kotak Multi Cap Fund",
+      "isin": "INF174KA1HV3",
+      "category": "Multi cap"
+    },
+    {
+      "code": 145678,
+      "short": "BOI Small Cap",
+      "name": "Bank of India Small Cap Fund",
+      "isin": "INF761K01EP7",
+      "category": "Small cap"
+    }
+  ]
+}

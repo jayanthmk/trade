@@ -303,6 +303,11 @@ function icRender(d) {
 // Header ↻ — refresh whatever the active workspace/page is showing
 async function wsRefresh() {
   if (window._strategy === 'fno') return refreshFnoData();
+  if (WS.id === 'mf') {   // MF reads its own NAV file
+    try { await mfEnsure(true); if (typeof showToast === 'function') showToast('Refreshed MF data', 'green'); }
+    catch (e) { if (typeof showToast === 'function') showToast('Refresh failed: ' + e.message, 'red'); }
+    return;
+  }
   if (WS.id === 'mc') {   // MC reads its own ranking file
     try { window._mcRoc = null; await mcEnsure(); if (typeof showToast === 'function') showToast('Refreshed MC data', 'green'); }
     catch (e) { if (typeof showToast === 'function') showToast('Refresh failed: ' + e.message, 'red'); }

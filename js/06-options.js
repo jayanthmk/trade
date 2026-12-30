@@ -25,7 +25,7 @@ function ccAlias() { const c = WS.cc[WS.id] || null; window._cc = c; window._ccW
 function ccPut(ws, j) { WS.cc[ws] = j; if (ws === WS.id) ccAlias(); }
 async function ccPrefetch(ws) {   // load a workspace's covered-call file in the background so the freshness chip (live-price time) never depends on having opened Covered Call
   if (WS.cc[ws]) return WS.cc[ws];
-  if (ws === 'mc') return null;   // MC has no options engine
+  if (ws === 'mc' || ws === 'mf') return null;   // MC and MF have no options engine
   try {
     const res = await fetch(ccUrlFor(ws) + '?t=' + Date.now()); if (!res.ok) return null;
     await ccBanLoad(ws);
