@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-29T21:36:05+05:30",
+ "generated_at": "2026-12-30T09:56:23+05:30",
  "market_data_date": "2026-12-29",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 353,
- "skipped_no_bar": 53,
+ "checked": 168,
+ "skipped_no_bar": 238,
  "corrected": [
   {
    "symbol": "BOSCHLTD",
@@ -20,30 +20,6 @@
    }
   },
   {
-   "symbol": "GRWRHITECH",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-21"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-07",
-    "flip_trading_days_ago": 15
-   }
-  },
-  {
-   "symbol": "NRAIL",
-   "published": {
-    "colour": "green",
-    "flip_date": "2026-12-21"
-   },
-   "corrected": {
-    "colour": "green",
-    "flip_date": "2026-12-17",
-    "flip_trading_days_ago": 7
-   }
-  },
-  {
    "symbol": "SPORTKING",
    "published": {
     "colour": "red",
@@ -53,18 +29,6 @@
     "colour": "red",
     "flip_date": "2026-12-24",
     "flip_trading_days_ago": 2
-   }
-  },
-  {
-   "symbol": "TECHM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 33
    }
   },
   {
@@ -105,17 +69,6 @@
   },
   {
    "symbol": "RADICO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "RPEL",
    "published": {
     "colour": "red",
     "flip_date": "2026-12-18"

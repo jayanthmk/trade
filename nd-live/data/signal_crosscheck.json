@@ -1,46 +1,15 @@
 {
- "generated_at": "2026-12-29T16:07:31.148630+00:00",
+ "generated_at": "2026-12-30T04:27:36.181684+00:00",
  "market_data_date": "2026-12-29",
  "feed_last_bars": [
   "2026-12-29"
  ],
- "bars_after_signal_date_ignored": [],
- "checked": 5,
+ "bars_after_signal_date_ignored": [
+  "2026-12-30"
+ ],
+ "checked": 1,
  "flagged": 0,
  "results": [
-  {
-   "symbol": "DALMIASUG",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-29",
-   "close": 473.25,
-   "published_close": 473.25,
-   "closing_high_252": 553.45,
-   "intraday_high_252": 557.9,
-   "flip_bars_ago": 37,
-   "pct_from_intraday_high": -15.17,
-   "flagged": false
-  },
-  {
-   "symbol": "KPL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "note": "recent listing: only 91 sessions of history (closing high taken over those)",
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-29",
-   "close": 3550.3,
-   "published_close": 3550.3,
-   "closing_high_252": 4355.6,
-   "intraday_high_252": 4392.7,
-   "flip_bars_ago": 67,
-   "pct_from_intraday_high": -19.18,
-   "flagged": false
-  },
   {
    "symbol": "RATNAVEER",
    "kind": "exit",
@@ -55,38 +24,6 @@
    "intraday_high_252": 534.5,
    "flip_bars_ago": 177,
    "pct_from_intraday_high": -55.06,
-   "flagged": false
-  },
-  {
-   "symbol": "SHYAMMETL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-29",
-   "close": 1241.5,
-   "published_close": 1241.5,
-   "closing_high_252": 1390.2,
-   "intraday_high_252": 1427.0,
-   "flip_bars_ago": 180,
-   "pct_from_intraday_high": -13.0,
-   "flagged": false
-  },
-  {
-   "symbol": "STYLEBAAZA",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-29",
-   "close": 567.7,
-   "published_close": 567.7,
-   "closing_high_252": 719.0,
-   "intraday_high_252": 729.6,
-   "flip_bars_ago": 33,
-   "pct_from_intraday_high": -22.19,
    "flagged": false
   }
  ]

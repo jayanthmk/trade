@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T21:35:48+05:30",
+ "fetched_at": "2026-12-30T09:56:07+05:30",
  "orders_checked": 0,
  "shorts": 32,
  "findings": [
@@ -58,18 +58,6 @@
    "order_id": null,
    "symbol": "BSE",
    "expiry": "2027-01-25",
-   "strike": 4400.0,
-   "opt_type": "CE",
-   "concern": "No super order matches this short (200 @ 113.3): no stop protects it",
-   "action": "Close and re-enter as a super order, or use a daily stop order"
-  },
-  {
-   "check": "S2",
-   "name": "NO STOP",
-   "severity": "WARN",
-   "order_id": null,
-   "symbol": "BSE",
-   "expiry": "2027-01-25",
    "strike": 4700.0,
    "opt_type": "CE",
    "concern": "No super order matches this short (200 @ 24.75): no stop protects it",
@@ -80,11 +68,11 @@
    "name": "NO STOP",
    "severity": "WARN",
    "order_id": null,
-   "symbol": "CGPOWER",
+   "symbol": "BSE",
    "expiry": "2027-01-25",
-   "strike": 940.0,
+   "strike": 4400.0,
    "opt_type": "CE",
-   "concern": "No super order matches this short (850 @ 4.9): no stop protects it",
+   "concern": "No super order matches this short (200 @ 113.4): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
@@ -97,6 +85,18 @@
    "strike": 880.0,
    "opt_type": "CE",
    "concern": "No super order matches this short (850 @ 3.4): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "CGPOWER",
+   "expiry": "2027-01-25",
+   "strike": 940.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (850 @ 4.9): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
@@ -142,9 +142,9 @@
    "order_id": null,
    "symbol": "MCX",
    "expiry": "2027-01-25",
-   "strike": 4650.0,
+   "strike": 4450.0,
    "opt_type": "CE",
-   "concern": "No super order matches this short (450 @ 38.38): no stop protects it",
+   "concern": "No super order matches this short (225 @ 18.6): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
@@ -154,9 +154,9 @@
    "order_id": null,
    "symbol": "MCX",
    "expiry": "2027-01-25",
-   "strike": 4450.0,
+   "strike": 4650.0,
    "opt_type": "CE",
-   "concern": "No super order matches this short (225 @ 18.6): no stop protects it",
+   "concern": "No super order matches this short (450 @ 38.38): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {

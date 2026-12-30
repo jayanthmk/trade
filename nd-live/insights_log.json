@@ -747,6 +747,44 @@
     }
    ],
    "action": "After the five exits are ordered and verified, hedge or close the BOSCHLTD and SOLARINDS puts."
+  },
+  {
+   "as_of": "2026-12-29",
+   "written_at": "2026-12-30T09:58:31+05:30",
+   "confidence": "medium",
+   "maturity": "83 closed trades, a fair sample; open book still large.",
+   "headline": "Needs attention: this month's live mean is -9.18% a trade against 8.26% in the backtest, and the bootstrap sits at the 0.0 percentile with 83 closed trades, so the edge is not showing.",
+   "points": [
+    {
+     "label": "Run-down exits",
+     "text": "Four exits filled this morning (DALMIASUG, KPL, SHYAMMETL, STYLEBAAZA) and RATNAVEER is the one exit signal still open. Entries are off, so exits are now the only swing activity.",
+     "facts": [
+      "swing.today"
+     ]
+    },
+    {
+     "label": "Winners missing",
+     "text": "Only 8 of 83 closed trades won, with an average loss of -10.9% against -9.0% in the backtest. The book exits losers on time; it has not produced winners yet.",
+     "facts": [
+      "strategy_layers.book_shape"
+     ]
+    },
+    {
+     "label": "Open book against closed",
+     "text": "69% of the 166 open positions are green with a median of +4.6%, while closed trades won 10% of the time. The stop has only cut losers so far, so the closed record is biased low.",
+     "facts": [
+      "strategy_layers.book_shape"
+     ]
+    },
+    {
+     "label": "Naked puts",
+     "text": "BOSCHLTD and SOLARINDS short puts have been unhedged for 6 and 5 days. This is the real option exposure; 16 shorts also have no stop order.",
+     "facts": [
+      "behaviour.naked"
+     ]
+    }
+   ],
+   "action": "Order the RATNAVEER exit after the close, then hedge or close the BOSCHLTD and SOLARINDS puts."
   }
  ]
 }

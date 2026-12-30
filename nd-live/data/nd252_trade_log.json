@@ -3535,6 +3535,46 @@
       "value": 2583.54,
       "source": "nd_mcp_tradebook",
       "order_id": "2352612288011"
+    },
+    {
+      "symbol": "DALMIASUG",
+      "date": "2026-12-30",
+      "action": "SELL",
+      "qty": 9,
+      "price": 473.25,
+      "value": 4259.25,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612298844"
+    },
+    {
+      "symbol": "KPL",
+      "date": "2026-12-30",
+      "action": "SELL",
+      "qty": 1,
+      "price": 3563.6,
+      "value": 3563.6,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612298845"
+    },
+    {
+      "symbol": "SHYAMMETL",
+      "date": "2026-12-30",
+      "action": "SELL",
+      "qty": 1,
+      "price": 1241.5,
+      "value": 1241.5,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612297188"
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "date": "2026-12-30",
+      "action": "SELL",
+      "qty": 2,
+      "price": 552.1,
+      "value": 1104.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612297189"
     }
   ],
   "initial_capital": 5000000,

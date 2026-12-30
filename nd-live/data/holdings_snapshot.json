@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T21:34:48+05:30",
+ "fetched_at": "2026-12-30T09:55:21+05:30",
  "source": "ND connector portfolio holdings",
  "holdings": [
   {
@@ -459,12 +459,6 @@
    "invested": 903.55
   },
   {
-   "symbol": "SHREEJISPG",
-   "qty": 1,
-   "avg_cost": 866.0,
-   "invested": 866.0
-  },
-  {
    "symbol": "POLYMED",
    "qty": 2,
    "avg_cost": 1935.0,
@@ -555,12 +549,6 @@
    "invested": 4969.3
   },
   {
-   "symbol": "QUICKHEAL",
-   "qty": 16,
-   "avg_cost": 305.87,
-   "invested": 4893.92
-  },
-  {
    "symbol": "SYNCOMF",
    "qty": 180,
    "avg_cost": 27.93,
@@ -628,9 +616,9 @@
   },
   {
    "symbol": "SBCL",
-   "qty": 12,
-   "avg_cost": 398.33,
-   "invested": 4780.0
+   "qty": 8,
+   "avg_cost": 0.0,
+   "invested": 0.0
   },
   {
    "symbol": "NYKAA",
@@ -661,12 +649,6 @@
    "qty": 1,
    "avg_cost": 1812.9,
    "invested": 1812.9
-  },
-  {
-   "symbol": "NH",
-   "qty": 2,
-   "avg_cost": 2097.8,
-   "invested": 4195.6
   },
   {
    "symbol": "BAJAJHCARE",
@@ -867,12 +849,6 @@
    "invested": 2679.1
   },
   {
-   "symbol": "SALSTEEL",
-   "qty": 49,
-   "avg_cost": 100.3,
-   "invested": 4914.7
-  },
-  {
    "symbol": "SUNRAKSHAK",
    "qty": 12,
    "avg_cost": 403.0,
@@ -901,12 +877,6 @@
    "qty": 1,
    "avg_cost": 2001.1,
    "invested": 2001.1
-  },
-  {
-   "symbol": "HUBTOWN",
-   "qty": 18,
-   "avg_cost": 276.84,
-   "invested": 4983.12
   },
   {
    "symbol": "APOLLO",
@@ -1003,12 +973,6 @@
    "qty": 2,
    "avg_cost": 4472.2,
    "invested": 8944.4
-  },
-  {
-   "symbol": "ONEPOINT",
-   "qty": 58,
-   "avg_cost": 86.9,
-   "invested": 5040.2
   },
   {
    "symbol": "MINDACORP",

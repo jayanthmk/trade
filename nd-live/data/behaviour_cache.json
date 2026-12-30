@@ -7908,7 +7908,7 @@
 ]
 },
 "2026-12-29": {
-"hash": "cf59aabc49df10919685eeaff144430eb732fddc",
+"hash": "7bbef4ad0836991bc515efa28e5e42011a7a9ad2",
 "legs": [
 {
 "s": "MCX",
@@ -7936,6 +7936,15 @@
 "q": 450,
 "side": "SHORT",
 "avg": 38.38
+},
+{
+"s": "MCX",
+"t": "CE",
+"k": 4450.0,
+"e": "2027-01-25",
+"q": 225,
+"side": "SHORT",
+"avg": 18.6
 },
 {
 "s": "SHRIRAMFIN",
@@ -7974,6 +7983,15 @@
 "avg": 3.73
 },
 {
+"s": "SHRIRAMFIN",
+"t": "CE",
+"k": 960.0,
+"e": "2027-01-25",
+"q": 825,
+"side": "SHORT",
+"avg": 4.55
+},
+{
 "s": "CGPOWER",
 "t": "CE",
 "k": 940.0,
@@ -8001,13 +8019,13 @@
 "avg": 5.35
 },
 {
-"s": "BSE",
+"s": "CGPOWER",
 "t": "CE",
-"k": 4800.0,
+"k": 880.0,
 "e": "2027-01-25",
-"q": 200,
+"q": 850,
 "side": "SHORT",
-"avg": 41.4
+"avg": 3.4
 },
 {
 "s": "BSE",
@@ -8062,6 +8080,15 @@
 "q": 200,
 "side": "SHORT",
 "avg": 113.3
+},
+{
+"s": "BSE",
+"t": "CE",
+"k": 4700.0,
+"e": "2027-01-25",
+"q": 200,
+"side": "SHORT",
+"avg": 24.75
 },
 {
 "s": "DIXON",
@@ -8233,6 +8260,15 @@
 "q": 350,
 "side": "SHORT",
 "avg": 35.9
+},
+{
+"s": "SIEMENS",
+"t": "CE",
+"k": 4300.0,
+"e": "2027-01-25",
+"q": 175,
+"side": "SHORT",
+"avg": 12.2
 },
 {
 "s": "ABB",
@@ -8727,21 +8763,21 @@
 "n": 169
 },
 "2026-12-29": {
-"hash": "cf59aabc49df10919685eeaff144430eb732fddc",
+"hash": "7bbef4ad0836991bc515efa28e5e42011a7a9ad2",
 "sector": {
 "Financial Services": 24782,
-"Healthcare": 153043,
+"Healthcare": 149156,
 "Industrials": 114848,
-"Basic Materials": 58295,
+"Basic Materials": 57082,
 "Energy": 16063,
 "Real Estate": 17245,
-"Consumer Cyclical": 113532,
+"Consumer Cyclical": 112597,
 "Technology": 25710,
-"Consumer Defensive": 20335,
+"Consumer Defensive": 15574,
 "Communication Services": 2194,
 "?": 4836
 },
-"n": 170
+"n": 166
 }
 }
 }
