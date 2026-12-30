@@ -204,7 +204,7 @@ def metrics(dates, e, inv, trades, costs, cap, names):
     }, ms, mr
 
 
-def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, bench_sel, extra_scores):
+def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, bench_sel, extra_scores, min_bars=None):
     eq, inv, trades, costs, first = sim(C, fee, reb, score, HOLD, KEEP, sel, cap)
     if first is None:
         return None
@@ -236,7 +236,7 @@ def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, b
     T, S = C.shape; cg = []
     bars = np.cumsum(~np.isnan(C), axis=0)
     for sd in range(draws):
-        rr = np.random.default_rng(sd).random((T, S)); rr[bars < MR.RULE["min_closes"]] = np.nan
+        rr = np.random.default_rng(sd).random((T, S)); rr[bars < (MR.RULE["min_closes"] if min_bars is None else min_bars)] = np.nan
         e2, _, _, _, f2 = sim(C, fee, reb, rr, HOLD, KEEP, sel, cap)
         if f2 is not None:
             cg.append(cagr(e2[f2:], df.index[f2:]))
