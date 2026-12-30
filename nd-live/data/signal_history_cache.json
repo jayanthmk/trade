@@ -53,7 +53,8 @@
 "74ebebe55ad7c33983ad29ff42792c71ab3bc1c4": "2026-12-24",
 "efbc4bfd67361e01a321861676f76ae7189310cc": "2026-12-28",
 "cf59aabc49df10919685eeaff144430eb732fddc": "2026-12-28",
-"7bbef4ad0836991bc515efa28e5e42011a7a9ad2": "2026-12-29"
+"7bbef4ad0836991bc515efa28e5e42011a7a9ad2": "2026-12-29",
+"33d7b9ca3a22b41d43eebd26bde834ce9507861d": "2026-12-29"
 },
 "days": {
 "2026-11-25": {
@@ -1776,32 +1777,12 @@
 "addons": []
 },
 "2026-12-29": {
-"hash": "7bbef4ad0836991bc515efa28e5e42011a7a9ad2",
+"hash": "33d7b9ca3a22b41d43eebd26bde834ce9507861d",
 "entries": [],
 "exits": [
 {
-"symbol": "DALMIASUG",
-"cmp": 473.25,
-"qty": 9
-},
-{
-"symbol": "KPL",
-"cmp": 3550.3,
-"qty": 1
-},
-{
 "symbol": "RATNAVEER",
 "cmp": 240.2,
-"qty": 2
-},
-{
-"symbol": "SHYAMMETL",
-"cmp": 1241.5,
-"qty": 1
-},
-{
-"symbol": "STYLEBAAZA",
-"cmp": 567.7,
 "qty": 2
 }
 ],

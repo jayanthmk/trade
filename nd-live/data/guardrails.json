@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T09:57:46+05:30",
+ "generated_at": "2026-12-30T23:43:36+05:30",
  "broker": "nd",
- "market_data_date": "2026-12-29",
- "signals_generated_at": "2026-12-30T04:27:35.407336+00:00",
+ "market_data_date": "2026-12-30",
+ "signals_generated_at": "2026-12-30T18:13:26.251818+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -16,7 +16,7 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 3 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, SPORTKING, TVSMOTOR; 4 differ from an independent recompute and were left as published: NXST, OMNI, RADICO, SBCL (data/signal_audit.json)"
+   "msg": "signal audit: 10 Supertrend rows corrected for special sessions 2026-11-08: BAFNAPH, BOSCHLTD, GRAPHITE, GRASIM, GRWRHITECH, INDIGO, NRAIL, SPORTKING, TECHM, TVSMOTOR; 1 differ from an independent recompute and were left as published: NXST (data/signal_audit.json)"
   },
   {
    "id": "I3",
@@ -52,7 +52,7 @@
    "id": "P5",
    "level": "WARN",
    "symbol": null,
-   "msg": "16 super order stop findings (0 high: likely orphaned stop legs that could BUY a new long) - see Options > Alerts; the nd-superorder skill can cancel them"
+   "msg": "17 super order stop findings (0 high: likely orphaned stop legs that could BUY a new long) - see Options > Alerts; the nd-superorder skill can cancel them"
   }
  ]
 }

@@ -748,6 +748,35 @@
 "bought_avg": 17.3,
 "buyback_vs_sold": 0.42,
 "reason": "trend flip"
+},
+{
+"date": "2026-12-30",
+"contract": "DIXON-Jan2027-15000-CE",
+"symbol": "DIXON",
+"type": "CE",
+"pnl_rs": 8730.0,
+"colour_at_close": "red",
+"ivp": 32,
+"vix": 13.39,
+"side": "short",
+"sold_avg": 98.35,
+"bought_avg": 11.05,
+"buyback_vs_sold": 0.11,
+"reason": "profit target"
+},
+{
+"date": "2026-12-30",
+"contract": "DIXON-Jan2027-15500-CE",
+"symbol": "DIXON",
+"type": "CE",
+"pnl_rs": -7290.0,
+"colour_at_close": "red",
+"ivp": 32,
+"vix": 13.39,
+"side": "long",
+"sold_avg": 7.08,
+"bought_avg": 79.97,
+"reason": "hedge closed"
 }
 ]
 }

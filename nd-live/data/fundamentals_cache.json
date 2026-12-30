@@ -2424,15 +2424,15 @@
 }
 },
 "CPPLUS": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 543941132288,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 88.18616
+"marketCap": 579087499264,
+"returnOnEquity": 0.22564,
+"profitMargins": 0.10383,
+"earningsGrowth": 1.511,
+"revenueGrowth": 0.899,
+"debtToEquity": 11.377,
+"trailingPE": 93.88425
 }
 },
 "HAL": {
@@ -2796,27 +2796,27 @@
 }
 },
 "ASTERDM": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 748605079552,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 109.38931
+"marketCap": 755918766080,
+"returnOnEquity": 0.08055,
+"profitMargins": 0.07233,
+"earningsGrowth": 0.498,
+"revenueGrowth": 1.363,
+"debtToEquity": 64.363,
+"trailingPE": 110.458015
 }
 },
 "BAJAJHCARE": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 15983423488,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 64.8974
+"marketCap": 16497224704,
+"returnOnEquity": 0.04784,
+"profitMargins": 0.03143,
+"earningsGrowth": 0.205,
+"revenueGrowth": 0.189,
+"debtToEquity": 50.553,
+"trailingPE": 66.98358
 }
 },
 "DATAPATTNS": {
@@ -2832,9 +2832,9 @@
 }
 },
 "QUICKHEAL": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 14035677184,
+"marketCap": 12424171520,
 "returnOnEquity": -0.02903,
 "profitMargins": -0.05565,
 "earningsGrowth": -0.275,
@@ -3084,27 +3084,27 @@
 }
 },
 "AEGISLOG": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 598040903680,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 39.669857
+"marketCap": 614947618816,
+"returnOnEquity": 0.17274,
+"profitMargins": 0.14986,
+"earningsGrowth": 0.449,
+"revenueGrowth": -0.035,
+"debtToEquity": 51.01,
+"trailingPE": 42.63962
 }
 },
 "AEGISVOPAK": {
-"t": 1798039144.4423978,
+"t": 1798654430.4394119,
 "d": {
-"marketCap": 354557296640,
-"returnOnEquity": null,
-"profitMargins": null,
-"earningsGrowth": null,
-"revenueGrowth": null,
-"debtToEquity": null,
-"trailingPE": 125.0
+"marketCap": 347521548288,
+"returnOnEquity": 0.07043,
+"profitMargins": 0.30662,
+"earningsGrowth": 0.592,
+"revenueGrowth": 0.443,
+"debtToEquity": 89.715,
+"trailingPE": 122.51953
 }
 },
 "VADILALIND": {

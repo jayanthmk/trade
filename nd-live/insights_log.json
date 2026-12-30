@@ -785,6 +785,44 @@
     }
    ],
    "action": "Order the RATNAVEER exit after the close, then hedge or close the BOSCHLTD and SOLARINDS puts."
+  },
+  {
+   "as_of": "2026-12-30",
+   "written_at": "2026-12-30T23:44:29+05:30",
+   "confidence": "medium",
+   "maturity": "83 closed trades, a fair sample; open book still large.",
+   "headline": "Needs attention: this month's live mean is -9.18% a trade against 8.26% in the backtest, and the bootstrap sits at the 0.0 percentile with 83 closed trades, so the edge is not showing.",
+   "points": [
+    {
+     "label": "Run-down exits",
+     "text": "9 swing exits are signalled for the 31 Dec open and all 9 closes match ND's last trade. Entries are off, so exits are the only swing activity.",
+     "facts": [
+      "swing.today"
+     ]
+    },
+    {
+     "label": "Winners missing",
+     "text": "Only 8 of 83 closed trades won, with an average loss of -10.9% against -9.0% in the backtest. The book exits losers on time; it has not produced winners yet.",
+     "facts": [
+      "strategy_layers.book_shape"
+     ]
+    },
+    {
+     "label": "Open book against closed",
+     "text": "66% of the 158 open positions are green with a median of +3.6%, while closed trades won 10% of the time. The stop has only cut losers so far, so the closed record is biased low.",
+     "facts": [
+      "strategy_layers.book_shape"
+     ]
+    },
+    {
+     "label": "Naked puts",
+     "text": "BOSCHLTD and SOLARINDS short puts have been unhedged for 7 and 6 days. This is the real option exposure; 17 shorts also have no stop order.",
+     "facts": [
+      "behaviour.naked"
+     ]
+    }
+   ],
+   "action": "Order the 9 swing exits after the close with /nd-order, then hedge or close the BOSCHLTD and SOLARINDS puts."
   }
  ]
 }

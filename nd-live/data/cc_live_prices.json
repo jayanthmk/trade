@@ -1,19 +1,19 @@
 {
- "fetched_at": "2026-12-30T09:56:18+05:30",
+ "fetched_at": "2026-12-30T23:42:34+05:30",
  "prices": {
-  "ABB": 7619.0,
-  "SOLARINDS": 19825.0,
-  "INFY": 1095.7,
-  "CUMMINSIND": 4289.1,
-  "BSE": 4198.0,
-  "DIXON": 11212.0,
-  "BOSCHLTD": 2795.0,
-  "MCX": 3826.2,
-  "SIEMENS": 3789.8,
-  "SHRIRAMFIN": 850.6,
-  "BANKINDIA": 160.64,
-  "BPCL": 297.55,
-  "HCLTECH": 1419.6,
-  "CGPOWER": 779.05
+  "ABB": 7421.0,
+  "SOLARINDS": 20400.0,
+  "INFY": 1088.0,
+  "CUMMINSIND": 4100.0,
+  "BSE": 3966.0,
+  "DIXON": 11400.0,
+  "BOSCHLTD": 2805.0,
+  "MCX": 3809.8,
+  "SIEMENS": 3745.4,
+  "SHRIRAMFIN": 818.0,
+  "BANKINDIA": 157.47,
+  "BPCL": 296.0,
+  "HCLTECH": 1397.0,
+  "CGPOWER": 734.8
  }
 }

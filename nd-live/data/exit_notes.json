@@ -1,11 +1,113 @@
 {
  "label": "ND",
- "as_of": "2026-12-29",
- "generated_at": "2026-12-30T09:57:44+05:30",
+ "as_of": "2026-12-30",
+ "generated_at": "2026-12-30T23:43:35+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
  "rows": {
+  "AVTNPL": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 93.93 is under its 111.7 line. Rule: sell the whole position.",
+   "concerns": [],
+   "tests_passed": 3,
+   "figures": {
+    "eps_growth_pct": 133.3,
+    "sales_growth_pct": 35.6,
+    "roe_pct": 17.7,
+    "debt_to_equity_pct": 14.0,
+    "pe": 15.3
+   },
+   "qty": 19,
+   "cmp": 93.93,
+   "pl_pct": -7.1379,
+   "est_value": 1785,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "DIFFNKG": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 413.5 is under its 508.1 line. Rule: sell the whole position.",
+   "concerns": [
+    "low return on equity (14.1%)"
+   ],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 26.0,
+    "sales_growth_pct": 50.7,
+    "roe_pct": 14.1,
+    "debt_to_equity_pct": 7.2,
+    "pe": 29.3
+   },
+   "qty": 10,
+   "cmp": 413.5,
+   "pl_pct": -16.8844,
+   "est_value": 4135,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "GRAPHITE": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 765.7 is under its 847.2 line. Rule: sell the whole position.",
+   "concerns": [
+    "low return on equity (3.8%)",
+    "rich P/E (66) for that growth"
+   ],
+   "tests_passed": 1,
+   "figures": {
+    "eps_growth_pct": 25.1,
+    "sales_growth_pct": 13.3,
+    "roe_pct": 3.8,
+    "debt_to_equity_pct": 4.6,
+    "pe": 65.6
+   },
+   "qty": 5,
+   "cmp": 765.7,
+   "pl_pct": -11.4767,
+   "est_value": 3828,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "HMAAGRO": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 34.22 is under its 43.48 line. Rule: sell the whole position.",
+   "concerns": [],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 16.2,
+    "sales_growth_pct": 29.0,
+    "roe_pct": 22.9,
+    "debt_to_equity_pct": 96.8,
+    "pe": 8.3
+   },
+   "qty": 58,
+   "cmp": 34.22,
+   "pl_pct": -0.4364,
+   "est_value": 1985,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "LAURUSLABS": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 2631.3 is under its 2957 line. Rule: sell the whole position.",
+   "concerns": [
+    "rich P/E (116) for that growth"
+   ],
+   "tests_passed": 3,
+   "figures": {
+    "eps_growth_pct": 126.0,
+    "sales_growth_pct": 33.4,
+    "roe_pct": 24.0,
+    "debt_to_equity_pct": 42.5,
+    "pe": 115.9
+   },
+   "qty": 1,
+   "cmp": 2631.3,
+   "pl_pct": 21.5943,
+   "est_value": 2631,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
   "RATNAVEER": {
-   "reason": "Supertrend turned red on 2026-12-22; the close 240.2 is under its 338.6 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2026-12-22; the close 228.2 is under its 320.4 line. Rule: sell the whole position.",
    "concerns": [
     "slow profit growth (2.9%)",
     "low return on equity (10.1%)"
@@ -19,9 +121,75 @@
     "pe": 20.5
    },
    "qty": 2,
-   "cmp": 240.2,
-   "pl_pct": -30.2758,
-   "est_value": 480,
+   "cmp": 228.2,
+   "pl_pct": -33.7591,
+   "est_value": 456,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "SBC": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 65.19 is under its 83.83 line. Rule: sell the whole position.",
+   "concerns": [
+    "slow profit growth (0.0%)",
+    "high debt (306% of equity)",
+    "rich P/E (92) for that growth"
+   ],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 0.0,
+    "sales_growth_pct": 85.5,
+    "roe_pct": 41.5,
+    "debt_to_equity_pct": 305.6,
+    "pe": 92.2
+   },
+   "qty": 15,
+   "cmp": 65.19,
+   "pl_pct": 2.0188,
+   "est_value": 978,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "SMSPHARMA": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 462 is under its 530.4 line. Rule: sell the whole position.",
+   "concerns": [
+    "low return on equity (14.9%)"
+   ],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 50.0,
+    "sales_growth_pct": 30.4,
+    "roe_pct": 14.9,
+    "debt_to_equity_pct": 41.5,
+    "pe": 39.2
+   },
+   "qty": 2,
+   "cmp": 462.0,
+   "pl_pct": -7.0423,
+   "est_value": 924,
+   "exchange": null,
+   "shorts_open": [],
+   "sell_ordered": false
+  },
+  "ZENTEC": {
+   "reason": "Supertrend turned red on 2026-12-30; the close 1773.1 is under its 2017 line. Rule: sell the whole position.",
+   "concerns": [
+    "low return on equity (12.1%)",
+    "rich P/E (77) for that growth"
+   ],
+   "tests_passed": 2,
+   "figures": {
+    "eps_growth_pct": 50.9,
+    "sales_growth_pct": 98.8,
+    "roe_pct": 12.1,
+    "debt_to_equity_pct": 1.4,
+    "pe": 76.7
+   },
+   "qty": 2,
+   "cmp": 1773.1,
+   "pl_pct": -13.3594,
+   "est_value": 3546,
    "exchange": null,
    "shorts_open": [],
    "sell_ordered": false

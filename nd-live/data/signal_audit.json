@@ -1,12 +1,26 @@
 {
- "generated_at": "2026-12-30T09:56:23+05:30",
- "market_data_date": "2026-12-29",
+ "generated_at": "2026-12-30T23:42:40+05:30",
+ "market_data_date": "2026-12-30",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 168,
- "skipped_no_bar": 238,
+ "requested": 380,
+ "no_data": 15,
+ "checked": 340,
+ "skipped_no_bar": 40,
  "corrected": [
+  {
+   "symbol": "BAFNAPH",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-23"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-22",
+    "flip_trading_days_ago": 5
+   }
+  },
   {
    "symbol": "BOSCHLTD",
    "published": {
@@ -16,7 +30,67 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 33
+    "flip_trading_days_ago": 34
+   }
+  },
+  {
+   "symbol": "GRAPHITE",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-30",
+    "flip_trading_days_ago": 0
+   }
+  },
+  {
+   "symbol": "GRASIM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-04",
+    "flip_trading_days_ago": 17
+   }
+  },
+  {
+   "symbol": "GRWRHITECH",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-21"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-07",
+    "flip_trading_days_ago": 16
+   }
+  },
+  {
+   "symbol": "INDIGO",
+   "published": {
+    "colour": "red",
+    "flip_date": "2026-12-24"
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-12-23",
+    "flip_trading_days_ago": 4
+   }
+  },
+  {
+   "symbol": "NRAIL",
+   "published": {
+    "colour": "green",
+    "flip_date": "2026-12-21"
+   },
+   "corrected": {
+    "colour": "green",
+    "flip_date": "2026-12-17",
+    "flip_trading_days_ago": 8
    }
   },
   {
@@ -28,7 +102,19 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 2
+    "flip_trading_days_ago": 3
+   }
+  },
+  {
+   "symbol": "TECHM",
+   "published": {
+    "colour": "green",
+    "flip_date": null
+   },
+   "corrected": {
+    "colour": "red",
+    "flip_date": "2026-11-09",
+    "flip_trading_days_ago": 34
    }
   },
   {
@@ -40,7 +126,7 @@
    "corrected": {
     "colour": "red",
     "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 2
+    "flip_trading_days_ago": 3
    }
   }
  ],
@@ -54,39 +140,6 @@
    "recomputed": {
     "colour": "green",
     "flip_date": "2026-12-24"
-   }
-  },
-  {
-   "symbol": "OMNI",
-   "published": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "RADICO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "SBCL",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-15"
    }
   }
  ],

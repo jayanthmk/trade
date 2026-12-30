@@ -2,7 +2,7 @@
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
  "as_of": "2026-12-30",
- "positions_fetched_at": "2026-12-30T09:56:07.157279+05:30",
+ "positions_fetched_at": "2026-12-30T23:42:13.728945+05:30",
  "open": {
   "DIXON|2027-01-25|11000PE": {
    "symbol": "DIXON",
@@ -18,7 +18,7 @@
    "level": 12550.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 395.7948,
+   "atr": 486.3095,
    "spot_at_first_seen": 12570.0,
    "ha_colour": "red",
    "ivp": 68,
@@ -37,41 +37,6 @@
    },
    "last_alerts": []
   },
-  "DIXON|2027-01-25|15000CE": {
-   "symbol": "DIXON",
-   "type": "CE",
-   "label": "CALL",
-   "strike": 15000.0,
-   "expiry": "2027-01-25",
-   "qty": 100,
-   "spread": false,
-   "sold_avg": 98.35,
-   "first_seen": "2026-12-15",
-   "legacy": true,
-   "level": 13812.0,
-   "level_src": "ha_res",
-   "level_override": null,
-   "atr": 395.7948,
-   "spot_at_first_seen": 12570.0,
-   "ha_colour": "red",
-   "ivp": 68,
-   "v2": {
-    "side": "CS",
-    "score": 12,
-    "parts": {
-     "flip": 10,
-     "loc": 0,
-     "stru": 0
-    },
-    "size": "none",
-    "rule_side": null,
-    "rule_size": null,
-    "rule_age": null
-   },
-   "last_alerts": [
-    "profit target"
-   ]
-  },
   "BPCL|2027-01-25|280PE": {
    "symbol": "BPCL",
    "type": "PE",
@@ -86,7 +51,7 @@
    "level": 288.05,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 6.4777,
+   "atr": 6.3741,
    "spot_at_first_seen": 300.6,
    "ha_colour": "red",
    "ivp": 63,
@@ -119,7 +84,7 @@
    "level": 3455.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 126.2477,
+   "atr": 124.1157,
    "spot_at_first_seen": 4053.0,
    "ha_colour": "green",
    "ivp": 63,
@@ -144,7 +109,7 @@
    "label": "CALL",
    "strike": 4650.0,
    "expiry": "2027-01-25",
-   "qty": 450,
+   "qty": 225,
    "spread": false,
    "sold_avg": 50.7,
    "first_seen": "2026-12-17",
@@ -152,7 +117,7 @@
    "level": 4178.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 126.2477,
+   "atr": 124.1157,
    "spot_at_first_seen": 4053.0,
    "ha_colour": "green",
    "ivp": 63,
@@ -169,9 +134,7 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": [
-    "profit target"
-   ]
+   "last_alerts": []
   },
   "CGPOWER|2027-01-25|940CE": {
    "symbol": "CGPOWER",
@@ -187,7 +150,7 @@
    "level": 834.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 20.4322,
+   "atr": 22.2371,
    "spot_at_first_seen": 814.0,
    "ha_colour": "green",
    "ivp": 40,
@@ -204,7 +167,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "BSE|2027-01-25|3600PE": {
    "symbol": "BSE",
@@ -220,7 +185,7 @@
    "level": 3694.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 121.4325,
+   "atr": 131.973,
    "spot_at_first_seen": 3953.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -253,7 +218,7 @@
    "level": 4430.5,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 117.3913,
+   "atr": 125.4633,
    "spot_at_first_seen": 4275.0,
    "ha_colour": "red",
    "ivp": 47,
@@ -286,7 +251,7 @@
    "level": 866.6,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 23.8389,
+   "atr": 25.0647,
    "spot_at_first_seen": 889.0,
    "ha_colour": "green",
    "ivp": 82,
@@ -319,7 +284,7 @@
    "level": 3472.1,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 99.3588,
+   "atr": 99.3974,
    "spot_at_first_seen": 3757.3,
    "ha_colour": "red",
    "ivp": 59,
@@ -352,7 +317,7 @@
    "level": 771.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 20.4322,
+   "atr": 22.2371,
    "spot_at_first_seen": 790.0,
    "ha_colour": "green",
    "ivp": 38,
@@ -385,7 +350,7 @@
    "level": 7808.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 171.6366,
+   "atr": 175.7504,
    "spot_at_first_seen": 7573.0,
    "ha_colour": "green",
    "ivp": 29,
@@ -418,7 +383,7 @@
    "level": 6855.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 171.6366,
+   "atr": 175.7504,
    "spot_at_first_seen": 7573.0,
    "ha_colour": "green",
    "ivp": 29,
@@ -451,7 +416,7 @@
    "level": 2422.25,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 130.6151,
+   "atr": 126.9997,
    "spot_at_first_seen": 3270.0,
    "ha_colour": "green",
    "ivp": 0,
@@ -484,7 +449,7 @@
    "level": 3275.0,
    "level_src": "ha_high5",
    "level_override": null,
-   "atr": 130.6151,
+   "atr": 126.9997,
    "spot_at_first_seen": 3270.0,
    "ha_colour": "green",
    "ivp": 0,
@@ -517,7 +482,7 @@
    "level": 3723.3,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 121.4325,
+   "atr": 131.973,
    "spot_at_first_seen": 4312.1,
    "ha_colour": "green",
    "ivp": 7,
@@ -550,7 +515,7 @@
    "level": 1604.8,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 42.9767,
+   "atr": 41.7498,
    "spot_at_first_seen": 1425.0,
    "ha_colour": "red",
    "ivp": 87,
@@ -583,7 +548,7 @@
    "level": 1261.5,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 30.6277,
+   "atr": 29.9757,
    "spot_at_first_seen": 1106.0,
    "ha_colour": "red",
    "ivp": 73,
@@ -616,7 +581,7 @@
    "level": 1087.8,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 30.6277,
+   "atr": 29.9757,
    "spot_at_first_seen": 1106.0,
    "ha_colour": "red",
    "ivp": 73,
@@ -649,7 +614,7 @@
    "level": 20765.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 537.2276,
+   "atr": 550.7217,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -682,7 +647,7 @@
    "level": 18050.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 537.2276,
+   "atr": 550.7217,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -715,7 +680,7 @@
    "level": 4386.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 121.4325,
+   "atr": 131.973,
    "spot_at_first_seen": 4312.1,
    "ha_colour": "green",
    "ivp": 7,
@@ -748,7 +713,7 @@
    "level": 987.85,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 23.8389,
+   "atr": 25.0647,
    "spot_at_first_seen": 862.0,
    "ha_colour": "red",
    "ivp": 50,
@@ -781,7 +746,7 @@
    "level": 13812.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 395.7948,
+   "atr": 486.3095,
    "spot_at_first_seen": 12325.0,
    "ha_colour": "red",
    "ivp": 35,
@@ -798,9 +763,7 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": [
-    "profit target"
-   ]
+   "last_alerts": []
   },
   "BANKINDIA|2027-01-25|185CE": {
    "symbol": "BANKINDIA",
@@ -816,7 +779,7 @@
    "level": 184.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 5.864,
+   "atr": 5.748,
    "spot_at_first_seen": 159.21,
    "ha_colour": "green",
    "ivp": 71,
@@ -849,7 +812,7 @@
    "level": 312.5,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 6.4777,
+   "atr": 6.3741,
    "spot_at_first_seen": 292.8,
    "ha_colour": "green",
    "ivp": 11,
@@ -882,7 +845,7 @@
    "level": 3275.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 130.6151,
+   "atr": 126.9997,
    "spot_at_first_seen": 2765.0,
    "ha_colour": "red",
    "ivp": 92,
@@ -915,7 +878,7 @@
    "level": 4178.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 126.2477,
+   "atr": 124.1157,
    "spot_at_first_seen": 3869.0,
    "ha_colour": "green",
    "ivp": 35,
@@ -932,9 +895,7 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": [
-    "profit target"
-   ]
+   "last_alerts": []
   },
   "SHRIRAMFIN|2027-01-25|960CE": {
    "symbol": "SHRIRAMFIN",
@@ -950,7 +911,7 @@
    "level": 963.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 23.8389,
+   "atr": 25.0647,
    "spot_at_first_seen": 852.6,
    "ha_colour": "red",
    "ivp": 52,
@@ -983,7 +944,7 @@
    "level": 834.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 20.4322,
+   "atr": 22.2371,
    "spot_at_first_seen": 775.7,
    "ha_colour": "red",
    "ivp": 29,
@@ -1000,7 +961,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "BSE|2027-01-25|4700CE": {
    "symbol": "BSE",
@@ -1016,7 +979,7 @@
    "level": 4386.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 121.4325,
+   "atr": 131.973,
    "spot_at_first_seen": 4232.7,
    "ha_colour": "red",
    "ivp": 6,
@@ -1049,7 +1012,7 @@
    "level": 4064.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 99.3588,
+   "atr": 99.3974,
    "spot_at_first_seen": 3791.0,
    "ha_colour": "green",
    "ivp": 31,
@@ -1060,6 +1023,72 @@
      "flip": 20,
      "loc": 0,
      "stru": 15
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "MCX|2027-01-25|4500CE": {
+   "symbol": "MCX",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 4500.0,
+   "expiry": "2027-01-25",
+   "qty": 225,
+   "spread": false,
+   "sold_avg": 14.1,
+   "first_seen": "2026-12-30",
+   "legacy": true,
+   "level": 4178.9,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 124.1157,
+   "spot_at_first_seen": 3809.8,
+   "ha_colour": "red",
+   "ivp": 52,
+   "v2": {
+    "side": "CS",
+    "score": 69,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 25
+    },
+    "size": "half",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": []
+  },
+  "DIXON|2027-01-25|13000CE": {
+   "symbol": "DIXON",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 13000.0,
+   "expiry": "2027-01-25",
+   "qty": 50,
+   "spread": false,
+   "sold_avg": 57.7,
+   "first_seen": "2026-12-30",
+   "legacy": true,
+   "level": 13812.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 486.3095,
+   "spot_at_first_seen": 11400.0,
+   "ha_colour": "green",
+   "ivp": 32,
+   "v2": {
+    "side": "BPS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
     },
     "size": "half",
     "rule_side": null,
@@ -2219,6 +2248,46 @@
    "pnl_rs": null,
    "exit_reason": "closed, reason not recorded",
    "exit_source": "unknown"
+  },
+  {
+   "symbol": "DIXON",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 15000.0,
+   "expiry": "2027-01-25",
+   "qty": 100,
+   "spread": false,
+   "sold_avg": 98.35,
+   "first_seen": "2026-12-15",
+   "legacy": true,
+   "level": 13812.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 395.7948,
+   "spot_at_first_seen": 12570.0,
+   "ha_colour": "red",
+   "ivp": 68,
+   "v2": {
+    "side": "CS",
+    "score": 12,
+    "parts": {
+     "flip": 10,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": null,
+    "rule_size": null,
+    "rule_age": null
+   },
+   "last_alerts": [
+    "profit target"
+   ],
+   "contract": "DIXON|2027-01-25|15000CE",
+   "closed_date": "2026-12-30",
+   "pnl_rs": null,
+   "exit_reason": "profit target",
+   "exit_source": "alert"
   }
  ]
 }
