@@ -10,7 +10,8 @@
   "action": "watch",
   "reason": "SEBI warning letter (Apr 2026) and a SEBI settlement order (Jun 2026) on trades without pre-clearance; three non-executive / independent director exits in Jan-Mar 2026; promoter-group pledge cut from 36% to 20% (Dec 2025); an auditor resignation in the results belongs to a related entity, not confirmed for Cupid",
   "source": "web search 2026-12-30",
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "user_decision": "2026-12-30: keep on watch, do not exclude (user). Open point: confirm whether the auditor resignation is Cupid's own; if it is, rule 8 applies and the user decides again."
  },
  "WHEELS": {
   "action": "exclude",
