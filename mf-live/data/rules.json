@@ -8,10 +8,31 @@
     "ema_days": 50,
     "ema_seed": "simple average of the first 50 stored NAVs, then the standard recursive EMA (alpha 2/(n+1)); the last 1000 NAV days are stored, so the value is fully converged",
     "alert": "latest NAV strictly below its 50-day EMA",
-    "buy": "fixed amount at the weekend (the amount is not set yet: user to say units or rupees)",
+    "buy": "a fixed rupee amount per flagged fund at the weekend, set by how far the NAV is below its 50-day EMA (buy_tiers)",
     "min_nav_days": 50,
     "stale_after_days": 5,
-    "orders": "none: information only, the user buys in their own app"
+    "orders": "none: information only, the user buys in their own app",
+    "buy_tiers_decided": "user 2026-12-30",
+    "buy_tiers_basis": "depth = (1 - NAV / EMA) x 100, no rounding; the boundaries are the round figures 3, 5 and 10 and each belongs to the lower tier (exactly 3.0% is Rs 5,000, 3.04% is Rs 10,000); the amount applies every weekend the fund is flagged (user 2026-12-30)",
+    "buy_tiers": [
+      {
+        "max_below_pct": 3.0,
+        "amount_rs": 5000
+      },
+      {
+        "max_below_pct": 5.0,
+        "amount_rs": 10000
+      },
+      {
+        "max_below_pct": 10.0,
+        "amount_rs": 15000
+      },
+      {
+        "max_below_pct": null,
+        "amount_rs": 20000
+      }
+    ],
+    "weekend_reminder": "Friday to Monday until the user confirms the weekend orders are placed (or the scan finds nothing to buy): remind with 'perform weekend mutual fund scan and place order for long term wealth'; the confirmation per weekend (keyed by its Friday) is mf-live/data/mf_orders.json"
   },
   "funds": [
     {

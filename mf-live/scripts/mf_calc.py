@@ -76,3 +76,26 @@ def short_name(name):
     base = name.split(" | ")[0]
     base = re.sub(r"\b(Mutual\s+)?Fund\b|\bDirect\b|\bPlan\b|\bGrowth\b|\bOption\b", "", base, flags=re.I)
     return re.sub(r"\s+", " ", base).strip(" -")
+
+
+def buy_amount(pct_vs_ema, tiers):
+    """Rupees to buy this weekend: 0 when the NAV is not below its EMA, else the first tier whose max_below_pct covers the depth (None = no upper bound).
+    The boundaries are the round figures 3, 5 and 10, each included in the lower tier, with no rounding (3.0% is Rs 5,000, 3.04% is the next tier)."""
+    if pct_vs_ema is None or pct_vs_ema >= 0:
+        return 0
+    depth = -pct_vs_ema
+    for t in tiers:
+        if t["max_below_pct"] is None or depth <= t["max_below_pct"]:
+            return t["amount_rs"]
+    return 0
+
+
+def cycle_for(d):
+    """The weekend buy cycle a date belongs to, keyed by its Friday (ISO date): the latest Friday on or before d (Saturday, Sunday and Monday map to the Friday before)."""
+    from datetime import timedelta
+    return (d - timedelta(days=(d.weekday() - 4) % 7)).isoformat()
+
+
+def in_window(d):
+    """Friday to Monday: the days the weekend reminder runs."""
+    return d.weekday() in (4, 5, 6, 0)

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "mf-live" / "scripts"))
-from mf_calc import ema, state, parse_amfi, search, is_direct_growth, short_name  # noqa: E402
+from mf_calc import cycle_for, in_window, buy_amount, ema, state, parse_amfi, search, is_direct_growth, short_name  # noqa: E402
 
 n = 3
 v = [10, 11, 12, 13, 12, 10]
@@ -31,4 +31,14 @@ assert [r["code"] for r in search(rows, "kotak multi asset")] == [103, 104]
 assert [r["code"] for r in search(rows, "axis", direct_growth=False)] == [100, 101, 102]
 assert is_direct_growth("X | Direct Plan | Growth") and not is_direct_growth("X | Direct Plan | IDCW") and not is_direct_growth("X | Regular Plan | Growth")
 assert short_name("Axis Multicap Fund | Direct Plan | Growth Option") == "Axis Multicap"
+T = [{"max_below_pct": 3.0, "amount_rs": 5000}, {"max_below_pct": 5.0, "amount_rs": 10000}, {"max_below_pct": 10.0, "amount_rs": 15000}, {"max_below_pct": None, "amount_rs": 20000}]
+for pct, want in [(None, 0), (2.5, 0), (0.0, 0), (-0.25, 5000), (-3.0, 5000), (-3.04, 10000), (-3.1, 10000), (-5.0, 10000), (-5.04, 15000), (-10.0, 15000), (-10.04, 20000), (-25, 20000)]:
+    assert buy_amount(pct, T) == want, (pct, buy_amount(pct, T), want)
+import json  # the live tiers in rules.json match the user's ladder
+R = json.loads((Path(__file__).resolve().parent.parent.parent / "mf-live" / "data" / "rules.json").read_text())["rules"]["buy_tiers"]
+assert [(t["max_below_pct"], t["amount_rs"]) for t in R] == [(3.0, 5000), (5.0, 10000), (10.0, 15000), (None, 20000)], R
+from datetime import date  # weekend cycle: keyed by the Friday; Fri to Mon is the reminder window
+for d, cyc, win in [(date(2027, 1, 1), "2027-01-01", True), (date(2027, 1, 2), "2027-01-01", True), (date(2027, 1, 3), "2027-01-01", True), (date(2027, 1, 4), "2027-01-01", True),
+                    (date(2027, 1, 5), "2027-01-01", False), (date(2026, 12, 30), "2026-12-25", False), (date(2027, 1, 8), "2027-01-08", True)]:
+    assert cycle_for(d) == cyc and in_window(d) == win, (d, cycle_for(d), in_window(d))
 print("mf calc: ok")
