@@ -8354,7 +8354,7 @@
 ]
 },
 "2026-12-30": {
-"hash": "33d7b9ca3a22b41d43eebd26bde834ce9507861d",
+"hash": "bf92f07df8e94dca7399a6386557f98abfc3c4c7",
 "legs": [
 {
 "s": "MCX",
@@ -8388,9 +8388,18 @@
 "t": "CE",
 "k": 4650.0,
 "e": "2027-01-25",
-"q": 450,
+"q": 225,
 "side": "SHORT",
 "avg": 38.38
+},
+{
+"s": "MCX",
+"t": "CE",
+"k": 4500.0,
+"e": "2027-01-25",
+"q": 225,
+"side": "SHORT",
+"avg": 14.1
 },
 {
 "s": "SHRIRAMFIN",
@@ -8566,20 +8575,11 @@
 {
 "s": "DIXON",
 "t": "CE",
-"k": 15000.0,
+"k": 13000.0,
 "e": "2027-01-25",
-"q": 100,
+"q": 50,
 "side": "SHORT",
-"avg": 98.35
-},
-{
-"s": "DIXON",
-"t": "CE",
-"k": 15500.0,
-"e": "2027-01-25",
-"q": 100,
-"side": "LONG",
-"avg": 79.97
+"avg": 57.7
 },
 {
 "s": "HCLTECH",
@@ -9226,21 +9226,21 @@
 "n": 166
 },
 "2026-12-30": {
-"hash": "33d7b9ca3a22b41d43eebd26bde834ce9507861d",
+"hash": "bf92f07df8e94dca7399a6386557f98abfc3c4c7",
 "sector": {
 "Financial Services": 24782,
-"Healthcare": 149156,
-"Industrials": 114848,
-"Basic Materials": 57082,
+"Healthcare": 145998,
+"Industrials": 101455,
+"Basic Materials": 55160,
 "Energy": 16063,
 "Real Estate": 17245,
-"Consumer Cyclical": 112597,
+"Consumer Cyclical": 111639,
 "Technology": 25710,
-"Consumer Defensive": 15574,
+"Consumer Defensive": 13580,
 "Communication Services": 2194,
 "?": 4836
 },
-"n": 166
+"n": 158
 }
 }
 }

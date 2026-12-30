@@ -1,11 +1,11 @@
 {
  "broker": "ND",
- "generated_at": "2026-12-30T23:43:49+05:30",
+ "generated_at": "2026-12-30T23:49:07+05:30",
  "as_of": "2026-12-30",
  "scope": "ND swing shares and ND stock options; Nifty index options are outside by decision",
  "adherence_leakage": {
   "first_ledger_date": "2026-11-13",
-  "signals_total": 236,
+  "signals_total": 244,
   "by_kind": {
    "entry": {
     "signals": 153,
@@ -30,10 +30,10 @@
     "missed_avg_move_since_signal_pct": 9.42
    },
    "exit": {
-    "signals": 66,
+    "signals": 74,
     "filled": 63,
     "missed": 3,
-    "pending": 0,
+    "pending": 8,
     "fill_rate_pct": 95.5,
     "decided_n": 66,
     "tier": "moderate",
@@ -66,108 +66,6 @@
    }
   },
   "ledger_tail": [
-   {
-    "date": "2026-12-23",
-    "kind": "entry",
-    "symbol": "VADILALIND",
-    "side": "BUY",
-    "ref_price": 7903.5,
-    "signal_qty": 1,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-23",
-    "kind": "exit",
-    "symbol": "RACLGEAR",
-    "side": "SELL",
-    "ref_price": 1718.2,
-    "signal_qty": 2,
-    "outcome": "filled",
-    "fill_date": "2026-12-24",
-    "fill_price": 1709.6,
-    "fill_qty": 2,
-    "slip_pct": 0.5,
-    "delay_days": 1
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "entry",
-    "symbol": "ASTRAMICRO",
-    "side": "BUY",
-    "ref_price": 1892.5,
-    "signal_qty": 2,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1903.0,
-    "fill_qty": 2,
-    "slip_pct": 0.55,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "entry",
-    "symbol": "FINEORG",
-    "side": "BUY",
-    "ref_price": 7271.5,
-    "signal_qty": 1,
-    "outcome": "missed"
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "63MOONS",
-    "side": "SELL",
-    "ref_price": 847.05,
-    "signal_qty": 4,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 847.05,
-    "fill_qty": 4,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "ADANIPORTS",
-    "side": "SELL",
-    "ref_price": 1797.3,
-    "signal_qty": 1,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1797.3,
-    "fill_qty": 1,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "BAJAJHLDNG",
-    "side": "SELL",
-    "ref_price": 11376.0,
-    "signal_qty": 1,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 11376.0,
-    "fill_qty": 1,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
-   {
-    "date": "2026-12-24",
-    "kind": "exit",
-    "symbol": "HCLTECH",
-    "side": "SELL",
-    "ref_price": 1394.0,
-    "signal_qty": 27,
-    "outcome": "filled",
-    "fill_date": "2026-12-28",
-    "fill_price": 1394.0,
-    "fill_qty": 27,
-    "slip_pct": 0.0,
-    "delay_days": 4
-   },
    {
     "date": "2026-12-24",
     "kind": "exit",
@@ -265,6 +163,78 @@
     "fill_qty": 1,
     "slip_pct": 0.0,
     "delay_days": 1
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "AVTNPL",
+    "side": "SELL",
+    "ref_price": 93.93,
+    "signal_qty": 19,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "DIFFNKG",
+    "side": "SELL",
+    "ref_price": 413.5,
+    "signal_qty": 10,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "GRAPHITE",
+    "side": "SELL",
+    "ref_price": 765.7,
+    "signal_qty": 5,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "HMAAGRO",
+    "side": "SELL",
+    "ref_price": 34.22,
+    "signal_qty": 58,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "LAURUSLABS",
+    "side": "SELL",
+    "ref_price": 2631.3,
+    "signal_qty": 1,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "SBC",
+    "side": "SELL",
+    "ref_price": 65.19,
+    "signal_qty": 15,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "SMSPHARMA",
+    "side": "SELL",
+    "ref_price": 462.0,
+    "signal_qty": 2,
+    "outcome": "pending"
+   },
+   {
+    "date": "2026-12-30",
+    "kind": "exit",
+    "symbol": "ZENTEC",
+    "side": "SELL",
+    "ref_price": 1773.1,
+    "signal_qty": 2,
+    "outcome": "pending"
    }
   ],
   "overall_fill_rate_pct": 78.4,
@@ -948,8 +918,8 @@
    },
    {
     "check": "every exit signal has an order",
-    "pass": false,
-    "detail": "AVTNPL, DIFFNKG, GRAPHITE, HMAAGRO, LAURUSLABS, RATNAVEER"
+    "pass": true,
+    "detail": "all ordered"
    },
    {
     "check": "every short option has a stop",
@@ -967,7 +937,7 @@
     "detail": "0 exposed"
    }
   ],
-  "checks_passed": 3,
+  "checks_passed": 4,
   "checks_total": 5,
   "guardrail_status": "WARN",
   "guardrail_top": [
@@ -1068,26 +1038,12 @@
    "snapshots": 30,
    "first_snapshot": "2026-11-21",
    "last_snapshot": "2026-12-30",
-   "shorts_closed_early": 46,
-   "rolls_n": 23,
+   "shorts_closed_early": 47,
+   "rolls_n": 24,
    "rolled_at_a_loss_n": 2,
-   "rolled_at_a_profit_n": 15,
-   "closed_pnl_of_rolled_legs_rs": 35190.0,
+   "rolled_at_a_profit_n": 16,
+   "closed_pnl_of_rolled_legs_rs": 43920.0,
    "latest": [
-    {
-     "date": "2026-12-24",
-     "symbol": "BSE",
-     "side": "CE",
-     "from": [
-      4500.0,
-      "2027-01-25"
-     ],
-     "to": [
-      4400.0,
-      "2027-01-25"
-     ],
-     "closed_pnl_rs": null
-    },
     {
      "date": "2026-12-24",
      "symbol": "INFY",
@@ -1157,12 +1113,26 @@
       "2027-01-25"
      ],
      "closed_pnl_rs": 4820.0
+    },
+    {
+     "date": "2026-12-30",
+     "symbol": "DIXON",
+     "side": "CE",
+     "from": [
+      15000.0,
+      "2027-01-25"
+     ],
+     "to": [
+      13000.0,
+      "2027-01-25"
+     ],
+     "closed_pnl_rs": 8730.0
     }
    ],
    "note": "A roll = a short leg closed before expiry and a new short on the same stock and side first seen on the next snapshot. Snapshots exist only for days a refresh ran, so a roll made and undone between two refreshes is not seen, and legs closed and re-opened the same day are not seen at all."
   },
   "naked": {
-   "today_n": 16,
+   "today_n": 17,
    "unhedged_puts_n": 2,
    "unhedged_puts": [
     {
@@ -1180,7 +1150,7 @@
      "days_naked": 6
     }
    ],
-   "naked_calls_n": 14,
+   "naked_calls_n": 15,
    "naked_calls_longest": [
     {
      "contract": "CGPOWER 940CE",
@@ -1192,7 +1162,7 @@
     {
      "contract": "MCX 4650CE",
      "expiry": "2027-01-25",
-     "qty": 450,
+     "qty": 225,
      "naked_since": "2026-12-17",
      "days_naked": 13
     },
@@ -1214,19 +1184,19 @@
    "longest_current_days": 13,
    "longest_put_days": 7,
    "share_of_snapshots_with_a_naked_short_pct": 100.0,
-   "avg_naked_per_snapshot": 6.0,
-   "peak_naked": 16,
-   "peak_date": "2026-12-29",
+   "avg_naked_per_snapshot": 6.1,
+   "peak_naked": 17,
+   "peak_date": "2026-12-30",
    "note": "Naked calls are the strategy's design (CS sold without a hedge, protected by the 3x stop; a v3 hedge signal asks for a hedge only on a clean green candle), so an unhedged PUT is the real exposure. Naked = a short with no long of the same stock, expiry and side covering its quantity (the engine's spread definition). Days are calendar days between the first snapshot it appears in and today."
   },
   "concentration": {
    "snapshots": 26,
    "today": {
     "date": "2026-12-30",
-    "invested_rs": 540087,
+    "invested_rs": 518662,
     "top_sector": "Healthcare",
-    "top_share_pct": 27.6,
-    "positions": 166
+    "top_share_pct": 28.1,
+    "positions": 158
    },
    "five_snapshots_ago": {
     "date": "2026-12-22",
@@ -1242,13 +1212,13 @@
     "top_share_pct": 21.0,
     "positions": 176
    },
-   "top_share_change_5_pts": 2.8,
-   "top_share_change_10_pts": 6.6,
-   "deployed_change_10_pct": -8.0,
+   "top_share_change_5_pts": 3.3,
+   "top_share_change_10_pts": 7.1,
+   "deployed_change_10_pct": -12.0,
    "peak_top_share": {
-    "date": "2026-12-25",
+    "date": "2026-12-30",
     "sector": "Healthcare",
-    "share_pct": 28.0
+    "share_pct": 28.1
    },
    "series_tail": [
     {
@@ -1288,8 +1258,8 @@
     },
     {
      "date": "2026-12-30",
-     "top_share_pct": 27.6,
-     "invested_rs": 540087
+     "top_share_pct": 28.1,
+     "invested_rs": 518662
     }
    ],
    "limit_pct": 40,

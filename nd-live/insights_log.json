@@ -788,14 +788,14 @@
   },
   {
    "as_of": "2026-12-30",
-   "written_at": "2026-12-30T23:44:29+05:30",
+   "written_at": "2026-12-30T23:49:07+05:30",
    "confidence": "medium",
    "maturity": "83 closed trades, a fair sample; open book still large.",
    "headline": "Needs attention: this month's live mean is -9.18% a trade against 8.26% in the backtest, and the bootstrap sits at the 0.0 percentile with 83 closed trades, so the edge is not showing.",
    "points": [
     {
      "label": "Run-down exits",
-     "text": "9 swing exits are signalled for the 31 Dec open and all 9 closes match ND's last trade. Entries are off, so exits are the only swing activity.",
+     "text": "9 swing exits are placed for the 31 Dec open and all 9 closes match ND's last trade. Entries are off, so exits are the only swing activity.",
      "facts": [
       "swing.today"
      ]
@@ -822,7 +822,7 @@
      ]
     }
    ],
-   "action": "Order the 9 swing exits after the close with /nd-order, then hedge or close the BOSCHLTD and SOLARINDS puts."
+   "action": "9 swing exits are placed as AMO for the 31 Dec open; after the open run /nd-refresh to record the fills, then hedge or close the BOSCHLTD and SOLARINDS puts."
   }
  ]
 }

@@ -54,7 +54,8 @@
 "efbc4bfd67361e01a321861676f76ae7189310cc": "2026-12-28",
 "cf59aabc49df10919685eeaff144430eb732fddc": "2026-12-28",
 "7bbef4ad0836991bc515efa28e5e42011a7a9ad2": "2026-12-29",
-"33d7b9ca3a22b41d43eebd26bde834ce9507861d": "2026-12-29"
+"33d7b9ca3a22b41d43eebd26bde834ce9507861d": "2026-12-29",
+"bf92f07df8e94dca7399a6386557f98abfc3c4c7": "2026-12-30"
 },
 "days": {
 "2026-11-25": {
@@ -1783,6 +1784,58 @@
 {
 "symbol": "RATNAVEER",
 "cmp": 240.2,
+"qty": 2
+}
+],
+"addons": []
+},
+"2026-12-30": {
+"hash": "bf92f07df8e94dca7399a6386557f98abfc3c4c7",
+"entries": [],
+"exits": [
+{
+"symbol": "AVTNPL",
+"cmp": 93.93,
+"qty": 19
+},
+{
+"symbol": "DIFFNKG",
+"cmp": 413.5,
+"qty": 10
+},
+{
+"symbol": "GRAPHITE",
+"cmp": 765.7,
+"qty": 5
+},
+{
+"symbol": "HMAAGRO",
+"cmp": 34.22,
+"qty": 58
+},
+{
+"symbol": "LAURUSLABS",
+"cmp": 2631.3,
+"qty": 1
+},
+{
+"symbol": "RATNAVEER",
+"cmp": 228.2,
+"qty": 2
+},
+{
+"symbol": "SBC",
+"cmp": 65.19,
+"qty": 15
+},
+{
+"symbol": "SMSPHARMA",
+"cmp": 462.0,
+"qty": 2
+},
+{
+"symbol": "ZENTEC",
+"cmp": 1773.1,
 "qty": 2
 }
 ],
