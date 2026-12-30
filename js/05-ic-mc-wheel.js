@@ -303,6 +303,11 @@ function icRender(d) {
 // Header ↻ — refresh whatever the active workspace/page is showing
 async function wsRefresh() {
   if (window._strategy === 'fno') return refreshFnoData();
+  if (WS.id === 'nf') {   // NF reads its own Nifty candle file
+    try { await nfEnsure(true); if (typeof showToast === 'function') showToast('Refreshed NF data', 'green'); }
+    catch (e) { if (typeof showToast === 'function') showToast('NF refresh failed', 'red'); }
+    return;
+  }
   if (WS.id === 'mf') {   // MF reads its own NAV file
     try { await mfEnsure(true); if (typeof showToast === 'function') showToast('Refreshed MF data', 'green'); }
     catch (e) { if (typeof showToast === 'function') showToast('Refresh failed: ' + e.message, 'red'); }

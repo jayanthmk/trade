@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs=require('fs'),path=require('path');
 const ROOT=process.argv[2]||process.cwd(), MOBILE=process.argv[3]==='mobile';
 (async()=>{const b=await chromium.launch();const out=[];let clicks=0;
-for(const id of ['az','nd','ic','mc','mf']){
+for(const id of ['az','nd','ic','mc','mf','nf']){
  const ctx=await b.newContext(MOBILE?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1400,height:900}});const page=await ctx.newPage();
  let cur='';const errs=[];
  page.on('pageerror',e=>errs.push({ctx:cur,err:String(e).slice(0,220)}));

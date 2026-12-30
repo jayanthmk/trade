@@ -1,0 +1,15 @@
+{
+  "workspace": "NF",
+  "decided": "user 2026-12-30",
+  "instrument": "Nifty 50 index, daily candles, completed sessions only",
+  "rules": {
+    "emas": [10, 20, 50, 100, 200],
+    "tranches": 5,
+    "open": "sell one tranche (1/5 of the hedge position) of Nifty call options when the daily close crosses below an EMA (close below the EMA after a close at or above it the session before)",
+    "close": "close that tranche when the daily close crosses back above the same EMA",
+    "position": "open tranches at any time = the number of the five EMAs (10, 20, 50, 100, 200) that the latest close is below",
+    "cross_test": "close against the EMA of the same session; strictly below = below, equal counts as above",
+    "ema": "standard recursive EMA of the daily close, alpha 2/(n+1), seeded with the plain average of the first n closes of the stored history (about 10 years, so fully converged)",
+    "information_only": "no order, no broker connector, no strike or expiry selection"
+  }
+}

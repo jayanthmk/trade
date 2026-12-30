@@ -257,7 +257,7 @@ function wsFreshParts(meta) {
   return { broker, signals, stale: f.stale, ok: f.ok };
 }
 function wsPaintFresh() {
-  if (WS.id === 'mc' || WS.id === 'mf') { const h = document.getElementById('ws-fresh'); if (h) h.innerHTML = ''; return; }   // MC and MF have no broker feed: clear the other workspace's header lines
+  if (WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') { const h = document.getElementById('ws-fresh'); if (h) h.innerHTML = ''; return; }   // MC and MF have no broker feed: clear the other workspace's header lines
   if (WS.id === 'ic') return;   // IC writes its own header lines in icRender
   const d = WS.data && WS.data[WS.id]; if (!d || !d.meta) return;
   const p = wsFreshParts(d.meta), m = d.meta, cc = WS.cc[WS.id] || null, label = (WORKSPACES[WS.id] || {}).label || '';

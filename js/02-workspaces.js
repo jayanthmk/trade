@@ -64,6 +64,10 @@ const WORKSPACES = {
              snapshotUrl: 'mf-live/data/mf_nav.json', configUrl: 'mf-live/data/rules.json', copy: { refreshCmd: 'python mf-live/scripts/refresh_mf.py' },
              alt: { dashboard: { el: 'page-dashboard-mf', fn: 'mfEnsure' } },   // MF has one page: its Dashboard (NAV chart, 50-day EMA, below-EMA alert), user 2026-12-30
              pages: { dashboard: 'v2' } },
+  nf:      { id: 'nf',       label: 'NF',      strategy: 'Nifty hedge · sell calls on a close below the 10 / 20 / 50 / 100 / 200 EMA, close 1/5 on each way back', source: 'price feed, Nifty daily', status: 'live',
+             snapshotUrl: 'nf-live/data/nf_chart.json', configUrl: 'nf-live/data/rules.json', copy: { refreshCmd: 'python nf-live/scripts/refresh_nf.py' },
+             alt: { dashboard: { el: 'page-dashboard-nf', fn: 'nfEnsure' } },   // NF has one page: its Dashboard (Nifty candles with five EMAs, end-of-day cross alert, hedge ladder), user 2026-12-30
+             pages: { dashboard: 'v2' } },
 };
 const WS_PAGE_ORDER = ['dashboard', 'momentum', 'mcpos', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
 const WS = { id: 'az' }; // AZ is always the workspace on launch (user, 2026-12-05); a saved choice is no longer read
@@ -98,7 +102,7 @@ function wsGate(pageId) {
   const ok = wsHasPage(WS.id, pageId);
   const alt = (((WORKSPACES[WS.id] || {}).alt || {})[pageId]) || WS_ALT[pageId], altEl = alt && document.getElementById(alt.el);
   const useAlt = !!altEl && WORKSPACES[WS.id].pages[wsPageKey(pageId)] === 'v2';
-  if (pageId === 'dashboard') ['page-dashboard2', 'page-dashboard-ic', 'page-dashboard-mc', 'page-dashboard-mf'].forEach(i => { const e = document.getElementById(i); if (e && e !== altEl) e.style.display = 'none'; });
+  if (pageId === 'dashboard') ['page-dashboard2', 'page-dashboard-ic', 'page-dashboard-mc', 'page-dashboard-mf', 'page-dashboard-nf'].forEach(i => { const e = document.getElementById(i); if (e && e !== altEl) e.style.display = 'none'; });
   page.style.display = (ok && !useAlt) ? '' : 'none';
   if (altEl) altEl.style.display = (ok && useAlt) ? 'block' : 'none';
   if (ok && useAlt && typeof window[alt.fn] === 'function') window[alt.fn]();
@@ -140,8 +144,8 @@ function wsApply() {
     if (t.dataset.page === 'momentum') t.style.display = wsHasPage(WS.id, 'momentum') ? '' : 'none';   // AZ, ND and MC (user, 2026-12-28); IC stays on dividends
     if (t.dataset.page === 'icuniverse') t.style.display = wsHasPage(WS.id, 'icuniverse') ? '' : 'none'; // only IC has the Universe tab
     if (t.dataset.page === 'wheel') t.style.display = wsHasPage(WS.id, 'wheel') ? '' : 'none';   // only AZ has the Wheel tab (user, 2026-12-13)
-    if (['ndlive', 'performance', 'analysis'].includes(t.dataset.page)) t.style.display = (WS.id === 'ic' || WS.id === 'mc' || WS.id === 'mf') ? 'none' : '';
-    if (t.dataset.page === 'covcall') t.style.display = (WS.id === 'mc' || WS.id === 'mf') ? 'none' : '';   // MC and MF have no Options tab (user, 2026-12-27)   // IC (user, 2026-12-07): Dashboard, Universe and Options only, no swing trading
+    if (['ndlive', 'performance', 'analysis'].includes(t.dataset.page)) t.style.display = (WS.id === 'ic' || WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') ? 'none' : '';
+    if (t.dataset.page === 'covcall') t.style.display = (WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') ? 'none' : '';   // MC, MF and NF have no Options tab (user, 2026-12-27)   // IC (user, 2026-12-07): Dashboard, Universe and Options only, no swing trading
   });
   if (typeof momNavInit === 'function') momNavInit();   // rebalance-week badge on the Momentum tab
   if (typeof n500Alert === 'function') n500Alert();   // Nifty 500 vs 200 EMA banner sits above this workspace's Today panel
@@ -164,7 +168,7 @@ function wsSelect(id) {
     if (btn) showPage(next, btn);
   }
   wsApply();
-  if (id === 'mc' || id === 'mf') { try { wsPaintFresh(); } catch (e) {} }
+  if (id === 'mc' || id === 'mf' || id === 'nf') { try { wsPaintFresh(); } catch (e) {} }
   if (wsActivePageId() === 'ndlive') ndLiveEnsure();
   if (wsActivePageId() === 'covcall') ccEnsure();   // switching broker while on Covered Call: load that broker's data (it used to keep the old broker's view)
   // AZ is still sheet-backed: load the legacy sheet feed the first time it's selected

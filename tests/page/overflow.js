@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs=require('fs'),path=require('path');
 const ROOT=process.argv[2]||process.cwd();
 (async()=>{const b=await chromium.launch();const rows=[];
-for(const theme of ['dark','light'])for(const id of ['az','nd','ic','mc','mf']){const page=await (await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})).newPage();
+for(const theme of ['dark','light'])for(const id of ['az','nd','ic','mc','mf','nf']){const page=await (await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})).newPage();
  await page.route('**/*',route=>{const u=new URL(route.request().url());let rel=decodeURIComponent(u.pathname).replace(/^\/(jayanthmk\/trade\/[^/]+\/|trade\/)?/,'');if(!rel)rel='index.html';const f=path.join(ROOT,rel);if(fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});return route.abort();});
  await page.goto('http://app.local/index.html');await page.waitForTimeout(1200);await page.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
  await page.evaluate(i=>wsSelect(i),id);await page.waitForTimeout(3000);

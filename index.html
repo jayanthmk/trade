@@ -1167,6 +1167,14 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .d2-kpis.d2-kpis4 { grid-template-columns:repeat(4,1fr); }
 .mf-chips { display:flex; flex-wrap:wrap; gap:8px; padding:4px 2px 2px; }
 .mf-chip { display:flex; flex-direction:column; gap:2px; border:1px solid var(--red); border-radius:var(--r-md); padding:7px 11px; font-size:12.5px; min-width:190px; }
+.nf-alert { border:1px solid var(--border); border-radius:10px; padding:11px 14px; margin-bottom:13px; font-size:14px; background:var(--surface); }
+.nf-alert-on { border-width:2px; border-color:var(--amber, #f59e0b); }
+.nf-ev { padding:3px 0; font-size:14.5px; } .nf-ev.nf-dn b { color:var(--red); } .nf-ev.nf-up b { color:var(--green); }
+.nf-ev-sum { margin-top:5px; padding-top:5px; border-top:1px solid var(--border); font-size:13px; color:var(--text-secondary); }
+.nf-sw { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.nf-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px 6px; }
+.nf-readout { font-size:12.5px; color:var(--text-secondary); min-height:20px; margin-bottom:4px; font-variant-numeric:tabular-nums; }
+.nf-scroll { overflow-x:auto; } .nf-scroll svg { min-width:760px; display:block; }
 .mf-hv { cursor:default; border-bottom:1px dotted var(--text-muted); }
 .mf-chip span { color:var(--text-muted); }
 .mf-chip span.mf-buy { color:var(--text-primary); font-weight:700; }
@@ -1285,6 +1293,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
       <button class="ws-btn" data-ws="ic" onclick="wsSelect('ic')" aria-pressed="false">IC</button>
       <button class="ws-btn" data-ws="mc" onclick="wsSelect('mc')" aria-pressed="false">MC</button>
       <button class="ws-btn" data-ws="mf" onclick="wsSelect('mf')" aria-pressed="false">MF</button>
+      <button class="ws-btn" data-ws="nf" onclick="wsSelect('nf')" aria-pressed="false">NF</button>
     </div>
     <div class="nav-right">
       <div style="text-align:right;line-height:1.4">
@@ -1495,6 +1504,21 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </div>
   </div>
   <div id="mf-root"><div class="a2-pending">Loading MF data…</div></div>
+</div>
+<!-- NF (Nifty hedge) workspace (user 2026-12-30): Nifty daily candles with the 10 / 20 / 50 / 100 / 200 EMA, end-of-day cross alert, hedge ladder (1/5 per EMA). js/13-nf.js. Information only. -->
+<div id="page-dashboard-nf" class="page page-alt" style="display:none">
+  <div class="d2-head">
+    <div>
+      <div class="d2-eyebrow">Nifty hedge · <span>NF</span> workspace</div>
+      <h1>Dashboard</h1>
+      <div class="d2-sub" id="nf-sub">Sell a tranche (1/5) of Nifty call options when the daily close crosses below the 10, 20, 50, 100 or 200 EMA; close it when the close is back above. Information only.</div>
+    </div>
+    <div class="d2-filters">
+      <span class="d2-chip d2-chip-soft" id="nf-asof">—</span>
+      <button class="d2-chip d2-chip-btn" onclick="wsRefresh()">↻ Refresh</button>
+    </div>
+  </div>
+  <div id="nf-root"><div class="a2-pending">Loading NF data…</div></div>
 </div>
 
 <!-- MC Open positions tab (user, 2026-12-27: 'i need another tab on open positions, show existing as well'): the holdings against the MC add / exit rules -->
@@ -4323,16 +4347,17 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=2124add1"></script>
+<script src="js/02-workspaces.js?v=42f2552c"></script>
 <script src="js/03-swing.js?v=545389ec"></script>
-<script src="js/04-dashboard.js?v=8f70d12b"></script>
-<script src="js/05-ic-mc-wheel.js?v=8c9bf9ff"></script>
-<script src="js/06-options.js?v=053f75b3"></script>
+<script src="js/04-dashboard.js?v=5411ea02"></script>
+<script src="js/05-ic-mc-wheel.js?v=0ad5e8f2"></script>
+<script src="js/06-options.js?v=c558368b"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=02eecdb2"></script>
+<script src="js/10-today.js?v=fc8aedf7"></script>
 <script src="js/11-momentum.js?v=395210e1"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
+<script src="js/13-nf.js?v=eba2c47f"></script>
 </body>
 </html>
