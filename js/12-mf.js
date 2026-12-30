@@ -1,7 +1,7 @@
 // ── MF workspace (user 2026-12-30): mutual funds, accumulate units when a fund is down. Daily NAV chart with the 50-day EMA per fund, and an alert
 // for every fund whose latest NAV is below its EMA (buy a fixed amount at the weekend). Reads mf-live/data/mf_nav.json (mf-live/scripts/refresh_mf.py).
 // Information only: no order, no broker. ──
-const mfSt = { j: null, range: '1Y' };
+const mfSt = { j: null, range: '1Y', tab: 'funds' };
 const MF_RANGES = { '3M': 63, '6M': 126, '1Y': 252, '3Y': 780 };
 const mfNum = (v, d) => v == null ? '–' : v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
 const mfRs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
@@ -17,6 +17,7 @@ async function mfEnsure(force) {
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MF data.</b><br>' + ndEsc(e.message) + ' — run python mf-live/scripts/refresh_mf.py to generate it.</div>'; }
 }
 function mfSetRange(r) { mfSt.range = r; mfRender(); }
+function mfSetTab(t) { mfSt.tab = t; mfRender(); }   // two tabs (user 2026-12-30): Funds (buy list and table) and Charts (one NAV + EMA chart per fund), so the page needs little scrolling
 function mfChart(f, idx) {
   const S = f.series, N = Math.min(S.d.length, MF_RANGES[mfSt.range] || 252), o = S.d.length - N;
   const d = S.d.slice(o), nv = S.n.slice(o), em = S.e.slice(o);
@@ -52,13 +53,17 @@ function mfRender() {
   let h = '<div class="d2-kpis d2-kpis4">' + kpi('Funds', F.length, 'Direct plan, Growth option')
     + kpi('Below ' + ema + '-day EMA', below.length, below.length ? 'buy this weekend' : 'nothing to buy', below.length ? 'red' : 'green')
     + kpi('Weekend buy', mfRs(J.buy_total_rs), below.length ? 'across ' + below.length + ' fund' + (below.length === 1 ? '' : 's') : 'nothing to buy', below.length ? 'red' : '') + kpi('NAV date', ndFmtDate(J.as_of), 'the latest published NAV') + '</div>';
+  h += '<div class="mf-range mf-tabs" role="tablist" aria-label="MF views">' + [['funds', 'Funds'], ['charts', 'Charts']].map(t => '<button class="d2-chip d2-chip-btn' + (t[0] === mfSt.tab ? ' mf-on' : '') + '" role="tab" aria-selected="' + (t[0] === mfSt.tab) + '" onclick="mfSetTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>';
+  if (mfSt.tab === 'funds') {
   h += '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Buy this weekend</div><div class="d2-hint">' + (below.length ? below.length + ' fund' + (below.length === 1 ? '' : 's') + ' below the ' + ema + '-day EMA, deepest first · ' + mfRs(J.buy_total_rs) + ' in total' : 'No fund is below its ' + ema + '-day EMA: nothing to buy') + '</div></div></div>'
     + '<div class="mf-chips">' + (below.length ? below.map(chip).join('') : '<span class="d2-none">None</span>') + '</div></section>';
   if (stale.length || short.length) h += '<div class="a2-pending" style="margin-bottom:13px">' + (stale.length ? '<b>Stale NAV:</b> ' + stale.map(f => ndEsc(f.short) + ' (' + ndFmtDate(f.latest_date) + ')').join(', ') + '. ' : '') + (short.length ? '<b>Under ' + ema + ' NAV days, no EMA yet:</b> ' + short.map(f => ndEsc(f.short)).join(', ') + '.' : '') + '</div>';
   const rows = F.slice().sort((a, b) => (a.pct_vs_ema == null) - (b.pct_vs_ema == null) || a.pct_vs_ema - b.pct_vs_ema).map(f => '<tr><td class="txt"><b>' + ndEsc(f.short) + '</b></td><td class="txt">' + ndEsc(f.category || '') + '</td><td>' + mfNum(f.latest_nav, 4) + '</td><td>' + mfNum(f.ema, 4) + '</td><td style="font-weight:700;color:var(--' + (f.below ? 'red' : 'green') + ')">' + mfPct(f.pct_vs_ema) + '</td><td>' + (f.below ? f.days_below : '–') + '</td><td style="font-weight:700">' + (f.below ? mfRs(f.buy_rs) : '–') + '</td><td class="txt">' + (f.enough_history ? (f.below ? '<b style="color:var(--red)">Below EMA: buy</b>' : 'Above EMA') : 'No EMA yet') + '</td><td>' + ndFmtDate(f.latest_date) + '</td></tr>').join('');
   h += '<div style="overflow-x:auto;margin-bottom:13px"><table class="a2-t"><thead><tr><th class="txt">Fund</th><th class="txt">Category</th><th>NAV</th><th>' + ema + '-day EMA</th><th>NAV vs EMA</th><th>Days below</th><th>Buy</th><th class="txt">Signal</th><th>NAV date</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  } else {
   h += '<div class="mf-range" role="group" aria-label="Chart range">' + Object.keys(MF_RANGES).map(r => '<button class="d2-chip d2-chip-btn' + (r === mfSt.range ? ' mf-on' : '') + '" onclick="mfSetRange(\'' + r + '\')" aria-pressed="' + (r === mfSt.range) + '">' + r + '</button>').join('') + '<span class="mf-key"><i style="background:var(--text-primary)"></i>NAV <i style="background:var(--accent)"></i>' + ema + '-day EMA <i style="background:var(--red);opacity:.4"></i>NAV below EMA</span></div>';
   h += '<div class="mf-grid">' + F.map((f, i) => '<div class="mf-card"><div class="mf-card-h"><b>' + ndEsc(f.name) + '</b><span class="mf-tag ' + (f.below ? 'mf-below' : '') + '">' + (f.enough_history ? (f.below ? 'Below EMA ' + mfPct(f.pct_vs_ema) : 'Above EMA ' + mfPct(f.pct_vs_ema)) : 'No EMA yet') + '</span></div><div class="mf-readout" id="mf-ro-' + i + '">NAV ' + mfNum(f.latest_nav, 4) + ' · EMA ' + mfNum(f.ema, 4) + ' · ' + ndFmtDate(f.latest_date) + '</div>' + mfChart(f, i) + '</div>').join('') + '</div>';
+  }
   h += '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Direct plan, Growth option. NAV is the day\'s published close (AMFI), so it never moves intraday. ' + ema + '-day EMA of the daily NAV, seeded with the average of the first ' + ema + ' NAVs. Weekend buy by depth below the EMA: ' + (J.buy_tiers || []).map((t, i, a) => (t.max_below_pct == null ? 'over ' + a[i - 1].max_below_pct + '%' : (i ? 'over ' + a[i - 1].max_below_pct + ' to ' : 'up to ') + t.max_below_pct + '%') + ' ' + mfRs(t.amount_rs)).join(', ') + '. Information only: nothing is placed.</div>';
   root.innerHTML = h;
 }
