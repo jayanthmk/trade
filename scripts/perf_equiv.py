@@ -1,6 +1,6 @@
 """Same inputs, same outputs: prove a speed change did not change what a script writes (user 2026-12-30: 'ensure data integrity, no issues for my strategy').
 
-    python scripts/perf_equiv.py --broker nd|az --script signal_audit|provisional_screens|crosscheck_signals|swing_chart [--ref HEAD]
+    python scripts/perf_equiv.py --broker nd|az --script signal_audit|provisional_screens|crosscheck_signals|swing_chart|compute_covered_call [--ref HEAD]
     python scripts/perf_equiv.py --broker nd --script signal_audit --ref 2f56dce --ignore requested no_data    (keys the change adds on purpose)
     python scripts/perf_equiv.py --broker nd --script my_script.py --files data/a.json data/cache/b.json [--args "--force"]
 
@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +25,7 @@ PROFILES = {
     "provisional_screens": (["--force"], ["data/cache/market_screens_full.json", "data/cache/supertrend_full.json"]),
     "crosscheck_signals": ({"nd": [], "az": ["--mode", "flip", "--signals", "{root}/az_live_signals.json", "--out", "{root}/data/signal_crosscheck.json"]}, ["data/signal_crosscheck.json"]),
     "swing_chart": ([], ["data/swing_chart.json"]),
+    "compute_covered_call": ({"nd": ["--supertrend", "{root}/data/cache/supertrend_full.json"], "az": []}, ["covered_call_signals.json", "data/st_distance.json", "data/ha_state.json", "data/ha_chart.json", "data/ha_chart_asof.json", "data/cc_tags.json", "data/option_trades_v2.json", "data/wheel_state.json"]),
 }
 IGNORE = set()
 SKIP = lambda k: k in ("generated_at", "fetched_at", "at", "rolled_at") or k.endswith("_at") or k in IGNORE  # noqa: E731
@@ -74,6 +76,10 @@ def main():
         sys.exit(f"cannot read {rel} at {a.ref}: {old_src.stderr.strip()[:120]}")
     tmp = Path(tempfile.mkdtemp(prefix="perf_equiv_"))
     paths = [base / f for f in files]
+    if not a.files:                                           # a built-in profile lists every file the script may write; a broker that has no such file is simply skipped
+        for p in [p for p in paths if not p.exists()]:
+            print(f"(not present for {a.broker.upper()}: {p.relative_to(ROOT)}, skipped)")
+        paths = [p for p in paths if p.exists()]
     for p in paths:
         if not p.exists():
             sys.exit(f"output file {p.relative_to(ROOT)} does not exist yet: run the refresh once first")
@@ -85,8 +91,9 @@ def main():
         for label, script in (("old", old_copy), ("new", base / "scripts" / f"{name}.py")):
             for p, b in orig.items():
                 p.write_bytes(b)                                  # every run starts from the same files
+            t0 = time.time()
             r = subprocess.run([sys.executable, str(script)] + args, cwd=ROOT, capture_output=True, text=True)
-            print(f"{label}: exit {r.returncode}")
+            print(f"{label}: exit {r.returncode}, {time.time() - t0:.1f} s")
             if r.returncode:
                 print(r.stderr[-300:])
             results[label] = {p: json.loads(p.read_text()) for p in paths}

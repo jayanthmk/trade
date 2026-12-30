@@ -58,6 +58,27 @@ def _st_state(highs, lows, closes, period=10, mult=3.0):
     return d, fl, fu
 
 
+_BARS_1Y = {}   # symbol -> its 1-year daily frame, shared by _st_distances and _ha_state inside one run (user 2026-12-30: the same stocks were downloaded twice)
+
+
+def _bars_1y(symbols):
+    """The same frame yf.download(<symbols>, period="1y", interval="1d", auto_adjust=False, group_by="ticker", threads=True) returns, but a stock already
+    downloaded in this run is reused and only the missing ones are fetched. The callers read df[symbol + ".NS"] (one stock: the flat frame), so the answer is identical."""
+    import pandas as pd
+    import yfinance as yf
+    need = [s for s in symbols if s not in _BARS_1Y]
+    if need:
+        df = yf.download([s + ".NS" for s in need], period="1y", interval="1d", auto_adjust=False, progress=False, group_by="ticker", threads=True)
+        for s in need:
+            try:
+                _BARS_1Y[s] = df[s + ".NS"] if len(need) > 1 else df
+            except Exception:  # noqa: BLE001  (a stock the feed returned nothing for stays missing: the callers skip it, as before)
+                pass
+    if len(symbols) == 1:
+        return _BARS_1Y[symbols[0]]
+    return pd.concat({s + ".NS": _BARS_1Y[s] for s in symbols if s in _BARS_1Y}, axis=1)
+
+
 def _st_distances(symbols, data_dir, ttl_minutes=30, flips=None):
     """Distance to the Supertrend flip per stock (user, 2026-11-26): green = % the price can fall to the lower line before the colour turns red, red = % it can rise to the upper line
     before it turns green. Computed from the price feed daily candles (the last bar can lag a session for some stocks: `bar` says which date it is) and cached in data/st_distance.json
@@ -75,7 +96,7 @@ def _st_distances(symbols, data_dir, ttl_minutes=30, flips=None):
         pass
     try:
         import yfinance as yf
-        df = yf.download([s + ".NS" for s in symbols], period="1y", interval="1d", auto_adjust=False, progress=False, group_by="ticker", threads=True)
+        df = _bars_1y(symbols)
     except Exception:  # noqa: BLE001
         return rows
     out = {}
@@ -410,7 +431,7 @@ def _ha_state(symbols, data_dir, ttl_minutes=30):
         return rows
     try:
         import yfinance as yf
-        df = yf.download([s + ".NS" for s in symbols], period="1y", interval="1d", auto_adjust=False, progress=False, group_by="ticker", threads=True)
+        df = _bars_1y(symbols)
     except Exception:  # noqa: BLE001
         return rows
     t_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
