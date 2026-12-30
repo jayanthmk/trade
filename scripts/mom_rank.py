@@ -125,10 +125,19 @@ def sync_checkpoints(dest):
 
 
 def rsi_wilder(c, n):
-    d = c.diff()
-    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
-    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
-    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+    """Standard Wilder RSI, the one TradingView, charting packages and TA-Lib show (user 2026-12-30): the first average gain and loss are the plain
+    mean of the first n daily changes, then each day smooths with alpha = 1/n. NaN before n changes exist. The earlier version seeded the average with the
+    first day's change alone, which let a listing-day pop dominate RSI 126 / 252 of any stock under about 1,000 closes (OLAELEC read 80 against 46)."""
+    d = c.diff().iloc[1:]
+    if len(d) < n:
+        return pd.Series(np.nan, index=c.index)
+    up, dn = d.clip(lower=0).copy(), (-d.clip(upper=0)).copy()
+    up.iloc[:n - 1] = np.nan; up.iloc[n - 1] = d.clip(lower=0).iloc[:n].mean()    # seed = simple mean of the first n changes
+    dn.iloc[:n - 1] = np.nan; dn.iloc[n - 1] = (-d.clip(upper=0)).iloc[:n].mean()
+    up = up.ewm(alpha=1 / n, adjust=False).mean(); dn = dn.ewm(alpha=1 / n, adjust=False).mean()
+    r = 100 - 100 / (1 + up / dn.where(dn != 0))
+    r = r.where(~((dn == 0) & (up > 0)), 100.0)                                   # no losses at all: RSI 100
+    return r.reindex(c.index)
 
 
 def is_rebalance_day(d):

@@ -10,7 +10,7 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 ## The rule (one rule set for all three sleeves, only the universe differs)
 | Part | Rule |
 |---|---|
-| Score | Average of Wilder RSI over 63, 126 and 252 sessions (about 3, 6 and 12 months), daily closes, **504 closes needed** (user 2026-12-29: about two years; a younger stock's smoothed RSI is dominated by its listing-month run, e.g. NSDL scored 93 on 12 months while down 30%) |
+| Score | Average of standard Wilder RSI (same numbers as TradingView and TA-Lib: first average = plain mean of the first n changes; fixed 2026-12-30) over 63, 126 and 252 sessions (about 3, 6 and 12 months), daily closes, **504 closes needed** (user 2026-12-29: about two years; a younger stock's smoothed RSI is dominated by its listing-month run, e.g. NSDL scored 93 on 12 months while down 30%) |
 | Rank date | The last trading day of each month. Orders by hand at the next session's close |
 | Hold | Top 20, equal weight, whole shares |
 | Sell | A holding whose rank is below 40 |
