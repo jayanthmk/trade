@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-29T20:28:25+05:30",
+ "generated_at": "2026-12-30T09:52:17+05:30",
  "market_data_date": "2026-12-29",
  "special_sessions": [
   "2026-11-08"
  ],
- "checked": 306,
- "skipped_no_bar": 4,
+ "checked": 201,
+ "skipped_no_bar": 108,
  "corrected": [
   {
    "symbol": "BOSCHLTD",
@@ -17,18 +17,6 @@
     "colour": "red",
     "flip_date": "2026-11-09",
     "flip_trading_days_ago": 33
-   }
-  },
-  {
-   "symbol": "GRASIM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-04",
-    "flip_trading_days_ago": 16
    }
   },
   {
@@ -68,30 +56,6 @@
    }
   },
   {
-   "symbol": "LUMAXIND",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "green",
-    "flip_date": "2026-12-23",
-    "flip_trading_days_ago": 3
-   }
-  },
-  {
-   "symbol": "TECHM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 33
-   }
-  },
-  {
    "symbol": "TVSMOTOR",
    "published": {
     "colour": "green",
@@ -106,17 +70,6 @@
  ],
  "unexplained": [
   {
-   "symbol": "APARINDS",
-   "published": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
    "symbol": "COSMOFIRST",
    "published": {
     "colour": "red",
@@ -124,39 +77,6 @@
    },
    "recomputed": {
     "colour": "red",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "CROMPTON",
-   "published": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   }
-  },
-  {
-   "symbol": "NELCO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-16"
-   }
-  },
-  {
-   "symbol": "OMNI",
-   "published": {
-    "colour": "green",
-    "flip_date": "2026-12-18"
-   },
-   "recomputed": {
-    "colour": "green",
     "flip_date": "2026-12-18"
    }
   },

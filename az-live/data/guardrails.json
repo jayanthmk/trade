@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T20:29:13+05:30",
+ "generated_at": "2026-12-30T09:53:11+05:30",
  "broker": "az",
  "market_data_date": "2026-12-29",
- "signals_generated_at": "2026-12-29T14:59:07.034248+00:00",
+ "signals_generated_at": "2026-12-30T04:22:53.507005+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 4,
+  "warn": 2,
   "info": 0
  },
  "per_symbol_blocks": {},
@@ -16,25 +16,13 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 8 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TVSMOTOR; 6 differ from an independent recompute and were left as published: APARINDS, COSMOFIRST, CROMPTON, NELCO, OMNI, RADICO (data/signal_audit.json)"
+   "msg": "signal audit: 5 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, INDIGO, INDUSTOWER, JSWENERGY, TVSMOTOR; 2 differ from an independent recompute and were left as published: COSMOFIRST, RADICO (data/signal_audit.json)"
   },
   {
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "2 open option exit / strike-breach alerts on 2 stocks (CAMS, HAL) - see the Options alerts"
-  },
-  {
-   "id": "P5",
-   "level": "WARN",
-   "symbol": null,
-   "msg": "1 invalid GTT orders (1 high: e.g. buy GTTs on contracts you no longer hold) - see Options > Alerts > Invalid GTT; the az-gtt-order skill can delete them"
-  },
-  {
-   "id": "P1",
-   "level": "WARN",
-   "symbol": "INOXWIND",
-   "msg": "INOXWIND: expiry 2026-12-29 is 0 days away (expiry week) - do not open a new option structure"
+   "msg": "3 open option exit / strike-breach alerts on 3 stocks (BAJFINANCE, HAL, LAURUSLABS) - see the Options alerts"
   }
  ]
 }

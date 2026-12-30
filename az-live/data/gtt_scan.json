@@ -1,20 +1,6 @@
 {
- "fetched_at": "2026-12-29T20:27:05+05:30",
- "gtts_fetched_at": "2026-12-29T20:26:40+05:30",
- "checked": 4,
- "findings": [
-  {
-   "check": "G1",
-   "name": "STALE",
-   "severity": "HIGH",
-   "tradingsymbol": "ICICILIFE26DEC430PE",
-   "gtt_id": 348385051,
-   "symbol": "ICICILIFE",
-   "expiry": "2026-12-29",
-   "strike": 430.0,
-   "opt_type": "PE",
-   "concern": "No open position on this contract (closed or expired): if it triggers it BUYS a new long position",
-   "action": "Delete this GTT"
-  }
- ]
+ "fetched_at": "2026-12-30T09:52:04+05:30",
+ "gtts_fetched_at": "2026-12-30T09:52:04+05:30",
+ "checked": 3,
+ "findings": []
 }

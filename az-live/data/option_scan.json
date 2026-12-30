@@ -1,32 +1,16 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2026-12-29T20:27:06+05:30",
+ "fetched_at": "2026-12-30T09:52:05+05:30",
  "inputs": {
-  "positions": "2026-12-29T14:56:40.952267+00:00",
-  "gtts": "2026-12-29T20:26:40+05:30",
-  "orders": "2026-12-29T20:26:31+05:30",
-  "gtt_scan": "2026-12-29T20:26:40+05:30"
+  "positions": "2026-12-30T04:21:02.192319+00:00",
+  "gtts": "2026-12-30T09:52:04+05:30",
+  "orders": "2026-12-30T09:50:56+05:30",
+  "gtt_scan": "2026-12-30T09:52:04+05:30"
  },
  "stale_inputs": [],
- "open_legs": 187,
+ "open_legs": 185,
  "triggered_gtts": 0,
  "findings": [
-  {
-   "section": "A",
-   "severity": "WARN",
-   "symbol": "ANGELONE",
-   "tradingsymbol": "ANGELONE26DEC300PE",
-   "concern": "Long 300PE (5000 qty) no short against it; P&L Rs-11,500, expiry 2026-12-29",
-   "action": "Sell it or let it expire"
-  },
-  {
-   "section": "A",
-   "severity": "WARN",
-   "symbol": "ICICILIFE",
-   "tradingsymbol": "ICICILIFE26DEC400PE",
-   "concern": "Long 400PE (1850 qty) no short against it; P&L Rs-4,810, expiry 2026-12-29",
-   "action": "Sell it or let it expire"
-  },
   {
    "section": "B",
    "severity": "HIGH",
@@ -786,14 +770,6 @@
    "tradingsymbol": "ZYDUSLIFE27JAN1460CE",
    "concern": "Short 1460CE (450 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "F",
-   "severity": "HIGH",
-   "symbol": "ICICILIFE",
-   "tradingsymbol": "ICICILIFE26DEC430PE",
-   "concern": "G1 STALE: No open position on this contract (closed or expired): if it triggers it BUYS a new long position (GTT 348385051)",
-   "action": "Delete this GTT"
   }
  ]
 }

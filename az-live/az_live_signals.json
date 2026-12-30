@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-29T14:59:07.034248+00:00",
+  "generated_at": "2026-12-30T04:22:53.507005+00:00",
   "market_data_date": "2026-12-29",
   "source_generated_at": {
-    "supertrend": "2026-12-29T13:58:34.762701+00:00",
-    "market_screens": "2026-12-29T13:58:20.311271+00:00"
+    "supertrend": "2026-12-29T21:36:38.690737+00:00",
+    "market_screens": "2026-12-29T21:36:30.961749+00:00"
   },
   "sizing": {
     "closed_trades_count": 27,
     "base_tier_rs": 20000,
     "total_positions_ever_opened": 59,
     "realized_pl_rs": -34394.11,
-    "unrealized_pl_rs": 29848.27,
-    "combined_pl_rs": -4545.84,
+    "unrealized_pl_rs": 29754.93,
+    "combined_pl_rs": -4639.18,
     "effective_tier_rs": 20000,
     "doubled": false,
     "tier_note": "59 trades (open + closed) \u00b7 next +5,000 at 100"
@@ -265,10 +265,10 @@
     },
     {
       "date": "2026-12-29",
-      "pnl": -4545.84,
+      "pnl": -4639.18,
       "realised": -34394.11,
-      "invested": 734899.91,
-      "equity": 2995454.16
+      "invested": 738981.23,
+      "equity": 2995360.82
     }
   ],
   "closed_trades": [
@@ -595,7 +595,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 147,
+      "age_days": 148,
       "rsi14": 62.2,
       "sector": "Financial Services"
     },
@@ -612,7 +612,7 @@
       "flip_date": "2026-11-13",
       "pct_from_52w_high": -1.0,
       "num_adds": 0,
-      "age_days": 43,
+      "age_days": 44,
       "rsi14": 65.9,
       "sector": "Industrials"
     },
@@ -629,7 +629,7 @@
       "flip_date": "2026-10-23",
       "pct_from_52w_high": -2.17,
       "num_adds": 0,
-      "age_days": 138,
+      "age_days": 139,
       "rsi14": 60.4,
       "sector": "Financial Services"
     },
@@ -646,7 +646,7 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -4.43,
       "num_adds": 0,
-      "age_days": 75,
+      "age_days": 76,
       "rsi14": 57.0,
       "sector": "Financial Services"
     },
@@ -663,7 +663,7 @@
       "flip_date": "2026-10-15",
       "pct_from_52w_high": -4.95,
       "num_adds": 0,
-      "age_days": 53,
+      "age_days": 54,
       "rsi14": 49.4,
       "sector": "Financial Services"
     },
@@ -680,7 +680,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -5.91,
       "num_adds": 0,
-      "age_days": 151,
+      "age_days": 152,
       "rsi14": 53.3,
       "sector": "Financial Services"
     },
@@ -697,7 +697,7 @@
       "flip_date": "2026-12-08",
       "pct_from_52w_high": -18.66,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 48.0,
       "sector": "Industrials"
     },
@@ -714,7 +714,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -2.16,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 60.8,
       "sector": "Industrials"
     },
@@ -731,7 +731,7 @@
       "flip_date": "2026-12-18",
       "pct_from_52w_high": -26.7,
       "num_adds": 0,
-      "age_days": 8,
+      "age_days": 9,
       "rsi14": 56.2,
       "sector": "Consumer Cyclical"
     },
@@ -748,7 +748,7 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -3.71,
       "num_adds": 0,
-      "age_days": 131,
+      "age_days": 132,
       "rsi14": 63.8,
       "sector": "Industrials"
     },
@@ -765,7 +765,7 @@
       "flip_date": "2026-09-23",
       "pct_from_52w_high": -3.73,
       "num_adds": 0,
-      "age_days": 127,
+      "age_days": 128,
       "rsi14": 49.0,
       "sector": "Real Estate"
     },
@@ -782,7 +782,7 @@
       "flip_date": "2026-10-16",
       "pct_from_52w_high": -0.71,
       "num_adds": 0,
-      "age_days": 154,
+      "age_days": 155,
       "rsi14": 61.6,
       "sector": "Consumer Cyclical"
     },
@@ -799,41 +799,41 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -5.39,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 52.4,
       "sector": "Industrials"
     },
     {
       "entry_date": "2026-12-29",
       "symbol": "HCG",
-      "qty": 34,
-      "avg_cost": 736.7971,
+      "qty": 37,
+      "avg_cost": 728.9364864864865,
       "cmp": 642.55,
-      "pl_pct": -12.7915,
-      "notional_pl_rs": -3204.4,
+      "pl_pct": -11.851,
+      "notional_pl_rs": -3196.3,
       "supertrend_color": "green",
       "flip_label": "GREEN 36d",
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -13.78,
       "num_adds": 0,
-      "age_days": 0,
+      "age_days": 1,
       "rsi14": 56.6,
       "sector": "Healthcare"
     },
     {
       "entry_date": "2026-12-29",
       "symbol": "JAYNECOIND",
-      "qty": 231,
-      "avg_cost": 101.5578,
+      "qty": 254,
+      "avg_cost": 100.87255905511812,
       "cmp": 89.58,
-      "pl_pct": -11.7941,
-      "notional_pl_rs": -2766.87,
+      "pl_pct": -11.1949,
+      "notional_pl_rs": -2868.31,
       "supertrend_color": "green",
       "flip_label": "GREEN 14d",
       "flip_date": "2026-12-08",
       "pct_from_52w_high": -22.27,
       "num_adds": 0,
-      "age_days": 0,
+      "age_days": 1,
       "rsi14": 39.0,
       "sector": "Basic Materials"
     },
@@ -850,7 +850,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -15.23,
       "num_adds": 0,
-      "age_days": 131,
+      "age_days": 132,
       "rsi14": 44.1,
       "sector": "Basic Materials"
     },
@@ -867,7 +867,7 @@
       "flip_date": "2026-10-26",
       "pct_from_52w_high": -2.92,
       "num_adds": 0,
-      "age_days": 152,
+      "age_days": 153,
       "rsi14": 51.7,
       "sector": "Basic Materials"
     },
@@ -875,7 +875,7 @@
       "entry_date": "2026-07-29",
       "symbol": "KALYANKJIL",
       "qty": 36,
-      "avg_cost": 610.2417,
+      "avg_cost": 610.241666,
       "cmp": 726.0,
       "pl_pct": 18.9693,
       "notional_pl_rs": 4167.3,
@@ -884,7 +884,7 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 153,
+      "age_days": 154,
       "rsi14": 61.1,
       "sector": "Consumer Cyclical"
     },
@@ -901,7 +901,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -8.84,
       "num_adds": 0,
-      "age_days": 130,
+      "age_days": 131,
       "rsi14": 54.7,
       "sector": "Technology"
     },
@@ -918,7 +918,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -8.52,
       "num_adds": 0,
-      "age_days": 154,
+      "age_days": 155,
       "rsi14": 47.3,
       "sector": "Real Estate"
     },
@@ -935,7 +935,7 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -4.31,
       "num_adds": 0,
-      "age_days": 145,
+      "age_days": 146,
       "rsi14": 50.9,
       "sector": "Industrials"
     },
@@ -952,7 +952,7 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -15.59,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 51.8,
       "sector": "Healthcare"
     },
@@ -969,7 +969,7 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": -0.45,
       "num_adds": 0,
-      "age_days": 153,
+      "age_days": 154,
       "rsi14": 62.3,
       "sector": "Healthcare"
     },
@@ -986,7 +986,7 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -2.84,
       "num_adds": 0,
-      "age_days": 154,
+      "age_days": 155,
       "rsi14": 53.4,
       "sector": "Consumer Defensive"
     },
@@ -1003,7 +1003,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -10.11,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 48.1,
       "sector": "Utilities"
     },
@@ -1020,7 +1020,7 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -2.86,
       "num_adds": 0,
-      "age_days": 151,
+      "age_days": 152,
       "rsi14": 53.5,
       "sector": "Consumer Cyclical"
     },
@@ -1028,7 +1028,7 @@
       "entry_date": "2026-10-12",
       "symbol": "PERSISTENT",
       "qty": 17,
-      "avg_cost": 6001.4118,
+      "avg_cost": 6001.411764,
       "cmp": 6108.0,
       "pl_pct": 1.7761,
       "notional_pl_rs": 1812.0,
@@ -1037,7 +1037,7 @@
       "flip_date": "2026-10-09",
       "pct_from_52w_high": -6.28,
       "num_adds": 0,
-      "age_days": 78,
+      "age_days": 79,
       "rsi14": 45.8,
       "sector": "Technology"
     },
@@ -1054,7 +1054,7 @@
       "flip_date": "2026-11-13",
       "pct_from_52w_high": -33.99,
       "num_adds": 0,
-      "age_days": 43,
+      "age_days": 44,
       "rsi14": 63.0,
       "sector": "Financial Services"
     },
@@ -1071,7 +1071,7 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -11.47,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 53.1,
       "sector": "Basic Materials"
     },
@@ -1088,7 +1088,7 @@
       "flip_date": "2026-11-06",
       "pct_from_52w_high": -0.15,
       "num_adds": 0,
-      "age_days": 155,
+      "age_days": 156,
       "rsi14": 72.8,
       "sector": "Healthcare"
     },
@@ -1105,7 +1105,7 @@
       "flip_date": "2026-12-11",
       "pct_from_52w_high": -49.64,
       "num_adds": 0,
-      "age_days": 13,
+      "age_days": 14,
       "rsi14": 54.4,
       "sector": "Consumer Cyclical"
     },
@@ -1122,7 +1122,7 @@
       "flip_date": "2026-11-25",
       "pct_from_52w_high": -2.17,
       "num_adds": 0,
-      "age_days": 32,
+      "age_days": 33,
       "rsi14": 58.2,
       "sector": "Healthcare"
     }
@@ -1155,11 +1155,11 @@
         "sheet_qty_at_cutoff": 0
       },
       "HCG": {
-        "holdings_qty": 34,
+        "holdings_qty": 37,
         "sheet_qty_at_cutoff": 0
       },
       "JAYNECOIND": {
-        "holdings_qty": 231,
+        "holdings_qty": 254,
         "sheet_qty_at_cutoff": 0
       },
       "LUPIN": {
@@ -1192,7 +1192,7 @@
       }
     }
   },
-  "holdings_fetched_at": "2026-12-29T20:26:24+05:30",
+  "holdings_fetched_at": "2026-12-30T09:49:47+05:30",
   "universe": {
     "month": "2026-12",
     "count": 210,
@@ -1253,7 +1253,7 @@
     {
       "symbol": "BEL",
       "qty": 55,
-      "invested": 6424.48
+      "invested": 6424.49
     },
     {
       "symbol": "BSE",
