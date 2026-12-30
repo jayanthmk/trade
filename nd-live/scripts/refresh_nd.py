@@ -74,6 +74,10 @@ def main():
         run([py, SCRIPTS / "signal_audit.py"])
     except subprocess.CalledProcessError:
         print("WARNING: signal_audit.py failed - Supertrend rows left as published")
+    try:   # the broker's own bar is final for the signal day (user 2026-12-30): rows whose colour changes on it are rewritten, listed in data/broker_bar_applied.json
+        run([py, SCRIPTS / "apply_broker_bars.py"])
+    except subprocess.CalledProcessError:
+        print("WARNING: apply_broker_bars.py failed - Supertrend rows left as published")
     run([py, SCRIPTS / "nd252_entry_screener.py", "--market-screens", tmp / "market_screens_full.json",
          "--supertrend", tmp / "supertrend_full.json", "--out", tmp / "nd252_entry_signals.json"])
     if not args.skip_closes:
