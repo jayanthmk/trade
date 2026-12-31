@@ -358,6 +358,11 @@ def add_deposit(broker, amount, when=None, note=""):
     print(f"{broker.upper()} sleeve capital: deposits {dep:,.0f}, realised {real:,.0f}")
 
 
+def buy_limit(px):
+    """Limit price for a buy: CMP + 1% to the 0.05 tick (user 2026-12-31: every buy quantity is placed as a limit order 1% above CMP; recompute from the live price when the order goes in)."""
+    return round(round(px * 1.01 / 0.05) * 0.05, 2)
+
+
 def common_flags(s, tv_cr, med_vol, min_cr, min_vol, series, surv, stale, closes, window_note):
     """The flag texts that every sleeve shows in its Flags column (user 2026-12-31: one consistent check for AZ, ND and MC): liquidity, NSE series, official ASM / GSM stage,
     and a one-day fall of 35% or more in the scoring window with no adjustment on file (a possible unadjusted split or bonus). Nothing here removes a stock."""
@@ -448,7 +453,7 @@ def run(broker, raw, as_of_arg):
     for s in ranked[:hold_n]:
         q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
         sug.append({"rank": rows[s]["rank"], "symbol": s, "name": name(s), "sector": sector(s), "score": round(rows[s]["score"], 2),
-                    "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2), "watch": watch.get(s)})
+                    "close": round(rows[s]["close"], 2), "limit": buy_limit(rows[s]["close"]), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2), "watch": watch.get(s)})
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
     sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used), **binfo,
@@ -456,7 +461,7 @@ def run(broker, raw, as_of_arg):
     out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
-           "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "qty": bq[s], "watch": watch.get(s)} for s in buys],
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "limit": buy_limit(rows[s]["close"]), "qty": bq[s], "watch": watch.get(s)} for s in buys],
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps], "top": top,
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": None} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and rows[x]["rank"] <= sell_rank)], "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
@@ -856,7 +861,7 @@ def run_roc(raw, as_of_arg):
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
         q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
-        sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
+        sug.append({**row(s), "limit": buy_limit(rows[s]["close"]), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
     sct = screened_top(raw, as_of, rows, ranked, warn, syms, sell_rank) if static_list() is None else []
     ssp = split_suspects(raw, as_of, rows, ranked, sell_rank)
     out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
@@ -864,7 +869,7 @@ def run_roc(raw, as_of_arg):
            "held": held, "sleeve_positions": sleeve_pos,
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,
                       "over_slot": [x["symbol"] for x in sug if x["value"] > slot]},
-           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s], "watch": watch.get(s)} for s in buys],
+           "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "limit": buy_limit(rows[s]["close"]), "qty": bq[s], "watch": watch.get(s)} for s in buys],
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps],
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": (json.loads(RED_FLAGS.read_text()).get(x) or {}).get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and (static_list() is None or rows[x]["rank"] <= sell_rank))],
            "move_flags": flags, "screened_top": sct, "split_suspects": ssp, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
@@ -890,7 +895,7 @@ def show_roc(o):
     for s in o["sell"]:
         print(f"| SELL | {s['symbol']} | {s['rank'] or '-'} | {s['reason']} |")
     for b in o["buy"]:
-        print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']}" + (f", WATCH: {b['watch']}" if b.get("watch") else "") + " |")
+        print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, qty {b['qty']}, close {b['close']}, limit {b['limit']}" + (f", WATCH: {b['watch']}" if b.get("watch") else "") + " |")
     sp = o.get("split_suspects") or []
     print(f"\nPossible unadjusted split or bonus ({len(sp)}; a one-day fall of 35% or more in the window, ROC if adjusted would reach the top {o['rule']['sell_below_rank']}; report only)")
     if sp:
@@ -942,7 +947,7 @@ def show(o):
     for s in o["sell"]:
         print(f"| SELL | {s['symbol']} | {s['rank'] if s['rank'] else '-'} | {s['reason']} |")
     for b in o["buy"]:
-        print(f"| BUY | {b['symbol']} | {b['rank']} | score {b['score']}, close {b['close']} |")
+        print(f"| BUY | {b['symbol']} | {b['rank']} | score {b['score']}, qty {b['qty']}, close {b['close']}, limit {b['limit']} |")
     w = o["warnings"]
     print(f"\nData: {len(w['no_price_file'])} without a price file, {len(w['excluded'])} excluded (short history or stale), {len(w['blanked'])} with blanked bad prints")
 

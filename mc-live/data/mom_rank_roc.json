@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T00:48:21+05:30",
+ "generated_at": "2027-01-01T02:01:10+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2026-12-31",
@@ -65,6 +65,7 @@
    "rank": 1,
    "roc12_pct": 340.0,
    "close": 715.95,
+   "limit": 723.1,
    "qty": 13,
    "watch": "series BE; LT-ASM stage 4"
   },
@@ -73,6 +74,7 @@
    "rank": 2,
    "roc12_pct": 272.5,
    "close": 211.13,
+   "limit": 213.25,
    "qty": 47,
    "watch": "LT-ASM stage 1"
   },
@@ -81,6 +83,7 @@
    "rank": 3,
    "roc12_pct": 240.2,
    "close": 360.5,
+   "limit": 364.1,
    "qty": 27,
    "watch": "LT-ASM stage 1"
   },
@@ -89,6 +92,7 @@
    "rank": 4,
    "roc12_pct": 234.9,
    "close": 295.2,
+   "limit": 298.15,
    "qty": 33,
    "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale"
   },
@@ -97,6 +101,7 @@
    "rank": 5,
    "roc12_pct": 229.9,
    "close": 539.8,
+   "limit": 545.2,
    "qty": 18,
    "watch": "series BE; LT-ASM stage 4"
   },
@@ -105,6 +110,7 @@
    "rank": 6,
    "roc12_pct": 222.9,
    "close": 1029.9,
+   "limit": 1040.2,
    "qty": 9,
    "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr"
   },
@@ -113,6 +119,7 @@
    "rank": 7,
    "roc12_pct": 194.5,
    "close": 117.75,
+   "limit": 118.95,
    "qty": 84,
    "watch": "series BE; LT-ASM stage 4"
   },
@@ -121,6 +128,7 @@
    "rank": 8,
    "roc12_pct": 165.0,
    "close": 378.6,
+   "limit": 382.4,
    "qty": 26,
    "watch": "LT-ASM stage 1"
   },
@@ -129,6 +137,7 @@
    "rank": 9,
    "roc12_pct": 163.0,
    "close": 1123.6,
+   "limit": 1134.85,
    "qty": 8,
    "watch": "series BE; LT-ASM stage 4"
   },
@@ -137,6 +146,7 @@
    "rank": 10,
    "roc12_pct": 159.3,
    "close": 225.1,
+   "limit": 227.35,
    "qty": 44,
    "watch": "LT-ASM stage 1"
   },
@@ -145,6 +155,7 @@
    "rank": 11,
    "roc12_pct": 158.9,
    "close": 499.4,
+   "limit": 504.4,
    "qty": 20,
    "watch": null
   },
@@ -153,6 +164,7 @@
    "rank": 12,
    "roc12_pct": 148.9,
    "close": 133.43,
+   "limit": 134.75,
    "qty": 74,
    "watch": "LT-ASM stage 3"
   },
@@ -161,6 +173,7 @@
    "rank": 13,
    "roc12_pct": 145.4,
    "close": 472.05,
+   "limit": 476.75,
    "qty": 21,
    "watch": "LT-ASM stage 1"
   },
@@ -169,6 +182,7 @@
    "rank": 14,
    "roc12_pct": 144.1,
    "close": 1535.8,
+   "limit": 1551.15,
    "qty": 6,
    "watch": null
   },
@@ -177,6 +191,7 @@
    "rank": 15,
    "roc12_pct": 142.8,
    "close": 204.7,
+   "limit": 206.75,
    "qty": 48,
    "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found"
   },
@@ -185,6 +200,7 @@
    "rank": 16,
    "roc12_pct": 140.7,
    "close": 256.04,
+   "limit": 258.6,
    "qty": 39,
    "watch": null
   },
@@ -193,6 +209,7 @@
    "rank": 17,
    "roc12_pct": 137.8,
    "close": 497.6,
+   "limit": 502.6,
    "qty": 20,
    "watch": null
   },
@@ -201,6 +218,7 @@
    "rank": 18,
    "roc12_pct": 132.2,
    "close": 167.52,
+   "limit": 169.2,
    "qty": 59,
    "watch": "CAP Rs 927 Cr"
   },
@@ -209,6 +227,7 @@
    "rank": 19,
    "roc12_pct": 131.5,
    "close": 725.5,
+   "limit": 732.75,
    "qty": 13,
    "watch": null
   },
@@ -217,6 +236,7 @@
    "rank": 20,
    "roc12_pct": 128.4,
    "close": 57.78,
+   "limit": 58.35,
    "qty": 173,
    "watch": null
   }
@@ -407,6 +427,7 @@
    "liquid": true,
    "held": false,
    "watch": "series BE; LT-ASM stage 4",
+   "limit": 723.1,
    "qty": 13,
    "value": 9307,
    "weight_pct": 4.65
@@ -424,6 +445,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1",
+   "limit": 213.25,
    "qty": 47,
    "value": 9923,
    "weight_pct": 4.96
@@ -441,6 +463,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1",
+   "limit": 364.1,
    "qty": 27,
    "value": 9734,
    "weight_pct": 4.87
@@ -458,6 +481,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale",
+   "limit": 298.15,
    "qty": 33,
    "value": 9742,
    "weight_pct": 4.87
@@ -475,6 +499,7 @@
    "liquid": true,
    "held": false,
    "watch": "series BE; LT-ASM stage 4",
+   "limit": 545.2,
    "qty": 18,
    "value": 9716,
    "weight_pct": 4.86
@@ -492,6 +517,7 @@
    "liquid": true,
    "held": false,
    "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr",
+   "limit": 1040.2,
    "qty": 9,
    "value": 9269,
    "weight_pct": 4.63
@@ -509,6 +535,7 @@
    "liquid": true,
    "held": false,
    "watch": "series BE; LT-ASM stage 4",
+   "limit": 118.95,
    "qty": 84,
    "value": 9891,
    "weight_pct": 4.95
@@ -526,6 +553,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1",
+   "limit": 382.4,
    "qty": 26,
    "value": 9844,
    "weight_pct": 4.92
@@ -543,6 +571,7 @@
    "liquid": true,
    "held": false,
    "watch": "series BE; LT-ASM stage 4",
+   "limit": 1134.85,
    "qty": 8,
    "value": 8989,
    "weight_pct": 4.49
@@ -560,6 +589,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1",
+   "limit": 227.35,
    "qty": 44,
    "value": 9904,
    "weight_pct": 4.95
@@ -577,6 +607,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 504.4,
    "qty": 20,
    "value": 9988,
    "weight_pct": 4.99
@@ -594,6 +625,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 3",
+   "limit": 134.75,
    "qty": 74,
    "value": 9874,
    "weight_pct": 4.94
@@ -611,6 +643,7 @@
    "liquid": true,
    "held": false,
    "watch": "LT-ASM stage 1",
+   "limit": 476.75,
    "qty": 21,
    "value": 9913,
    "weight_pct": 4.96
@@ -628,6 +661,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 1551.15,
    "qty": 6,
    "value": 9215,
    "weight_pct": 4.61
@@ -645,6 +679,7 @@
    "liquid": true,
    "held": false,
    "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found",
+   "limit": 206.75,
    "qty": 48,
    "value": 9826,
    "weight_pct": 4.91
@@ -662,6 +697,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 258.6,
    "qty": 39,
    "value": 9986,
    "weight_pct": 4.99
@@ -679,6 +715,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 502.6,
    "qty": 20,
    "value": 9952,
    "weight_pct": 4.98
@@ -696,6 +733,7 @@
    "liquid": true,
    "held": false,
    "watch": "CAP Rs 927 Cr",
+   "limit": 169.2,
    "qty": 59,
    "value": 9884,
    "weight_pct": 4.94
@@ -713,6 +751,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 732.75,
    "qty": 13,
    "value": 9432,
    "weight_pct": 4.72
@@ -730,6 +769,7 @@
    "liquid": true,
    "held": false,
    "watch": null,
+   "limit": 58.35,
    "qty": 173,
    "value": 9996,
    "weight_pct": 5.0
