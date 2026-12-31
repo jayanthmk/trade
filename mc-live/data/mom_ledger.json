@@ -1,0 +1,120 @@
+{
+ "deposits": [],
+ "closed": [],
+ "fills": [],
+ "nav": [],
+ "plans": [
+  {
+   "as_of": "2026-12-31",
+   "weekly": true,
+   "sell": [],
+   "buy": [
+    "NRL",
+    "MENONBE",
+    "SANSERA",
+    "ATHERENERG",
+    "SPORTKING",
+    "AEROFLEX",
+    "SSWL",
+    "AETHER",
+    "ROSSTECH",
+    "UFBL",
+    "LAURUSLABS",
+    "MBAPL",
+    "KRISHANA",
+    "SAILIFE",
+    "SAKAR",
+    "DEEDEV",
+    "MACPOWER",
+    "INOXINDIA",
+    "AEGISLOG",
+    "NITINSPIN"
+   ],
+   "ranks": {
+    "NRL": {
+     "rank": 1,
+     "score": 272.5
+    },
+    "MENONBE": {
+     "rank": 2,
+     "score": 240.2
+    },
+    "SANSERA": {
+     "rank": 3,
+     "score": 227.5
+    },
+    "ATHERENERG": {
+     "rank": 4,
+     "score": 177.9
+    },
+    "SPORTKING": {
+     "rank": 5,
+     "score": 159.3
+    },
+    "AEROFLEX": {
+     "rank": 6,
+     "score": 158.9
+    },
+    "SSWL": {
+     "rank": 7,
+     "score": 145.4
+    },
+    "AETHER": {
+     "rank": 8,
+     "score": 145.3
+    },
+    "ROSSTECH": {
+     "rank": 9,
+     "score": 144.1
+    },
+    "UFBL": {
+     "rank": 10,
+     "score": 143.0
+    },
+    "LAURUSLABS": {
+     "rank": 11,
+     "score": 142.9
+    },
+    "MBAPL": {
+     "rank": 12,
+     "score": 142.8
+    },
+    "KRISHANA": {
+     "rank": 13,
+     "score": 140.7
+    },
+    "SAILIFE": {
+     "rank": 14,
+     "score": 140.7
+    },
+    "SAKAR": {
+     "rank": 15,
+     "score": 140.6
+    },
+    "DEEDEV": {
+     "rank": 16,
+     "score": 137.8
+    },
+    "MACPOWER": {
+     "rank": 17,
+     "score": 136.2
+    },
+    "INOXINDIA": {
+     "rank": 18,
+     "score": 134.7
+    },
+    "AEGISLOG": {
+     "rank": 19,
+     "score": 132.6
+    },
+    "NITINSPIN": {
+     "rank": 20,
+     "score": 131.5
+    }
+   },
+   "slot_rs": 10000,
+   "equity": 200000
+  }
+ ],
+ "updated": "2026-12-31T22:42:49+05:30"
+}
