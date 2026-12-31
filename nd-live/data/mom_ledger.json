@@ -10,24 +10,24 @@
    "buy": [
     "SAILIFE",
     "SANSERA",
-    "CRAFTSMAN",
+    "LUMAXTECH",
+    "ICIL",
+    "PGIL",
     "AETHER",
     "INOXINDIA",
+    "APLLTD",
     "HONASA",
     "AEGISLOG",
     "GLAND",
+    "ALIVUS",
     "PPLPHARMA",
     "PRIVISCL",
     "RKFORGE",
     "ABDL",
     "WELSPUNLIV",
+    "AARTIPHARM",
     "FLUOROCHEM",
-    "MINDACORP",
-    "ENGINERSIN",
-    "CYIENT",
-    "JYOTICNC",
-    "ENDURANCE",
-    "ACE"
+    "SHAILY"
    ],
    "ranks": {
     "SAILIFE": {
@@ -38,82 +38,82 @@
      "rank": 2,
      "score": 61.68
     },
-    "CRAFTSMAN": {
+    "LUMAXTECH": {
      "rank": 3,
-     "score": 60.41
+     "score": 60.56
+    },
+    "ICIL": {
+     "rank": 4,
+     "score": 59.59
+    },
+    "PGIL": {
+     "rank": 5,
+     "score": 59.35
     },
     "AETHER": {
-     "rank": 4,
+     "rank": 6,
      "score": 59.32
     },
     "INOXINDIA": {
-     "rank": 5,
+     "rank": 7,
      "score": 58.95
     },
+    "APLLTD": {
+     "rank": 8,
+     "score": 58.22
+    },
     "HONASA": {
-     "rank": 6,
+     "rank": 9,
      "score": 58.21
     },
     "AEGISLOG": {
-     "rank": 7,
+     "rank": 10,
      "score": 57.77
     },
     "GLAND": {
-     "rank": 8,
+     "rank": 11,
      "score": 57.74
     },
+    "ALIVUS": {
+     "rank": 12,
+     "score": 57.71
+    },
     "PPLPHARMA": {
-     "rank": 9,
+     "rank": 13,
      "score": 57.4
     },
     "PRIVISCL": {
-     "rank": 10,
+     "rank": 14,
      "score": 57.34
     },
     "RKFORGE": {
-     "rank": 11,
+     "rank": 15,
      "score": 57.28
     },
     "ABDL": {
-     "rank": 12,
+     "rank": 16,
      "score": 57.05
     },
     "WELSPUNLIV": {
-     "rank": 13,
+     "rank": 17,
      "score": 56.93
     },
+    "AARTIPHARM": {
+     "rank": 18,
+     "score": 56.83
+    },
     "FLUOROCHEM": {
-     "rank": 14,
+     "rank": 19,
      "score": 56.82
     },
-    "MINDACORP": {
-     "rank": 15,
-     "score": 56.8
-    },
-    "ENGINERSIN": {
-     "rank": 16,
-     "score": 56.5
-    },
-    "CYIENT": {
-     "rank": 17,
-     "score": 56.34
-    },
-    "JYOTICNC": {
-     "rank": 18,
-     "score": 56.08
-    },
-    "ENDURANCE": {
-     "rank": 19,
-     "score": 55.99
-    },
-    "ACE": {
+    "SHAILY": {
      "rank": 20,
-     "score": 55.76
+     "score": 56.82
     }
    },
    "slot_rs": 10000,
    "equity": 200000
   }
  ],
- "updated": "2026-12-31T23:19:35+05:30"
+ "updated": "2027-01-01T00:44:49+05:30"
 }

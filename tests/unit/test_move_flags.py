@@ -36,11 +36,14 @@ def main():
     assert M.is_week_end(_d(2026, 12, 31)) and not M.is_week_end(_d(2026, 12, 30)) and not M.is_week_end(_d(2027, 1, 1)) and not M.is_week_end(_d(2027, 1, 2))
     raw = Path(__file__).parent / "_none"
     assert M.move_flags(raw, ["NOFILE"], idx[-1], {}) == []                                                      # missing price file is skipped, not an error
-    # screen: only plain EQ trades, a symbol absent from the NSE day is out, a red flag is an alert and excludes only after the user confirmed the drop (2026-12-31)
+    # screen: series and flags are tags; only a user-confirmed drop removes a stock; a red flag is an alert and excludes only after the user confirmed the drop (2026-12-31)
     ser = {"date": "2026-12-29", "series": {"A": "EQ", "B": "BE", "C": "SM", "D": "EQ"}}
     assert M.screen_reason("A", ser, {}) is None
-    assert "BE" in M.screen_reason("B", ser, {}) and "SM" in M.screen_reason("C", ser, {})
-    assert "no NSE trade" in M.screen_reason("Z", ser, {})
+    assert "BE" in M.screen_reason("B", ser, {}) and "SM" in M.screen_reason("C", ser, {}) and M.screen_reason("Z", ser, {}) is None        # non-EQ series are out (user 2026-12-31, final list)
+    sv = {"asm": {"A": {"term": "LT", "stage": 1}, "B2": {"term": "LT", "stage": 2}, "S3": {"term": "ST", "stage": 3}, "S1": {"term": "ST", "stage": 1}}, "gsm": {"G": 4}}
+    ser2 = {"date": "x", "series": {k: "EQ" for k in ["A", "B2", "S3", "S1", "G"]}}
+    assert M.screen_reason("A", ser2, {}, sv) is None and M.screen_reason("S1", ser2, {}, sv) is None                    # stage I is in
+    assert "LT-ASM stage 2" in M.screen_reason("B2", ser2, {}, sv) and "ST-ASM stage 3" in M.screen_reason("S3", ser2, {}, sv) and "GSM" in M.screen_reason("G", ser2, {}, sv)
     assert M.screen_reason("D", ser, {"D": {"reason": "auditor resigned"}}) is None                              # an unconfirmed flag never excludes
     assert M.screen_reason("D", ser, {"D": {"action": "exclude", "reason": "auditor resigned"}}) is None        # even with action exclude, until the user confirms
     ok = {"D": {"action": "exclude", "reason": "auditor resigned", "user_confirmed": "2026-12-31"}}

@@ -1,0 +1,9 @@
+{
+ "SBCL": [
+  {
+   "date": "2026-12-15",
+   "ratio": 3,
+   "source": "NSE corporate actions (official): Bonus 2:1 = factor 3. NSE lists the ex-date as 2026-12-24 but the price file falls 1,219 -> 390 on 2026-12-15 (nothing on 12-24), so the adjustment is dated where the price moves. Screener-implied factor 2.99 agrees."
+  }
+ ]
+}

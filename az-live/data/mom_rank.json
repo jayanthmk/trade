@@ -6,12 +6,12 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2026-12-31T23:18:05+05:30",
+ "generated_at": "2027-01-01T00:44:43+05:30",
  "broker": "az",
- "universe": "Nifty F&O (2026-12)",
- "universe_size": 218,
- "ranked": 215,
- "tradable": 215,
+ "universe": "Nifty F&O (2027-01)",
+ "universe_size": 224,
+ "ranked": 219,
+ "tradable": 219,
  "as_of": "2026-12-31",
  "rebalance_day": true,
  "rule": {
@@ -34,140 +34,160 @@
    "rank": 1,
    "score": 65.17,
    "close": 13080.0,
-   "qty": 1
+   "qty": 1,
+   "watch": null
   },
   {
    "symbol": "GLENMARK",
    "rank": 2,
    "score": 61.67,
    "close": 3361.3,
-   "qty": 2
+   "qty": 2,
+   "watch": null
   },
   {
    "symbol": "ANANDRATHI",
    "rank": 3,
    "score": 61.42,
    "close": 2490.0,
-   "qty": 4
+   "qty": 4,
+   "watch": null
   },
   {
    "symbol": "LAURUSLABS",
    "rank": 4,
    "score": 60.79,
    "close": 2687.0,
-   "qty": 3
+   "qty": 3,
+   "watch": "LT-ASM stage 1"
   },
   {
    "symbol": "SONACOMS",
    "rank": 5,
    "score": 60.52,
    "close": 1034.0,
-   "qty": 9
+   "qty": 9,
+   "watch": null
   },
   {
    "symbol": "FORCEMOT",
    "rank": 6,
    "score": 60.3,
    "close": 27200.0,
-   "qty": 1
+   "qty": 1,
+   "watch": null
   },
   {
    "symbol": "NAVINFLUOR",
    "rank": 7,
    "score": 59.12,
    "close": 11193.0,
-   "qty": 1
+   "qty": 1,
+   "watch": null
   },
   {
    "symbol": "ETERNAL",
    "rank": 8,
    "score": 59.03,
    "close": 417.0,
-   "qty": 23
+   "qty": 23,
+   "watch": null
   },
   {
    "symbol": "MOTILALOFS",
    "rank": 9,
    "score": 58.39,
    "close": 1352.0,
-   "qty": 7
+   "qty": 7,
+   "watch": null
   },
   {
    "symbol": "KOTAKBANK",
    "rank": 10,
    "score": 57.61,
    "close": 521.7,
-   "qty": 19
+   "qty": 19,
+   "watch": null
   },
   {
    "symbol": "ACUTAAS",
    "rank": 11,
    "score": 57.56,
    "close": 4255.0,
-   "qty": 2
+   "qty": 2,
+   "watch": null
   },
   {
    "symbol": "AUROPHARMA",
    "rank": 12,
    "score": 57.22,
    "close": 1922.6,
-   "qty": 5
+   "qty": 5,
+   "watch": null
   },
   {
    "symbol": "INDHOTEL",
    "rank": 13,
    "score": 57.11,
    "close": 925.3,
-   "qty": 10
+   "qty": 10,
+   "watch": null
   },
   {
    "symbol": "COFORGE",
    "rank": 14,
    "score": 57.03,
    "close": 2290.0,
-   "qty": 4
+   "qty": 4,
+   "watch": null
   },
   {
    "symbol": "PHOENIXLTD",
    "rank": 15,
    "score": 56.99,
    "close": 2414.5,
-   "qty": 4
+   "qty": 4,
+   "watch": null
   },
   {
    "symbol": "BOSCHLTD",
    "rank": 16,
    "score": 56.84,
    "close": 2855.0,
-   "qty": 3
+   "qty": 3,
+   "watch": null
   },
   {
    "symbol": "NYKAA",
    "rank": 17,
    "score": 56.75,
    "close": 385.6,
-   "qty": 25
+   "qty": 25,
+   "watch": null
   },
   {
    "symbol": "SUNPHARMA",
    "rank": 18,
    "score": 56.7,
    "close": 2136.0,
-   "qty": 4
+   "qty": 4,
+   "watch": null
   },
   {
    "symbol": "APOLLOHOSP",
    "rank": 19,
    "score": 56.23,
    "close": 9618.0,
-   "qty": 1
+   "qty": 1,
+   "watch": null
   },
   {
    "symbol": "MCX",
    "rank": 20,
    "score": 56.21,
    "close": 3908.5,
-   "qty": 2
+   "qty": 2,
+   "watch": null
   }
  ],
  "sell": [],
@@ -694,6 +714,15 @@
    "held": false
   }
  ],
+ "watch": [
+  {
+   "symbol": "LAURUSLABS",
+   "rank": 4,
+   "held": false,
+   "reason": "LT-ASM stage 1",
+   "checked": null
+  }
+ ],
  "sleeve": {
   "capital": 200000,
   "base": 200000,
@@ -723,7 +752,8 @@
    "close": 13080.0,
    "qty": 1,
    "value": 13080,
-   "weight_pct": 6.54
+   "weight_pct": 6.54,
+   "watch": null
   },
   {
    "rank": 2,
@@ -734,7 +764,8 @@
    "close": 3361.3,
    "qty": 2,
    "value": 6723,
-   "weight_pct": 3.36
+   "weight_pct": 3.36,
+   "watch": null
   },
   {
    "rank": 3,
@@ -745,7 +776,8 @@
    "close": 2490.0,
    "qty": 4,
    "value": 9960,
-   "weight_pct": 4.98
+   "weight_pct": 4.98,
+   "watch": null
   },
   {
    "rank": 4,
@@ -756,7 +788,8 @@
    "close": 2687.0,
    "qty": 3,
    "value": 8061,
-   "weight_pct": 4.03
+   "weight_pct": 4.03,
+   "watch": "LT-ASM stage 1"
   },
   {
    "rank": 5,
@@ -767,7 +800,8 @@
    "close": 1034.0,
    "qty": 9,
    "value": 9306,
-   "weight_pct": 4.65
+   "weight_pct": 4.65,
+   "watch": null
   },
   {
    "rank": 6,
@@ -778,7 +812,8 @@
    "close": 27200.0,
    "qty": 1,
    "value": 27200,
-   "weight_pct": 13.6
+   "weight_pct": 13.6,
+   "watch": null
   },
   {
    "rank": 7,
@@ -789,7 +824,8 @@
    "close": 11193.0,
    "qty": 1,
    "value": 11193,
-   "weight_pct": 5.6
+   "weight_pct": 5.6,
+   "watch": null
   },
   {
    "rank": 8,
@@ -800,7 +836,8 @@
    "close": 417.0,
    "qty": 23,
    "value": 9591,
-   "weight_pct": 4.8
+   "weight_pct": 4.8,
+   "watch": null
   },
   {
    "rank": 9,
@@ -811,7 +848,8 @@
    "close": 1352.0,
    "qty": 7,
    "value": 9464,
-   "weight_pct": 4.73
+   "weight_pct": 4.73,
+   "watch": null
   },
   {
    "rank": 10,
@@ -822,7 +860,8 @@
    "close": 521.7,
    "qty": 19,
    "value": 9912,
-   "weight_pct": 4.96
+   "weight_pct": 4.96,
+   "watch": null
   },
   {
    "rank": 11,
@@ -833,7 +872,8 @@
    "close": 4255.0,
    "qty": 2,
    "value": 8510,
-   "weight_pct": 4.25
+   "weight_pct": 4.25,
+   "watch": null
   },
   {
    "rank": 12,
@@ -844,7 +884,8 @@
    "close": 1922.6,
    "qty": 5,
    "value": 9613,
-   "weight_pct": 4.81
+   "weight_pct": 4.81,
+   "watch": null
   },
   {
    "rank": 13,
@@ -855,7 +896,8 @@
    "close": 925.3,
    "qty": 10,
    "value": 9253,
-   "weight_pct": 4.63
+   "weight_pct": 4.63,
+   "watch": null
   },
   {
    "rank": 14,
@@ -866,7 +908,8 @@
    "close": 2290.0,
    "qty": 4,
    "value": 9160,
-   "weight_pct": 4.58
+   "weight_pct": 4.58,
+   "watch": null
   },
   {
    "rank": 15,
@@ -877,7 +920,8 @@
    "close": 2414.5,
    "qty": 4,
    "value": 9658,
-   "weight_pct": 4.83
+   "weight_pct": 4.83,
+   "watch": null
   },
   {
    "rank": 16,
@@ -888,7 +932,8 @@
    "close": 2855.0,
    "qty": 3,
    "value": 8565,
-   "weight_pct": 4.28
+   "weight_pct": 4.28,
+   "watch": null
   },
   {
    "rank": 17,
@@ -899,7 +944,8 @@
    "close": 385.6,
    "qty": 25,
    "value": 9640,
-   "weight_pct": 4.82
+   "weight_pct": 4.82,
+   "watch": null
   },
   {
    "rank": 18,
@@ -910,7 +956,8 @@
    "close": 2136.0,
    "qty": 4,
    "value": 8544,
-   "weight_pct": 4.27
+   "weight_pct": 4.27,
+   "watch": null
   },
   {
    "rank": 19,
@@ -921,7 +968,8 @@
    "close": 9618.0,
    "qty": 1,
    "value": 9618,
-   "weight_pct": 4.81
+   "weight_pct": 4.81,
+   "watch": null
   },
   {
    "rank": 20,
@@ -932,7 +980,8 @@
    "close": 3908.5,
    "qty": 2,
    "value": 7817,
-   "weight_pct": 3.91
+   "weight_pct": 3.91,
+   "watch": null
   }
  ],
  "table": [
@@ -949,7 +998,8 @@
    "rsi126": 65.4,
    "rsi252": 62.2,
    "score": 65.17,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 2,
@@ -964,7 +1014,8 @@
    "rsi126": 61.2,
    "rsi252": 58.7,
    "score": 61.67,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 3,
@@ -979,7 +1030,8 @@
    "rsi126": 61.5,
    "rsi252": 60.3,
    "score": 61.42,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 4,
@@ -994,7 +1046,8 @@
    "rsi126": 61.2,
    "rsi252": 61.2,
    "score": 60.79,
-   "held": false
+   "held": false,
+   "watch": "LT-ASM stage 1"
   },
   {
    "rank": 5,
@@ -1009,7 +1062,8 @@
    "rsi126": 60.9,
    "rsi252": 57.6,
    "score": 60.52,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 6,
@@ -1024,7 +1078,8 @@
    "rsi126": 58.8,
    "rsi252": 56.2,
    "score": 60.3,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 7,
@@ -1039,7 +1094,8 @@
    "rsi126": 59.3,
    "rsi252": 58.1,
    "score": 59.12,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 8,
@@ -1054,7 +1110,8 @@
    "rsi126": 58.7,
    "rsi252": 55.9,
    "score": 59.03,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 9,
@@ -1069,7 +1126,8 @@
    "rsi126": 58.2,
    "rsi252": 55.2,
    "score": 58.39,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 10,
@@ -1084,7 +1142,8 @@
    "rsi126": 57.6,
    "rsi252": 55.0,
    "score": 57.61,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 11,
@@ -1099,7 +1158,8 @@
    "rsi126": 57.6,
    "rsi252": 57.5,
    "score": 57.56,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 12,
@@ -1114,7 +1174,8 @@
    "rsi126": 57.4,
    "rsi252": 55.9,
    "score": 57.22,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 13,
@@ -1129,7 +1190,8 @@
    "rsi126": 56.9,
    "rsi252": 54.6,
    "score": 57.11,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 14,
@@ -1144,7 +1206,8 @@
    "rsi126": 56.9,
    "rsi252": 54.8,
    "score": 57.03,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 15,
@@ -1159,7 +1222,8 @@
    "rsi126": 56.8,
    "rsi252": 54.8,
    "score": 56.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 16,
@@ -1174,7 +1238,8 @@
    "rsi126": 57.0,
    "rsi252": 56.2,
    "score": 56.84,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 17,
@@ -1189,7 +1254,8 @@
    "rsi126": 56.9,
    "rsi252": 55.7,
    "score": 56.75,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 18,
@@ -1204,7 +1270,8 @@
    "rsi126": 56.3,
    "rsi252": 54.7,
    "score": 56.7,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 19,
@@ -1219,7 +1286,8 @@
    "rsi126": 56.0,
    "rsi252": 54.8,
    "score": 56.23,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 20,
@@ -1234,7 +1302,8 @@
    "rsi126": 56.2,
    "rsi252": 56.3,
    "score": 56.21,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 21,
@@ -1249,7 +1318,8 @@
    "rsi126": 55.4,
    "rsi252": 54.8,
    "score": 55.91,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 22,
@@ -1264,7 +1334,8 @@
    "rsi126": 55.8,
    "rsi252": 54.5,
    "score": 55.83,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 23,
@@ -1279,7 +1350,8 @@
    "rsi126": 55.4,
    "rsi252": 53.8,
    "score": 55.52,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 24,
@@ -1294,7 +1366,8 @@
    "rsi126": 55.3,
    "rsi252": 55.2,
    "score": 55.49,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 25,
@@ -1309,7 +1382,8 @@
    "rsi126": 55.4,
    "rsi252": 54.2,
    "score": 55.43,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 26,
@@ -1324,7 +1398,8 @@
    "rsi126": 55.5,
    "rsi252": 54.1,
    "score": 55.39,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 27,
@@ -1339,7 +1414,8 @@
    "rsi126": 54.9,
    "rsi252": 53.1,
    "score": 55.24,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 28,
@@ -1354,7 +1430,8 @@
    "rsi126": 55.0,
    "rsi252": 54.2,
    "score": 55.19,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 29,
@@ -1369,7 +1446,8 @@
    "rsi126": 55.0,
    "rsi252": 54.3,
    "score": 54.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 30,
@@ -1384,7 +1462,8 @@
    "rsi126": 54.7,
    "rsi252": 54.6,
    "score": 54.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 31,
@@ -1399,7 +1478,8 @@
    "rsi126": 55.0,
    "rsi252": 53.6,
    "score": 54.91,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 32,
@@ -1414,7 +1494,8 @@
    "rsi126": 54.8,
    "rsi252": 53.1,
    "score": 54.79,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 33,
@@ -1429,7 +1510,8 @@
    "rsi126": 54.9,
    "rsi252": 55.3,
    "score": 54.7,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 34,
@@ -1444,7 +1526,8 @@
    "rsi126": 54.6,
    "rsi252": 53.5,
    "score": 54.65,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 35,
@@ -1459,7 +1542,8 @@
    "rsi126": 54.4,
    "rsi252": 53.2,
    "score": 54.64,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 36,
@@ -1474,7 +1558,8 @@
    "rsi126": 54.2,
    "rsi252": 52.2,
    "score": 54.4,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 37,
@@ -1489,7 +1574,8 @@
    "rsi126": 53.9,
    "rsi252": 52.8,
    "score": 54.29,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 38,
@@ -1504,7 +1590,8 @@
    "rsi126": 54.3,
    "rsi252": 53.2,
    "score": 54.13,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 39,
@@ -1519,7 +1606,8 @@
    "rsi126": 53.5,
    "rsi252": 52.3,
    "score": 54.06,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 40,
@@ -1534,7 +1622,8 @@
    "rsi126": 53.4,
    "rsi252": 52.4,
    "score": 53.81,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 41,
@@ -1549,7 +1638,8 @@
    "rsi126": 54.0,
    "rsi252": 54.1,
    "score": 53.76,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 42,
@@ -1564,7 +1654,8 @@
    "rsi126": 53.9,
    "rsi252": 53.8,
    "score": 53.75,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 43,
@@ -1579,7 +1670,8 @@
    "rsi126": 53.7,
    "rsi252": 52.9,
    "score": 53.73,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 44,
@@ -1594,11 +1686,28 @@
    "rsi126": 53.7,
    "rsi252": 54.0,
    "score": 53.67,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
    "rank": 45,
    "rank_all": 45,
+   "tv_cr": 145.84,
+   "liquid": true,
+   "symbol": "WOCKPHARMA",
+   "name": "Wockhardt Ltd.",
+   "sector": "Healthcare",
+   "close": 2244.0,
+   "rsi63": 53.5,
+   "rsi126": 53.8,
+   "rsi252": 53.7,
+   "score": 53.66,
+   "held": false,
+   "watch": null
+  },
+  {
+   "rank": 46,
+   "rank_all": 46,
    "tv_cr": 814.82,
    "liquid": true,
    "symbol": "AXISBANK",
@@ -1609,11 +1718,12 @@
    "rsi126": 53.2,
    "rsi252": 52.5,
    "score": 53.37,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 46,
-   "rank_all": 46,
+   "rank": 47,
+   "rank_all": 47,
    "tv_cr": 155.25,
    "liquid": true,
    "symbol": "LODHA",
@@ -1624,11 +1734,12 @@
    "rsi126": 53.1,
    "rsi252": 51.8,
    "score": 53.27,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 47,
-   "rank_all": 47,
+   "rank": 48,
+   "rank_all": 48,
    "tv_cr": 299.8,
    "liquid": true,
    "symbol": "TVSMOTOR",
@@ -1639,11 +1750,12 @@
    "rsi126": 53.3,
    "rsi252": 53.8,
    "score": 53.21,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 48,
-   "rank_all": 48,
+   "rank": 49,
+   "rank_all": 49,
    "tv_cr": 509.81,
    "liquid": true,
    "symbol": "PAYTM",
@@ -1654,11 +1766,12 @@
    "rsi126": 53.5,
    "rsi252": 53.5,
    "score": 53.18,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 49,
-   "rank_all": 49,
+   "rank": 50,
+   "rank_all": 50,
    "tv_cr": 193.7,
    "liquid": true,
    "symbol": "CIPLA",
@@ -1669,11 +1782,12 @@
    "rsi126": 52.8,
    "rsi252": 51.6,
    "score": 53.05,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 50,
-   "rank_all": 50,
+   "rank": 51,
+   "rank_all": 51,
    "tv_cr": 682.04,
    "liquid": true,
    "symbol": "M&M",
@@ -1684,11 +1798,12 @@
    "rsi126": 52.5,
    "rsi252": 52.1,
    "score": 53.04,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 51,
-   "rank_all": 51,
+   "rank": 52,
+   "rank_all": 52,
    "tv_cr": 781.27,
    "liquid": true,
    "symbol": "BAJFINANCE",
@@ -1699,11 +1814,12 @@
    "rsi126": 52.9,
    "rsi252": 52.5,
    "score": 52.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 52,
-   "rank_all": 52,
+   "rank": 53,
+   "rank_all": 53,
    "tv_cr": 250.73,
    "liquid": true,
    "symbol": "MAXHEALTH",
@@ -1714,11 +1830,12 @@
    "rsi126": 52.4,
    "rsi252": 51.5,
    "score": 52.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 53,
-   "rank_all": 53,
+   "rank": 54,
+   "rank_all": 54,
    "tv_cr": 676.67,
    "liquid": true,
    "symbol": "LT",
@@ -1729,11 +1846,12 @@
    "rsi126": 52.7,
    "rsi252": 52.3,
    "score": 52.97,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 54,
-   "rank_all": 54,
+   "rank": 55,
+   "rank_all": 55,
    "tv_cr": 221.2,
    "liquid": true,
    "symbol": "MOTHERSON",
@@ -1744,11 +1862,12 @@
    "rsi126": 53.2,
    "rsi252": 53.5,
    "score": 52.96,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 55,
-   "rank_all": 55,
+   "rank": 56,
+   "rank_all": 56,
    "tv_cr": 373.89,
    "liquid": true,
    "symbol": "ADANIPORTS",
@@ -1759,11 +1878,12 @@
    "rsi126": 53.1,
    "rsi252": 53.1,
    "score": 52.92,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 56,
-   "rank_all": 56,
+   "rank": 57,
+   "rank_all": 57,
    "tv_cr": 266.85,
    "liquid": true,
    "symbol": "UNIONBANK",
@@ -1774,11 +1894,12 @@
    "rsi126": 53.1,
    "rsi252": 53.2,
    "score": 52.91,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 57,
-   "rank_all": 57,
+   "rank": 58,
+   "rank_all": 58,
    "tv_cr": 95.91,
    "liquid": true,
    "symbol": "ABCAPITAL",
@@ -1789,11 +1910,12 @@
    "rsi126": 52.9,
    "rsi252": 53.4,
    "score": 52.86,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 58,
-   "rank_all": 58,
+   "rank": 59,
+   "rank_all": 59,
    "tv_cr": 167.55,
    "liquid": true,
    "symbol": "BANKINDIA",
@@ -1804,11 +1926,12 @@
    "rsi126": 52.8,
    "rsi252": 52.5,
    "score": 52.81,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 59,
-   "rank_all": 59,
+   "rank": 60,
+   "rank_all": 60,
    "tv_cr": 205.7,
    "liquid": true,
    "symbol": "FEDERALBNK",
@@ -1819,11 +1942,12 @@
    "rsi126": 53.1,
    "rsi252": 54.3,
    "score": 52.8,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 60,
-   "rank_all": 60,
+   "rank": 61,
+   "rank_all": 61,
    "tv_cr": 166.26,
    "liquid": true,
    "symbol": "RADICO",
@@ -1834,11 +1958,12 @@
    "rsi126": 53.1,
    "rsi252": 54.0,
    "score": 52.64,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 61,
-   "rank_all": 61,
+   "rank": 62,
+   "rank_all": 62,
    "tv_cr": 264.85,
    "liquid": true,
    "symbol": "PERSISTENT",
@@ -1849,11 +1974,12 @@
    "rsi126": 52.5,
    "rsi252": 52.0,
    "score": 52.59,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 62,
-   "rank_all": 62,
+   "rank": 63,
+   "rank_all": 63,
    "tv_cr": 2091.82,
    "liquid": true,
    "symbol": "HDFCBANK",
@@ -1864,11 +1990,12 @@
    "rsi126": 52.0,
    "rsi252": 50.7,
    "score": 52.55,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 63,
-   "rank_all": 63,
+   "rank": 64,
+   "rank_all": 64,
    "tv_cr": 163.58,
    "liquid": true,
    "symbol": "GAIL",
@@ -1879,11 +2006,12 @@
    "rsi126": 52.5,
    "rsi252": 51.7,
    "score": 52.49,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 64,
-   "rank_all": 64,
+   "rank": 65,
+   "rank_all": 65,
    "tv_cr": 1033.42,
    "liquid": true,
    "symbol": "SBIN",
@@ -1894,11 +2022,12 @@
    "rsi126": 52.4,
    "rsi252": 52.8,
    "score": 52.47,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 65,
-   "rank_all": 65,
+   "rank": 66,
+   "rank_all": 66,
    "tv_cr": 219.23,
    "liquid": true,
    "symbol": "INDUSINDBK",
@@ -1909,11 +2038,12 @@
    "rsi126": 52.3,
    "rsi252": 50.8,
    "score": 52.24,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 66,
-   "rank_all": 66,
+   "rank": 67,
+   "rank_all": 67,
    "tv_cr": 155.19,
    "liquid": true,
    "symbol": "HINDPETRO",
@@ -1924,11 +2054,12 @@
    "rsi126": 51.6,
    "rsi252": 51.3,
    "score": 52.2,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 67,
-   "rank_all": 67,
+   "rank": 68,
+   "rank_all": 68,
    "tv_cr": 108.08,
    "liquid": true,
    "symbol": "FORTIS",
@@ -1939,11 +2070,12 @@
    "rsi126": 51.5,
    "rsi252": 51.8,
    "score": 52.15,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 68,
-   "rank_all": 68,
+   "rank": 69,
+   "rank_all": 69,
    "tv_cr": 245.0,
    "liquid": true,
    "symbol": "TRENT",
@@ -1954,11 +2086,12 @@
    "rsi126": 51.1,
    "rsi252": 49.2,
    "score": 52.1,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 69,
-   "rank_all": 69,
+   "rank": 70,
+   "rank_all": 70,
    "tv_cr": 352.72,
    "liquid": true,
    "symbol": "BAJAJ-AUTO",
@@ -1969,11 +2102,12 @@
    "rsi126": 52.0,
    "rsi252": 52.4,
    "score": 52.06,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 70,
-   "rank_all": 70,
+   "rank": 71,
+   "rank_all": 71,
    "tv_cr": 171.89,
    "liquid": true,
    "symbol": "HDFCAMC",
@@ -1984,11 +2118,12 @@
    "rsi126": 51.6,
    "rsi252": 51.6,
    "score": 52.0,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 71,
-   "rank_all": 71,
+   "rank": 72,
+   "rank_all": 72,
    "tv_cr": 389.75,
    "liquid": true,
    "symbol": "TITAN",
@@ -1999,11 +2134,12 @@
    "rsi126": 52.2,
    "rsi252": 52.7,
    "score": 51.97,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 72,
-   "rank_all": 72,
+   "rank": 73,
+   "rank_all": 73,
    "tv_cr": 215.82,
    "liquid": true,
    "symbol": "JSWSTEEL",
@@ -2014,11 +2150,12 @@
    "rsi126": 51.9,
    "rsi252": 52.4,
    "score": 51.88,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 73,
-   "rank_all": 73,
+   "rank": 74,
+   "rank_all": 74,
    "tv_cr": 68.72,
    "liquid": true,
    "symbol": "KFINTECH",
@@ -2029,11 +2166,12 @@
    "rsi126": 51.4,
    "rsi252": 50.8,
    "score": 51.83,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 74,
-   "rank_all": 74,
+   "rank": 75,
+   "rank_all": 75,
    "tv_cr": 146.07,
    "liquid": true,
    "symbol": "IOC",
@@ -2044,11 +2182,12 @@
    "rsi126": 51.3,
    "rsi252": 51.0,
    "score": 51.81,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 75,
-   "rank_all": 75,
+   "rank": 76,
+   "rank_all": 76,
    "tv_cr": 415.17,
    "liquid": true,
    "symbol": "HCLTECH",
@@ -2059,11 +2198,12 @@
    "rsi126": 51.7,
    "rsi252": 50.8,
    "score": 51.8,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 76,
-   "rank_all": 76,
+   "rank": 77,
+   "rank_all": 77,
    "tv_cr": 83.8,
    "liquid": true,
    "symbol": "DELHIVERY",
@@ -2074,11 +2214,12 @@
    "rsi126": 51.6,
    "rsi252": 51.1,
    "score": 51.75,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 77,
-   "rank_all": 77,
+   "rank": 78,
+   "rank_all": 78,
    "tv_cr": 381.36,
    "liquid": true,
    "symbol": "INDIGO",
@@ -2089,11 +2230,12 @@
    "rsi126": 51.6,
    "rsi252": 51.5,
    "score": 51.7,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 78,
-   "rank_all": 78,
+   "rank": 79,
+   "rank_all": 79,
    "tv_cr": 83.66,
    "liquid": true,
    "symbol": "PRESTIGE",
@@ -2104,11 +2246,12 @@
    "rsi126": 51.6,
    "rsi252": 51.3,
    "score": 51.67,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 79,
-   "rank_all": 79,
+   "rank": 80,
+   "rank_all": 80,
    "tv_cr": 77.12,
    "liquid": true,
    "symbol": "SIEMENS",
@@ -2119,11 +2262,12 @@
    "rsi126": 51.6,
    "rsi252": 51.5,
    "score": 51.66,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 80,
-   "rank_all": 80,
+   "rank": 81,
+   "rank_all": 81,
    "tv_cr": 169.71,
    "liquid": true,
    "symbol": "MAHABANK",
@@ -2134,11 +2278,12 @@
    "rsi126": 51.9,
    "rsi252": 52.7,
    "score": 51.58,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 81,
-   "rank_all": 81,
+   "rank": 82,
+   "rank_all": 82,
    "tv_cr": 111.49,
    "liquid": true,
    "symbol": "PIDILITIND",
@@ -2149,11 +2294,12 @@
    "rsi126": 51.4,
    "rsi252": 51.3,
    "score": 51.43,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 82,
-   "rank_all": 82,
+   "rank": 83,
+   "rank_all": 83,
    "tv_cr": 163.41,
    "liquid": true,
    "symbol": "GRASIM",
@@ -2164,11 +2310,12 @@
    "rsi126": 51.3,
    "rsi252": 51.8,
    "score": 51.33,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 83,
-   "rank_all": 83,
+   "rank": 84,
+   "rank_all": 84,
    "tv_cr": 204.46,
    "liquid": true,
    "symbol": "YESBANK",
@@ -2179,11 +2326,12 @@
    "rsi126": 50.7,
    "rsi252": 50.2,
    "score": 51.3,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 84,
-   "rank_all": 84,
+   "rank": 85,
+   "rank_all": 85,
    "tv_cr": 62.62,
    "liquid": true,
    "symbol": "PNBHOUSING",
@@ -2194,11 +2342,12 @@
    "rsi126": 51.5,
    "rsi252": 51.8,
    "score": 51.26,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 85,
-   "rank_all": 85,
+   "rank": 86,
+   "rank_all": 86,
    "tv_cr": 337.51,
    "liquid": true,
    "symbol": "POWERINDIA",
@@ -2209,11 +2358,12 @@
    "rsi126": 51.2,
    "rsi252": 52.5,
    "score": 51.12,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 86,
-   "rank_all": 86,
+   "rank": 87,
+   "rank_all": 87,
    "tv_cr": 87.8,
    "liquid": true,
    "symbol": "ICICIGI",
@@ -2224,11 +2374,12 @@
    "rsi126": 50.5,
    "rsi252": 50.0,
    "score": 51.09,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 87,
-   "rank_all": 87,
+   "rank": 88,
+   "rank_all": 88,
    "tv_cr": 249.47,
    "liquid": true,
    "symbol": "DRREDDY",
@@ -2239,11 +2390,12 @@
    "rsi126": 51.1,
    "rsi252": 51.1,
    "score": 51.01,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 88,
-   "rank_all": 88,
+   "rank": 89,
+   "rank_all": 89,
    "tv_cr": 1303.18,
    "liquid": true,
    "symbol": "BHARTIARTL",
@@ -2254,11 +2406,12 @@
    "rsi126": 50.9,
    "rsi252": 51.7,
    "score": 50.94,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 89,
-   "rank_all": 89,
+   "rank": 90,
+   "rank_all": 90,
    "tv_cr": 245.11,
    "liquid": true,
    "symbol": "POWERGRID",
@@ -2269,11 +2422,12 @@
    "rsi126": 50.3,
    "rsi252": 50.3,
    "score": 50.79,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 90,
-   "rank_all": 90,
+   "rank": 91,
+   "rank_all": 91,
    "tv_cr": 288.86,
    "liquid": true,
    "symbol": "HEROMOTOCO",
@@ -2284,11 +2438,12 @@
    "rsi126": 50.7,
    "rsi252": 51.3,
    "score": 50.78,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 91,
-   "rank_all": 91,
+   "rank": 92,
+   "rank_all": 92,
    "tv_cr": 383.8,
    "liquid": true,
    "symbol": "BEL",
@@ -2299,11 +2454,12 @@
    "rsi126": 50.5,
    "rsi252": 51.5,
    "score": 50.78,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 92,
-   "rank_all": 92,
+   "rank": 93,
+   "rank_all": 93,
    "tv_cr": 245.54,
    "liquid": true,
    "symbol": "CHOLAFIN",
@@ -2314,11 +2470,12 @@
    "rsi126": 50.7,
    "rsi252": 51.2,
    "score": 50.67,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 93,
-   "rank_all": 93,
+   "rank": 94,
+   "rank_all": 94,
    "tv_cr": 151.36,
    "liquid": true,
    "symbol": "IDFCFIRSTB",
@@ -2329,11 +2486,12 @@
    "rsi126": 50.8,
    "rsi252": 51.0,
    "score": 50.63,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 94,
-   "rank_all": 94,
+   "rank": 95,
+   "rank_all": 95,
    "tv_cr": 117.01,
    "liquid": true,
    "symbol": "LICHSGFIN",
@@ -2344,11 +2502,12 @@
    "rsi126": 50.7,
    "rsi252": 50.4,
    "score": 50.6,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 95,
-   "rank_all": 95,
+   "rank": 96,
+   "rank_all": 96,
    "tv_cr": 272.54,
    "liquid": true,
    "symbol": "HINDUNILVR",
@@ -2359,11 +2518,12 @@
    "rsi126": 50.2,
    "rsi252": 49.4,
    "score": 50.57,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 96,
-   "rank_all": 96,
+   "rank": 97,
+   "rank_all": 97,
    "tv_cr": 214.1,
    "liquid": true,
    "symbol": "APARINDS",
@@ -2374,11 +2534,12 @@
    "rsi126": 50.9,
    "rsi252": 52.2,
    "score": 50.56,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 97,
-   "rank_all": 97,
+   "rank": 98,
+   "rank_all": 98,
    "tv_cr": 845.6,
    "liquid": true,
    "symbol": "TCS",
@@ -2389,11 +2550,12 @@
    "rsi126": 50.2,
    "rsi252": 48.7,
    "score": 50.37,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 98,
-   "rank_all": 98,
+   "rank": 99,
+   "rank_all": 99,
    "tv_cr": 63.55,
    "liquid": true,
    "symbol": "NHPC",
@@ -2404,11 +2566,12 @@
    "rsi126": 50.1,
    "rsi252": 50.2,
    "score": 50.36,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 99,
-   "rank_all": 99,
+   "rank": 100,
+   "rank_all": 100,
    "tv_cr": 187.02,
    "liquid": true,
    "symbol": "BHARATFORG",
@@ -2419,11 +2582,12 @@
    "rsi126": 50.4,
    "rsi252": 51.6,
    "score": 50.31,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 100,
-   "rank_all": 100,
+   "rank": 101,
+   "rank_all": 101,
    "tv_cr": 39.03,
    "liquid": true,
    "symbol": "COROMANDEL",
@@ -2434,11 +2598,12 @@
    "rsi126": 49.9,
    "rsi252": 50.3,
    "score": 50.3,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 101,
-   "rank_all": 101,
+   "rank": 102,
+   "rank_all": 102,
    "tv_cr": 52.47,
    "liquid": true,
    "symbol": "ALKEM",
@@ -2449,11 +2614,12 @@
    "rsi126": 49.9,
    "rsi252": 50.3,
    "score": 50.21,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 102,
-   "rank_all": 102,
+   "rank": 103,
+   "rank_all": 103,
    "tv_cr": 181.83,
    "liquid": true,
    "symbol": "AUBANK",
@@ -2464,11 +2630,12 @@
    "rsi126": 50.1,
    "rsi252": 51.2,
    "score": 50.08,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 103,
-   "rank_all": 103,
+   "rank": 104,
+   "rank_all": 104,
    "tv_cr": 134.05,
    "liquid": true,
    "symbol": "TATACONSUM",
@@ -2479,11 +2646,12 @@
    "rsi126": 49.9,
    "rsi252": 50.2,
    "score": 50.0,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 104,
-   "rank_all": 104,
+   "rank": 105,
+   "rank_all": 105,
    "tv_cr": 140.09,
    "liquid": true,
    "symbol": "LUPIN",
@@ -2494,11 +2662,12 @@
    "rsi126": 49.6,
    "rsi252": 50.6,
    "score": 49.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 105,
-   "rank_all": 105,
+   "rank": 106,
+   "rank_all": 106,
    "tv_cr": 288.93,
    "liquid": true,
    "symbol": "ULTRACEMCO",
@@ -2509,11 +2678,12 @@
    "rsi126": 50.0,
    "rsi252": 50.5,
    "score": 49.98,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 106,
-   "rank_all": 106,
+   "rank": 107,
+   "rank_all": 107,
    "tv_cr": 128.96,
    "liquid": true,
    "symbol": "INDIANB",
@@ -2524,11 +2694,12 @@
    "rsi126": 50.2,
    "rsi252": 51.7,
    "score": 49.94,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 107,
-   "rank_all": 107,
+   "rank": 108,
+   "rank_all": 108,
    "tv_cr": 475.55,
    "liquid": true,
    "symbol": "ITC",
@@ -2539,11 +2710,12 @@
    "rsi126": 49.4,
    "rsi252": 48.1,
    "score": 49.91,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 108,
-   "rank_all": 108,
+   "rank": 109,
+   "rank_all": 109,
    "tv_cr": 92.11,
    "liquid": true,
    "symbol": "JINDALSTEL",
@@ -2554,11 +2726,28 @@
    "rsi126": 49.8,
    "rsi252": 50.7,
    "score": 49.85,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 109,
-   "rank_all": 109,
+   "rank": 110,
+   "rank_all": 110,
+   "tv_cr": 58.97,
+   "liquid": true,
+   "symbol": "HBLENGINE",
+   "name": "HBL Engineering Ltd.",
+   "sector": "Industrials",
+   "close": 738.4,
+   "rsi63": 49.1,
+   "rsi126": 49.7,
+   "rsi252": 50.6,
+   "score": 49.82,
+   "held": false,
+   "watch": null
+  },
+  {
+   "rank": 111,
+   "rank_all": 111,
    "tv_cr": 152.84,
    "liquid": true,
    "symbol": "CDSL",
@@ -2569,11 +2758,12 @@
    "rsi126": 49.7,
    "rsi252": 50.2,
    "score": 49.78,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 110,
-   "rank_all": 110,
+   "rank": 112,
+   "rank_all": 112,
    "tv_cr": 262.06,
    "liquid": true,
    "symbol": "GVT&D",
@@ -2584,11 +2774,12 @@
    "rsi126": 49.8,
    "rsi252": 51.7,
    "score": 49.66,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 111,
-   "rank_all": 111,
+   "rank": 113,
+   "rank_all": 113,
    "tv_cr": 55.78,
    "liquid": true,
    "symbol": "OBEROIRLTY",
@@ -2599,11 +2790,12 @@
    "rsi126": 49.7,
    "rsi252": 50.4,
    "score": 49.5,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 112,
-   "rank_all": 112,
+   "rank": 114,
+   "rank_all": 114,
    "tv_cr": 128.91,
    "liquid": true,
    "symbol": "HDFCLIFE",
@@ -2614,11 +2806,12 @@
    "rsi126": 49.0,
    "rsi252": 48.7,
    "score": 49.5,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 113,
-   "rank_all": 113,
+   "rank": 115,
+   "rank_all": 115,
    "tv_cr": 171.94,
    "liquid": true,
    "symbol": "BAJAJFINSV",
@@ -2629,11 +2822,12 @@
    "rsi126": 49.3,
    "rsi252": 49.8,
    "score": 49.46,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 114,
-   "rank_all": 114,
+   "rank": 116,
+   "rank_all": 116,
    "tv_cr": 457.41,
    "liquid": true,
    "symbol": "HINDALCO",
@@ -2644,11 +2838,12 @@
    "rsi126": 49.5,
    "rsi252": 51.1,
    "score": 49.46,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 115,
-   "rank_all": 115,
+   "rank": 117,
+   "rank_all": 117,
    "tv_cr": 369.64,
    "liquid": true,
    "symbol": "ADANIPOWER",
@@ -2659,11 +2854,28 @@
    "rsi126": 49.8,
    "rsi252": 51.6,
    "score": 49.46,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 116,
-   "rank_all": 116,
+   "rank": 118,
+   "rank_all": 118,
+   "tv_cr": 221.98,
+   "liquid": true,
+   "symbol": "TDPOWERSYS",
+   "name": "TD Power Systems Ltd.",
+   "sector": "Industrials",
+   "close": 575.15,
+   "rsi63": 46.6,
+   "rsi126": 49.9,
+   "rsi252": 51.8,
+   "score": 49.43,
+   "held": false,
+   "watch": null
+  },
+  {
+   "rank": 119,
+   "rank_all": 119,
    "tv_cr": 519.63,
    "liquid": true,
    "symbol": "MARUTI",
@@ -2674,11 +2886,12 @@
    "rsi126": 49.0,
    "rsi252": 49.8,
    "score": 49.3,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 117,
-   "rank_all": 117,
+   "rank": 120,
+   "rank_all": 120,
    "tv_cr": 101.92,
    "liquid": true,
    "symbol": "NAM-INDIA",
@@ -2689,11 +2902,12 @@
    "rsi126": 49.5,
    "rsi252": 51.1,
    "score": 49.28,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 118,
-   "rank_all": 118,
+   "rank": 121,
+   "rank_all": 121,
    "tv_cr": 124.24,
    "liquid": true,
    "symbol": "KARURVYSYA",
@@ -2704,11 +2918,12 @@
    "rsi126": 49.6,
    "rsi252": 51.6,
    "score": 49.17,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 119,
-   "rank_all": 119,
+   "rank": 122,
+   "rank_all": 122,
    "tv_cr": 65.15,
    "liquid": true,
    "symbol": "OIL",
@@ -2719,11 +2934,12 @@
    "rsi126": 49.2,
    "rsi252": 50.2,
    "score": 49.13,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 120,
-   "rank_all": 120,
+   "rank": 123,
+   "rank_all": 123,
    "tv_cr": 162.67,
    "liquid": true,
    "symbol": "HINDZINC",
@@ -2734,11 +2950,12 @@
    "rsi126": 49.2,
    "rsi252": 50.3,
    "score": 49.1,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 121,
-   "rank_all": 121,
+   "rank": 124,
+   "rank_all": 124,
    "tv_cr": 106.98,
    "liquid": true,
    "symbol": "MFSL",
@@ -2749,11 +2966,12 @@
    "rsi126": 48.6,
    "rsi252": 49.7,
    "score": 49.03,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 122,
-   "rank_all": 122,
+   "rank": 125,
+   "rank_all": 125,
    "tv_cr": 256.01,
    "liquid": true,
    "symbol": "COALINDIA",
@@ -2764,11 +2982,12 @@
    "rsi126": 49.0,
    "rsi252": 50.4,
    "score": 48.98,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 123,
-   "rank_all": 123,
+   "rank": 126,
+   "rank_all": 126,
    "tv_cr": 98.99,
    "liquid": true,
    "symbol": "LTF",
@@ -2779,11 +2998,12 @@
    "rsi126": 49.0,
    "rsi252": 50.7,
    "score": 48.97,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 124,
-   "rank_all": 124,
+   "rank": 127,
+   "rank_all": 127,
    "tv_cr": 172.32,
    "liquid": true,
    "symbol": "NESTLEIND",
@@ -2794,11 +3014,12 @@
    "rsi126": 49.0,
    "rsi252": 50.1,
    "score": 48.93,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 125,
-   "rank_all": 125,
+   "rank": 128,
+   "rank_all": 128,
    "tv_cr": 89.92,
    "liquid": true,
    "symbol": "CAMS",
@@ -2809,11 +3030,12 @@
    "rsi126": 48.8,
    "rsi252": 49.6,
    "score": 48.85,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 126,
-   "rank_all": 126,
+   "rank": 129,
+   "rank_all": 129,
    "tv_cr": 122.98,
    "liquid": true,
    "symbol": "BPCL",
@@ -2824,11 +3046,12 @@
    "rsi126": 48.7,
    "rsi252": 49.8,
    "score": 48.83,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 127,
-   "rank_all": 127,
+   "rank": 130,
+   "rank_all": 130,
    "tv_cr": 112.78,
    "liquid": true,
    "symbol": "GODREJPROP",
@@ -2839,11 +3062,12 @@
    "rsi126": 48.8,
    "rsi252": 48.9,
    "score": 48.77,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 128,
-   "rank_all": 128,
+   "rank": 131,
+   "rank_all": 131,
    "tv_cr": 178.84,
    "liquid": true,
    "symbol": "ASIANPAINT",
@@ -2854,11 +3078,12 @@
    "rsi126": 48.9,
    "rsi252": 49.3,
    "score": 48.73,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 129,
-   "rank_all": 129,
+   "rank": 132,
+   "rank_all": 132,
    "tv_cr": 85.54,
    "liquid": true,
    "symbol": "UNITDSPR",
@@ -2869,11 +3094,12 @@
    "rsi126": 48.9,
    "rsi252": 49.9,
    "score": 48.68,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 130,
-   "rank_all": 130,
+   "rank": 133,
+   "rank_all": 133,
    "tv_cr": 216.6,
    "liquid": true,
    "symbol": "WIPRO",
@@ -2884,11 +3110,12 @@
    "rsi126": 48.4,
    "rsi252": 48.2,
    "score": 48.68,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 131,
-   "rank_all": 131,
+   "rank": 134,
+   "rank_all": 134,
    "tv_cr": 297.01,
    "liquid": true,
    "symbol": "CANBK",
@@ -2899,11 +3126,12 @@
    "rsi126": 48.7,
    "rsi252": 50.2,
    "score": 48.61,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 132,
-   "rank_all": 132,
+   "rank": 135,
+   "rank_all": 135,
    "tv_cr": 134.32,
    "liquid": true,
    "symbol": "NAUKRI",
@@ -2914,11 +3142,12 @@
    "rsi126": 48.8,
    "rsi252": 49.3,
    "score": 48.59,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 133,
-   "rank_all": 133,
+   "rank": 136,
+   "rank_all": 136,
    "tv_cr": 56.77,
    "liquid": true,
    "symbol": "BLUESTARCO",
@@ -2929,11 +3158,12 @@
    "rsi126": 48.5,
    "rsi252": 49.4,
    "score": 48.54,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 134,
-   "rank_all": 134,
+   "rank": 137,
+   "rank_all": 137,
    "tv_cr": 162.15,
    "liquid": true,
    "symbol": "SBILIFE",
@@ -2944,11 +3174,12 @@
    "rsi126": 48.4,
    "rsi252": 49.6,
    "score": 48.5,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 135,
-   "rank_all": 135,
+   "rank": 138,
+   "rank_all": 138,
    "tv_cr": 167.24,
    "liquid": true,
    "symbol": "MPHASIS",
@@ -2959,11 +3190,12 @@
    "rsi126": 48.6,
    "rsi252": 49.2,
    "score": 48.48,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 136,
-   "rank_all": 136,
+   "rank": 139,
+   "rank_all": 139,
    "tv_cr": 122.93,
    "liquid": true,
    "symbol": "GMRAIRPORT",
@@ -2974,11 +3206,12 @@
    "rsi126": 48.5,
    "rsi252": 49.9,
    "score": 48.45,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 137,
-   "rank_all": 137,
+   "rank": 140,
+   "rank_all": 140,
    "tv_cr": 76.82,
    "liquid": true,
    "symbol": "JSWENERGY",
@@ -2989,11 +3222,12 @@
    "rsi126": 48.4,
    "rsi252": 49.3,
    "score": 48.45,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 138,
-   "rank_all": 138,
+   "rank": 141,
+   "rank_all": 141,
    "tv_cr": 84.89,
    "liquid": true,
    "symbol": "CUB",
@@ -3004,11 +3238,12 @@
    "rsi126": 48.7,
    "rsi252": 50.4,
    "score": 48.34,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 139,
-   "rank_all": 139,
+   "rank": 142,
+   "rank_all": 142,
    "tv_cr": 59.76,
    "liquid": true,
    "symbol": "PGEL",
@@ -3019,11 +3254,12 @@
    "rsi126": 48.4,
    "rsi252": 49.4,
    "score": 48.33,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 140,
-   "rank_all": 140,
+   "rank": 143,
+   "rank_all": 143,
    "tv_cr": 80.92,
    "liquid": true,
    "symbol": "SAGILITY",
@@ -3034,11 +3270,12 @@
    "rsi126": 48.5,
    "rsi252": 50.4,
    "score": 48.33,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 141,
-   "rank_all": 141,
+   "rank": 144,
+   "rank_all": 144,
    "tv_cr": 201.09,
    "liquid": true,
    "symbol": "CGPOWER",
@@ -3049,11 +3286,12 @@
    "rsi126": 48.6,
    "rsi252": 50.3,
    "score": 48.33,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 142,
-   "rank_all": 142,
+   "rank": 145,
+   "rank_all": 145,
    "tv_cr": 58.76,
    "liquid": true,
    "symbol": "SRF",
@@ -3064,11 +3302,12 @@
    "rsi126": 48.2,
    "rsi252": 49.0,
    "score": 48.31,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 143,
-   "rank_all": 143,
+   "rank": 146,
+   "rank_all": 146,
    "tv_cr": 272.07,
    "liquid": true,
    "symbol": "NTPC",
@@ -3079,11 +3318,12 @@
    "rsi126": 48.0,
    "rsi252": 49.4,
    "score": 48.27,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 144,
-   "rank_all": 144,
+   "rank": 147,
+   "rank_all": 147,
    "tv_cr": 238.42,
    "liquid": true,
    "symbol": "LICI",
@@ -3094,11 +3334,12 @@
    "rsi126": 48.4,
    "rsi252": 49.0,
    "score": 48.23,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 145,
-   "rank_all": 145,
+   "rank": 148,
+   "rank_all": 148,
    "tv_cr": 162.61,
    "liquid": true,
    "symbol": "OFSS",
@@ -3109,11 +3350,12 @@
    "rsi126": 48.7,
    "rsi252": 50.3,
    "score": 48.16,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 146,
-   "rank_all": 146,
+   "rank": 149,
+   "rank_all": 149,
    "tv_cr": 300.47,
    "liquid": true,
    "symbol": "POLICYBZR",
@@ -3124,11 +3366,12 @@
    "rsi126": 47.6,
    "rsi252": 48.4,
    "score": 48.13,
-   "held": false
+   "held": false,
+   "watch": "SPLIT? -36% on 2026-09-24, history may be unadjusted (last 252 sessions)"
   },
   {
-   "rank": 147,
-   "rank_all": 147,
+   "rank": 150,
+   "rank_all": 150,
    "tv_cr": 224.09,
    "liquid": true,
    "symbol": "ADANIENSOL",
@@ -3139,11 +3382,12 @@
    "rsi126": 48.8,
    "rsi252": 50.2,
    "score": 48.12,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 148,
-   "rank_all": 148,
+   "rank": 151,
+   "rank_all": 151,
    "tv_cr": 146.4,
    "liquid": true,
    "symbol": "LTM",
@@ -3154,11 +3398,12 @@
    "rsi126": 47.9,
    "rsi252": 48.3,
    "score": 48.0,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 149,
-   "rank_all": 149,
+   "rank": 152,
+   "rank_all": 152,
    "tv_cr": 174.96,
    "liquid": true,
    "symbol": "VBL",
@@ -3169,11 +3414,12 @@
    "rsi126": 47.9,
    "rsi252": 48.6,
    "score": 47.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 150,
-   "rank_all": 150,
+   "rank": 153,
+   "rank_all": 153,
    "tv_cr": 1207.4,
    "liquid": true,
    "symbol": "INFY",
@@ -3184,11 +3430,12 @@
    "rsi126": 47.8,
    "rsi252": 47.8,
    "score": 47.94,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 151,
-   "rank_all": 151,
+   "rank": 154,
+   "rank_all": 154,
    "tv_cr": 364.27,
    "liquid": true,
    "symbol": "DIXON",
@@ -3199,11 +3446,12 @@
    "rsi126": 47.9,
    "rsi252": 49.1,
    "score": 47.76,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 152,
-   "rank_all": 152,
+   "rank": 155,
+   "rank_all": 155,
    "tv_cr": 122.36,
    "liquid": true,
    "symbol": "INDUSTOWER",
@@ -3214,11 +3462,12 @@
    "rsi126": 47.9,
    "rsi252": 49.6,
    "score": 47.76,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 153,
-   "rank_all": 153,
+   "rank": 156,
+   "rank_all": 156,
    "tv_cr": 105.75,
    "liquid": true,
    "symbol": "UJJIVANSFB",
@@ -3229,11 +3478,12 @@
    "rsi126": 47.9,
    "rsi252": 49.7,
    "score": 47.55,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 154,
-   "rank_all": 154,
+   "rank": 157,
+   "rank_all": 157,
    "tv_cr": 201.28,
    "liquid": true,
    "symbol": "ONGC",
@@ -3244,11 +3494,12 @@
    "rsi126": 47.4,
    "rsi252": 49.1,
    "score": 47.55,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 155,
-   "rank_all": 155,
+   "rank": 158,
+   "rank_all": 158,
    "tv_cr": 116.17,
    "liquid": true,
    "symbol": "TATAELXSI",
@@ -3259,11 +3510,12 @@
    "rsi126": 47.2,
    "rsi252": 46.9,
    "score": 47.53,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 156,
-   "rank_all": 156,
+   "rank": 159,
+   "rank_all": 159,
    "tv_cr": 224.26,
    "liquid": true,
    "symbol": "CUMMINSIND",
@@ -3274,11 +3526,12 @@
    "rsi126": 47.5,
    "rsi252": 49.9,
    "score": 47.52,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 157,
-   "rank_all": 157,
+   "rank": 160,
+   "rank_all": 160,
    "tv_cr": 566.69,
    "liquid": true,
    "symbol": "SHRIRAMFIN",
@@ -3289,11 +3542,12 @@
    "rsi126": 47.8,
    "rsi252": 50.2,
    "score": 47.5,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 158,
-   "rank_all": 158,
+   "rank": 161,
+   "rank_all": 161,
    "tv_cr": 263.56,
    "liquid": true,
    "symbol": "POLYCAB",
@@ -3304,11 +3558,12 @@
    "rsi126": 47.6,
    "rsi252": 49.7,
    "score": 47.47,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 159,
-   "rank_all": 159,
+   "rank": 162,
+   "rank_all": 162,
    "tv_cr": 1931.28,
    "liquid": true,
    "symbol": "RELIANCE",
@@ -3319,11 +3574,12 @@
    "rsi126": 47.4,
    "rsi252": 48.5,
    "score": 47.4,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 160,
-   "rank_all": 160,
+   "rank": 163,
+   "rank_all": 163,
    "tv_cr": 85.47,
    "liquid": true,
    "symbol": "CROMPTON",
@@ -3334,11 +3590,28 @@
    "rsi126": 47.0,
    "rsi252": 47.1,
    "score": 47.31,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 161,
-   "rank_all": 161,
+   "rank": 164,
+   "rank_all": 164,
+   "tv_cr": 50.96,
+   "liquid": true,
+   "symbol": "LLOYDSME",
+   "name": "Lloyds Metals And Energy Ltd.",
+   "sector": "Basic Materials",
+   "close": 1490.6,
+   "rsi63": 43.7,
+   "rsi126": 47.8,
+   "rsi252": 50.3,
+   "score": 47.3,
+   "held": false,
+   "watch": null
+  },
+  {
+   "rank": 165,
+   "rank_all": 165,
    "tv_cr": 165.43,
    "liquid": true,
    "symbol": "NATIONALUM",
@@ -3349,11 +3622,12 @@
    "rsi126": 47.5,
    "rsi252": 50.0,
    "score": 47.3,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 162,
-   "rank_all": 162,
+   "rank": 166,
+   "rank_all": 166,
    "tv_cr": 117.26,
    "liquid": true,
    "symbol": "DMART",
@@ -3364,11 +3638,12 @@
    "rsi126": 47.0,
    "rsi252": 48.0,
    "score": 47.24,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 163,
-   "rank_all": 163,
+   "rank": 167,
+   "rank_all": 167,
    "tv_cr": 98.82,
    "liquid": true,
    "symbol": "AMBER",
@@ -3379,11 +3654,12 @@
    "rsi126": 47.2,
    "rsi252": 49.1,
    "score": 47.12,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 164,
-   "rank_all": 164,
+   "rank": 168,
+   "rank_all": 168,
    "tv_cr": 218.05,
    "liquid": true,
    "symbol": "SAIL",
@@ -3394,11 +3670,12 @@
    "rsi126": 47.5,
    "rsi252": 49.7,
    "score": 46.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 165,
-   "rank_all": 165,
+   "rank": 169,
+   "rank_all": 169,
    "tv_cr": 93.7,
    "liquid": true,
    "symbol": "BDL",
@@ -3409,11 +3686,12 @@
    "rsi126": 46.7,
    "rsi252": 48.4,
    "score": 46.93,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 166,
-   "rank_all": 166,
+   "rank": 170,
+   "rank_all": 170,
    "tv_cr": 51.27,
    "liquid": true,
    "symbol": "DABUR",
@@ -3424,11 +3702,12 @@
    "rsi126": 46.7,
    "rsi252": 47.2,
    "score": 46.89,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 167,
-   "rank_all": 167,
+   "rank": 171,
+   "rank_all": 171,
    "tv_cr": 140.13,
    "liquid": true,
    "symbol": "BANDHANBNK",
@@ -3439,11 +3718,28 @@
    "rsi126": 47.2,
    "rsi252": 48.3,
    "score": 46.86,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 168,
-   "rank_all": 168,
+   "rank": 172,
+   "rank_all": 172,
+   "tv_cr": 532.3,
+   "liquid": true,
+   "symbol": "CUPID",
+   "name": "Cupid Ltd.",
+   "sector": "Consumer Defensive",
+   "close": 198.15,
+   "rsi63": 41.3,
+   "rsi126": 47.8,
+   "rsi252": 51.5,
+   "score": 46.83,
+   "held": false,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "rank": 173,
+   "rank_all": 173,
    "tv_cr": 120.13,
    "liquid": true,
    "symbol": "HYUNDAI",
@@ -3454,11 +3750,12 @@
    "rsi126": 46.9,
    "rsi252": 49.0,
    "score": 46.66,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 169,
-   "rank_all": 169,
+   "rank": 174,
+   "rank_all": 174,
    "tv_cr": 86.68,
    "liquid": true,
    "symbol": "VOLTAS",
@@ -3469,11 +3766,12 @@
    "rsi126": 46.6,
    "rsi252": 47.9,
    "score": 46.61,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 170,
-   "rank_all": 170,
+   "rank": 175,
+   "rank_all": 175,
    "tv_cr": 190.51,
    "liquid": true,
    "symbol": "MUTHOOTFIN",
@@ -3484,11 +3782,12 @@
    "rsi126": 46.3,
    "rsi252": 48.6,
    "score": 46.42,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 171,
-   "rank_all": 171,
+   "rank": 176,
+   "rank_all": 176,
    "tv_cr": 152.23,
    "liquid": true,
    "symbol": "KEI",
@@ -3499,11 +3798,12 @@
    "rsi126": 46.3,
    "rsi252": 48.6,
    "score": 46.31,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 172,
-   "rank_all": 172,
+   "rank": 177,
+   "rank_all": 177,
    "tv_cr": 247.78,
    "liquid": true,
    "symbol": "ASHOKLEY",
@@ -3514,11 +3814,12 @@
    "rsi126": 46.6,
    "rsi252": 49.1,
    "score": 46.23,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 173,
-   "rank_all": 173,
+   "rank": 178,
+   "rank_all": 178,
    "tv_cr": 66.5,
    "liquid": true,
    "symbol": "JUBLFOOD",
@@ -3529,11 +3830,12 @@
    "rsi126": 46.1,
    "rsi252": 47.1,
    "score": 46.21,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 174,
-   "rank_all": 174,
+   "rank": 179,
+   "rank_all": 179,
    "tv_cr": 124.06,
    "liquid": true,
    "symbol": "BRITANNIA",
@@ -3544,11 +3846,12 @@
    "rsi126": 45.9,
    "rsi252": 47.7,
    "score": 46.09,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 175,
-   "rank_all": 175,
+   "rank": 180,
+   "rank_all": 180,
    "tv_cr": 256.49,
    "liquid": true,
    "symbol": "ADANIGREEN",
@@ -3559,11 +3862,12 @@
    "rsi126": 46.8,
    "rsi252": 48.5,
    "score": 46.03,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 176,
-   "rank_all": 176,
+   "rank": 181,
+   "rank_all": 181,
    "tv_cr": 49.23,
    "liquid": true,
    "symbol": "SHREECEM",
@@ -3574,11 +3878,12 @@
    "rsi126": 46.0,
    "rsi252": 47.5,
    "score": 45.92,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 177,
-   "rank_all": 177,
+   "rank": 182,
+   "rank_all": 182,
    "tv_cr": 328.98,
    "liquid": true,
    "symbol": "SWIGGY",
@@ -3589,11 +3894,12 @@
    "rsi126": 45.4,
    "rsi252": 46.3,
    "score": 45.84,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 178,
-   "rank_all": 178,
+   "rank": 183,
+   "rank_all": 183,
    "tv_cr": 358.24,
    "liquid": true,
    "symbol": "IDEA",
@@ -3604,11 +3910,12 @@
    "rsi126": 46.7,
    "rsi252": 49.0,
    "score": 45.83,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 179,
-   "rank_all": 179,
+   "rank": 184,
+   "rank_all": 184,
    "tv_cr": 96.74,
    "liquid": true,
    "symbol": "RECLTD",
@@ -3619,11 +3926,12 @@
    "rsi126": 45.8,
    "rsi252": 47.6,
    "score": 45.78,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 180,
-   "rank_all": 180,
+   "rank": 185,
+   "rank_all": 185,
    "tv_cr": 367.81,
    "liquid": true,
    "symbol": "TATASTEEL",
@@ -3634,11 +3942,12 @@
    "rsi126": 46.0,
    "rsi252": 48.7,
    "score": 45.76,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 181,
-   "rank_all": 181,
+   "rank": 186,
+   "rank_all": 186,
    "tv_cr": 216.23,
    "liquid": true,
    "symbol": "PFC",
@@ -3649,11 +3958,12 @@
    "rsi126": 45.6,
    "rsi252": 48.0,
    "score": 45.7,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 182,
-   "rank_all": 182,
+   "rank": 187,
+   "rank_all": 187,
    "tv_cr": 117.0,
    "liquid": true,
    "symbol": "MAZDOCK",
@@ -3664,11 +3974,12 @@
    "rsi126": 45.4,
    "rsi252": 48.0,
    "score": 45.67,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 183,
-   "rank_all": 183,
+   "rank": 188,
+   "rank_all": 188,
    "tv_cr": 161.05,
    "liquid": true,
    "symbol": "TATAPOWER",
@@ -3679,11 +3990,12 @@
    "rsi126": 45.4,
    "rsi252": 47.7,
    "score": 45.47,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 184,
-   "rank_all": 184,
+   "rank": 189,
+   "rank_all": 189,
    "tv_cr": 66.55,
    "liquid": true,
    "symbol": "HAVELLS",
@@ -3694,11 +4006,12 @@
    "rsi126": 45.3,
    "rsi252": 46.5,
    "score": 45.47,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 185,
-   "rank_all": 185,
+   "rank": 190,
+   "rank_all": 190,
    "tv_cr": 74.91,
    "liquid": true,
    "symbol": "VMM",
@@ -3709,11 +4022,12 @@
    "rsi126": 45.0,
    "rsi252": 47.4,
    "score": 45.45,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 186,
-   "rank_all": 186,
+   "rank": 191,
+   "rank_all": 191,
    "tv_cr": 144.63,
    "liquid": true,
    "symbol": "MANAPPURAM",
@@ -3724,11 +4038,12 @@
    "rsi126": 45.6,
    "rsi252": 48.5,
    "score": 45.26,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 187,
-   "rank_all": 187,
+   "rank": 192,
+   "rank_all": 192,
    "tv_cr": 94.42,
    "liquid": true,
    "symbol": "GODREJCP",
@@ -3739,11 +4054,12 @@
    "rsi126": 45.1,
    "rsi252": 46.8,
    "score": 45.23,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 188,
-   "rank_all": 188,
+   "rank": 193,
+   "rank_all": 193,
    "tv_cr": 60.07,
    "liquid": true,
    "symbol": "SUPREMEIND",
@@ -3754,11 +4070,12 @@
    "rsi126": 45.4,
    "rsi252": 47.3,
    "score": 45.19,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 189,
-   "rank_all": 189,
+   "rank": 194,
+   "rank_all": 194,
    "tv_cr": 239.89,
    "liquid": true,
    "symbol": "APLAPOLLO",
@@ -3769,11 +4086,12 @@
    "rsi126": 45.5,
    "rsi252": 48.2,
    "score": 45.15,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 190,
-   "rank_all": 190,
+   "rank": 195,
+   "rank_all": 195,
    "tv_cr": 73.16,
    "liquid": true,
    "symbol": "KPITTECH",
@@ -3784,11 +4102,12 @@
    "rsi126": 44.1,
    "rsi252": 45.3,
    "score": 45.02,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 191,
-   "rank_all": 191,
+   "rank": 196,
+   "rank_all": 196,
    "tv_cr": 61.0,
    "liquid": true,
    "symbol": "COLPAL",
@@ -3799,11 +4118,12 @@
    "rsi126": 45.0,
    "rsi252": 46.4,
    "score": 44.99,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 192,
-   "rank_all": 192,
+   "rank": 197,
+   "rank_all": 197,
    "tv_cr": 351.67,
    "liquid": true,
    "symbol": "ADANIENT",
@@ -3814,11 +4134,12 @@
    "rsi126": 45.9,
    "rsi252": 48.2,
    "score": 44.95,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 193,
-   "rank_all": 193,
+   "rank": 198,
+   "rank_all": 198,
    "tv_cr": 40.08,
    "liquid": true,
    "symbol": "NBCC",
@@ -3829,11 +4150,12 @@
    "rsi126": 44.8,
    "rsi252": 47.5,
    "score": 44.8,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 194,
-   "rank_all": 194,
+   "rank": 199,
+   "rank_all": 199,
    "tv_cr": 88.31,
    "liquid": true,
    "symbol": "NMDC",
@@ -3844,11 +4166,12 @@
    "rsi126": 45.1,
    "rsi252": 48.2,
    "score": 44.79,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 195,
-   "rank_all": 195,
+   "rank": 200,
+   "rank_all": 200,
    "tv_cr": 35.05,
    "liquid": true,
    "symbol": "GODFRYPHLP",
@@ -3859,11 +4182,12 @@
    "rsi126": 44.9,
    "rsi252": 47.7,
    "score": 44.72,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 196,
-   "rank_all": 196,
+   "rank": 201,
+   "rank_all": 201,
    "tv_cr": 244.34,
    "liquid": true,
    "symbol": "JIOFIN",
@@ -3874,11 +4198,12 @@
    "rsi126": 44.7,
    "rsi252": 46.9,
    "score": 44.66,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 197,
-   "rank_all": 197,
+   "rank": 202,
+   "rank_all": 202,
    "tv_cr": 72.23,
    "liquid": true,
    "symbol": "IRFC",
@@ -3889,11 +4214,12 @@
    "rsi126": 44.1,
    "rsi252": 46.4,
    "score": 44.56,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 198,
-   "rank_all": 198,
+   "rank": 203,
+   "rank_all": 203,
    "tv_cr": 106.17,
    "liquid": true,
    "symbol": "UPL",
@@ -3904,11 +4230,12 @@
    "rsi126": 44.6,
    "rsi252": 46.8,
    "score": 44.42,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 199,
-   "rank_all": 199,
+   "rank": 204,
+   "rank_all": 204,
    "tv_cr": 51.27,
    "liquid": true,
    "symbol": "SBICARD",
@@ -3919,11 +4246,12 @@
    "rsi126": 44.2,
    "rsi252": 46.0,
    "score": 44.31,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 200,
-   "rank_all": 200,
+   "rank": 205,
+   "rank_all": 205,
    "tv_cr": 93.63,
    "liquid": true,
    "symbol": "COCHINSHIP",
@@ -3934,11 +4262,12 @@
    "rsi126": 44.3,
    "rsi252": 47.2,
    "score": 44.13,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 201,
-   "rank_all": 201,
+   "rank": 206,
+   "rank_all": 206,
    "tv_cr": 42.9,
    "liquid": true,
    "symbol": "CONCOR",
@@ -3949,11 +4278,12 @@
    "rsi126": 44.4,
    "rsi252": 46.0,
    "score": 44.12,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 202,
-   "rank_all": 202,
+   "rank": 207,
+   "rank_all": 207,
    "tv_cr": 251.8,
    "liquid": true,
    "symbol": "VEDL",
@@ -3964,11 +4294,12 @@
    "rsi126": 43.6,
    "rsi252": 46.1,
    "score": 44.03,
-   "held": false
+   "held": false,
+   "watch": "SPLIT? -65% on 2026-04-30, history may be unadjusted (last 252 sessions)"
   },
   {
-   "rank": 203,
-   "rank_all": 203,
+   "rank": 208,
+   "rank_all": 208,
    "tv_cr": 66.4,
    "liquid": true,
    "symbol": "PAGEIND",
@@ -3979,11 +4310,12 @@
    "rsi126": 43.9,
    "rsi252": 46.3,
    "score": 43.52,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 204,
-   "rank_all": 204,
+   "rank": 209,
+   "rank_all": 209,
    "tv_cr": 65.03,
    "liquid": true,
    "symbol": "TIINDIA",
@@ -3994,11 +4326,12 @@
    "rsi126": 43.9,
    "rsi252": 46.4,
    "score": 43.52,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 205,
-   "rank_all": 205,
+   "rank": 210,
+   "rank_all": 210,
    "tv_cr": 87.5,
    "liquid": true,
    "symbol": "RVNL",
@@ -4009,11 +4342,12 @@
    "rsi126": 43.1,
    "rsi252": 46.0,
    "score": 43.5,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 206,
-   "rank_all": 206,
+   "rank": 211,
+   "rank_all": 211,
    "tv_cr": 88.59,
    "liquid": true,
    "symbol": "PREMIERENE",
@@ -4024,11 +4358,12 @@
    "rsi126": 44.0,
    "rsi252": 47.6,
    "score": 43.48,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 207,
-   "rank_all": 207,
+   "rank": 212,
+   "rank_all": 212,
    "tv_cr": 201.22,
    "liquid": true,
    "symbol": "KAYNES",
@@ -4039,11 +4374,12 @@
    "rsi126": 43.5,
    "rsi252": 46.3,
    "score": 43.29,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 208,
-   "rank_all": 208,
+   "rank": 213,
+   "rank_all": 213,
    "tv_cr": 45.36,
    "liquid": true,
    "symbol": "ASTRAL",
@@ -4054,11 +4390,12 @@
    "rsi126": 43.5,
    "rsi252": 46.2,
    "score": 42.87,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 209,
-   "rank_all": 209,
+   "rank": 214,
+   "rank_all": 214,
    "tv_cr": 99.55,
    "liquid": true,
    "symbol": "AMBUJACEM",
@@ -4069,11 +4406,12 @@
    "rsi126": 42.8,
    "rsi252": 45.4,
    "score": 42.73,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 210,
-   "rank_all": 210,
+   "rank": 215,
+   "rank_all": 215,
    "tv_cr": 221.28,
    "liquid": true,
    "symbol": "TMPV",
@@ -4084,11 +4422,12 @@
    "rsi126": 42.4,
    "rsi252": 44.1,
    "score": 42.62,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 211,
-   "rank_all": 211,
+   "rank": 216,
+   "rank_all": 216,
    "tv_cr": 149.26,
    "liquid": true,
    "symbol": "WAAREEENER",
@@ -4099,11 +4438,12 @@
    "rsi126": 42.4,
    "rsi252": 47.0,
    "score": 42.06,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 212,
-   "rank_all": 212,
+   "rank": 217,
+   "rank_all": 217,
    "tv_cr": 195.97,
    "liquid": true,
    "symbol": "SUZLON",
@@ -4114,26 +4454,12 @@
    "rsi126": 42.0,
    "rsi252": 45.8,
    "score": 41.8,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 213,
-   "rank_all": 213,
-   "tv_cr": 71.78,
-   "liquid": true,
-   "symbol": "INOXWIND",
-   "name": "Inox Wind Ltd.",
-   "sector": "Industrials",
-   "close": 46.53,
-   "rsi63": 38.3,
-   "rsi126": 41.1,
-   "rsi252": 44.7,
-   "score": 41.36,
-   "held": false
-  },
-  {
-   "rank": 214,
-   "rank_all": 214,
+   "rank": 218,
+   "rank_all": 218,
    "tv_cr": 150.9,
    "liquid": true,
    "symbol": "PATANJALI",
@@ -4144,11 +4470,12 @@
    "rsi126": 40.2,
    "rsi252": 43.7,
    "score": 40.37,
-   "held": false
+   "held": false,
+   "watch": null
   },
   {
-   "rank": 215,
-   "rank_all": 215,
+   "rank": 219,
+   "rank_all": 219,
    "tv_cr": 97.7,
    "liquid": true,
    "symbol": "PIIND",
@@ -4159,7 +4486,8 @@
    "rsi126": 37.5,
    "rsi252": 41.9,
    "score": 37.42,
-   "held": false
+   "held": false,
+   "watch": null
   }
  ],
  "warnings": {
@@ -4167,7 +4495,9 @@
   "excluded": {
    "ATHERENERG": "short history: 412 closes",
    "ENRIN": "short history: 380 closes",
-   "ICICILIFE": "short history: 113 closes"
+   "GROWW": "short history: 281 closes",
+   "ICICILIFE": "short history: 113 closes",
+   "LENSKART": "short history: 283 closes"
   },
   "blanked": {
    "MOTILALOFS": "1 bad-move close(s) blanked",

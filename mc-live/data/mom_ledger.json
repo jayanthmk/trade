@@ -9,112 +9,112 @@
    "weekly": true,
    "sell": [],
    "buy": [
+    "BLISSGVS",
     "NRL",
     "MENONBE",
-    "SANSERA",
-    "CPPLUS",
-    "MTARTECH",
-    "SHILPAMED",
-    "WELCORP",
-    "DIACABS",
-    "ATHERENERG",
-    "SKYGOLD",
+    "INDSWFTLAB",
+    "TBZ",
+    "SCPL",
+    "KAPSTON",
+    "SBCL",
+    "RAYMOND",
     "SPORTKING",
     "AEROFLEX",
-    "ACUTAAS",
     "BODALCHEM",
-    "YASHO",
     "SSWL",
-    "AETHER",
     "ROSSTECH",
-    "ICIL",
-    "UFBL"
+    "MBAPL",
+    "KRISHANA",
+    "DEEDEV",
+    "ZIMLAB",
+    "NITINSPIN",
+    "UNITEDPOLY"
    ],
    "ranks": {
-    "NRL": {
+    "BLISSGVS": {
      "rank": 1,
+     "score": 340.0
+    },
+    "NRL": {
+     "rank": 2,
      "score": 272.5
     },
     "MENONBE": {
-     "rank": 2,
+     "rank": 3,
      "score": 240.2
     },
-    "SANSERA": {
-     "rank": 3,
-     "score": 227.5
-    },
-    "CPPLUS": {
+    "INDSWFTLAB": {
      "rank": 4,
-     "score": 207.4
+     "score": 234.9
     },
-    "MTARTECH": {
+    "TBZ": {
      "rank": 5,
-     "score": 197.4
+     "score": 229.9
     },
-    "SHILPAMED": {
+    "SCPL": {
      "rank": 6,
-     "score": 192.9
+     "score": 222.9
     },
-    "WELCORP": {
+    "KAPSTON": {
      "rank": 7,
-     "score": 188.9
+     "score": 194.5
     },
-    "DIACABS": {
+    "SBCL": {
      "rank": 8,
-     "score": 179.8
+     "score": 165.0
     },
-    "ATHERENERG": {
+    "RAYMOND": {
      "rank": 9,
-     "score": 177.9
-    },
-    "SKYGOLD": {
-     "rank": 10,
-     "score": 167.5
+     "score": 163.0
     },
     "SPORTKING": {
-     "rank": 11,
+     "rank": 10,
      "score": 159.3
     },
     "AEROFLEX": {
-     "rank": 12,
+     "rank": 11,
      "score": 158.9
     },
-    "ACUTAAS": {
-     "rank": 13,
-     "score": 149.8
-    },
     "BODALCHEM": {
-     "rank": 14,
+     "rank": 12,
      "score": 148.9
     },
-    "YASHO": {
-     "rank": 15,
-     "score": 148.3
-    },
     "SSWL": {
-     "rank": 16,
+     "rank": 13,
      "score": 145.4
     },
-    "AETHER": {
-     "rank": 17,
-     "score": 145.3
-    },
     "ROSSTECH": {
-     "rank": 18,
+     "rank": 14,
      "score": 144.1
     },
-    "ICIL": {
-     "rank": 19,
-     "score": 143.9
+    "MBAPL": {
+     "rank": 15,
+     "score": 142.8
     },
-    "UFBL": {
+    "KRISHANA": {
+     "rank": 16,
+     "score": 140.7
+    },
+    "DEEDEV": {
+     "rank": 17,
+     "score": 137.8
+    },
+    "ZIMLAB": {
+     "rank": 18,
+     "score": 132.2
+    },
+    "NITINSPIN": {
+     "rank": 19,
+     "score": 131.5
+    },
+    "UNITEDPOLY": {
      "rank": 20,
-     "score": 143.0
+     "score": 128.4
     }
    },
    "slot_rs": 10000,
    "equity": 200000
   }
  ],
- "updated": "2027-01-01T00:01:50+05:30"
+ "updated": "2027-01-01T00:48:21+05:30"
 }
