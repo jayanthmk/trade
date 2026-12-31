@@ -24,6 +24,19 @@
     "tenths": 4
    }
   ],
-  "wheel_bands_basis": "same as IC (user 2026-12-30): tenths of one lot per week by depth; a depth between steps takes the lower step; whole shares rounded down, at least 1, capped at the shares missing to one lot"
+  "wheel_bands_basis": "same as IC (user 2026-12-30): tenths of one lot per week by depth; a depth between steps takes the lower step; whole shares rounded down, at least 1, capped at the shares missing to one lot",
+  "wheel_extra": [
+   "APOLLOHOSP",
+   "ANGELONE"
+  ],
+  "wheel_extra_basis": "user 2026-12-31: wheel stocks outside the option-book universe (cc_config.json); shares from the holdings snapshot, lot from NSE's lot file; their open calls are not tracked by the engine",
+  "wheel_exclude": [
+   "SIEMENS",
+   "HCLTECH",
+   "BPCL",
+   "BANKINDIA",
+   "INFY"
+  ],
+  "wheel_exclude_basis": "user 2026-12-31: dropped from the wheel; they stay in the option book (cc_config.json) so their open legs are still tracked"
  }
 }

@@ -5,6 +5,8 @@
 Source: daily candles from the price feed (about 1 year; today's bar is dropped until 15:45 IST). Shares held and the F&O lot come from covered_call_signals.json
 (holdings snapshot + NSE lot file), so run it after compute_covered_call.py (refresh_nd.py does). Writes data/nd_wheel.json (what the Options > Wheel tab reads). Information only.
 """
+import csv
+import io
 import json
 import sys
 import time
@@ -46,10 +48,31 @@ def fetch(feed, tries=4):
     return None
 
 
+def extra_lots(syms):
+    """Lot of the nearest listed month for wheel stocks outside the option-book universe, from NSE's lot file (best effort)."""
+    try:
+        text = urlopen(Request("https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8-sig")
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: NSE lot file: {e}")
+        return {}
+    rows = list(csv.reader(io.StringIO(text)))
+    out = {}
+    for r in rows[1:]:
+        if len(r) > 2 and r[1].strip() in syms:
+            v = [int(x) for x in r[2:] if x.strip().isdigit()]
+            if v:
+                out[r[1].strip()] = v[0]
+    return out
+
+
 def main():
     R = json.loads((ROOT / "data" / "wheel_rules.json").read_text())["rules"]
     n = R["ema_days"]
-    uni = sorted(json.loads((ROOT / "data" / "cc_config.json").read_text())["universe"])
+    core = set(json.loads((ROOT / "data" / "cc_config.json").read_text())["universe"])
+    extra = [x for x in R.get("wheel_extra", []) if x not in core]
+    uni = sorted((core | set(extra)) - set(R.get("wheel_exclude", [])))
+    hold = {r["symbol"]: r["qty"] for r in json.loads((ROOT / "data" / "holdings_snapshot.json").read_text())["holdings"]}
+    xlot = extra_lots(set(extra))
     cc = {s["symbol"]: s for s in json.loads((ROOT / "covered_call_signals.json").read_text())["stocks"]}
     with ThreadPoolExecutor(8) as ex:
         res = dict(zip(uni, ex.map(lambda s: fetch(f"{s}.NS"), uni)))
@@ -64,8 +87,11 @@ def main():
         e = ema(c, n)
         em, depth, below, days = state(c, e)
         k = max(0, len(c) - KEEP)
-        lot, held = (cc.get(s) or {}).get("lot"), (cc.get(s) or {}).get("shares") or 0
-        wheel.append({"symbol": s, "latest_date": d[-1], "close": c[-1], "ema": None if em is None else round(em, 2),
+        if s in extra:
+            lot, held = xlot.get(s), hold.get(s, 0)
+        else:
+            lot, held = (cc.get(s) or {}).get("lot"), (cc.get(s) or {}).get("shares") or 0
+        wheel.append({"symbol": s, "extra": s in extra, "latest_date": d[-1], "close": c[-1], "ema": None if em is None else round(em, 2),
                       "depth_pct": None if depth is None else round(depth, 2), "below": below, "days_below": days, "enough_history": em is not None,
                       "stale": (today - date.fromisoformat(d[-1])).days > R["stale_after_days"], "sessions": len(c), "lot": lot, "held": held,
                       "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"]),
