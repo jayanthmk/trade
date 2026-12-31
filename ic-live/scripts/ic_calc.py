@@ -56,15 +56,29 @@ def wheel_parts(depth, bands):
     return t
 
 
-def wheel_plan(held, lot, price, depth, bands, den=10):
-    """Weekly buy for a wheel stock -> dict(status, parts, den, shares, rs, to_lot); parts/den of ONE lot (flat 1/10 from 2026-12-31). status: no_lot | full | wait | buy."""
+def wheel_plan(held, lot, price, depth, bands, den=10, avg_cost=None, add_rs=5000):
+    """Weekly action for a wheel stock -> dict(status, parts, den, shares, rs, to_lot, pl_abs, pl_pct). depth is None when the close is NOT below the 50-day EMA.
+    status: no_lot | exit | full | buy | add | wait. User 2026-12-31:
+      exit  = below the EMA and the held shares are in profit (close above the average cost): sell the shares (overrides 'shares are never sold'; close any open call first);
+      buy   = more than 5% below the EMA: 1/10 of one lot (unchanged); add = at or above the EMA: about Rs add_rs of shares, rounded UP to whole shares (min 1);
+      both capped at the shares still missing to one lot; none once a full lot is held (the covered-call stage); no_lot = no F&O lot, hold only."""
+    pl_abs = pl_pct = None
+    if held and avg_cost:
+        pl_abs = round((price - avg_cost) * held, 2)
+        pl_pct = round((price / avg_cost - 1) * 100, 2)
+    base = {"den": den, "pl_abs": pl_abs, "pl_pct": pl_pct}
     if not lot:
-        return {"status": "no_lot", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": None}
+        return {**base, "status": "no_lot", "parts": 0, "shares": 0, "rs": 0, "to_lot": None}
+    if depth is not None and held and pl_abs is not None and pl_abs > 0:
+        return {**base, "status": "exit", "parts": 0, "shares": held, "rs": round(held * price, 2), "to_lot": max(0, lot - held)}
     to_lot = max(0, lot - (held or 0))
     if to_lot == 0:
-        return {"status": "full", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": 0}
+        return {**base, "status": "full", "parts": 0, "shares": 0, "rs": 0, "to_lot": 0}
+    if depth is None:
+        shares = min(to_lot, max(1, math.ceil(add_rs / price)))
+        return {**base, "status": "add", "parts": 0, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
     parts = wheel_parts(depth, bands)
     if parts == 0:
-        return {"status": "wait", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": to_lot}
+        return {**base, "status": "wait", "parts": 0, "shares": 0, "rs": 0, "to_lot": to_lot}
     shares = min(to_lot, max(1, math.floor(lot * parts / den)))
-    return {"status": "buy", "parts": parts, "den": den, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
+    return {**base, "status": "buy", "parts": parts, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}

@@ -68,7 +68,7 @@ function icxRender() {
   const root = document.getElementById('ic-root'), J = icx.j; if (!root || !J) return;
   const asof = document.getElementById('ic-asof'); if (asof) { asof.style.display = ''; asof.textContent = 'Close of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at); }
   const E = J.etfs || [], W = J.wheel || [], n = J.ema_days || 50, call = icxCalls(J.as_of), eb = E.filter(r => r.below);
-  const buys = W.filter(r => r.plan.status === 'buy'), full = W.filter(r => r.plan.status === 'full'), build = W.filter(r => r.plan.status === 'wait' || r.plan.status === 'buy'), nolot = W.filter(r => r.plan.status === 'no_lot');
+  const buys = W.filter(r => icxBuyish(r)), full = W.filter(r => r.plan.status === 'full'), build = W.filter(r => r.plan.status === 'wait' || icxBuyish(r)), nolot = W.filter(r => r.plan.status === 'no_lot');
   const kpi = (l, v, sub, cls) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value"' + (cls ? ' style="color:var(--' + cls + ')"' : '') + '>' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
   let h = '<div class="d2-kpis d2-kpis4">' + kpi('ETFs below ' + n + '-day EMA', eb.length + ' of ' + E.length, eb.length ? eb.map(r => ndEsc(r.symbol)).join(', ') : 'nothing to buy', eb.length ? 'red' : 'green')
     + kpi('ETF weekend buy', icxRs(J.etf_buy_total_rs), eb.length ? 'MF tiers by depth' : 'nothing to buy', eb.length ? 'red' : '')
@@ -94,10 +94,29 @@ function icxEtfTab(J, E, eb, n) {
   h += '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Both ETFs use the MF buy tiers by depth below the ' + n + '-day EMA: up to 3.0% ₹5,000 · over 3.0 to 5.0% ₹10,000 · over 5.0 to 10.0% ₹15,000 · over 10.0% ₹20,000, every weekend the ETF stays flagged. Daily closes from the price feed; NIFTYIETF is judged on the Nifty 50 (same signal, longer history), the buy is the ETF. Information only: no order.</div>';
   return h;
 }
+// Wheel exit and weekly add (user 2026-12-31): below the 50-day EMA and the shares in profit = Exit (sell the shares); at or above the EMA = add about Rs 5,000 a week (rounded up to whole shares).
+// Shared by the IC, ND and AZ wheel pages and their Today chips (one global scope); plan fields come from each workspace's own wheel_plan (pl_abs, pl_pct, status exit / add).
+const icxBuyish = r => r.plan.status === 'buy' || r.plan.status === 'add';
+const icxPlTxt = p => (p.pl_abs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(p.pl_abs)).toLocaleString('en-IN') + ' · ' + (p.pl_pct >= 0 ? '+' : '−') + Math.abs(p.pl_pct).toFixed(1) + '%';
+function icxPlCells(r) {
+  const p = r.plan || {}; if (p.pl_abs == null) return '<span class="icx-dim">—</span><span class="icx-dim">—</span>';
+  const c = p.pl_abs >= 0 ? 'var(--green)' : 'var(--red)';
+  return '<span style="color:' + c + ';font-weight:600">' + (p.pl_abs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(p.pl_abs)).toLocaleString('en-IN') + '</span><span style="color:' + c + ';font-weight:600">' + (p.pl_pct >= 0 ? '+' : '−') + Math.abs(p.pl_pct).toFixed(1) + '%</span>';
+}
+const icxFrac = r => r.plan.status === 'add' ? 'about ₹5,000 add' : r.plan.parts + '/' + r.plan.den + ' of a lot';
+const icxDepthTxt = r => r.depth_pct >= 0 ? r.depth_pct.toFixed(1) + '% below' : Math.abs(r.depth_pct).toFixed(1) + '% above';
+const icxBuyTip = r => r.plan.status === 'add' ? 'Weekly add: about ₹5,000 of shares (rounded up), close above the 50-day EMA' : 'Wheel buy: ' + r.plan.parts + '/' + r.plan.den + ' of a lot, ' + r.depth_pct.toFixed(1) + '% below its 50-day EMA';
+function icxExitAdd(r, cl) {
+  const p = r.plan;
+  if (p.status === 'exit') return { st: 'exit', rank: 0.5, txt: '<b style="color:var(--red)">Exit: sell ' + p.shares.toLocaleString('en-IN') + ' sh</b> · below the EMA and in profit (' + icxPlTxt(p) + ') · ' + icxRs(p.rs) + (cl.length ? ' · <b>buy back the open call first</b>' : '') };
+  if (p.status === 'add') return { st: 'build', rank: 3, txt: '<b style="color:var(--amber)">Add ' + p.shares.toLocaleString('en-IN') + ' sh</b> · about ₹5,000 a week above the EMA · ' + icxRs(p.rs) + ' · lot ' + Math.round((r.held + p.shares) / r.lot * 100) + '% after' };
+  return null;
+}
 function icxInfo(r, call, J) {   // stage and call text (also read by the Today panel, js/10-today.js)
   const otm = (J.rules || {}).call_otm_pct || 5, asofD = J.as_of;
     const cl = call.out[r.symbol] || [], pl = r.plan;
     if (pl.status === 'no_lot') return { st: 'nolot', rank: 5, txt: '<span class="icx-dim">Hold only: no F&amp;O lot, so no wheel</span>' };
+    { const ea = icxExitAdd(r, cl); if (ea) return ea; }
     if (pl.status === 'full') {
       const lots = Math.floor(r.held / r.lot);
       if (cl.length) {
@@ -112,17 +131,18 @@ function icxWheelTab(J, W, buys, full, nolot, call) {
   const bands = (J.rules || {}).wheel_bands || [], otm = (J.rules || {}).call_otm_pct || 5, asofD = J.as_of;
   const info = r => icxInfo(r, call, J);
   const R = W.map(r => Object.assign({ r }, info(r))), cnt = k => R.filter(x => k === 'all' ? true : x.st === k).length;
-  const stages = [['all', 'All', cnt('all')], ['breach', 'Call breached', cnt('breach')], ['sell', 'Full lot · sell a call', cnt('sell')], ['open', 'Call open', cnt('open')], ['build', 'Building a lot', cnt('build')], ['nolot', 'Hold only', cnt('nolot')]];
-  let h = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys</div><div class="d2-hint">' + (buys.length ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + icxRs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is more than 5% below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';
-  if (buys.length) h += '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th>Depth</th><th>Fraction</th><th>Buy (shares)</th><th>Value</th><th>Lot after</th></tr></thead><tbody>' + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="icx-hv stk" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td style="color:var(--red);font-weight:700">' + r.depth_pct.toFixed(1) + '% below</td><td>' + r.plan.parts + '/' + r.plan.den + ' lot</td><td><b>' + r.plan.shares.toLocaleString('en-IN') + '</b></td><td>' + icxRs(r.plan.rs) + '</td><td>' + Math.round((r.held + r.plan.shares) / r.lot * 100) + '%</td></tr>').join('') + '</tbody></table></div>';
+  const stages = [['all', 'All', cnt('all')], ['breach', 'Call breached', cnt('breach')], ['exit', 'Exit · sell shares', cnt('exit')], ['sell', 'Full lot · sell a call', cnt('sell')], ['open', 'Call open', cnt('open')], ['build', 'Building a lot', cnt('build')], ['nolot', 'Hold only', cnt('nolot')]];
+  let h = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys and adds</div><div class="d2-hint">' + (buys.length ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + icxRs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is more than 5% below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';
+  if (buys.length) h += '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th>Depth</th><th>Fraction</th><th>Buy (shares)</th><th>Value</th><th>Lot after</th></tr></thead><tbody>' + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="icx-hv stk" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td style="color:var(--red);font-weight:700">' + icxDepthTxt(r) + '</td><td>' + icxFrac(r) + '</td><td><b>' + r.plan.shares.toLocaleString('en-IN') + '</b></td><td>' + icxRs(r.plan.rs) + '</td><td>' + Math.round((r.held + r.plan.shares) / r.lot * 100) + '%</td></tr>').join('') + '</tbody></table></div>';
   h += '</section>';
+  { const ex = W.filter(r => r.plan.status === 'exit'); if (ex.length) h += '<div class="d2-edge-foot" style="border:0;color:var(--red)"><b>Exit (sell shares):</b> ' + ex.map(r => ndEsc(r.symbol) + ' ×' + r.plan.shares.toLocaleString('en-IN') + ' (' + icxPlTxt(r.plan) + ')').join(' · ') + '</div>'; }
   h += '<div class="mf-range icx-stages" role="group" aria-label="Wheel stage">' + stages.map(s => '<button class="d2-chip d2-chip-btn' + (s[0] === icx.stage ? ' mf-on' : '') + '" onclick="icxStage(\'' + s[0] + '\')" aria-pressed="' + (s[0] === icx.stage) + '">' + s[1] + ' <b>' + s[2] + '</b></button>').join('') + '</div>';
   const list = R.filter(x => icx.stage === 'all' || x.st === icx.stage).sort((a, b) => a.rank - b.rank || (b.r.lot ? b.r.held / b.r.lot : 0) - (a.r.lot ? a.r.held / a.r.lot : 0) || a.r.symbol.localeCompare(b.r.symbol));
-  h += '<div class="icx-list"><div class="icx-lh"><span>Stock</span><span>Shares toward one lot</span><span>Dip below the ' + J.ema_days + '-day EMA</span><span>What to do</span></div>'
-    + list.map(x => { const r = x.r; return '<div class="icx-row icx-' + x.st + '"><div class="icx-s"><b class="icx-hv stk" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b><span>' + icNum(r.close) + (r.avg_cost ? ' · avg ' + icNum(r.avg_cost, 0) : '') + '</span></div>' + icxMeter(r.held, r.lot) + icxGauge(r.depth_pct, r.below, r.enough_history) + '<div class="icx-do">' + x.txt + '</div></div>'; }).join('') + (list.length ? '' : '<div class="d2-none" style="padding:10px">None in this stage.</div>') + '</div>';
+  h += '<div class="icx-list"><div class="icx-lh"><span>Stock</span><span>Shares toward one lot</span><span>Dip below the ' + J.ema_days + '-day EMA</span><span>P/L ₹</span><span>P/L %</span><span>What to do</span></div>'
+    + list.map(x => { const r = x.r; return '<div class="icx-row icx-' + x.st + '"><div class="icx-s"><b class="icx-hv stk" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b><span>' + icNum(r.close) + (r.avg_cost ? ' · avg ' + icNum(r.avg_cost, 0) : '') + '</span></div>' + icxMeter(r.held, r.lot) + icxGauge(r.depth_pct, r.below, r.enough_history) + icxPlCells(r) + '<div class="icx-do">' + x.txt + '</div></div>'; }).join('') + (list.length ? '' : '<div class="d2-none" style="padding:10px">None in this stage.</div>') + '</div>';
   const asofH = J.holdings_as_of ? ndFmtDate(J.holdings_as_of) : 'never', ccAt = call.pasted ? ndFmtDate(String(call.pasted).slice(0, 10)) : 'never';
   const age = J.holdings_as_of ? Math.round((new Date(J.as_of) - new Date(J.holdings_as_of)) / 86400000) : null;
-  h += '<div class="d2-edge-foot" style="border:0">Shares held come from your IC holdings paste of ' + asofH + (age > 14 ? ' (<b class="neg">' + age + ' days old: paste again so the lot progress is right</b>)' : '') + '; option legs from the positions paste of ' + ccAt + (call.stale ? ' (' + call.stale + ' short call leg' + (call.stale === 1 ? '' : 's') + ' already expired and ignored)' : '') + '. Weekly buy = ' + (bands.length ? bands[0].parts + '/' + (J.rules || {}).wheel_denominator + ' of one lot a week while more than ' + bands[0].from_pct + '% below' : '') + ' below the EMA (a depth between two steps takes the lower one), whole shares rounded down, never past one full lot. At a full lot sell a call about ' + otm + '% out of the money; shares are sold only if the call is breached and you choose to roll out. Hover a stock for its chart. Information only: no order.</div>';
+  h += '<div class="d2-edge-foot" style="border:0">Shares held come from your IC holdings paste of ' + asofH + (age > 14 ? ' (<b class="neg">' + age + ' days old: paste again so the lot progress is right</b>)' : '') + '; option legs from the positions paste of ' + ccAt + (call.stale ? ' (' + call.stale + ' short call leg' + (call.stale === 1 ? '' : 's') + ' already expired and ignored)' : '') + '. Weekly buy = ' + (bands.length ? bands[0].parts + '/' + (J.rules || {}).wheel_denominator + ' of one lot a week while more than ' + bands[0].from_pct + '% below' : '') + ' below the EMA (a depth between two steps takes the lower one), whole shares rounded down, never past one full lot. At a full lot sell a call about ' + otm + '% out of the money; a call that is breached is rolled out only if you choose to. Weekly rules: more than 5% below the EMA buys 1/10 of a lot; at or above it adds about ₹5,000 (rounded up to whole shares); below the EMA with the shares in profit flags Exit (sell the shares, close any open call first). P/L is against your average cost. Hover a stock for its chart. Information only: no order.</div>';
   return h;
 }
 // hover a stock or ETF name: close + 50-day EMA chart beside it

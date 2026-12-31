@@ -1,0 +1,505 @@
+{
+ "as_of": "2026-12-30",
+ "n500_as_of": "2026-12-29",
+ "broker": "AZ",
+ "n500_close": 23656.8,
+ "wheel": {
+  "summary": {
+   "n": 7,
+   "below_50ema": 5,
+   "more_than_5pct_below": 0,
+   "above_200dma": 5,
+   "n_with_200dma": 7,
+   "rsi_under_35": [],
+   "avg_ret": {
+    "1m": -4.6,
+    "3m": 2.6,
+    "6m": 10.7,
+    "1y": 18.6
+   },
+   "avg_n500": {
+    "1m": -2.2,
+    "3m": 4.8,
+    "6m": 2.6,
+    "1y": -1.0
+   },
+   "beating_n500_1y": 5,
+   "beating_n500_3m": 3,
+   "weakest_1y": [
+    [
+     -5.4,
+     "PERSISTENT"
+    ],
+    [
+     -5.0,
+     "IDFCFIRSTB"
+    ]
+   ],
+   "strongest_1y": [
+    [
+     30.0,
+     "FEDERALBNK"
+    ],
+    [
+     63.5,
+     "POWERINDIA"
+    ]
+   ],
+   "fundamentals": {
+    "covered": 7,
+    "of": 7,
+    "pass3": 2,
+    "pass2plus": 7,
+    "pass0": 0,
+    "median_roe_pct": 22.9,
+    "median_eps_growth_pct": 45.5,
+    "median_rev_growth_pct": 36.6,
+    "weak": []
+   },
+   "excess_vs_n500": {
+    "1m": -2.4,
+    "3m": -2.2,
+    "6m": 8.1,
+    "1y": 19.6
+   }
+  },
+  "stocks": [
+   {
+    "symbol": "ABCAPITAL",
+    "depth_pct": -0.1,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 46.9,
+    "above_200dma": true,
+    "ret_1m": -1.7,
+    "ret_3m": 3.4,
+    "ret_6m": 3.2,
+    "ret_1y": 16.5,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 32,
+    "plan": "wait",
+    "fund_pass_of3": 2,
+    "roe_pct": 11.4,
+    "eps_growth_pct": 43.5,
+    "rev_growth_pct": 36.6
+   },
+   {
+    "symbol": "BAJAJ-AUTO",
+    "depth_pct": 1.12,
+    "below_ema": true,
+    "days_below": 10,
+    "rsi14": 48.6,
+    "above_200dma": false,
+    "ret_1m": -1.4,
+    "ret_3m": -7.8,
+    "ret_6m": 8.0,
+    "ret_1y": 14.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 16,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 35.6,
+    "eps_growth_pct": 63.8,
+    "rev_growth_pct": 57.4
+   },
+   {
+    "symbol": "FEDERALBNK",
+    "depth_pct": 0.62,
+    "below_ema": true,
+    "days_below": 10,
+    "rsi14": 48.3,
+    "above_200dma": true,
+    "ret_1m": -8.6,
+    "ret_3m": 7.1,
+    "ret_6m": 6.5,
+    "ret_1y": 30.0,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 0,
+    "plan": "wait",
+    "fund_pass_of3": 2,
+    "roe_pct": 13.3,
+    "eps_growth_pct": 45.5,
+    "rev_growth_pct": 36.4
+   },
+   {
+    "symbol": "IDFCFIRSTB",
+    "depth_pct": 1.29,
+    "below_ema": true,
+    "days_below": 8,
+    "rsi14": 46.1,
+    "above_200dma": true,
+    "ret_1m": -9.2,
+    "ret_3m": -3.6,
+    "ret_6m": 3.3,
+    "ret_1y": -5.0,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 15,
+    "plan": "wait",
+    "fund_pass_of3": 2,
+    "roe_pct": 6.3,
+    "eps_growth_pct": 245.7,
+    "rev_growth_pct": 32.5
+   },
+   {
+    "symbol": "PERSISTENT",
+    "depth_pct": -0.82,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 47.3,
+    "above_200dma": true,
+    "ret_1m": -4.7,
+    "ret_3m": 14.3,
+    "ret_6m": 42.8,
+    "ret_1y": -5.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 14,
+    "plan": "wait",
+    "fund_pass_of3": 2,
+    "roe_pct": 22.9,
+    "eps_growth_pct": -26.3,
+    "rev_growth_pct": 30.3
+   },
+   {
+    "symbol": "POWERINDIA",
+    "depth_pct": 0.72,
+    "below_ema": true,
+    "days_below": 1,
+    "rsi14": 47.2,
+    "above_200dma": false,
+    "ret_1m": -1.7,
+    "ret_3m": -0.4,
+    "ret_6m": -9.9,
+    "ret_1y": 63.5,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 8,
+    "plan": "wait",
+    "fund_pass_of3": 2,
+    "roe_pct": 23.3,
+    "eps_growth_pct": 20.5,
+    "rev_growth_pct": 63.5
+   },
+   {
+    "symbol": "TVSMOTOR",
+    "depth_pct": 0.31,
+    "below_ema": true,
+    "days_below": 6,
+    "rsi14": 47.2,
+    "above_200dma": true,
+    "ret_1m": -4.8,
+    "ret_3m": 5.3,
+    "ret_6m": 20.7,
+    "ret_1y": 16.1,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 15,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 37.2,
+    "eps_growth_pct": 50.2,
+    "rev_growth_pct": 39.4
+   }
+  ]
+ },
+ "momentum": {
+  "summary": {
+   "note": "past returns of the stocks the rule picks (selected BECAUSE they rose), not the performance of a book that was bought; judge a live sleeve only from sleeve_live",
+   "basis": "suggested top 20 (nothing held in the sleeve yet)",
+   "n": 20,
+   "charted": 20,
+   "avg_score": 58.7,
+   "above_50ema": 20,
+   "rsi_over_70": 5,
+   "avg_ret": {
+    "1m": 9.0,
+    "3m": 25.7,
+    "6m": 40.1
+   },
+   "avg_n500": {
+    "1m": -3.0,
+    "3m": 4.7,
+    "6m": 2.9
+   },
+   "beating_n500_3m": 20,
+   "top_sector": [
+    [
+     "Healthcare",
+     7
+    ],
+    [
+     "Consumer Cyclical",
+     6
+    ]
+   ],
+   "fundamentals": {
+    "covered": 20,
+    "of": 20,
+    "pass3": 7,
+    "pass2plus": 14,
+    "pass0": 4,
+    "median_roe_pct": 15.6,
+    "median_eps_growth_pct": 27.5,
+    "median_rev_growth_pct": 31.3,
+    "weak": [
+     "GLENMARK",
+     "SUNPHARMA",
+     "PHOENIXLTD",
+     "BIOCON"
+    ]
+   },
+   "rank_date": "2026-12-30",
+   "ranked_universe": 214,
+   "over_slot": [
+    "DIVISLAB",
+    "NAVINFLUOR",
+    "FORCEMOT"
+   ],
+   "excess_vs_n500": {
+    "1m": 12.0,
+    "3m": 21.0,
+    "6m": 37.2
+   }
+  },
+  "stocks": [
+   {
+    "symbol": "DIVISLAB",
+    "ret_1m": 9.3,
+    "ret_3m": 38.2,
+    "ret_6m": 102.8,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 74.1
+   },
+   {
+    "symbol": "GLENMARK",
+    "ret_1m": 22.8,
+    "ret_3m": 43.4,
+    "ret_6m": 55.0,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 75.5
+   },
+   {
+    "symbol": "NAVINFLUOR",
+    "ret_1m": 12.3,
+    "ret_3m": 36.0,
+    "ret_6m": 51.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 61.0
+   },
+   {
+    "symbol": "ANANDRATHI",
+    "ret_1m": 1.0,
+    "ret_3m": 16.1,
+    "ret_6m": 24.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 55.5
+   },
+   {
+    "symbol": "SONACOMS",
+    "ret_1m": 12.5,
+    "ret_3m": 25.4,
+    "ret_6m": 66.8,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 68.9
+   },
+   {
+    "symbol": "LAURUSLABS",
+    "ret_1m": 2.2,
+    "ret_3m": 31.2,
+    "ret_6m": 73.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 48.0
+   },
+   {
+    "symbol": "FORCEMOT",
+    "ret_1m": 25.7,
+    "ret_3m": 52.8,
+    "ret_6m": 43.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 76.1
+   },
+   {
+    "symbol": "ETERNAL",
+    "ret_1m": 8.3,
+    "ret_3m": 23.4,
+    "ret_6m": 56.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 66.1
+   },
+   {
+    "symbol": "SUNPHARMA",
+    "ret_1m": 12.0,
+    "ret_3m": 19.1,
+    "ret_6m": 18.8,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 75.7
+   },
+   {
+    "symbol": "AUROPHARMA",
+    "ret_1m": 4.8,
+    "ret_3m": 14.2,
+    "ret_6m": 23.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 62.4
+   },
+   {
+    "symbol": "MOTILALOFS",
+    "ret_1m": 8.7,
+    "ret_3m": 28.8,
+    "ret_6m": 39.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 65.3
+   },
+   {
+    "symbol": "ACUTAAS",
+    "ret_1m": 2.8,
+    "ret_3m": 28.3,
+    "ret_6m": 19.2,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 48.6
+   },
+   {
+    "symbol": "COFORGE",
+    "ret_1m": 9.1,
+    "ret_3m": 28.4,
+    "ret_6m": 56.7,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 59.7
+   },
+   {
+    "symbol": "PHOENIXLTD",
+    "ret_1m": 3.0,
+    "ret_3m": 21.4,
+    "ret_6m": 23.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 64.1
+   },
+   {
+    "symbol": "NYKAA",
+    "ret_1m": 6.0,
+    "ret_3m": 15.0,
+    "ret_6m": 23.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 60.2
+   },
+   {
+    "symbol": "INDHOTEL",
+    "ret_1m": 1.4,
+    "ret_3m": 24.8,
+    "ret_6m": 27.0,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 55.6
+   },
+   {
+    "symbol": "BOSCHLTD",
+    "ret_1m": 5.6,
+    "ret_3m": 16.3,
+    "ret_6m": 41.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 51.6
+   },
+   {
+    "symbol": "KOTAKBANK",
+    "ret_1m": -1.0,
+    "ret_3m": 25.3,
+    "ret_6m": 29.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 48.0
+   },
+   {
+    "symbol": "ZYDUSLIFE",
+    "ret_1m": 11.0,
+    "ret_3m": 8.5,
+    "ret_6m": 17.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 62.0
+   },
+   {
+    "symbol": "BIOCON",
+    "ret_1m": 22.8,
+    "ret_3m": 17.3,
+    "ret_6m": 7.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 76.3
+   }
+  ]
+ }
+}

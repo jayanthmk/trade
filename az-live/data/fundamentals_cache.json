@@ -24,15 +24,15 @@
 }
 },
 "ABCAPITAL": {
-"t": 1796466961.6304724,
+"t": 1798699027.2774606,
 "d": {
-"marketCap": 1149252009984,
+"marketCap": 1104032956416,
 "returnOnEquity": 0.11417,
 "profitMargins": 0.12029,
 "earningsGrowth": 0.435,
 "revenueGrowth": 0.366,
 "debtToEquity": 423.606,
-"trailingPE": 24.98511
+"trailingPE": 23.829096
 }
 },
 "ANANDRATHI": {
@@ -276,15 +276,15 @@
 }
 },
 "IDFCFIRSTB": {
-"t": 1796466961.6304724,
+"t": 1798699027.2774606,
 "d": {
-"marketCap": 746380591104,
+"marketCap": 696399495168,
 "returnOnEquity": 0.06255,
 "profitMargins": 0.11071999,
 "earningsGrowth": 2.457,
 "revenueGrowth": 0.325,
 "debtToEquity": null,
-"trailingPE": 25.072464
+"trailingPE": 23.388407
 }
 },
 "INDIANB": {
@@ -528,15 +528,15 @@
 }
 },
 "POWERINDIA": {
-"t": 1796466961.6304724,
+"t": 1798699027.2774606,
 "d": {
-"marketCap": 1437904404480,
+"marketCap": 1311096045568,
 "returnOnEquity": 0.23301001,
 "profitMargins": 0.116639994,
 "earningsGrowth": 0.205,
 "revenueGrowth": 0.635,
 "debtToEquity": 1.454,
-"trailingPE": 117.810326
+"trailingPE": 108.851715
 }
 },
 "RADICO": {
@@ -624,15 +624,15 @@
 }
 },
 "TVSMOTOR": {
-"t": 1796466961.6304724,
+"t": 1798699027.2774606,
 "d": {
-"marketCap": 2087069810688,
+"marketCap": 2037721202688,
 "returnOnEquity": 0.3723,
 "profitMargins": 0.05819,
 "earningsGrowth": 0.502,
 "revenueGrowth": 0.394,
 "debtToEquity": 320.877,
-"trailingPE": 54.552452
+"trailingPE": 53.82386
 }
 },
 "UNIONBANK": {
@@ -729,6 +729,234 @@
 "revenueGrowth": 0.232,
 "debtToEquity": 45.106,
 "trailingPE": 12.634697
+}
+},
+"FEDERALBNK": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 839425392640,
+"returnOnEquity": 0.13272001,
+"profitMargins": 0.31422,
+"earningsGrowth": 0.455,
+"revenueGrowth": 0.364,
+"debtToEquity": null,
+"trailingPE": 16.586916
+}
+},
+"ACUTAAS": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 342606086144,
+"returnOnEquity": 0.26114,
+"profitMargins": 0.27576,
+"earningsGrowth": 0.728,
+"revenueGrowth": 0.427,
+"debtToEquity": 0.789,
+"trailingPE": 73.63541
+}
+},
+"ZYDUSLIFE": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 1276505620480,
+"returnOnEquity": 0.14723,
+"profitMargins": 0.1382,
+"earningsGrowth": -0.258,
+"revenueGrowth": 0.292,
+"debtToEquity": 46.059,
+"trailingPE": 30.578255
+}
+},
+"GLENMARK": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 928067551232,
+"returnOnEquity": 0.13958,
+"profitMargins": 0.09072,
+"earningsGrowth": -0.568,
+"revenueGrowth": -0.298,
+"debtToEquity": 12.553,
+"trailingPE": 63.964207
+}
+},
+"BIOCON": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 698502086656,
+"returnOnEquity": 0.00969,
+"profitMargins": 0.02596,
+"earningsGrowth": -0.615,
+"revenueGrowth": 0.022,
+"debtToEquity": 42.248,
+"trailingPE": 143.1208
+}
+},
+"BOSCHLTD": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 1651781533696,
+"returnOnEquity": 0.23295,
+"profitMargins": 0.11091,
+"earningsGrowth": 0.516,
+"revenueGrowth": 0.597,
+"debtToEquity": 2.68,
+"trailingPE": 59.918682
+}
+},
+"AUROPHARMA": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 1099259510784,
+"returnOnEquity": 0.10712,
+"profitMargins": 0.108100004,
+"earningsGrowth": 0.339,
+"revenueGrowth": 0.239,
+"debtToEquity": 21.904,
+"trailingPE": 27.668356
+}
+},
+"FORCEMOT": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 346535690240,
+"returnOnEquity": 0.29333,
+"profitMargins": 0.118990004,
+"earningsGrowth": -0.162,
+"revenueGrowth": 0.405,
+"debtToEquity": null,
+"trailingPE": 28.997652
+}
+},
+"KOTAKBANK": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 5097482354688,
+"returnOnEquity": 0.11835,
+"profitMargins": 0.28743,
+"earningsGrowth": 0.262,
+"revenueGrowth": 0.207,
+"debtToEquity": null,
+"trailingPE": 23.739573
+}
+},
+"COFORGE": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 992410337280,
+"returnOnEquity": 0.13347,
+"profitMargins": 0.09661999,
+"earningsGrowth": 0.192,
+"revenueGrowth": 0.548,
+"debtToEquity": 26.74,
+"trailingPE": 43.923878
+}
+},
+"SONACOMS": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 631587667968,
+"returnOnEquity": 0.11879,
+"profitMargins": 0.14101,
+"earningsGrowth": 0.288,
+"revenueGrowth": 0.349,
+"debtToEquity": 10.085,
+"trailingPE": 84.066666
+}
+},
+"LAURUSLABS": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 1423830679552,
+"returnOnEquity": 0.23973,
+"profitMargins": 0.17128,
+"earningsGrowth": 1.26,
+"revenueGrowth": 0.334,
+"debtToEquity": 42.471,
+"trailingPE": 106.34382
+}
+},
+"ETERNAL": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 3780461985792,
+"returnOnEquity": 0.01588,
+"profitMargins": 0.00632,
+"earningsGrowth": 0.857,
+"revenueGrowth": 0.776,
+"debtToEquity": 18.412,
+"trailingPE": 774.24536
+}
+},
+"NAVINFLUOR": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 571372208128,
+"returnOnEquity": 0.22584999,
+"profitMargins": 0.22395,
+"earningsGrowth": 0.806,
+"revenueGrowth": 0.57,
+"debtToEquity": 27.964,
+"trailingPE": 62.759357
+}
+},
+"MOTILALOFS": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 809769304064,
+"returnOnEquity": 0.18935,
+"profitMargins": 0.27956,
+"earningsGrowth": 1.961,
+"revenueGrowth": 0.675,
+"debtToEquity": 172.269,
+"trailingPE": 30.486254
+}
+},
+"BAJAJ-AUTO": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 2911821365248,
+"returnOnEquity": 0.3556,
+"profitMargins": 0.15996,
+"earningsGrowth": 0.638,
+"revenueGrowth": 0.574,
+"debtToEquity": 69.647,
+"trailingPE": 22.60239
+}
+},
+"INDHOTEL": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 1301728722944,
+"returnOnEquity": 0.16541,
+"profitMargins": 0.20611,
+"earningsGrowth": 0.23,
+"revenueGrowth": 0.208,
+"debtToEquity": 22.018,
+"trailingPE": 58.88603
+}
+},
+"PHOENIXLTD": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 850400444416,
+"returnOnEquity": 0.12944001,
+"profitMargins": 0.28408,
+"earningsGrowth": 0.071,
+"revenueGrowth": 0.034,
+"debtToEquity": 54.31,
+"trailingPE": 65.13425
+}
+},
+"DIVISLAB": {
+"t": 1798699027.2774606,
+"d": {
+"marketCap": 3414722347008,
+"returnOnEquity": 0.20131999,
+"profitMargins": 0.27586,
+"earningsGrowth": 0.636,
+"revenueGrowth": 0.354,
+"debtToEquity": 0.033,
+"trailingPE": 99.21327
 }
 }
 }

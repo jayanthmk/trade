@@ -755,6 +755,11 @@ def main():
         pass
     facts["backtest_reference"] = {"cagr_pct": 28.0, "max_drawdown_pct": -15.4, "profit_factor": 2.01, "win_rate_pct": 41.0, "slippage_assumption_pct": 0.1, "avg_win_pct": 33.1, "avg_loss_pct": -9.0, "source": "CLAUDE.md backtest reference (10 years, 6% idle cash, costs + 0.1% slippage; walk-forward since 2022 about 20-23% CAGR)"}
     (DATA / "insights_facts.json").write_text(json.dumps(facts, indent=1, default=str))
+    try:   # wheel + momentum book against the Nifty 500 (user 2026-12-31), own file data/insights_book.json
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT.parent / "scripts" / "insights_book_facts.py"), "--broker", "nd"], check=False, timeout=240)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING insights_book: {type(e).__name__}: {e}", file=sys.stderr)
     a, b, o = facts["adherence_leakage"], facts["bootstrap"], facts["options"]
     print(f"insights facts ND as of {facts['as_of']}: signals {a.get('signals_total')} (fill rate {a.get('overall_fill_rate_pct')}% of {a.get('overall_decided_n')} decided), "
           f"bootstrap n={b.get('n_live_closed')} mean percentile {b.get('mean_percentile')}, realised options today Rs{(o.get('realised_today') or {}).get('pnl_rs')}, "

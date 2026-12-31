@@ -22,6 +22,8 @@
    }
   ],
   "wheel_bands_basis": "flat 1/10 of ONE F&O lot per week while the close is MORE than 5% below the 50-day EMA (strictly: exactly 5.0% buys nothing); user 2026-12-31, replaces the tenths ladder (5/10/15/20%) and the twentieths ladder tried the same day; whole shares rounded down, at least 1, capped at the shares still missing to one lot; no buy once a full lot is held",
-  "wheel_denominator": 10
+  "wheel_denominator": 10,
+  "wheel_add_rs": 5000,
+  "wheel_exit_note": "user 2026-12-31: below the 50-day EMA and the held shares in profit (close above average cost) = exit (sell the shares; close any open call first); at or above the EMA = add about Rs wheel_add_rs of shares each week, rounded UP to whole shares (min 1), capped at the shares missing to one lot; more than 5% below the EMA = the 1/10 lot buy as before"
  }
 }

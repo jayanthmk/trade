@@ -1301,6 +1301,32 @@
     }
    ],
    "action": "No swing orders pending. BHEL needs its 3x stop GTT; BEL and ABCAPITAL still need their hedge puts."
+  },
+  {
+   "as_of": "2026-12-30",
+   "written_at": "2026-12-31T12:08:17+05:30",
+   "confidence": "low",
+   "maturity": "Wheel: 7 stocks, a fair read. Momentum: picked list only. Swing: 29 closed trades, early.",
+   "headline": "Mixed: the wheel stocks beat the Nifty 500 over a year but lagged this month, and the momentum picks are strong on price with thin fundamentals in healthcare.",
+   "points": [
+    {
+     "label": "Wheel stocks",
+     "text": "Value-investor read, long term only: no concern on 6 of 7. BAJAJ-AUTO, TVSMOTOR, POWERINDIA, ABCAPITAL, PERSISTENT and FEDERALBNK are franchise leaders with a long record (median return on equity 22.9% across the list); the 9% monthly dip in FEDERALBNK is price, not business. IDFCFIRSTB is the exception to your bar: a retail-bank franchise still proving itself, return on equity 6.3%, so watch, not a break. None is more than 5% under the 50 EMA, so no wheel buy; 5 of 7 are under it and 5 sit above their 200-day average."
+    },
+    {
+     "label": "Momentum book",
+     "text": "Nothing is held in the sleeve yet. All 20 sit above their 50 EMA, 5 are stretched (RSI over 70). Only 7 pass all three tests and 4 pass none (GLENMARK, SUNPHARMA, PHOENIXLTD, BIOCON). Healthcare 7 and Consumer Cyclical 6 are 13 of the 20."
+    },
+    {
+     "label": "Against the Nifty 500",
+     "text": "Wheel stocks averaged +18.6% over a year against -1.0% for the index, but -4.6% over a month against -2.2%. The momentum picks gained 25.7% over 3 months against 4.7% and 40.1% over 6 months against 2.9%, yet they were chosen after rising: trend, not edge."
+    },
+    {
+     "label": "Swing exits",
+     "text": "29 closed trades; live expectancy this month is -4.99% a trade against 8.26% in the backtest: too early to conclude."
+    }
+   ],
+   "action": "Nothing to place for the wheel; BHEL still needs its 3x stop GTT and BEL and ABCAPITAL their hedge puts."
   }
  ]
 }

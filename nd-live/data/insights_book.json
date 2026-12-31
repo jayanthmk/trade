@@ -1,0 +1,592 @@
+{
+ "as_of": "2026-12-30",
+ "n500_as_of": "2026-12-29",
+ "broker": "ND",
+ "n500_close": 23656.8,
+ "wheel": {
+  "summary": {
+   "n": 11,
+   "below_50ema": 4,
+   "more_than_5pct_below": 2,
+   "above_200dma": 7,
+   "n_with_200dma": 11,
+   "rsi_under_35": [
+    "DIXON",
+    "SHRIRAMFIN"
+   ],
+   "avg_ret": {
+    "1m": -1.6,
+    "3m": 3.6,
+    "6m": 5.2,
+    "1y": 32.2
+   },
+   "avg_n500": {
+    "1m": -2.2,
+    "3m": 4.8,
+    "6m": 2.6,
+    "1y": -0.9
+   },
+   "beating_n500_1y": 8,
+   "beating_n500_3m": 6,
+   "weakest_1y": [
+    [
+     -14.6,
+     "SHRIRAMFIN"
+    ],
+    [
+     -11.2,
+     "DIXON"
+    ]
+   ],
+   "strongest_1y": [
+    [
+     66.9,
+     "SOLARINDS"
+    ],
+    [
+     78.8,
+     "MCX"
+    ]
+   ],
+   "fundamentals": {
+    "covered": 11,
+    "of": 11,
+    "pass3": 7,
+    "pass2plus": 9,
+    "pass0": 1,
+    "median_roe_pct": 25.6,
+    "median_eps_growth_pct": 43.4,
+    "median_rev_growth_pct": 35.9,
+    "weak": [
+     "ABB"
+    ]
+   },
+   "excess_vs_n500": {
+    "1m": 0.6,
+    "3m": -1.2,
+    "6m": 2.6,
+    "1y": 33.1
+   }
+  },
+  "stocks": [
+   {
+    "symbol": "ABB",
+    "depth_pct": -2.49,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 52.8,
+    "above_200dma": true,
+    "ret_1m": 1.5,
+    "ret_3m": 5.2,
+    "ret_6m": 4.1,
+    "ret_1y": 42.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 0,
+    "plan": "wait",
+    "fund_pass_of3": 0,
+    "roe_pct": null,
+    "eps_growth_pct": 8.2,
+    "rev_growth_pct": 12.9
+   },
+   {
+    "symbol": "ANGELONE",
+    "depth_pct": -4.19,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 49.0,
+    "above_200dma": true,
+    "ret_1m": -2.9,
+    "ret_3m": 29.9,
+    "ret_6m": 13.8,
+    "ret_1y": 46.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 0,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 18.4,
+    "eps_growth_pct": 57.2,
+    "rev_growth_pct": 15.4
+   },
+   {
+    "symbol": "APOLLOHOSP",
+    "depth_pct": -4.44,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 59.8,
+    "above_200dma": true,
+    "ret_1m": 3.6,
+    "ret_3m": 6.4,
+    "ret_6m": 10.1,
+    "ret_1y": 34.1,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 1,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 22.5,
+    "eps_growth_pct": 31.9,
+    "rev_growth_pct": 20.8
+   },
+   {
+    "symbol": "BOSCHLTD",
+    "depth_pct": -5.79,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 51.6,
+    "above_200dma": true,
+    "ret_1m": 5.6,
+    "ret_3m": 16.3,
+    "ret_6m": 40.7,
+    "ret_1y": 54.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 17,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 23.3,
+    "eps_growth_pct": 51.6,
+    "rev_growth_pct": 59.7
+   },
+   {
+    "symbol": "BSE",
+    "depth_pct": -1.38,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 45.2,
+    "above_200dma": true,
+    "ret_1m": -2.1,
+    "ret_3m": 24.3,
+    "ret_6m": 2.7,
+    "ret_1y": 44.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 18,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 38.7,
+    "eps_growth_pct": 44.8,
+    "rev_growth_pct": 35.9
+   },
+   {
+    "symbol": "CGPOWER",
+    "depth_pct": 4.51,
+    "below_ema": true,
+    "days_below": 55,
+    "rsi14": 39.5,
+    "above_200dma": false,
+    "ret_1m": -2.2,
+    "ret_3m": -12.5,
+    "ret_6m": -17.7,
+    "ret_1y": 15.6,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 22,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 16.4,
+    "eps_growth_pct": 43.4,
+    "rev_growth_pct": 30.1
+   },
+   {
+    "symbol": "CUMMINSIND",
+    "depth_pct": 1.32,
+    "below_ema": true,
+    "days_below": 99,
+    "rsi14": 52.5,
+    "above_200dma": false,
+    "ret_1m": 3.0,
+    "ret_3m": -12.9,
+    "ret_6m": -23.2,
+    "ret_1y": -4.2,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 18,
+    "plan": "wait",
+    "fund_pass_of3": 1,
+    "roe_pct": 27.8,
+    "eps_growth_pct": -18.5,
+    "rev_growth_pct": 4.1
+   },
+   {
+    "symbol": "DIXON",
+    "depth_pct": 10.18,
+    "below_ema": true,
+    "days_below": 7,
+    "rsi14": 31.3,
+    "above_200dma": false,
+    "ret_1m": -12.6,
+    "ret_3m": -14.9,
+    "ret_6m": -3.4,
+    "ret_1y": -11.2,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 32,
+    "plan": "buy",
+    "fund_pass_of3": 2,
+    "roe_pct": 30.6,
+    "eps_growth_pct": -45.1,
+    "rev_growth_pct": 46.7
+   },
+   {
+    "symbol": "MCX",
+    "depth_pct": -3.12,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 47.9,
+    "above_200dma": true,
+    "ret_1m": -0.8,
+    "ret_3m": 12.9,
+    "ret_6m": 36.6,
+    "ret_1y": 78.8,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.9,
+    "held_lots_pct": 16,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 44.4,
+    "eps_growth_pct": 130.2,
+    "rev_growth_pct": 112.4
+   },
+   {
+    "symbol": "SHRIRAMFIN",
+    "depth_pct": 10.73,
+    "below_ema": true,
+    "days_below": 24,
+    "rsi14": 27.1,
+    "above_200dma": false,
+    "ret_1m": -12.9,
+    "ret_3m": -17.7,
+    "ret_6m": -20.8,
+    "ret_1y": -14.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "n500_1y": -1.0,
+    "held_lots_pct": 19,
+    "plan": "buy",
+    "fund_pass_of3": 2,
+    "roe_pct": 14.8,
+    "eps_growth_pct": 27.4,
+    "rev_growth_pct": 37.9
+   },
+   {
+    "symbol": "SOLARINDS",
+    "depth_pct": -1.38,
+    "below_ema": false,
+    "days_below": 0,
+    "rsi14": 53.1,
+    "above_200dma": true,
+    "ret_1m": 2.2,
+    "ret_3m": 2.1,
+    "ret_6m": 14.1,
+    "ret_1y": 66.9,
+    "n500_1m": -1.2,
+    "n500_3m": 4.9,
+    "n500_6m": 2.3,
+    "n500_1y": -0.1,
+    "held_lots_pct": 20,
+    "plan": "wait",
+    "fund_pass_of3": 3,
+    "roe_pct": 35.1,
+    "eps_growth_pct": 78.9,
+    "rev_growth_pct": 69.0
+   }
+  ]
+ },
+ "momentum": {
+  "summary": {
+   "note": "past returns of the stocks the rule picks (selected BECAUSE they rose), not the performance of a book that was bought; judge a live sleeve only from sleeve_live",
+   "basis": "suggested top 20 (nothing held in the sleeve yet)",
+   "n": 20,
+   "charted": 20,
+   "avg_score": 57.4,
+   "above_50ema": 20,
+   "rsi_over_70": 3,
+   "avg_ret": {
+    "1m": 10.5,
+    "3m": 20.0,
+    "6m": 43.0
+   },
+   "avg_n500": {
+    "1m": -3.0,
+    "3m": 4.7,
+    "6m": 2.9
+   },
+   "beating_n500_3m": 20,
+   "top_sector": [
+    [
+     "Industrials",
+     5
+    ],
+    [
+     "Consumer Cyclical",
+     4
+    ]
+   ],
+   "fundamentals": {
+    "covered": 20,
+    "of": 20,
+    "pass3": 2,
+    "pass2plus": 14,
+    "pass0": 0,
+    "median_roe_pct": 12.5,
+    "median_eps_growth_pct": 47.3,
+    "median_rev_growth_pct": 25.9,
+    "weak": []
+   },
+   "rank_date": "2026-12-30",
+   "ranked_universe": 245,
+   "over_slot": [
+    "CRAFTSMAN",
+    "NEULANDLAB"
+   ],
+   "excess_vs_n500": {
+    "1m": 13.5,
+    "3m": 15.3,
+    "6m": 40.1
+   }
+  },
+  "stocks": [
+   {
+    "symbol": "SANSERA",
+    "ret_1m": 13.1,
+    "ret_3m": 18.2,
+    "ret_6m": 72.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 67.2
+   },
+   {
+    "symbol": "CRAFTSMAN",
+    "ret_1m": 16.8,
+    "ret_3m": 32.2,
+    "ret_6m": 50.2,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 74.0
+   },
+   {
+    "symbol": "AETHER",
+    "ret_1m": 20.2,
+    "ret_3m": 21.7,
+    "ret_6m": 58.2,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 71.1
+   },
+   {
+    "symbol": "INOXINDIA",
+    "ret_1m": 17.8,
+    "ret_3m": 21.2,
+    "ret_6m": 33.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 65.4
+   },
+   {
+    "symbol": "HONASA",
+    "ret_1m": 7.7,
+    "ret_3m": 23.1,
+    "ret_6m": 25.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 62.3
+   },
+   {
+    "symbol": "GLAND",
+    "ret_1m": -2.8,
+    "ret_3m": 15.6,
+    "ret_6m": 36.1,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 53.9
+   },
+   {
+    "symbol": "FLUOROCHEM",
+    "ret_1m": 13.9,
+    "ret_3m": 26.2,
+    "ret_6m": 41.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 60.1
+   },
+   {
+    "symbol": "AEGISLOG",
+    "ret_1m": 25.8,
+    "ret_3m": 18.5,
+    "ret_6m": 38.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 74.1
+   },
+   {
+    "symbol": "ABDL",
+    "ret_1m": -1.4,
+    "ret_3m": 19.2,
+    "ret_6m": 27.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 58.7
+   },
+   {
+    "symbol": "PRIVISCL",
+    "ret_1m": 9.9,
+    "ret_3m": 13.4,
+    "ret_6m": 11.3,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 63.2
+   },
+   {
+    "symbol": "MINDACORP",
+    "ret_1m": 13.0,
+    "ret_3m": 20.2,
+    "ret_6m": 17.2,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 68.9
+   },
+   {
+    "symbol": "WELSPUNLIV",
+    "ret_1m": -6.0,
+    "ret_3m": 20.0,
+    "ret_6m": 69.8,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 47.9
+   },
+   {
+    "symbol": "ENGINERSIN",
+    "ret_1m": 12.2,
+    "ret_3m": 7.2,
+    "ret_6m": 41.8,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 64.4
+   },
+   {
+    "symbol": "RKFORGE",
+    "ret_1m": 12.7,
+    "ret_3m": 25.6,
+    "ret_6m": 56.6,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 57.9
+   },
+   {
+    "symbol": "PPLPHARMA",
+    "ret_1m": 8.5,
+    "ret_3m": 23.8,
+    "ret_6m": 54.9,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 52.3
+   },
+   {
+    "symbol": "NEULANDLAB",
+    "ret_1m": 9.7,
+    "ret_3m": 6.9,
+    "ret_6m": 26.1,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 62.7
+   },
+   {
+    "symbol": "CYIENT",
+    "ret_1m": 17.5,
+    "ret_3m": 31.1,
+    "ret_6m": 64.5,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 56.5
+   },
+   {
+    "symbol": "ASTERDM",
+    "ret_1m": 13.5,
+    "ret_3m": 14.3,
+    "ret_6m": 10.7,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 63.7
+   },
+   {
+    "symbol": "PVRINOX",
+    "ret_1m": -1.8,
+    "ret_3m": 28.8,
+    "ret_6m": 68.1,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 47.0
+   },
+   {
+    "symbol": "JYOTICNC",
+    "ret_1m": 10.2,
+    "ret_3m": 13.1,
+    "ret_6m": 55.4,
+    "n500_1m": -3.0,
+    "n500_3m": 4.7,
+    "n500_6m": 2.9,
+    "above_50ema": true,
+    "rsi14": 62.5
+   }
+  ]
+ }
+}

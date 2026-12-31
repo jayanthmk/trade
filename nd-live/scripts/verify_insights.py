@@ -45,7 +45,7 @@ def leaves(o, out):
 
 def sources():
     vals = set()
-    for p in (DATA / "insights_facts.json", ROOT / "nd_live_signals.json", DATA / "orders_snapshot.json", DATA / "projection.json"):
+    for p in (DATA / "insights_facts.json", DATA / "insights_book.json", ROOT / "nd_live_signals.json", DATA / "orders_snapshot.json", DATA / "projection.json"):
         d = load(p)
         if d is not None:
             if p.name == "nd_live_signals.json":
@@ -83,8 +83,8 @@ def style_problems(ins):
         if not lab or len(lab) > 40 or re.fullmatch(r"[A-Z0-9&-]{3,}", lab):
             out.append("point label must be a short topic, not empty or a ticker: '%s'" % lab)
     words = len(text_of(ins).split())
-    if words > 190:
-        out.append("box is %d words; the target is about 150 (hard limit 190)" % words)
+    if words > 320:
+        out.append("box is %d words; the target is about 270 (hard limit 320)" % words)
     low = text_of(ins).lower()
     out += ["banned phrase: '%s'" % b for b in BANNED if b in low]
     return out

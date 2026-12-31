@@ -1166,10 +1166,10 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 /* MF workspace (user 2026-12-30) */
 .d2-kpis.d2-kpis4 { grid-template-columns:repeat(4,1fr); }
 .icx-list { border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); overflow:hidden; margin-bottom:10px; }
-.icx-lh, .icx-row { display:grid; grid-template-columns:150px 210px 210px minmax(240px,1fr); gap:14px; align-items:center; padding:9px 14px; }
+.icx-lh, .icx-row { display:grid; grid-template-columns:150px 200px 200px 92px 70px minmax(240px,1fr); gap:14px; align-items:center; padding:9px 14px; }
 .icx-lh { font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); background:var(--surface2); border-bottom:1px solid var(--border); }
 .icx-row { border-bottom:1px solid var(--border); font-size:12.5px; } .icx-row:last-child { border-bottom:0; }
-.icx-row.icx-breach { box-shadow:inset 3px 0 var(--red); } .icx-row.icx-sell { box-shadow:inset 3px 0 var(--amber); } .icx-row.icx-open { box-shadow:inset 3px 0 var(--green); }
+.icx-row.icx-breach, .icx-row.icx-exit { box-shadow:inset 3px 0 var(--red); } .icx-row.icx-sell { box-shadow:inset 3px 0 var(--amber); } .icx-row.icx-open { box-shadow:inset 3px 0 var(--green); }
 .icx-s { display:flex; flex-direction:column; gap:1px; } .icx-s span { color:var(--text-muted); font-size:11.5px; }
 .icx-meter, .icx-gauge { display:flex; flex-direction:column; gap:4px; } .icx-meter span, .icx-gauge span { font-size:11.5px; color:var(--text-muted); } .icx-meter span b { color:var(--text-primary); } .icx-meter em { font-style:normal; margin-left:4px; }
 .icx-bar, .icx-gbar { position:relative; height:8px; border-radius:4px; background:var(--surface2); border:1px solid var(--border); overflow:hidden; }
@@ -1284,6 +1284,7 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
 /* keyboard focus on every control, and no motion for people who ask for none (design pass, user 2026-12-28) */
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible, .d2-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+.d2-code{display:inline-block;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;padding:3px 5px;margin-right:7px;border-radius:4px;color:var(--accent);background:rgba(88,134,255,.14);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -1611,9 +1612,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   <section class="d2-panel" id="d2-actions" style="margin-bottom:13px">
     <div class="d2-panel-head" style="cursor:pointer" onclick="d2ToggleActions()"><div><div class="d2-title"><span id="d2-act-chev" style="display:inline-block;width:14px;color:var(--text-muted)">▾</span>Today</div><div class="d2-hint" id="d2-act-sum">…</div></div><span class="d2-pill" id="d2-act-pill">…</span></div>
     <div id="d2-act-body">
+    <!-- Buy: new entries and Buy: add-ons rows removed 2026-12-31 (user): swing entries are off from 2026-12-28 and add-ons from 2026-11-30; d2RenderActions skips ids that are missing -->
     <div class="d2-act-row"><div class="d2-act-lab"><b>Sell</b><span>Supertrend turned red</span></div><div class="d2-act-chips" id="d2-r-exit"></div><div class="d2-act-st" id="d2-r-exit-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: new entries</b><span id="d2-lab-entry">52-week high, trend green</span></div><div class="d2-act-chips" id="d2-r-entry"></div><div class="d2-act-st" id="d2-r-entry-s"></div></div>
-    <div class="d2-act-row"><div class="d2-act-lab"><b>Buy: add-ons</b><span id="d2-lab-addon">Down 6%+, trend green</span></div><div class="d2-act-chips" id="d2-r-addon"></div><div class="d2-act-st" id="d2-r-addon-s"></div></div>
     <div class="d2-act-row"><div class="d2-act-lab"><b>Options</b><span>Open the tab, work top to bottom</span></div><div class="d2-act-chips" id="d2-r-opt"></div><div class="d2-act-st" id="d2-r-opt-s"></div></div>
     <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: sell</b><span>Red and in profit</span></div><div class="d2-act-chips" id="d2-r-shx"></div><div class="d2-act-st" id="d2-r-shx-s"></div></div>
     <div class="d2-act-row"><div class="d2-act-lab"><b>Shares: buy</b><span>Flip to green, averaging</span></div><div class="d2-act-chips" id="d2-r-shr"></div><div class="d2-act-st" id="d2-r-shr-s"></div></div>
@@ -1646,43 +1646,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   <section class="d2-panel" id="d2-insights" style="display:none;margin-bottom:13px">
     <div class="d2-panel-head"><div><div class="d2-title">Strategy insights</div><div class="d2-hint" id="d2-ins-sub">Written by Claude at each end-of-day refresh</div></div><span class="d2-pill muted" id="d2-ins-pill">—</span></div>
     <div class="d2-ins-body" id="d2-ins-body"></div>
-  </section>
-
-  <div class="d2-layout" style="grid-template-columns:1fr">
-    <section class="d2-panel">
-      <div class="d2-panel-head"><div><div class="d2-title">Portfolio health</div><div class="d2-hint">Open-book exposure and position status</div></div><span class="d2-pill" id="d2-pill-open" style="display:none">—</span></div>
-      <div class="d2-health" style="padding-top:10px">
-        <div id="d2-h-mtm" style="display:none"></div><div id="d2-h-mtm-n" style="display:none"></div>
-        <div class="d2-meter" style="display:none"><i id="d2-h-meter" style="width:0"></i></div>
-        <div class="d2-health-grid" style="grid-template-columns:repeat(3,1fr);margin-top:0">
-          <div class="d2-hstat"><div class="d2-label">Positions in profit</div><b class="pos" id="d2-h-profit">—</b></div>
-          <div class="d2-hstat"><div class="d2-label">Positions in loss</div><b class="neg" id="d2-h-loss">—</b></div>
-          <div class="d2-hstat" style="display:none"><b id="d2-h-deployed"></b></div>
-          <div class="d2-hstat"><div class="d2-label">Average holding</div><b id="d2-h-hold">—</b></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section class="d2-panel d2-edge">
-    <div class="d2-panel-head"><div><div class="d2-title">System edge</div><div class="d2-hint">Closed and open trades together. This system exits only when the Supertrend turns red, so closed trades alone are just the ones that went wrong first.</div></div><span class="d2-pill" id="d2-edge-pill">0 closed trades</span></div>
-    <div class="d2-edge-body">
-      <div class="d2-edge-m"><div class="d2-label">Win rate (all trades)</div><b id="d2-e-wr">—</b><div class="d2-note" id="d2-e-wr-n">—</div></div>
-      <div class="d2-edge-m"><div class="d2-label">Average return per trade</div><b id="d2-e-avg">—</b><div class="d2-note" id="d2-e-avg-n">—</div></div>
-      <div class="d2-edge-m"><div class="d2-label">Combined P&amp;L</div><b id="d2-e-pl">—</b><div class="d2-note" id="d2-e-pl-n">—</div></div>
-      <div class="d2-edge-m"><div class="d2-label">How mature is the book</div><b id="d2-e-hold">—</b><div class="d2-note" id="d2-e-hold-n">—</div></div>
-    </div>
-    <div class="d2-edge-split">
-      <div class="d2-edge-sub"><div class="d2-label">Closed so far (positions that turned red)</div><table class="d2-edge-t" id="d2-e-closed"></table></div>
-      <div class="d2-edge-sub"><div class="d2-label">Open so far (positions still running)</div><table class="d2-edge-t" id="d2-e-open"></table></div>
-      <div class="d2-edge-sub"><div class="d2-label">Open book by age</div><table class="d2-edge-t" id="d2-e-age"></table></div>
-    </div>
-    <div class="d2-edge-foot" id="d2-edge-foot">—</div>
-  </section>
-
-  <section class="d2-panel" id="d2-score" style="margin-top:13px">
-    <div class="d2-panel-head"><div><div class="d2-title">Strategy scorecard</div><div class="d2-hint" id="d2-score-hint">Live results against the backtest, so you can see whether the strategy is behaving as tested.</div></div><span class="d2-pill muted" id="d2-score-pill">—</span></div>
-    <div class="d2-sc-wrap"><table class="d2-edge-t" id="d2-score-t" data-te="off"></table><div class="d2-edge-foot" id="d2-score-foot" style="margin-top:10px">—</div></div>
   </section>
 
   <div id="d2-shares-wrap" style="display:none;margin-top:13px"></div>
@@ -3824,6 +3787,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <button role="tab" class="ndm-tab" data-tab="addon" onclick="ndLiveTab('addon')">Add-on eligible<span class="ndm-count" id="nd-tabcount-addon">0</span></button>
     <button role="tab" class="ndm-tab" data-tab="pos" onclick="ndLiveTab('pos')">Open positions<span class="ndm-count" id="nd-tabcount-pos">0</span></button>
     <button role="tab" class="ndm-tab" data-tab="orders" onclick="ndLiveTab('orders')">Orders at next open<span class="ndm-count" id="nd-tabcount-orders">0</span></button>
+    <button role="tab" class="ndm-tab" data-tab="perf" onclick="ndLiveTab('perf')">Performance</button>
   </div>
 
   <!-- Exit now -->
@@ -3914,6 +3878,49 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   </div>
 
   <!-- Orders at next open -->
+  <!-- Performance (user 2026-12-31): swing-portfolio health, system edge and scorecard live here, moved from the Dashboard; element ids unchanged so the dashboard renderers (js/04-dashboard.js) fill them -->
+  <div class="ndm-panel" id="nd-panel-perf">
+    <div class="ndm-toolbar"><div><h3>Swing performance</h3><p>Supertrend swing shares: open-book health, system edge, scorecard against the backtest</p></div></div>
+  <div class="d2-layout" style="grid-template-columns:1fr">
+    <section class="d2-panel">
+      <div class="d2-panel-head"><div><div class="d2-title">Portfolio health</div><div class="d2-hint">Open-book exposure and position status</div></div><span class="d2-pill" id="d2-pill-open" style="display:none">—</span></div>
+      <div class="d2-health" style="padding-top:10px">
+        <div id="d2-h-mtm" style="display:none"></div><div id="d2-h-mtm-n" style="display:none"></div>
+        <div class="d2-meter" style="display:none"><i id="d2-h-meter" style="width:0"></i></div>
+        <div class="d2-health-grid" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+          <div class="d2-hstat"><div class="d2-label">Positions in profit</div><b class="pos" id="d2-h-profit">—</b></div>
+          <div class="d2-hstat"><div class="d2-label">Positions in loss</div><b class="neg" id="d2-h-loss">—</b></div>
+          <div class="d2-hstat" style="display:none"><b id="d2-h-deployed"></b></div>
+          <div class="d2-hstat"><div class="d2-label">Average holding</div><b id="d2-h-hold">—</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="d2-panel d2-edge">
+    <div class="d2-panel-head"><div><div class="d2-title">System edge</div><div class="d2-hint">Closed and open trades together. This system exits only when the Supertrend turns red, so closed trades alone are just the ones that went wrong first.</div></div><span class="d2-pill" id="d2-edge-pill">0 closed trades</span></div>
+    <div class="d2-edge-body">
+      <div class="d2-edge-m"><div class="d2-label">Win rate (all trades)</div><b id="d2-e-wr">—</b><div class="d2-note" id="d2-e-wr-n">—</div></div>
+      <div class="d2-edge-m"><div class="d2-label">Average return per trade</div><b id="d2-e-avg">—</b><div class="d2-note" id="d2-e-avg-n">—</div></div>
+      <div class="d2-edge-m"><div class="d2-label">Combined P&amp;L</div><b id="d2-e-pl">—</b><div class="d2-note" id="d2-e-pl-n">—</div></div>
+      <div class="d2-edge-m"><div class="d2-label">How mature is the book</div><b id="d2-e-hold">—</b><div class="d2-note" id="d2-e-hold-n">—</div></div>
+    </div>
+    <div class="d2-edge-split">
+      <div class="d2-edge-sub"><div class="d2-label">Closed so far (positions that turned red)</div><table class="d2-edge-t" id="d2-e-closed"></table></div>
+      <div class="d2-edge-sub"><div class="d2-label">Open so far (positions still running)</div><table class="d2-edge-t" id="d2-e-open"></table></div>
+      <div class="d2-edge-sub"><div class="d2-label">Open book by age</div><table class="d2-edge-t" id="d2-e-age"></table></div>
+    </div>
+    <div class="d2-edge-foot" id="d2-edge-foot">—</div>
+  </section>
+
+  <section class="d2-panel" id="d2-score" style="margin-top:13px">
+    <div class="d2-panel-head"><div><div class="d2-title">Strategy scorecard</div><div class="d2-hint" id="d2-score-hint">Live results against the backtest, so you can see whether the strategy is behaving as tested.</div></div><span class="d2-pill muted" id="d2-score-pill">—</span></div>
+    <div class="d2-sc-wrap"><table class="d2-edge-t" id="d2-score-t" data-te="off"></table><div class="d2-edge-foot" id="d2-score-foot" style="margin-top:10px">—</div></div>
+  </section>
+
+
+  </div>
+
   <div class="ndm-panel" id="nd-panel-orders">
     <div class="ndm-toolbar">
       <div><h3>Orders at next open</h3><p id="nd-orders-sub">After-market orders placed through the broker. They fill at the next session's open.</p></div>
@@ -4363,19 +4370,19 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=665afa3e"></script>
-<script src="js/03-swing.js?v=545389ec"></script>
-<script src="js/04-dashboard.js?v=5411ea02"></script>
+<script src="js/03-swing.js?v=191f1dbb"></script>
+<script src="js/04-dashboard.js?v=5fd4b2b9"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=e23d84c9"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=57e09c94"></script>
-<script src="js/11-momentum.js?v=fa16a95a"></script>
+<script src="js/10-today.js?v=26c9ba24"></script>
+<script src="js/11-momentum.js?v=a207c2a7"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=eba2c47f"></script>
-<script src="js/14-ic-dash.js?v=bc664cc8"></script>
-<script src="js/15-nd-wheel.js?v=71c4fbce"></script>
-<script src="js/16-az-wheel.js?v=95440d57"></script>
+<script src="js/14-ic-dash.js?v=793e2d68"></script>
+<script src="js/15-nd-wheel.js?v=ba792202"></script>
+<script src="js/16-az-wheel.js?v=b2a102a6"></script>
 </body>
 </html>

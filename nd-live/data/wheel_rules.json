@@ -26,6 +26,8 @@
    "INFY"
   ],
   "wheel_exclude_basis": "user 2026-12-31: dropped from the wheel; they stay in the option book (cc_config.json) so their open legs are still tracked",
-  "wheel_denominator": 10
+  "wheel_denominator": 10,
+  "wheel_add_rs": 5000,
+  "wheel_exit_note": "user 2026-12-31: below the 50-day EMA and the held shares in profit (close above average cost) = exit (sell the shares; close any open call first); at or above the EMA = add about Rs wheel_add_rs of shares each week, rounded UP to whole shares (min 1), capped at the shares missing to one lot; more than 5% below the EMA = the 1/10 lot buy as before"
  }
 }

@@ -22,4 +22,18 @@ assert e[48] is None and abs(e[49] - 10.0) < 1e-9
 em, depth, below, days = state(v, e)
 assert below and days == 1 and 8 < depth < 10
 assert state([1.0] * 10, ema([1.0] * 10, 50)) == (None, None, False, 0)
+# exit and weekly add (user 2026-12-31)
+p = wheel_plan(100, 1000, 120, 2.0, B, 10, 100, 5000)            # below the EMA, price above cost: exit the shares
+assert p["status"] == "exit" and p["shares"] == 100 and p["pl_abs"] == 2000 and p["pl_pct"] == 20.0
+p = wheel_plan(100, 1000, 90, 2.0, B, 10, 100, 5000)             # below, in loss, not more than 5% below: wait
+assert p["status"] == "wait" and p["pl_abs"] == -1000
+p = wheel_plan(100, 1000, 90, 8.0, B, 10, 100, 5000)             # more than 5% below, in loss: the 1/10 lot buy still applies
+assert (p["status"], p["shares"]) == ("buy", 100)
+p = wheel_plan(100, 1000, 120, None, B, 10, 100, 5000)           # at or above the EMA: about Rs 5,000 rounded UP (5000/120 = 41.7 -> 42)
+assert (p["status"], p["shares"], p["rs"]) == ("add", 42, 5040)
+assert wheel_plan(100, 1000, 9000, None, B, 10, 100, 5000)["shares"] == 1       # a share dearer than Rs 5,000: still one share
+assert wheel_plan(990, 1000, 100, None, B, 10, 100, 5000)["shares"] == 10       # capped at the shares missing to one lot
+assert wheel_plan(1000, 1000, 100, None, B, 10, 100, 5000)["status"] == "full"  # full lot: no add (covered-call stage)
+assert wheel_plan(1000, 1000, 120, 2.0, B, 10, 100, 5000)["status"] == "exit"   # full lot below the EMA in profit: exit comes first
+assert wheel_plan(0, 1000, 120, None, B, 10, None, 5000)["pl_abs"] is None      # no shares or no average cost: no P/L
 print("ic calc ok")

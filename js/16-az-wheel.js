@@ -23,6 +23,7 @@ function azwInfo(r, call, J) {
   const otm = (J.rules || {}).call_otm_pct || 5, rs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
     const cl = call[r.symbol] || [], pl = r.plan;
     if (pl.status === 'no_lot') return { st: 'nolot', rank: 5, txt: '<span class="icx-dim">Hold only: no F&amp;O lot</span>' };
+    { const ea = icxExitAdd(r, cl); if (ea) return ea; }
     if (pl.status === 'full' || (r.lot && cl.length && r.held >= r.lot)) {
       const lots = Math.floor(r.held / r.lot);
       if (cl.length) {
@@ -36,14 +37,14 @@ function azwInfo(r, call, J) {
 // Today panel (AZ): the wheel's own to-dos, same rows the page shows
 function azwToday() {
   const J = azw.j; if (!J) return null; const call = azwCalls(), rows = (J.wheel || []).map(r => Object.assign({ r }, azwInfo(r, call, J)));
-  return { buys: rows.filter(x => x.r.plan.status === 'buy').map(x => x.r), sell: rows.filter(x => x.st === 'sell').map(x => x.r), breach: rows.filter(x => x.st === 'breach').map(x => x.r) };
+  return { exit: rows.filter(x => x.st === 'exit').map(x => x.r), buys: rows.filter(x => icxBuyish(x.r)).map(x => x.r), sell: rows.filter(x => x.st === 'sell').map(x => x.r), breach: rows.filter(x => x.st === 'breach').map(x => x.r) };
 }
 function azwRender() {
   const root = document.getElementById('azw-root'), J = azw.j; if (!root || !J) return;
   const W = J.wheel || [], otm = (J.rules || {}).call_otm_pct || 5, call = azwCalls(), rs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
   const info = r => azwInfo(r, call, J);
-  const R = W.map(r => Object.assign({ r }, info(r))), cnt = k => R.filter(x => k === 'all' || x.st === k).length, buys = W.filter(r => r.plan.status === 'buy');
-  const stages = [['all', 'All'], ['breach', 'Call breached'], ['sell', 'Full lot · sell a call'], ['open', 'Call open'], ['build', 'Building a lot'], ['nolot', 'Hold only']];
+  const R = W.map(r => Object.assign({ r }, info(r))), cnt = k => R.filter(x => k === 'all' || x.st === k).length, buys = W.filter(r => icxBuyish(r));
+  const stages = [['all', 'All'], ['breach', 'Call breached'], ['exit', 'Exit · sell shares'], ['sell', 'Full lot · sell a call'], ['open', 'Call open'], ['build', 'Building a lot'], ['nolot', 'Hold only']];
   const tabs = '<div class="mf-range mf-tabs" role="tablist" aria-label="Wheel views" style="margin-bottom:12px">' + [['wheel', 'Wheel'], ['charts', 'Charts']].map(t => '<button class="d2-chip d2-chip-btn' + (t[0] === azw.view ? ' mf-on' : '') + '" role="tab" aria-selected="' + (t[0] === azw.view) + '" onclick="azwView(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>';
   if (azw.view === 'charts') {
     const rng = '<div class="mf-range" role="group" aria-label="Chart range" style="margin-bottom:10px">' + Object.keys(AZW_RANGES).map(k => '<button class="d2-chip d2-chip-btn' + (k === azw.range ? ' mf-on' : '') + '" onclick="azwRange(\'' + k + '\')" aria-pressed="' + (k === azw.range) + '">' + k + '</button>').join('') + '</div>';
@@ -52,17 +53,17 @@ function azwRender() {
       + '<div class="d2-edge-foot" style="border:0">Close (dark line) and 50-day EMA (blue); red shading = the stretch below the EMA. Charts are ordered deepest dip first.</div>';
     return;
   }
-  let h = tabs + '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys</div><div class="d2-hint">' + (buys.length
+  let h = tabs + '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys and adds</div><div class="d2-hint">' + (buys.length
     ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + rs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is more than 5% below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';
   if (buys.length) h += '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th>Depth</th><th>Fraction</th><th>Buy (shares)</th><th>Value</th><th>Lot after</th></tr></thead><tbody>'
-    + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td>' + r.depth_pct.toFixed(1) + '% below</td><td>' + r.plan.parts + '/' + r.plan.den + ' of a lot</td><td>' + r.plan.shares.toLocaleString('en-IN')
+    + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td>' + icxDepthTxt(r) + '</td><td>' + icxFrac(r) + '</td><td>' + r.plan.shares.toLocaleString('en-IN')
     + '</td><td>' + rs(r.plan.rs) + '</td><td>' + Math.round((r.held + r.plan.shares) / r.lot * 100) + '%</td></tr>').join('') + '</tbody></table></div>';
-  h += '</section><div class="mf-range icx-stages" role="group" aria-label="Wheel stage">' + stages.map(s => '<button class="d2-chip d2-chip-btn' + (s[0] === azw.stage ? ' mf-on' : '') + '" onclick="azwStage(\'' + s[0] + '\')" aria-pressed="' + (s[0] === azw.stage) + '">' + s[1] + ' <b>' + cnt(s[0]) + '</b></button>').join('') + '</div>';
+  h += '</section>' + (() => { const ex = W.filter(r => r.plan.status === 'exit'); return ex.length ? '<div class="d2-edge-foot" style="border:0;color:var(--red)"><b>Exit (sell shares):</b> ' + ex.map(r => ndEsc(r.symbol) + ' ×' + r.plan.shares.toLocaleString('en-IN') + ' (' + icxPlTxt(r.plan) + ')').join(' · ') + '</div>' : ''; })() + '<div class="mf-range icx-stages" role="group" aria-label="Wheel stage">' + stages.map(s => '<button class="d2-chip d2-chip-btn' + (s[0] === azw.stage ? ' mf-on' : '') + '" onclick="azwStage(\'' + s[0] + '\')" aria-pressed="' + (s[0] === azw.stage) + '">' + s[1] + ' <b>' + cnt(s[0]) + '</b></button>').join('') + '</div>';
   const list = R.filter(x => azw.stage === 'all' || x.st === azw.stage).sort((a, b) => a.rank - b.rank || (b.r.lot ? b.r.held / b.r.lot : 0) - (a.r.lot ? a.r.held / a.r.lot : 0) || a.r.symbol.localeCompare(b.r.symbol));
-  h += '<div class="icx-list"><div class="icx-lh"><span>Stock</span><span>Shares toward one lot</span><span>Dip below the ' + J.ema_days + '-day EMA</span><span>What to do</span></div>'
-    + list.map(x => { const r = x.r; return '<div class="icx-row icx-' + x.st + '"><div class="icx-s"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b><span>' + icNum(r.close) + '' + '</span></div>' + icxMeter(r.held, r.lot) + icxGauge(r.depth_pct, r.below, r.enough_history) + '<div class="icx-do">' + x.txt + '</div></div>'; }).join('')
+  h += '<div class="icx-list"><div class="icx-lh"><span>Stock</span><span>Shares toward one lot</span><span>Dip below the ' + J.ema_days + '-day EMA</span><span>P/L ₹</span><span>P/L %</span><span>What to do</span></div>'
+    + list.map(x => { const r = x.r; return '<div class="icx-row icx-' + x.st + '"><div class="icx-s"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b><span>' + icNum(r.close) + '' + '</span></div>' + icxMeter(r.held, r.lot) + icxGauge(r.depth_pct, r.below, r.enough_history) + icxPlCells(r) + '<div class="icx-do">' + x.txt + '</div></div>'; }).join('')
     + (list.length ? '' : '<div class="icx-row"><span class="icx-dim">No stock in this stage.</span></div>') + '</div>';
-  h += '<div class="d2-edge-foot" style="border:0">Shares held and lots come from the latest AZ holdings pull; open call legs from the AZ positions pull. Close of ' + ndFmtDate(J.as_of) + '. Information only: no order is placed.</div>';
+  h += '<div class="d2-edge-foot" style="border:0">Shares held and lots come from the latest AZ holdings pull; open call legs from the AZ positions pull. Close of ' + ndFmtDate(J.as_of) + '. Information only: no order is placed. Weekly rules: more than 5% below the EMA buys 1/10 of a lot; at or above it adds about ₹5,000 (rounded up to whole shares); below the EMA with the shares in profit flags Exit (sell the shares, close any open call first). P/L is against your average cost.</div>';
   root.innerHTML = h;
 }
 

@@ -336,15 +336,15 @@
 }
 },
 "BOSCHLTD": {
-"t": 1797303811.9899275,
+"t": 1798699025.6752307,
 "d": {
-"marketCap": 1701932302336,
+"marketCap": 1651781533696,
 "returnOnEquity": 0.23295,
 "profitMargins": 0.11091,
 "earningsGrowth": 0.516,
 "revenueGrowth": 0.597,
 "debtToEquity": 2.68,
-"trailingPE": 61.734604
+"trailingPE": 59.918682
 }
 },
 "COFORGE": {
@@ -2340,15 +2340,15 @@
 }
 },
 "CRAFTSMAN": {
-"t": 1796652407.7236702,
+"t": 1798699025.6752307,
 "d": {
-"marketCap": 324097867776,
+"marketCap": 362526572544,
 "returnOnEquity": 0.12347,
 "profitMargins": 0.054580003,
 "earningsGrowth": 0.538,
 "revenueGrowth": 0.471,
 "debtToEquity": 70.635,
-"trailingPE": 57.81059
+"trailingPE": 67.27988
 }
 },
 "GESHIP": {
@@ -3129,6 +3129,114 @@
 "revenueGrowth": 0.225,
 "debtToEquity": 35.92,
 "trailingPE": 83.44356
+}
+},
+"MCX": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 984727748608,
+"returnOnEquity": 0.44389,
+"profitMargins": 0.55929,
+"earningsGrowth": 1.302,
+"revenueGrowth": 1.124,
+"debtToEquity": 0.182,
+"trailingPE": 66.62735
+}
+},
+"CUMMINSIND": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1168896950272,
+"returnOnEquity": 0.27812,
+"profitMargins": 0.17603001,
+"earningsGrowth": -0.185,
+"revenueGrowth": 0.041,
+"debtToEquity": 0.449,
+"trailingPE": 51.905464
+}
+},
+"NEULANDLAB": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 293227102208,
+"returnOnEquity": 0.24798,
+"profitMargins": 0.19614,
+"earningsGrowth": -0.467,
+"revenueGrowth": -0.126,
+"debtToEquity": 16.865,
+"trailingPE": 64.79644
+}
+},
+"ABB": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1577869770752,
+"returnOnEquity": null,
+"profitMargins": 0.2069,
+"earningsGrowth": 0.082,
+"revenueGrowth": 0.129,
+"debtToEquity": 1.547,
+"trailingPE": 99.46567
+}
+},
+"SOLARINDS": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1808443768832,
+"returnOnEquity": 0.35127,
+"profitMargins": 0.177,
+"earningsGrowth": 0.789,
+"revenueGrowth": 0.69,
+"debtToEquity": 22.384,
+"trailingPE": 79.89845
+}
+},
+"SHRIRAMFIN": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1975011770368,
+"returnOnEquity": 0.1475,
+"profitMargins": 0.51901,
+"earningsGrowth": 0.274,
+"revenueGrowth": 0.379,
+"debtToEquity": 146.073,
+"trailingPE": 13.988333
+}
+},
+"BSE": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1673089384448,
+"returnOnEquity": 0.38667,
+"profitMargins": 0.49754003,
+"earningsGrowth": 0.448,
+"revenueGrowth": 0.359,
+"debtToEquity": 0.0,
+"trailingPE": 55.060146
+}
+},
+"DIXON": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 705602715648,
+"returnOnEquity": 0.30622,
+"profitMargins": 0.026500002,
+"earningsGrowth": -0.451,
+"revenueGrowth": 0.467,
+"debtToEquity": 18.377,
+"trailingPE": 40.26178
+}
+},
+"CGPOWER": {
+"t": 1798699025.6752307,
+"d": {
+"marketCap": 1185513078784,
+"returnOnEquity": 0.16371,
+"profitMargins": 0.1004,
+"earningsGrowth": 0.434,
+"revenueGrowth": 0.301,
+"debtToEquity": 1.885,
+"trailingPE": 81.69382
 }
 }
 }

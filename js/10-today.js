@@ -7,18 +7,20 @@ const TODAY_OPT = [['exit', 'Exit'], ['fix', 'Fix'], ['hedge', 'Hedge'], ['entry
 const TODAY_OPT_ND = [['exit', 'Exit'], ['fix', 'Fix']];   // ND (user 2026-12-31): the open v3 book still needs Exit and Fix; Hedge and Entry (v3 signals) are retired for the wheel
 const todayAsked = {};
 const todayChip = (cls, label, tip, go) => `<button class="d2-ch ${cls}" onclick="${go}" title="${ndEsc(tip || '')}">${ndEsc(label)}</button>`;
+// Strategy codes (user 2026-12-31): workspace + SW swing, MI momentum, WH wheel, OP options, IS investment shares, ET ETFs, so every row names its strategy (AZSW, AZMI, NDWH ...)
+const todayCode = k => `<span class="d2-code">${WS.id.toUpperCase()}${k}</span>`;
 const todayNone = t => `<span class="d2-none-chip">${t}</span>`;
 function todayGoAzWheel() { try { document.querySelector('.app-header .nav-tab[data-page=wheel]').click(); } catch (e) {} }
 // AZ (user 2026-12-31): a Wheel row above the Options row; the Options counts stay as they were (AZ keeps the v3 signals)
 function todayAzWheel() {
   const opt = document.getElementById('d2-r-opt'); if (!opt || typeof azwToday !== 'function') return;
   const row = opt.parentNode; let w = document.getElementById('d2-r-whl');
-  if (!w) { const el = document.createElement('div'); el.className = 'd2-act-row'; el.innerHTML = '<div class="d2-act-lab"><b>Wheel</b><span>Buys, calls to sell, breached calls</span></div><div class="d2-act-chips" id="d2-r-whl"></div><div class="d2-act-st" id="d2-r-whl-s"></div>'; row.parentNode.insertBefore(el, row); w = document.getElementById('d2-r-whl'); }
+  if (!w) { const el = document.createElement('div'); el.className = 'd2-act-row'; el.innerHTML = '<div class="d2-act-lab"><b>' + todayCode('WH') + 'Wheel</b><span>Buys, calls to sell, breached calls</span></div><div class="d2-act-chips" id="d2-r-whl"></div><div class="d2-act-st" id="d2-r-whl-s"></div>'; row.parentNode.insertBefore(el, row); w = document.getElementById('d2-r-whl'); }
   const T = azwToday(), go = 'todayGoAzWheel()';
   if (!T) { w.innerHTML = todayNone('Loading the wheel…'); if (!todayAsked.azw) { todayAsked.azw = 1; azwLoad().then(() => todayRefresh()).catch(() => { w.innerHTML = todayNone('Wheel data not available'); }); } return; }
-  const n = T.breach.length + T.sell.length + T.buys.length;
-  w.innerHTML = n ? T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
-    + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.parts}/${r.plan.den} of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing to buy or sell on the wheel');
+  const n = T.breach.length + T.sell.length + T.buys.length + T.exit.length;
+  w.innerHTML = n ? T.exit.map(r => todayChip('sell', `${r.symbol} exit ×${r.plan.shares}`, 'Below the 50-day EMA and in profit: sell the shares', go)).join('') + T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
+    + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, icxBuyTip(r), go)).join('') : todayNone('Nothing to buy or sell on the wheel');
   document.getElementById('d2-r-whl-s').textContent = n ? `${n} to act on` : '';
   window._azwN = n;
 }
@@ -36,8 +38,9 @@ function todayOpt() {
     if (!T) return { loaded: false, n: 0, html: todayNone('Loading the wheel…'), st: '' };
     const go = "todayGoWheel()";
     pre = T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
-      + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.parts}/${r.plan.den} of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('');
-    n += T.breach.length + T.sell.length + T.buys.length;
+      + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, icxBuyTip(r), go)).join('');
+    pre += T.exit.map(r => todayChip('sell', `${r.symbol} exit ×${r.plan.shares}`, 'Below the 50-day EMA and in profit: sell the shares', go)).join('');
+    n += T.breach.length + T.sell.length + T.buys.length + T.exit.length;
   }
   return { loaded: true, n, html: pre + (hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : (pre ? '' : todayNone(nd ? 'Nothing to do on the wheel or the open option legs' : 'Nothing flagged on the option legs'))), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
 }
@@ -47,13 +50,37 @@ function todayPanel(id, rows, total, extra) {
   el.style.display = '';
   el.innerHTML = `<div class="d2-panel-head"><div><div class="d2-title">Today</div><div class="d2-hint">${total ? total + ' to act on' : 'Nothing to act on'}${extra ? ' · ' + extra : ''}</div></div><span class="d2-pill">${total ? total + ' open' : 'clear'}</span></div>` + rows.join('');
 }
+// ND / AZ momentum row (user 2026-12-31): the monthly rank rule's sells (rank below 40) and buys from <ws>-live/data/mom_rank.json, shown inside the last 6 days before the month's last trading day
+async function todayMom() {
+  const ws = WS.id; if ((ws !== 'nd' && ws !== 'az') || typeof momJson !== 'function') return;
+  const anchor = document.getElementById('d2-r-whl') || document.getElementById('d2-r-opt'); if (!anchor) return;
+  let m = document.getElementById('d2-r-mom');
+  if (!m) { const el = document.createElement('div'); el.className = 'd2-act-row'; el.innerHTML = '<div class="d2-act-lab"><b>' + todayCode('MI') + 'Momentum</b><span>Monthly rank: sell below 40, refill the top 20</span></div><div class="d2-act-chips" id="d2-r-mom"></div><div class="d2-act-st" id="d2-r-mom-s"></div>'; anchor.parentNode.parentNode.insertBefore(el, anchor.parentNode); m = document.getElementById('d2-r-mom'); }
+  try { m.parentNode.querySelector('.d2-act-lab b').innerHTML = todayCode('MI') + 'Momentum'; } catch (e) {}   // the row outlives a workspace switch: relabel it for this workspace
+  const now = Date.now(); if (!window._todayMom || window._todayMom.ws !== ws || now - window._todayMom.t > 60000) { const [j, hol] = await Promise.all([momJson(momUrl(ws, 'mom_rank.json')), momJson('market-data/nse_holidays.json')]); window._todayMom = { ws, t: now, j, hol: new Set((hol || {}).holidays || []) }; }
+  if (WS.id !== ws) return;
+  const { j, hol } = window._todayMom, st = document.getElementById('d2-r-mom-s'); let n = 0;
+  if (!j) { m.innerHTML = todayNone('No ranking yet: run /mom-rank'); if (st) st.textContent = ''; return; }
+  const rb = momRebal(hol), go = "document.querySelector('.app-header .nav-tab[data-page=momentum]').click()", SP = j.sleeve_positions || {}, cap = 8;
+  const sells = j.sell || [], buys = j.buy || [];
+  if (rb.days > 6) m.innerHTML = todayNone(`Next rebalance ${momDay(rb.last)} (${rb.days} days)`);
+  else {
+    n = sells.length + buys.length;
+    m.innerHTML = (sells.map(x => todayChip('sell', `${x.symbol}${(SP[x.symbol] || {}).qty ? ' ×' + SP[x.symbol].qty : ''}`, x.reason || 'Ranked below the sell line', go)).join('')
+      + buys.slice(0, cap).map(b => todayChip('', `${b.symbol}${b.qty ? ' ×' + b.qty : ''} #${b.rank}`, `Rank ${b.rank}, score ${b.score}, close ${b.close}`, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more buys</span>` : '')) || todayNone('No sells or buys: the sleeve matches the ranking');
+  }
+  if (st) st.textContent = n ? `${sells.length} to sell · ${buys.length} to buy · ranked ${ndFmtDate(j.as_of)}` : '';
+  if (window._d2Sum) { window._d2Sum.mom = n; try { d2ActSummary(); } catch (e) {} }
+}
 // ND and AZ: the Options row of the existing panel (its other rows are drawn by d2RenderActions)
 function todayRefresh() {
   try { n500Alert(); } catch (e) {}
   if (WS.id === 'nd' || WS.id === 'az') {
     const o = todayOpt(), set = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
     set('d2-r-opt', o.html); set('d2-r-opt-s', o.st);
-    try { const lab = document.getElementById('d2-r-opt').parentNode.querySelector('.d2-act-lab'); if (lab) lab.innerHTML = WS.id === 'nd' ? '<b>Wheel</b><span>Buys, calls to sell, open spreads to fix</span>' : '<b>Options</b><span>Open the tab, work top to bottom</span>'; } catch (e) {}
+    try { const lab = document.getElementById('d2-r-opt').parentNode.querySelector('.d2-act-lab'); if (lab) lab.innerHTML = WS.id === 'nd' ? '<b>' + todayCode('WH') + 'Wheel</b><span>Buys, calls to sell, open spreads to fix</span>' : '<b>' + todayCode('OP') + 'Options</b><span>Open the tab, work top to bottom</span>'; } catch (e) {}
+    try { [['d2-r-exit', 'SW', 'Sell'], ['d2-r-shx', 'IS', 'Shares: sell'], ['d2-r-shr', 'IS', 'Shares: buy']].forEach(([id, k, t]) => { const b = document.getElementById(id) && document.getElementById(id).parentNode.querySelector('.d2-act-lab b'); if (b) b.innerHTML = todayCode(k) + t; }); } catch (e) {}
+    todayMom();
     if (WS.id === 'az') todayAzWheel(); else { const e = document.getElementById('d2-r-whl'); if (e) e.parentNode.remove(); }   // the AZ-only row must not linger after a workspace switch
     if (window._d2Sum) { window._d2Sum.opt = o.loaded ? o.n + (WS.id === 'az' ? (window._azwN || 0) : 0) : null; window._d2Sum.optNote = ''; try { d2ActSummary(); } catch (e) {} }
   } else if (WS.id === 'ic') icToday();
@@ -72,16 +99,16 @@ function icToday() {
   const E = J ? (J.etfs || []).filter(r => r.below) : [];
   // Wheel row (user 2026-12-31, same as ND and AZ): buys, full lots to sell a call on, breached calls; the same stage logic as the Wheel tab (icxInfo)
   const call = J ? icxCalls(J.as_of) : null, rows = J ? (J.wheel || []).map(r => Object.assign({ r }, icxInfo(r, call, J))) : [];
-  const WB = rows.filter(x => x.r.plan.status === 'buy').map(x => x.r), WS_ = rows.filter(x => x.st === 'sell').map(x => x.r), WR = rows.filter(x => x.st === 'breach').map(x => x.r), wn = WB.length + WS_.length + WR.length;
+  const WB = rows.filter(x => icxBuyish(x.r)).map(x => x.r), WS_ = rows.filter(x => x.st === 'sell').map(x => x.r), WR = rows.filter(x => x.st === 'breach').map(x => x.r), WX = rows.filter(x => x.st === 'exit').map(x => x.r), wn = WB.length + WS_.length + WR.length + WX.length;
   const hv = (sym, html) => html.replace('<button ', '<button data-s="' + ndEsc(sym) + '" ');   // hover chart on the chip (icxPopInit, js/14-ic-dash.js); its header carries the close, EMA and depth, so no native tooltip
   const hc = (cls, sym, label, go) => hv(sym, todayChip(cls + ' icx-hv', label, '', go));
   const etfChips = !J ? todayNone('Loading the 50-day EMA data') : E.length ? E.map(r => hc('', r.symbol, `${r.symbol} ₹${Math.round(r.buy_rs).toLocaleString('en-IN')}`, go)).join('') : todayNone('No ETF is below its 50-day EMA');
-  const wChips = !J ? todayNone('Loading the wheel…') : wn ? WR.map(r => hc('sell', r.symbol, `${r.symbol} call breached`, goW)).join('') + WS_.map(r => hc('', r.symbol, `${r.symbol} sell call`, goW)).join('')
+  const wChips = !J ? todayNone('Loading the wheel…') : wn ? WX.map(r => hc('sell', r.symbol, `${r.symbol} exit ×${r.plan.shares}`, goW)).join('') + WR.map(r => hc('sell', r.symbol, `${r.symbol} call breached`, goW)).join('') + WS_.map(r => hc('', r.symbol, `${r.symbol} sell call`, goW)).join('')
     + WB.map(r => hc('', r.symbol, `${r.symbol} ×${r.plan.shares}`, goW)).join('') : todayNone('Nothing to buy or sell on the wheel');
   todayPanel('ic-today', [
-    todayRow('Buy: ETFs', 'Weekend, below the 50-day EMA', etfChips, J ? `${E.length} ETF${E.length === 1 ? '' : 's'}` : ''),
-    todayRow('Wheel', 'Buys, calls to sell, breached calls', wChips, J && wn ? `${wn} to act on` : ''),
-    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], E.length + wn + o.n, o.loaded ? '' : 'options loading');
+    todayRow(todayCode('ET') + 'Buy: ETFs', 'Weekend, below the 50-day EMA', etfChips, J ? `${E.length} ETF${E.length === 1 ? '' : 's'}` : ''),
+    todayRow(todayCode('WH') + 'Wheel', 'Buys, calls to sell, breached calls', wChips, J && wn ? `${wn} to act on` : ''),
+    todayRow(todayCode('OP') + 'Options', 'Open the tab, work top to bottom', o.html, o.st)], E.length + wn + o.n, o.loaded ? '' : 'options loading');
 }
 // MC (user 2026-12-29): the Today panel follows the weekly 12-month ROC rule (mc-live/data/mom_rank_roc.json, scripts/mom_rank.py --broker mc --rule roc); the old score-80 rows are retired.
 // Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only after a Thursday (rebalance-day) ranking, for the next open.
@@ -93,7 +120,7 @@ async function mcToday() {
   if (WS.id !== 'mc') return;
   const { j, hol } = window._mcRoc;
   const goMom = "document.querySelector('.app-header .nav-tab[data-page=momentum]').click()";
-  if (!j) { todayPanel('mc-today', [todayRow('Weekly ROC', 'Rank Thursday close, orders for Friday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
+  if (!j) { todayPanel('mc-today', [todayRow(todayCode('MI') + 'Weekly ROC', 'Rank Thursday close, orders for Friday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
   const rb = momRebalWeek(hol), sl = j.sleeve || {}, SP = j.sleeve_positions || {}, px = {}; (j.table || []).forEach(r => px[r.symbol] = r.close);
   const fresh = j.as_of >= momIso(rb.last) || (rb.placing ? false : j.as_of >= momIso(momAdd(rb.last, -7)));
   const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), buys = j.buy || [], cap = 12;
@@ -103,9 +130,9 @@ async function mcToday() {
   const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
   const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
-    todayRow('Weekly ROC rebalance', 'Rank Thursday close, orders for Friday\'s open', todayNone(when), stale.replace(/^ · /, '')),
-    todayRow('Sell', 'Ranked below ' + ((j.rule || {}).sell_below_rank || 40) + ' or under ₹' + ((j.rule || {}).min_traded_cr || 1) + ' Cr a day', sellChips, sells.length ? `${sells.length} to sell` : ''),
-    todayRow('Buy', 'Top ranked, not held, ' + (sl.buy_basis === 'sale proceeds' ? momInr(sl.buy_each_rs || 0) + ' each from the sale proceeds' : momInr(sl.slot_rs || 0) + ' a slot (5%), no sale'), buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
+    todayRow(todayCode('MI') + 'Weekly ROC rebalance', 'Rank Thursday close, orders for Friday\'s open', todayNone(when), stale.replace(/^ · /, '')),
+    todayRow(todayCode('MI') + 'Sell', 'Ranked below ' + ((j.rule || {}).sell_below_rank || 40) + ' or under ₹' + ((j.rule || {}).min_traded_cr || 1) + ' Cr a day', sellChips, sells.length ? `${sells.length} to sell` : ''),
+    todayRow(todayCode('MI') + 'Buy', 'Top ranked, not held, ' + (sl.buy_basis === 'sale proceeds' ? momInr(sl.buy_each_rs || 0) + ' each from the sale proceeds' : momInr(sl.slot_rs || 0) + ' a slot (5%), no sale'), buyChips, buys.length ? `${buys.length} to buy` : '')], due, rb.placing ? '' : 'nothing due until the week-end');
 }
 
 // ── Nifty 500 vs 200 EMA alert (user 2026-12-29: the momentum strategies hold positions only while the Nifty 500 is above its 200 EMA; shown as an alert on every workspace) ──

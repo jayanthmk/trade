@@ -86,11 +86,11 @@ async function momEnsure() {
 function momTab(t) { momSt.tab = t; momRender(); }
 function momRender() {
   const ws = momWs(), c = momCache[ws], root = document.getElementById('mom-root'); if (!root || !c) return;
-  const tabs = [['universe', 'Universe'], ['positions', 'Open positions'], ['performance', 'Performance']];
+  const tabs = [['universe', 'Universe'], ['suggested', 'Suggested portfolio'], ['positions', 'Open positions'], ['performance', 'Performance']];
   const hol = new Set(((c.hol || {}).holidays) || []), rb = momRb(hol);
   let body;
   if (!c.rank) body = '<div class="a2-pending"><b>No ranking file for ' + ndEsc(WORKSPACES[ws].label) + ' yet.</b><br>' + (ws === 'mc' ? 'Run python scripts/mom_rank.py --broker mc --rule roc to write ' + ndEsc(momUrl(ws, 'mom_rank_roc.json')) : 'Run /mom-rank to write ' + ndEsc(momUrl(ws, 'mom_rank.json'))) + '.</div>';
-  else body = momSt.tab === 'universe' ? momUniverse(c, rb) : momSt.tab === 'positions' ? momPositions(c, rb, hol) : momPerformance(c);
+  else body = momSt.tab === 'universe' || momSt.tab === 'suggested' ? momUniverse(c, rb, momSt.tab) : momSt.tab === 'positions' ? momPositions(c, rb, hol) : momPerformance(c);
   root.innerHTML = '<div class="ndm-tabs" role="tablist" style="margin-bottom:12px">' + tabs.map(t => '<button class="ndm-tab' + (momSt.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (momSt.tab === t[0]) + '" onclick="momTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>'
     + (typeof n500Html === 'function' ? n500Html() : '') + (c.rank ? momAlertHtml(rb, c.rank) : '') + body;
   momNavBadge(rb);
@@ -109,7 +109,7 @@ async function momNavInit() {
 
 // ---- Universe tab ----
 function momSort(k) { if (momSt.sort === k) momSt.dir = -momSt.dir; else { momSt.sort = k; momSt.dir = (k === 'symbol' || k === 'name' || k === 'sector') ? 1 : (k === 'rank' ? 1 : -1); } momRender(); }
-function momUniverse(c, rb) {
+function momUniverse(c, rb, part) {   // part 'suggested' = the Suggested portfolio sub tab (user 2026-12-31: moved out of Universe); anything else = Universe
   const R = c.rank, sl = R.sleeve || {}, tb = R.table || [], rule = R.rule || {};
   const kpi = (l, v, sub) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
   const kp = '<div class="d2-kpis">' + kpi('Universe', R.universe_size.toLocaleString('en-IN'), ndEsc(R.universe)) + kpi('Ranked', R.ranked.toLocaleString('en-IN'), (R.universe_size - R.ranked) + (R.mode === 'roc' ? ' not ranked: history under about 1 year and 3 months, a price-file gap, stale, not plain EQ or flagged · ' : ' left out: under ' + rule.min_closes + ' closes or stale · ') + R.tradable.toLocaleString('en-IN') + ' pass ₹' + rule.min_traded_cr + ' Cr a day') + kpi('Ranked as of', ndFmtDate(R.as_of), R.mode === 'roc' ? (R.rebalance_day ? 'week-end: final' : 'interim look, not a week-end') : (R.rebalance_day ? 'month-end: final' : 'interim look, not a month-end'))
@@ -137,7 +137,7 @@ function momUniverse(c, rb) {
     + '<div style="overflow:auto;max-height:560px"><table class="a2-t mom-sticky"><thead><tr>' + th('rank', 'Rank') + th('symbol', 'Stock', 1) + th('name', 'Name', 1) + th('sector', 'Sector', 1) + th('close', 'CMP (₹)') + (roc ? th('score', 'ROC 12m') + th('mcap_cr', 'Mcap ₹ Cr') : th('rsi63', 'RSI 3m') + th('rsi126', 'RSI 6m') + th('rsi252', 'RSI 12m') + th('score', 'Avg RSI')) + th('tv_cr', '₹ Cr/day') + '</tr></thead><tbody>' + body + '</tbody></table></div></section>';
   const wl = R.watch || [];
   const wlHtml = wl.length ? '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Watch list</div><div class="d2-sub">These stay in the ranking and can be bought. Read the reason and decide; to exclude one, mark it exclude in red_flags.json.</div></div></div><div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th>Rank</th><th class="txt">Held</th><th class="txt">Reason</th><th class="txt">Checked</th></tr></thead><tbody>' + wl.map(w => '<tr><td class="txt"><b class="stk">' + ndEsc(w.symbol) + '</b> <span class="mom-tag mom-watch">WATCH</span></td><td>' + (w.rank == null ? '–' : w.rank) + '</td><td class="txt">' + (w.held ? 'yes' : '') + '</td><td class="txt"><span class="mom-watch-reason">' + ndEsc(w.reason) + '</span></td><td class="txt">' + (w.checked ? ndFmtDate(w.checked) : '') + '</td></tr>').join('') + '</tbody></table></div></section>' : '';
-  return kp + wlHtml + sgHtml + uni;
+  return part === 'suggested' ? kp + sgHtml : kp + wlHtml + uni;
 }
 function momRefocus() { const i = document.getElementById('mom-q'); if (i) { i.focus(); try { const n = i.value.length; i.setSelectionRange(n, n); } catch (e) {} } }
 

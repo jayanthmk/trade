@@ -23,7 +23,7 @@ function ndLiveEnsure() {
   if (d) ndLiveRender(d); else ndLiveRefresh(false);
 }
 
-const ND_TABS = ['exit', 'entry', 'addon', 'pos', 'orders'];
+const ND_TABS = ['exit', 'entry', 'addon', 'pos', 'orders', 'perf'];   // perf (user 2026-12-31): swing Performance panel, no table of its own to filter
 const ND_TAB_KEY = 'tj_nd_tab';
 
 function ndEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -229,6 +229,7 @@ function ndLiveTab(name) {
     if (btn) btn.classList.toggle('active', t === name);
   });
   try { localStorage.setItem(ND_TAB_KEY, name); } catch (e) {}
+  if (name === 'perf') { try { d2Ensure(); } catch (e) {} }   // the Performance panel is filled by the dashboard renderers: refresh it for the current workspace
 }
 
 
@@ -314,7 +315,7 @@ function ndLiveRender(d) {
     if (cp2.entryEmpty) ND_DEFS.entry.empty = cp2.entryEmpty;
     ND_DEFS.orders.empty = `No orders in the snapshot yet. They appear here after you place them and refresh ${(WORKSPACES[WS.id] || {}).label || 'the workspace'}.`;
     if (sel && cp2.entryFilter) [...sel.options].forEach((o, i) => { o.textContent = cp2.entryFilter[i] || o.textContent; }); }
-  ND_TABS.forEach(ndLiveApply);
+  ND_TABS.filter(t => t !== 'perf').forEach(ndLiveApply);
   ndRenderStale(d);
   ndExtras(true).then(ex => {
     const dd = ndLiveData(); if (!dd) return;
@@ -334,7 +335,7 @@ function ndLiveRender(d) {
     sub('nd-live-addon-sub', ex.hasOrders ? `${as.filter(p => p.ord && p.ord.st === 'ok').length} of ${as.length} ordered` : '\u00a0');
     sub('nd-tabcount-orders', dd.orders.length);
     sub('nd-orders-sub', ex.hasOrders ? `After-market orders placed through ${WORKSPACES[WS.id].label}; they fill at the next session's open. Status as of ${ex.fetchedAt ? new Date(ex.fetchedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'unknown time'}.` : 'Order snapshot not found.');
-    ND_TABS.forEach(ndLiveApply);
+    ND_TABS.filter(t => t !== 'perf').forEach(ndLiveApply);
   });
   let saved = 'exit';
   try { saved = localStorage.getItem(ND_TAB_KEY) || 'exit'; } catch (e) {}

@@ -47,6 +47,8 @@
       }
     },
     "etf_signal_feed_note": "NIFTYIETF tracks the Nifty 50 and the price feed holds only ~46 sessions of the ETF, so its signal is judged on the Nifty 50 daily closes (user 2026-12-30); the buy is still the ETF",
-    "wheel_denominator": 10
+    "wheel_denominator": 10,
+    "wheel_add_rs": 5000,
+    "wheel_exit_note": "user 2026-12-31: below the 50-day EMA and the held shares in profit (close above average cost) = exit (sell the shares; close any open call first); at or above the EMA = add about Rs wheel_add_rs of shares each week, rounded UP to whole shares (min 1), capped at the shares missing to one lot; more than 5% below the EMA = the 1/10 lot buy as before"
   }
 }

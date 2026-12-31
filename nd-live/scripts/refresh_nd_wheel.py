@@ -71,7 +71,9 @@ def main():
     core = set(json.loads((ROOT / "data" / "cc_config.json").read_text())["universe"])
     extra = [x for x in R.get("wheel_extra", []) if x not in core]
     uni = sorted((core | set(extra)) - set(R.get("wheel_exclude", [])))
-    hold = {r["symbol"]: r["qty"] for r in json.loads((ROOT / "data" / "holdings_snapshot.json").read_text())["holdings"]}
+    _hs = json.loads((ROOT / "data" / "holdings_snapshot.json").read_text())["holdings"]
+    hold = {r["symbol"]: r["qty"] for r in _hs}
+    avgc = {r["symbol"]: r.get("avg_cost") for r in _hs}   # average cost for the P/L columns and the exit rule (user 2026-12-31)
     xlot = extra_lots(set(extra))
     cc = {s["symbol"]: s for s in json.loads((ROOT / "covered_call_signals.json").read_text())["stocks"]}
     with ThreadPoolExecutor(8) as ex:
@@ -94,12 +96,13 @@ def main():
         wheel.append({"symbol": s, "extra": s in extra, "latest_date": d[-1], "close": c[-1], "ema": None if em is None else round(em, 2),
                       "depth_pct": None if depth is None else round(depth, 2), "below": below, "days_below": days, "enough_history": em is not None,
                       "stale": (today - date.fromisoformat(d[-1])).days > R["stale_after_days"], "sessions": len(c), "lot": lot, "held": held,
-                      "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10)),
+                      "avg_cost": avgc.get(s),
+                      "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10), avgc.get(s), R.get("wheel_add_rs", 5000)),
                       "series": {"d": d[k:], "c": c[k:], "e": [None if v is None else round(v, 2) for v in e[k:]]}})
     asof = max([r["latest_date"] for r in wheel] or [""])
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "source": "price feed, daily closes", "as_of": asof, "ema_days": n,
-           "rules": {k: R[k] for k in ("wheel_bands", "wheel_denominator", "call_otm_pct")}, "missing": missing,
-           "wheel_buy_total_rs": round(sum(r["plan"]["rs"] for r in wheel)), "wheel": wheel}
+           "rules": {k: R[k] for k in ("wheel_bands", "wheel_denominator", "wheel_add_rs", "call_otm_pct")}, "missing": missing,
+           "wheel_buy_total_rs": round(sum(r["plan"]["rs"] for r in wheel if r["plan"]["status"] in ("buy", "add"))), "wheel": wheel}
     (ROOT / "data" / "nd_wheel.json").write_text(json.dumps(out, separators=(",", ":")))
     st = lambda k: sum(r["plan"]["status"] == k for r in wheel)  # noqa: E731
     print(f"nd_wheel.json: as of {asof}; wheel buys {st('buy')}, full lot {st('full')}, waiting {st('wait')}, no lot {st('no_lot')}; missing {missing}")

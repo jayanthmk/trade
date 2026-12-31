@@ -862,6 +862,32 @@
     }
    ],
    "action": "No new swing orders; confirm the 2 pending exits fill, then hedge or close the BOSCHLTD and SOLARINDS puts."
+  },
+  {
+   "as_of": "2026-12-30",
+   "written_at": "2026-12-31T12:08:17+05:30",
+   "confidence": "medium",
+   "maturity": "Wheel: 11 stocks, a fair read. Momentum: picked list only, no sleeve history yet.",
+   "headline": "Mixed: sound wheel fundamentals with two stocks breaking down; the momentum picks lead the Nifty 500 widely but are not yet a held book.",
+   "points": [
+    {
+     "label": "Wheel stocks",
+     "text": "Value-investor read, long term only: no concern on all 11; no structural break found. CUMMINSIND (diesel and power-generation leader, 27.8% return on equity), SHRIRAMFIN (commercial-vehicle finance franchise that has lived through many credit cycles), DIXON (India's largest electronics contract manufacturer, thin margin is the model) and ABB (premium electrification and automation, parent technology) are quarterly noise, not damage; a weak quarter is where the wheel buys. ABB passes none of the three tests on thin feed data and slow growth, not on any moat issue. DIXON and SHRIRAMFIN (RSI near 31 and 27) are on this weekend's buy list; 7 of 11 hold above their 200-day average."
+    },
+    {
+     "label": "Momentum book",
+     "text": "Nothing is held in the sleeve yet, so this is the picked list, not a track record. All 20 sit above their 50 EMA, 3 are stretched (RSI over 70). Growth is strong (median EPS growth 47.3%) but returns on capital are modest (median ROE 12.5%)."
+    },
+    {
+     "label": "Against the Nifty 500",
+     "text": "Wheel stocks averaged +32.2% over a year against -0.9% for the index, but 3.6% over 3 months against 4.8%: the lead is old. The momentum picks gained 20% over 3 months against 4.7% and 43% over 6 months against 2.9%, yet they were chosen after rising: trend, not edge."
+    },
+    {
+     "label": "Swing run-down",
+     "text": "Live mean this month is -8.63% a trade against 8.26% in the backtest (90 closed trades)."
+    }
+   ],
+   "action": "Confirm the 2 pending swing exits fill; the only new orders are the two wheel buys."
   }
  ]
 }

@@ -421,8 +421,9 @@ function d2ToggleActions() {
 function d2ActSummary() {
   const s = window._d2Sum || {}, el = document.getElementById('d2-act-sum'); if (!el) return;
   const part = (label, n, extra) => `${label} <b>${n == null ? '—' : n}</b>${extra ? ' (' + extra + ')' : ''}`;
-  const parts = [part('Sell', s.exit), part('Entries', s.entry, s.entryNote), part('Add-ons', s.addon)];
-  if (s.hasCC) parts.push(part('Options', s.opt, s.optNote), part('Shares sell', s.shx), part('Shares buy', s.shr));
+  const parts = [part('SW sell', s.exit)];
+  if (s.mom != null) parts.push(part('MI orders', s.mom));   // Entries and Add-ons dropped 2026-12-31 (user): both are off, their rows are gone from the panel
+  if (s.hasCC) parts.push(part('OP / WH', s.opt, s.optNote), part('IS sell', s.shx), part('IS buy', s.shr));
   el.innerHTML = parts.join(' · ');
 }
 function d2RenderActions(d) {
