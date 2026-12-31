@@ -850,8 +850,13 @@ tbody tr:hover { filter: brightness(0.97); }
 .cc-oppop .lgd i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:4px; }
 .cc-oppop .lgt { width:100%; font-size:var(--fs-sm); border-collapse:collapse; margin-top:6px; } .cc-oppop .lgt th { text-align:left; color:var(--text-muted); font-weight:500; border-bottom:1px solid var(--border); padding:2px 6px; } .cc-oppop .lgt td { padding:2px 6px; }
 .cc-oppop .nt { font-size:var(--fs-xs); color:var(--text-muted); margin-top:6px; }
-@media (max-width:640px) { .cc-oppop, .cc-hapop { display:none !important; } }
-@media (hover:none) { .cc-oppop, .cc-hapop { display:none !important; } }   /* touch screens have no hover; a tap must never leave a chart covering the table (user, 2026-12-13) */
+/* touch (user 2026-12-31 UI review): a tap on a name opens the popup as a bottom sheet (js/06-options.js touchChartSheet); a tap outside or on its title closes it */
+@media (hover:none), (pointer:coarse) {
+  .cc-hapop, .cc-oppop { left:8px !important; right:8px !important; top:auto !important; bottom:calc(8px + env(safe-area-inset-bottom)) !important; width:auto; max-width:none; max-height:78vh; overflow:auto; pointer-events:auto; z-index:9999; }
+  .cc-oppop { flex-direction:column; } .cc-oppop .pn { width:100%; }
+  .cc-hapop .hd, .cc-oppop .ph { position:relative; padding-right:30px; min-height:24px; }
+  .cc-hapop .hd::after, .cc-oppop .ph::after { content:'✕'; position:absolute; right:0; top:0; font-size:16px; color:var(--text-muted); }
+}
 .cc-hapop { max-height:72vh; overflow:hidden; }
 .cc-hapop svg { display:block; }
 .cc-hapop { max-width:calc(100vw - 16px); box-sizing:border-box; }
@@ -4443,12 +4448,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/03-swing.js?v=191f1dbb"></script>
 <script src="js/04-dashboard.js?v=25c12208"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
-<script src="js/06-options.js?v=e23d84c9"></script>
+<script src="js/06-options.js?v=2c07fd62"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=786b9a64"></script>
-<script src="js/11-momentum.js?v=c07e8d2d"></script>
+<script src="js/11-momentum.js?v=f525a5a1"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=3ed9834c"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>

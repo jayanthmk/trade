@@ -1620,3 +1620,31 @@ function teInit() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', teInit); else teInit();
 
+
+// ── Touch: tap a stock or fund name to open its chart as a bottom sheet (user 2026-12-31 UI review) ──
+// The hover popups of the Wheel, Dividends, Today, Momentum, Options and MF pages are built by their own mouseover handlers; on a touch screen this bridge fires that same
+// mouseover on a tap, the CSS under (hover: none) places the popup as a sheet at the bottom, and a tap outside, on the sheet's title or on the same name again closes it
+// (it sends the matching mouseout so each handler resets its own state). Dragging a finger over a chart moves its readout like a mouse does.
+(function touchChartSheet() {
+  if (!window.matchMedia || !window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  const TRG = 'b.stk, .icx-hv, .ndw-hv, .azw-hv, td.stock-name, b.cc-op, b.mf-hv', POP = '.cc-hapop, .cc-oppop', CH = 'svg.icx-chart, svg.mf-chart, svg.nf-chart';
+  let open = null, passing = false;
+  document.documentElement.classList.add('touch-ui');   // some popups test :hover, which a finger never sets
+  const fire = (t, type, x) => t.dispatchEvent(new MouseEvent(type, Object.assign({ bubbles: true, cancelable: true, view: window }, x || {})));
+  const shownNow = () => [...document.querySelectorAll(POP)].some(p => p.style.display && p.style.display !== 'none');
+  const hideSheet = () => { if (!open) return; const t = open; open = null; passing = true; try { fire(t, 'mouseout'); } finally { passing = false; } document.querySelectorAll(POP).forEach(p => { p.style.display = 'none'; }); };
+  // the page's own mouseout would close the sheet as soon as the emulated pointer leaves the name; on touch only the taps above close it
+  document.addEventListener('mouseout', e => { if (!passing && e.target.closest && (e.target.closest(TRG) || e.target.closest(POP))) e.stopImmediatePropagation(); }, true);
+  document.addEventListener('click', e => {
+    const c = e.target.closest ? e.target : null; if (!c) return;
+    if (c.closest(POP)) { if (c.closest('.hd, .ph')) hideSheet(); return; }
+    const t = c.closest(TRG);
+    if (!t) { hideSheet(); return; }
+    if (open === t && shownNow()) { hideSheet(); return; }   // a second tap closes the sheet and, on a chip with its own action, lets that action run
+    if (open && open !== t) hideSheet();
+    open = t; fire(t, 'mouseover');
+    if (t.classList.contains('d2-ch')) { e.stopImmediatePropagation(); e.preventDefault(); }   // first tap on a Today chip previews its chart; the second tap does what the chip does
+  }, true);
+  const scrub = e => { const s = e.target.closest && e.target.closest(CH), tc = e.touches && e.touches[0]; if (!s || !tc) return; fire(s, 'mousemove', { clientX: tc.clientX, clientY: tc.clientY }); };
+  document.addEventListener('touchstart', scrub, { passive: true }); document.addEventListener('touchmove', scrub, { passive: true });
+})();

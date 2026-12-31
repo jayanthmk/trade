@@ -400,7 +400,7 @@ function momPerformance(c) {
     if (!t || !t.closest('#mom-root')) return;
     const sym = t.textContent.trim(); if (shown === sym) return;
     load(momWs()).then(j => {
-      const c = j && j.chart && j.chart[sym]; if (!c || !t.matches(':hover')) return;
+      const c = j && j.chart && j.chart[sym]; if (!c || (!t.matches(':hover') && !document.documentElement.classList.contains('touch-ui'))) return;
       const p = el(), mc = (momCache[momWs()] || {}).rank, row = mc && (mc.table || []).find(x => x.symbol === sym);
       p.innerHTML = '<div class="hd"><b>' + ndEsc(sym) + '</b><span>Daily candles · last ' + c.c.length + ' sessions · <b style="color:var(--accent)">50 EMA ' + c.e[c.e.length - 1] + '</b>' + (row ? ' · rank ' + (row.rank == null ? '—' : row.rank) + (row.roc12_pct != null ? ' · ROC 12m ' + row.roc12_pct + '%' : ' · score ' + row.score) : '') + '</span></div>' + mcChartSvg(sym, c);
       p.style.display = 'block'; shown = sym;
