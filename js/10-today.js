@@ -8,6 +8,20 @@ const TODAY_OPT_ND = [['exit', 'Exit'], ['fix', 'Fix']];   // ND (user 2026-12-3
 const todayAsked = {};
 const todayChip = (cls, label, tip, go) => `<button class="d2-ch ${cls}" onclick="${go}" title="${ndEsc(tip || '')}">${ndEsc(label)}</button>`;
 const todayNone = t => `<span class="d2-none-chip">${t}</span>`;
+function todayGoAzWheel() { try { document.querySelector('.app-header .nav-tab[data-page=wheel]').click(); } catch (e) {} }
+// AZ (user 2026-12-31): a Wheel row above the Options row; the Options counts stay as they were (AZ keeps the v3 signals)
+function todayAzWheel() {
+  const opt = document.getElementById('d2-r-opt'); if (!opt || typeof azwToday !== 'function') return;
+  const row = opt.parentNode; let w = document.getElementById('d2-r-whl');
+  if (!w) { const el = document.createElement('div'); el.className = 'd2-act-row'; el.innerHTML = '<div class="d2-act-lab"><b>Wheel</b><span>Buys, calls to sell, breached calls</span></div><div class="d2-act-chips" id="d2-r-whl"></div><div class="d2-act-st" id="d2-r-whl-s"></div>'; row.parentNode.insertBefore(el, row); w = document.getElementById('d2-r-whl'); }
+  const T = azwToday(), go = 'todayGoAzWheel()';
+  if (!T) { w.innerHTML = todayNone('Loading the wheel…'); if (!todayAsked.azw) { todayAsked.azw = 1; azwLoad().then(() => todayRefresh()).catch(() => { w.innerHTML = todayNone('Wheel data not available'); }); } return; }
+  const n = T.breach.length + T.sell.length + T.buys.length;
+  w.innerHTML = n ? T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
+    + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing to buy or sell on the wheel');
+  document.getElementById('d2-r-whl-s').textContent = n ? `${n} to act on` : '';
+  window._azwN = n;
+}
 function todayGoWheel() { d2Go('covcall', 'options-alerts'); setTimeout(() => { try { ndwView('wheel'); } catch (e) {} }, 160); }
 function todayGoOpt(k) { d2Go('covcall', 'options-alerts'); setTimeout(() => { try { ccTop(k); } catch (e) {} }, 160); }
 // The Options tabs' own segment counts for the CURRENT workspace; the data is requested once (the view renders hidden until the tab is opened).
@@ -40,7 +54,8 @@ function todayRefresh() {
     const o = todayOpt(), set = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
     set('d2-r-opt', o.html); set('d2-r-opt-s', o.st);
     try { const lab = document.getElementById('d2-r-opt').parentNode.querySelector('.d2-act-lab'); if (lab) lab.innerHTML = WS.id === 'nd' ? '<b>Wheel</b><span>Buys, calls to sell, open spreads to fix</span>' : '<b>Options</b><span>Open the tab, work top to bottom</span>'; } catch (e) {}
-    if (window._d2Sum) { window._d2Sum.opt = o.loaded ? o.n : null; window._d2Sum.optNote = ''; try { d2ActSummary(); } catch (e) {} }
+    if (WS.id === 'az') todayAzWheel(); else { const e = document.getElementById('d2-r-whl'); if (e) e.parentNode.remove(); }   // the AZ-only row must not linger after a workspace switch
+    if (window._d2Sum) { window._d2Sum.opt = o.loaded ? o.n + (WS.id === 'az' ? (window._azwN || 0) : 0) : null; window._d2Sum.optNote = ''; try { d2ActSummary(); } catch (e) {} }
   } else if (WS.id === 'ic') icToday();
   else if (WS.id === 'mc') mcToday();
 }

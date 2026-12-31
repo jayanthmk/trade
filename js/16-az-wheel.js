@@ -2,13 +2,14 @@
 // is held, then a covered call about 5% out of the money by hand. Reads az-live/data/az_wheel.json (az-live/scripts/refresh_az_wheel.py) and the open call legs in az-live/data/cc_positions.json. Replaces the RSI-below-30 put-spread wheel page (js/05-ic-mc-wheel.js whRender, no longer called). Information only. ──
 const azw = { j: null, cc: null, stage: 'all', view: 'wheel', range: '1Y' };
 const AZW_RANGES = { '3M': 63, '6M': 126, '1Y': 252 };
+async function azwLoad() {   // wheel data + open call legs, without needing the page on screen (the Today panel uses it too)
+  if (!azw.j) { const r = await fetch('az-live/data/az_wheel.json?t=' + Date.now()); if (!r.ok) throw new Error('az_wheel.json HTTP ' + r.status); azw.j = await r.json(); }
+  try { const c = await fetch('az-live/data/cc_positions.json?t=' + Date.now()); azw.cc = c.ok ? await c.json() : null; } catch (e) { azw.cc = null; }
+}
 async function azwEnsure() {
   const root = document.getElementById('azw-root'); if (!root) return;
-  try {
-    if (!azw.j) { const r = await fetch('az-live/data/az_wheel.json?t=' + Date.now()); if (!r.ok) throw new Error('az_wheel.json HTTP ' + r.status); azw.j = await r.json(); }
-    try { const c = await fetch('az-live/data/cc_positions.json?t=' + Date.now()); azw.cc = c.ok ? await c.json() : null; } catch (e) { azw.cc = null; }
-    azwRender();
-  } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the AZ wheel data.</b><br>' + ndEsc(e.message) + ' — run python az-live/scripts/refresh_az_wheel.py to generate it.</div>'; }
+  try { await azwLoad(); azwRender(); }
+  catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the AZ wheel data.</b><br>' + ndEsc(e.message) + ' — run python az-live/scripts/refresh_az_wheel.py to generate it.</div>'; }
 }
 function azwView(v) { azw.view = v; azwRender(); }
 function azwRange(r) { azw.range = r; azwRender(); }
@@ -31,6 +32,11 @@ function azwInfo(r, call, J) {
       return { st: 'sell', rank: 1, txt: '<b style="color:var(--amber)">Full lot: sell ' + lots + ' call lot' + (lots === 1 ? '' : 's') + '</b> · about ' + otm + '% out of the money = ' + icNum(r.close * (1 + otm / 100), 0) + ' or the next strike above' };
     }
     return { st: 'build', rank: 3, txt: pl.status === 'buy' ? '<b style="color:var(--red)">Buy ' + pl.shares.toLocaleString('en-IN') + ' sh</b> (' + pl.tenths + '/10 of a lot) · ' + rs(pl.rs) + ' · lot ' + Math.round((r.held + pl.shares) / r.lot * 100) + '% after' : '<span class="icx-dim">Wait: not 5% below the EMA</span>' };
+}
+// Today panel (AZ): the wheel's own to-dos, same rows the page shows
+function azwToday() {
+  const J = azw.j; if (!J) return null; const call = azwCalls(), rows = (J.wheel || []).map(r => Object.assign({ r }, azwInfo(r, call, J)));
+  return { buys: rows.filter(x => x.r.plan.status === 'buy').map(x => x.r), sell: rows.filter(x => x.st === 'sell').map(x => x.r), breach: rows.filter(x => x.st === 'breach').map(x => x.r) };
 }
 function azwRender() {
   const root = document.getElementById('azw-root'), J = azw.j; if (!root || !J) return;
