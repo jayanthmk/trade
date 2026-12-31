@@ -608,7 +608,7 @@ function ccChartSvg(sym, b) {
   const hide = () => { clearTimeout(timer); shown = null; if (pop) pop.style.display = 'none'; };
   document.addEventListener('mouseover', e => {
     const t = e.target && e.target.closest ? e.target.closest('b.stk') : null;
-    if (!t || !t.closest('[id^="cc-tb-"]')) return;
+    if (!t || !t.closest('[id^="cc-tb-"]') || t.classList.contains('icx-hv')) return;   // a name carrying icx-hv has the close + 50-day EMA popup of js/14-ic-dash.js instead (IC Dividends, user 2026-12-31)
     const sym = t.textContent.trim(), id = WS.id; if (shown === sym) return;
     clearTimeout(timer);
     timer = setTimeout(() => ccChartLoad(id).then(j => {

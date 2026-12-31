@@ -188,7 +188,7 @@ function icHoldingsBlock(H) {
     rows, search: r => r.symbol, empty: 'No holdings.', sort: [9, -1],
     filters: [['all', 'All holdings', () => true], ['pay', 'Pays a dividend', r => r.annual_dividend > 0], ['nopay', 'No dividend', r => !(r.annual_dividend > 0)], ['one', 'Looks like a one-off', r => r.one_off_suspect]],
     cols: [
-      { h: 'Stock', txt: true, v: r => r.symbol, c: r => `<b class="stk">${ndEsc(r.symbol)}</b>${r.one_off_suspect ? ' <span class="neg" title="Yield above 12% of the price: probably a one-off or special dividend, do not count on it repeating">⚠ one-off?</span>' : ''}${r.price_source === 'paste' ? ' <span style="color:var(--text-muted)" title="Not in the IC universe: price is from your paste">(paste price)</span>' : ''}` },
+      { h: 'Stock', txt: true, v: r => r.symbol, c: r => `<b class="stk icx-hv" data-s="${ndEsc(r.symbol)}">${ndEsc(r.symbol)}</b>${r.one_off_suspect ? ' <span class="neg" title="Yield above 12% of the price: probably a one-off or special dividend, do not count on it repeating">⚠ one-off?</span>' : ''}${r.price_source === 'paste' ? ' <span style="color:var(--text-muted)" title="Not in the IC universe: price is from your paste">(paste price)</span>' : ''}` },
       { h: 'Qty', num: true, v: r => r.qty, c: r => icNum(r.qty, 0) },
       { h: 'Avg cost', num: true, v: r => r.avg_cost, c: r => '₹' + icNum(r.avg_cost) },
       { h: 'Price', num: true, v: r => r.price, c: r => '₹' + icNum(r.price) },
