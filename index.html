@@ -1244,6 +1244,8 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 @media (max-width:760px) { .mf-grid { grid-template-columns:1fr; } .d2-kpis.d2-kpis4 { grid-template-columns:repeat(2,1fr); } }
 .mom-watch-reason { display:block; margin-top:3px; padding:3px 7px; border-left:3px solid var(--amber); background:color-mix(in srgb, var(--amber) 16%, var(--surface)); font-size:11.5px; line-height:1.35; white-space:normal; max-width:430px; }
 .mom-sticky thead th { position:sticky; top:0; background:var(--surface); z-index:1; }
+.mom-sub { display:none; }
+@media (max-width:900px) { .mom-sticky th, .mom-sticky td { padding-left:7px; padding-right:7px; } .mom-nm { display:none; } .mom-sub { display:block; font-size:var(--fs-xs); font-weight:400; color:var(--text-muted); line-height:1.3; margin-top:2px; max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } }
 .mom-chk td { vertical-align:top; padding-top:9px; padding-bottom:9px; }
 .mom-chk td:first-child { width:24%; } .mom-chk td:nth-child(2) { width:14%; }
 .mom-cav { padding:4px 16px 14px; font-size:var(--fs-md); line-height:1.5; } .mom-cav p { margin:8px 0; }
@@ -4457,7 +4459,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=786b9a64"></script>
-<script src="js/11-momentum.js?v=f525a5a1"></script>
+<script src="js/11-momentum.js?v=87ad05b9"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=109e4a11"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>
