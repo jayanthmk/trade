@@ -484,7 +484,7 @@ details[open] > summary .toggle-hint::before { content: '▼ collapse'; }
   display: flex; align-items: center; gap: 5px;
   font-weight: 700; padding: 3px 10px; border-radius:var(--r-pill);
 }
-.table-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.table-wrap { border-radius: var(--radius); overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); }   /* scrolls sideways when a wide table does not fit (was overflow:hidden: ND Swing tables were cut off at 641-1240px, re-audit 2026-12-31) */
 table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); }
 thead { background: var(--surface2); }
 th {
@@ -1117,6 +1117,7 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 @media (max-width: 1000px) { .a2-g3, .a2-g2, .a2-g3e { grid-template-columns: 1fr; } .a2-kpis { grid-template-columns: repeat(2, 1fr); } .a2-kpis .d2-kpi:nth-child(odd) { border-right: 1px solid var(--border); } .a2-kpis .d2-kpi:nth-child(even) { border-right: 0; } .a2-kpis .d2-kpi:nth-child(n+3) { border-top: 1px solid var(--border); } }
 /* ── APP HEADER 2.0 — brand · broker workspaces · status / page nav ── */
 .app-header { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); }
+@media (max-height:500px) and (orientation:landscape) { .app-header { position:static; } }   /* phone on its side: a 100px sticky header took a quarter of the 390px screen (re-audit 2026-12-31) */
 .app-header .topbar { height: 54px; padding: 0 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid var(--border); gap: 12px; }
 .app-header .topbar .nav-logo { margin-right: 0; }
 .app-header nav { position: static; height: 46px; padding: 0 20px; border-bottom: 1px solid var(--border); gap: 12px; }
