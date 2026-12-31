@@ -1252,7 +1252,10 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 #cc-otabs .ndm-tab.ndm-zero:not(.active) { color:var(--text-muted); }   /* a tab with no rows reads quieter by colour, not by opacity (opacity broke contrast) */
 #cc-otabs .ndm-sep { flex:0 0 1px; background:var(--border); margin:4px 8px; }
 @media (max-width:640px) { table.cc-fixed { min-width:800px; } table.cc-fixed th:first-child, table.cc-fixed td:first-child { position:sticky; left:0; z-index:2; background:var(--surface, var(--bg)); box-shadow:1px 0 0 var(--border); width:104px; min-width:104px; max-width:104px; overflow:hidden; text-overflow:ellipsis; } }
-@media (max-width:700px) { #cc-otabs { -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); } #cc-otabs .ndm-tab { min-height:40px; } }
+@media (max-width:700px) { #cc-otabs .ndm-tab { min-height:40px; } }   /* the edge fade now comes from .cue-r / .cue-l, only while the strip overflows */
+.cue-r { -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent); }
+.cue-l { -webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent); mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent); }
+.cue-l.cue-r { -webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent); mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent); }
 .ndm-tab .ndm-count { font-family:var(--font-mono); font-size:var(--fs-xs); margin-left:6px; }
 .ndm-toolbar { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
 .ndm-toolbar h3 { margin:0; font-size:15px; font-weight:700; }
@@ -4447,7 +4450,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=25c12208"></script>
+<script src="js/04-dashboard.js?v=d0c2acaa"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=2c07fd62"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>

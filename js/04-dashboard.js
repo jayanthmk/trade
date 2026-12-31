@@ -784,3 +784,19 @@ const icFreshPaint = (el, marketDate) => { if (!el) return; const ok = !!marketD
   document.addEventListener('click', e => { if (!f.contains(e.target) && !dot.contains(e.target)) f.classList.remove('open'); });
   upd();
 })();
+
+// Tab strips that scroll sideways (user 2026-12-31 UI review): a fade on the edge that still has tabs hidden (.cue-r / .cue-l, set from the scroll position, only while the strip really overflows),
+// and the tab you pick scrolls to the centre so the next one is visible
+(function scrollCues() {
+  const SEL = '.ndm-tabs, .nav-tabs, .mom-seg, .mf-tabs, .mf-range';
+  const upd = el => { const max = el.scrollWidth - el.clientWidth; el.classList.toggle('cue-r', max > 4 && el.scrollLeft < max - 4); el.classList.toggle('cue-l', max > 4 && el.scrollLeft > 4); };
+  let q = 0;
+  const all = () => { q = 0; document.querySelectorAll(SEL).forEach(el => { if (!el._cue) { el._cue = 1; el.addEventListener('scroll', () => upd(el), { passive: true }); } upd(el); }); };
+  const kick = () => { if (!q) q = requestAnimationFrame(all); };
+  if (window.MutationObserver) new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', kick); kick();
+  document.addEventListener('click', e => {
+    const t = e.target && e.target.closest ? e.target.closest('.ndm-tab, .nav-tab') : null; if (!t || !t.parentElement) return;
+    setTimeout(() => { const p = t.parentElement; if (p.scrollWidth > p.clientWidth + 4) p.scrollTo({ left: t.offsetLeft - (p.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); }, 60);   // sideways only: the page itself never jumps
+  }, true);
+})();
