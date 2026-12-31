@@ -94,9 +94,8 @@ function icxEtfTab(J, E, eb, n) {
   h += '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Both ETFs use the MF buy tiers by depth below the ' + n + '-day EMA: up to 3.0% ₹5,000 · over 3.0 to 5.0% ₹10,000 · over 5.0 to 10.0% ₹15,000 · over 10.0% ₹20,000, every weekend the ETF stays flagged. Daily closes from the price feed; NIFTYIETF is judged on the Nifty 50 (same signal, longer history), the buy is the ETF. Information only: no order.</div>';
   return h;
 }
-function icxWheelTab(J, W, buys, full, nolot, call) {
-  const bands = (J.rules || {}).wheel_bands || [], otm = (J.rules || {}).call_otm_pct || 5, asofD = J.as_of;
-  const info = r => {   // stage and call text
+function icxInfo(r, call, J) {   // stage and call text (also read by the Today panel, js/10-today.js)
+  const otm = (J.rules || {}).call_otm_pct || 5, asofD = J.as_of;
     const cl = call.out[r.symbol] || [], pl = r.plan;
     if (pl.status === 'no_lot') return { st: 'nolot', rank: 5, txt: '<span class="icx-dim">Hold only: no F&amp;O lot, so no wheel</span>' };
     if (pl.status === 'full') {
@@ -108,7 +107,10 @@ function icxWheelTab(J, W, buys, full, nolot, call) {
       return { st: 'sell', rank: 1, txt: '<b style="color:var(--amber)">Full lot: sell ' + lots + ' call lot' + (lots === 1 ? '' : 's') + '</b> · about ' + otm + '% out of the money = ' + icNum(r.close * (1 + otm / 100), 0) + ' or the next strike above' };
     }
     return { st: 'build', rank: 3, txt: pl.status === 'buy' ? '<b style="color:var(--red)">Buy ' + pl.shares.toLocaleString('en-IN') + ' sh</b> (' + pl.tenths + '/10 of a lot) · ' + icxRs(pl.rs) + ' · lot ' + Math.round((r.held + pl.shares) / r.lot * 100) + '% after' : '<span class="icx-dim">Wait: not 5% below the EMA</span>' };
-  };
+}
+function icxWheelTab(J, W, buys, full, nolot, call) {
+  const bands = (J.rules || {}).wheel_bands || [], otm = (J.rules || {}).call_otm_pct || 5, asofD = J.as_of;
+  const info = r => icxInfo(r, call, J);
   const R = W.map(r => Object.assign({ r }, info(r))), cnt = k => R.filter(x => k === 'all' ? true : x.st === k).length;
   const stages = [['all', 'All', cnt('all')], ['breach', 'Call breached', cnt('breach')], ['sell', 'Full lot · sell a call', cnt('sell')], ['open', 'Call open', cnt('open')], ['build', 'Building a lot', cnt('build')], ['nolot', 'Hold only', cnt('nolot')]];
   let h = '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys</div><div class="d2-hint">' + (buys.length ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + icxRs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is 5% or more below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';

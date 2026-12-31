@@ -68,12 +68,18 @@ function todayAfterCc() {
 function icToday() {
   try { n500Alert(); } catch (e) {}
   const o = todayOpt(), J = (typeof icx !== 'undefined') && icx.j, go = "document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})";
-  const E = J ? (J.etfs || []).filter(r => r.below) : [], W = J ? (J.wheel || []).filter(r => r.plan.status === 'buy') : [];
-  const chips = !J ? todayNone('Loading the 50-day EMA data') : (E.length || W.length) ? E.map(r => todayChip('', `${r.symbol} ₹${Math.round(r.buy_rs).toLocaleString('en-IN')}`, `ETF ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('')
-    + W.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing is below its 50-day EMA by enough to buy');
+  const goW = "icxTab('wheel');document.getElementById('ic-root').scrollIntoView({behavior:'smooth'})";
+  const E = J ? (J.etfs || []).filter(r => r.below) : [];
+  // Wheel row (user 2026-12-31, same as ND and AZ): buys, full lots to sell a call on, breached calls; the same stage logic as the Wheel tab (icxInfo)
+  const call = J ? icxCalls(J.as_of) : null, rows = J ? (J.wheel || []).map(r => Object.assign({ r }, icxInfo(r, call, J))) : [];
+  const WB = rows.filter(x => x.r.plan.status === 'buy').map(x => x.r), WS_ = rows.filter(x => x.st === 'sell').map(x => x.r), WR = rows.filter(x => x.st === 'breach').map(x => x.r), wn = WB.length + WS_.length + WR.length;
+  const etfChips = !J ? todayNone('Loading the 50-day EMA data') : E.length ? E.map(r => todayChip('', `${r.symbol} ₹${Math.round(r.buy_rs).toLocaleString('en-IN')}`, `ETF ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('No ETF is below its 50-day EMA');
+  const wChips = !J ? todayNone('Loading the wheel…') : wn ? WR.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', goW)).join('') + WS_.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', goW)).join('')
+    + WB.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, goW)).join('') : todayNone('Nothing to buy or sell on the wheel');
   todayPanel('ic-today', [
-    todayRow('Buy: ETFs and wheel', 'Weekend, below the 50-day EMA', chips, J ? `${E.length} ETF${E.length === 1 ? '' : 's'} · ${W.length} wheel` : ''),
-    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], E.length + W.length + o.n, o.loaded ? '' : 'options loading');
+    todayRow('Buy: ETFs', 'Weekend, below the 50-day EMA', etfChips, J ? `${E.length} ETF${E.length === 1 ? '' : 's'}` : ''),
+    todayRow('Wheel', 'Buys, calls to sell, breached calls', wChips, J && wn ? `${wn} to act on` : ''),
+    todayRow('Options', 'Open the tab, work top to bottom', o.html, o.st)], E.length + wn + o.n, o.loaded ? '' : 'options loading');
 }
 // MC (user 2026-12-29): the Today panel follows the weekly 12-month ROC rule (mc-live/data/mom_rank_roc.json, scripts/mom_rank.py --broker mc --rule roc); the old score-80 rows are retired.
 // Sells = holdings ranked below 40 (or illiquid), buys = the top-ranked stocks not held, quantities at the 5% slot. Orders are due only after a Thursday (rebalance-day) ranking, for the next open.
