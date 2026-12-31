@@ -5,6 +5,8 @@ const nfSt = { j: null, range: '6M', ranged: false, phone: false, allEv: false }
 // Phone (user 2026-12-31 UI review): the 1200-wide chart shrank to 170px high with 3px text at 390px, so under 641px it is drawn on a 480 x 440 canvas with readable text, 3M by default,
 // callout numbers only on the short ranges, and the crosses table shows five rows until 'Show all'
 const nfPhone = () => window.innerWidth <= 640;
+// How many sessions can carry a callout number: about 7px of chart width per session (user 2026-12-31 UI review: on a tablet the 6M numbers piled up); a desktop keeps 250
+const nfLabelMax = () => { const w = window.innerWidth; return w <= 640 ? 70 : w >= 1280 ? 250 : Math.floor(Math.min(w - 44, 1234) * 0.87 / 7); };
 const NF_RANGES = { '3M': 63, '6M': 126, '1Y': 252, '2Y': 520 };
 const NF_COL = { 10: '#14b8a6', 20: '#f59e0b', 50: '#3b82f6', 100: '#a855f7', 200: '#ec4899' };   // one fixed colour per EMA, readable on the dark and the light theme
 const nfNum = (v, d) => v == null ? '–' : v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -34,7 +36,7 @@ async function nfEnsure(force) {
 }
 function nfSetRange(r) { nfSt.range = r; nfSt.ranged = true; nfRender(); }
 function nfAllEv() { nfSt.allEv = !nfSt.allEv; nfRender(); }
-window.addEventListener('resize', () => { clearTimeout(nfAllEv._t); nfAllEv._t = setTimeout(() => { if (nfSt.j && nfPhone() !== nfSt.phone) { if (!nfSt.ranged) nfSt.range = nfPhone() ? '3M' : '6M'; nfRender(); } }, 200); });
+window.addEventListener('resize', () => { clearTimeout(nfAllEv._t); nfAllEv._t = setTimeout(() => { if (nfSt.j && (nfPhone() !== nfSt.phone || nfLabelMax() !== nfSt.lm)) { if (!nfSt.ranged) nfSt.range = nfPhone() ? '3M' : '6M'; nfRender(); } }, 200); });
 function nfChart(J) {
   const B = J.bars, N = Math.min(B.d.length, NF_RANGES[nfSt.range] || 126), o = B.d.length - N, ns = J.emas;
   const P = nfPhone(), FS = P ? 13.5 : 11, W = P ? 480 : 1200, H = P ? 440 : 520, ml = 8, mr = P ? 100 : 150, mt = 16, mb = P ? 28 : 26, n = N, step = (W - ml - mr) / n, cw = Math.max(1.6, Math.min(9, step * 0.62));
@@ -62,7 +64,7 @@ function nfChart(J) {
   for (const i of Object.keys(per)) for (const [j, e] of per[i].entries()) {
     const k = o + +i, dn = e.dir === 'down', cx = x(+i), cy = dn ? y(B.h[k]) - 9 - j * 15 : y(B.l[k]) + 9 + j * 15, s = P ? 5 : 6;
     g += '<polygon points="' + (dn ? [cx - s, cy - s, cx + s, cy - s, cx, cy + s] : [cx - s, cy + s, cx + s, cy + s, cx, cy - s]).map(v => v.toFixed(1)).join(',') + '" fill="' + NF_COL[e.ema] + '" stroke="var(--bg, #000)" stroke-width="0.8"/>'
-      + (n > (P ? 70 : 250) ? '' : '<text x="' + (cx + 9).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-size="' + (P ? 12.5 : 10.5) + '" font-weight="700" fill="' + NF_COL[e.ema] + '">' + e.ema + '</text>');
+      + (n > nfLabelMax() ? '' : '<text x="' + (cx + 9).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-size="' + (P ? 12.5 : 10.5) + '" font-weight="700" fill="' + NF_COL[e.ema] + '">' + e.ema + '</text>');
   }
   g += '<g class="nf-hov" style="display:none"><line y1="' + mt + '" y2="' + (H - mb) + '" stroke="var(--text-muted)" stroke-width="0.8" stroke-dasharray="3 3"/></g>';
   // open-tranche step strip under the price chart
@@ -76,7 +78,7 @@ function nfChart(J) {
 }
 function nfRender() {
   const root = document.getElementById('nf-root'), J = nfSt.j; if (!root || !J) return;
-  nfSt.phone = nfPhone(); if (nfSt.phone && !nfSt.ranged && nfSt.range === '6M') nfSt.range = '3M';   // a phone opens on three months
+  nfSt.phone = nfPhone(); nfSt.lm = nfLabelMax(); if (nfSt.phone && !nfSt.ranged && nfSt.range === '6M') nfSt.range = '3M';   // a phone opens on three months
   const asof = document.getElementById('nf-asof'); if (asof) asof.textContent = 'Close of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at);
   if (nfSt.stamped) nfStamp();
   const S = J.state, T = J.tranches, openN = J.open_tranches, below = S.filter(s => s.below), chg = (J.close / J.prev_close - 1) * 100, ev = J.latest_events || [];
