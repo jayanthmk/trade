@@ -1508,9 +1508,10 @@ function ccRender(d) {
   if (ic && asof) { asof.style.display = 'none'; icHeaderFresh(d, d); }   // IC shows the same two header lines as ND / AZ (user, 2026-12-07)
   const pg = document.getElementById('page-covcall');
   if (pg) {
-    pg.querySelector('.d2-eyebrow').textContent = ic ? 'IC workspace · dividend portfolio options' : zer ? 'AZ workspace · Nifty F&O option selling' : 'ND workspace · investment portfolio options';
+    const h1 = pg.querySelector('h1'); if (h1) h1.textContent = WS.id === 'nd' ? 'Wheel' : 'Options';
+    pg.querySelector('.d2-eyebrow').textContent = ic ? 'IC workspace · dividend portfolio options' : zer ? 'AZ workspace · Nifty F&O option selling' : 'ND workspace · investment portfolio wheel';
     pg.querySelector('.d2-sub').textContent = zer ? 'Options v3 rules (same on AZ, ND and IC): Close vs its 50 EMA with a clean candle decides entries, hedges and exits. Open legs ' + (ic ? 'come from the uploaded IC positions (not connected yet).' : 'from the tracking start date are checked against the live price.')
-      : 'Options follow the same v3 rules as AZ and IC (Close vs the 50 EMA). Shares: entries, exits and averaging for the investment portfolio.';
+      : 'Wheel (user 2026-12-31): buy a fraction of one lot per week while 5% or more below the 50-day EMA, then sell a covered call about 5% out of the money by hand. Open v3 spreads stay listed until they expire. Shares: entries, exits and averaging for the investment portfolio.';
   }
   if (zer) {
     document.getElementById('cc-root').innerHTML = ccAzView(d);
@@ -1521,8 +1522,9 @@ function ccRender(d) {
     return;
   }
   document.getElementById('cc-root').innerHTML =
-    `<div id="cc-v-options" class="a2-view">${ccAzView(d)}</div><div id="cc-v-shares" class="a2-view">${ccSharesView(d)}</div>`;
+    `<div id="cc-v-options" class="a2-view"><div id="ndw-root"></div>${ccAzView(d)}</div><div id="cc-v-shares" class="a2-view">${ccSharesView(d)}</div>`;
   Object.keys(CC_T).forEach(ccTblApply);
+  if (typeof ndwEnsure === 'function') ndwEnsure(d);   // ND Wheel panel above the open option book (user 2026-12-31)
   let t = 'options', ot = 'alerts', st = 'entry';
   try { t = localStorage.getItem(CC_TAB_KEY) || t; ot = localStorage.getItem(CC_OTAB_KEY) || ot; st = localStorage.getItem(CC_STAB_KEY) || st; } catch (e) {}
   ccTab(t); ccOTab(ot); ccSTab(st);

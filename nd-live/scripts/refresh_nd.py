@@ -102,6 +102,10 @@ def main():
         print("WARNING: exit_notes.py failed - keeping the previous data/exit_notes.json")
     run([py, SCRIPTS / "update_lot_sizes.py"])   # NSE's official lot file (best effort)
     run(cc)
+    try:   # ND wheel view (user 2026-12-31): 50-day EMA of the 14 option stocks; information only, never stops the refresh
+        run([py, SCRIPTS / "refresh_nd_wheel.py"])
+    except subprocess.CalledProcessError:
+        print("WARNING: refresh_nd_wheel.py failed - keeping the previous data/nd_wheel.json")
     run([py, SCRIPTS / "guardrails.py"])          # checks and balances over everything above; order tickets refuse on a BLOCK
     run([py, SCRIPTS / "test_guardrails.py"])     # the checks themselves must still fire
     print("\nDone. Review `git diff --stat`, then commit nd-live/ if the numbers look right.")

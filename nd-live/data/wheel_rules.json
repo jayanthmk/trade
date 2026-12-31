@@ -1,0 +1,29 @@
+{
+ "workspace": "ND",
+ "decided": "user 2026-12-31",
+ "strategy": "ND Options tab becomes a Wheel tab like IC: each of the 14 option stocks is bought a fraction of ONE F&O lot per week while 5% or more below its 50-day EMA until one full lot is held, then a covered call about 5% out of the money is sold by hand. Shares are never sold automatically. Open v3 spreads stay listed read-only until they expire. Information only.",
+ "rules": {
+  "ema_days": 50,
+  "stale_after_days": 5,
+  "call_otm_pct": 5,
+  "wheel_bands": [
+   {
+    "from_pct": 5,
+    "tenths": 1
+   },
+   {
+    "from_pct": 10,
+    "tenths": 2
+   },
+   {
+    "from_pct": 15,
+    "tenths": 3
+   },
+   {
+    "from_pct": 20,
+    "tenths": 4
+   }
+  ],
+  "wheel_bands_basis": "same as IC (user 2026-12-30): tenths of one lot per week by depth; a depth between steps takes the lower step; whole shares rounded down, at least 1, capped at the shares missing to one lot"
+ }
+}

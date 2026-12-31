@@ -145,6 +145,7 @@ function wsApply() {
     if (t.dataset.page === 'icuniverse') t.style.display = wsHasPage(WS.id, 'icuniverse') ? '' : 'none'; // only IC has the Universe tab
     if (t.dataset.page === 'wheel') t.style.display = wsHasPage(WS.id, 'wheel') ? '' : 'none';   // only AZ has the Wheel tab (user, 2026-12-13)
     if (['ndlive', 'performance', 'analysis'].includes(t.dataset.page)) t.style.display = (WS.id === 'ic' || WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') ? 'none' : '';
+    if (t.dataset.page === 'covcall') { const lab = t.querySelector('.nav-label-full'), sh = t.querySelector('.nav-label-short'); if (lab) lab.textContent = WS.id === 'nd' ? 'Wheel' : 'Options'; if (sh) sh.textContent = WS.id === 'nd' ? 'Whl' : 'Opt'; }   // ND's Options tab is the Wheel tab (user 2026-12-31)
     if (t.dataset.page === 'covcall') t.style.display = (WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') ? 'none' : '';   // MC, MF and NF have no Options tab (user, 2026-12-27)   // IC (user, 2026-12-07): Dashboard, Universe and Options only, no swing trading
   });
   if (typeof momNavInit === 'function') momNavInit();   // rebalance-week badge on the Momentum tab
