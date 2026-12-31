@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:00:09.542482+00:00",
+  "generated_at": "2026-12-31T09:54:42.803923+00:00",
   "universe": "nse_fno",
   "universe_size": 213,
   "skipped": [],
@@ -206,12 +206,12 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 444.2,
+      "close": 436.0,
       "high_52w": 522.35,
-      "pct_from_high": -14.96,
+      "pct_from_high": -16.53,
       "low_52w": 407.0,
-      "pct_from_low": 9.14,
-      "date": "2026-12-29"
+      "pct_from_low": 7.13,
+      "date": "2026-12-30"
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -1772,10 +1772,10 @@
     },
     {
       "symbol": "RVNL.NS",
-      "close": 172.75,
+      "close": 171.75,
       "high_52w": 385.53,
-      "pct_from_high": -55.19,
-      "low_52w": 172.75,
+      "pct_from_high": -55.45,
+      "low_52w": 171.75,
       "pct_from_low": 0.0,
       "date": "2026-12-30"
     },
@@ -2258,6 +2258,12 @@
       "close": 271.45,
       "rsi14": 29.7,
       "date": "2026-12-30"
+    },
+    {
+      "symbol": "RVNL.NS",
+      "close": 171.75,
+      "rsi14": 30.0,
+      "date": "2026-12-30"
     }
   ],
   "rsi_all": [
@@ -2335,9 +2341,9 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 444.2,
-      "rsi14": 40.7,
-      "date": "2026-12-29"
+      "close": 436.0,
+      "rsi14": 36.2,
+      "date": "2026-12-30"
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -3379,8 +3385,8 @@
     },
     {
       "symbol": "RVNL.NS",
-      "close": 172.75,
-      "rsi14": 30.8,
+      "close": 171.75,
+      "rsi14": 30.0,
       "date": "2026-12-30"
     },
     {

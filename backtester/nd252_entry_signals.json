@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-30T21:00:31.455750+00:00",
+  "generated_at": "2026-12-31T09:54:59.437123+00:00",
   "source_generated_at": {
-    "market_screens": "2026-12-30T21:00:16.762270+00:00",
-    "supertrend": "2026-12-30T21:00:31.298929+00:00"
+    "market_screens": "2026-12-31T09:54:48.477044+00:00",
+    "supertrend": "2026-12-31T09:54:59.300817+00:00"
   },
   "latest_market_date": "2026-12-30",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
   "base_position_rs": 1000,
   "universe_size": 2416,
-  "entry_count": 33,
+  "entry_count": 31,
   "entries": [
     {
       "symbol": "AEGISLOG",
@@ -34,10 +34,10 @@
     },
     {
       "symbol": "AIMTRON",
-      "close": 1999.2,
-      "high_52w": 1999.2,
+      "close": 2037.8,
+      "high_52w": 2037.8,
       "pct_from_high": 0.0,
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -209,17 +209,6 @@
       "qty_at_base_tier": 1
     },
     {
-      "symbol": "NXST",
-      "close": 166.96,
-      "high_52w": 166.96,
-      "pct_from_high": 0.0,
-      "date": "2026-12-29",
-      "supertrend_color": "green",
-      "flipped_today": false,
-      "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 5
-    },
-    {
       "symbol": "PHOENIXLTD",
       "close": 2402.3,
       "high_52w": 2402.3,
@@ -253,22 +242,11 @@
       "qty_at_base_tier": 13
     },
     {
-      "symbol": "SAAKSHI",
-      "close": 398.3,
-      "high_52w": 398.3,
-      "pct_from_high": 0.0,
-      "date": "2026-12-29",
-      "supertrend_color": "green",
-      "flipped_today": false,
-      "recent_bullish_flip_days_ago": 5,
-      "qty_at_base_tier": 2
-    },
-    {
       "symbol": "SANCODE",
       "close": 1707.0,
       "high_52w": 1707.0,
       "pct_from_high": 0.0,
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
