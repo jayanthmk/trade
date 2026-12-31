@@ -4,17 +4,28 @@
 //   IC: new 52-week-low entries + the Options counts.   MC: the weekly ROC sells and buys.
 // Counts come from the same functions the tabs use (window._ccSegs, mcHoldBlock's rules), so the queue and the tabs cannot disagree. Information only: nothing is placed.
 const TODAY_OPT = [['exit', 'Exit'], ['fix', 'Fix'], ['hedge', 'Hedge'], ['entry', 'Entry']];
+const TODAY_OPT_ND = [['exit', 'Exit'], ['fix', 'Fix']];   // ND (user 2026-12-31): the open v3 book still needs Exit and Fix; Hedge and Entry (v3 signals) are retired for the wheel
 const todayAsked = {};
 const todayChip = (cls, label, tip, go) => `<button class="d2-ch ${cls}" onclick="${go}" title="${ndEsc(tip || '')}">${ndEsc(label)}</button>`;
 const todayNone = t => `<span class="d2-none-chip">${t}</span>`;
+function todayGoWheel() { d2Go('covcall', 'options-alerts'); setTimeout(() => { try { ndwView('wheel'); } catch (e) {} }, 160); }
 function todayGoOpt(k) { d2Go('covcall', 'options-alerts'); setTimeout(() => { try { ccTop(k); } catch (e) {} }, 160); }
 // The Options tabs' own segment counts for the CURRENT workspace; the data is requested once (the view renders hidden until the tab is opened).
 function todayOpt() {
   const ws = WS.id;
   if (window._ccSegsWs !== ws && !todayAsked[ws]) { todayAsked[ws] = 1; try { ccEnsure(); } catch (e) {} }   // asked again after every workspace switch (the counts on hand belong to the last one rendered); one request at a time
   if (window._ccSegsWs !== ws) return { loaded: false, n: 0, html: todayNone('Loading options…'), st: '' };
-  const N = window._ccSegN || {}, hit = TODAY_OPT.filter(([k]) => N[k] > 0), n = hit.reduce((a, [k]) => a + N[k], 0);
-  return { loaded: true, n, html: hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : todayNone('Nothing flagged on the option legs'), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
+  const N = window._ccSegN || {}, nd = ws === 'nd', hit = (nd ? TODAY_OPT_ND : TODAY_OPT).filter(([k]) => N[k] > 0); let n = hit.reduce((a, [k]) => a + N[k], 0), pre = '';
+  if (nd) {   // wheel to-dos first: buys, full lots to sell a call on, breached calls (js/15-nd-wheel.js)
+    if (typeof ndw !== 'undefined' && !ndw.j && typeof ndwEnsure === 'function' && !todayAsked.ndw) { todayAsked.ndw = 1; fetch('nd-live/data/nd_wheel.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j) { ndw.j = j; todayRefresh(); } }).catch(() => {}); }
+    const T = typeof ndwToday === 'function' ? ndwToday(window._cc) : null;
+    if (!T) return { loaded: false, n: 0, html: todayNone('Loading the wheel…'), st: '' };
+    const go = "todayGoWheel()";
+    pre = T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
+      + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('');
+    n += T.breach.length + T.sell.length + T.buys.length;
+  }
+  return { loaded: true, n, html: pre + (hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : (pre ? '' : todayNone(nd ? 'Nothing to do on the wheel or the open option legs' : 'Nothing flagged on the option legs'))), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
 }
 const todayRow = (lab, sub, chips, st) => `<div class="d2-act-row"><div class="d2-act-lab"><b>${lab}</b><span>${sub}</span></div><div class="d2-act-chips">${chips}</div><div class="d2-act-st">${st || ''}</div></div>`;
 function todayPanel(id, rows, total, extra) {
@@ -28,6 +39,7 @@ function todayRefresh() {
   if (WS.id === 'nd' || WS.id === 'az') {
     const o = todayOpt(), set = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
     set('d2-r-opt', o.html); set('d2-r-opt-s', o.st);
+    try { const lab = document.getElementById('d2-r-opt').parentNode.querySelector('.d2-act-lab'); if (lab) lab.innerHTML = WS.id === 'nd' ? '<b>Wheel</b><span>Buys, calls to sell, open spreads to fix</span>' : '<b>Options</b><span>Open the tab, work top to bottom</span>'; } catch (e) {}
     if (window._d2Sum) { window._d2Sum.opt = o.loaded ? o.n : null; window._d2Sum.optNote = ''; try { d2ActSummary(); } catch (e) {} }
   } else if (WS.id === 'ic') icToday();
   else if (WS.id === 'mc') mcToday();

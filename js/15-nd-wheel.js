@@ -19,10 +19,8 @@ function ndwCalls(d) {   // open short calls per stock from the covered-call leg
   (d.stocks || []).forEach(s => (s.legs || []).forEach(l => { if (l.type === 'CE' && l.side === 'SHORT' && (!asof || l.expiry >= asof)) (out[s.symbol] = out[s.symbol] || []).push(l); }));
   return out;
 }
-function ndwRender(d) {
-  const root = document.getElementById('ndw-root'), J = ndw.j; if (!root || !J) return;
-  const W = J.wheel || [], otm = (J.rules || {}).call_otm_pct || 5, call = ndwCalls(d), rs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
-  const info = r => {
+function ndwInfo(r, call, J) {
+  const otm = (J.rules || {}).call_otm_pct || 5, rs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
     const cl = call[r.symbol] || [], pl = r.plan;
     if (pl.status === 'no_lot') return { st: 'nolot', rank: 5, txt: '<span class="icx-dim">Hold only: no F&amp;O lot</span>' };
     if (pl.status === 'full' || (r.lot && cl.length && r.held >= r.lot)) {
@@ -34,7 +32,16 @@ function ndwRender(d) {
       return { st: 'sell', rank: 1, txt: (r.extra ? '<span class="icx-dim">(open calls not tracked here)</span> ' : '') + '<b style="color:var(--amber)">Full lot: sell ' + lots + ' call lot' + (lots === 1 ? '' : 's') + '</b> · about ' + otm + '% out of the money = ' + icNum(r.close * (1 + otm / 100), 0) + ' or the next strike above' };
     }
     return { st: 'build', rank: 3, txt: pl.status === 'buy' ? '<b style="color:var(--red)">Buy ' + pl.shares.toLocaleString('en-IN') + ' sh</b> (' + pl.tenths + '/10 of a lot) · ' + rs(pl.rs) + ' · lot ' + Math.round((r.held + pl.shares) / r.lot * 100) + '% after' : '<span class="icx-dim">Wait: not 5% below the EMA</span>' };
-  };
+}
+// Today panel (ND): the wheel's own to-dos, same rows the tab shows
+function ndwToday(d) {
+  const J = ndw.j; if (!J) return null; const call = ndwCalls(d), rows = (J.wheel || []).map(r => Object.assign({ r }, ndwInfo(r, call, J)));
+  return { buys: rows.filter(x => x.r.plan.status === 'buy').map(x => x.r), sell: rows.filter(x => x.st === 'sell').map(x => x.r), breach: rows.filter(x => x.st === 'breach').map(x => x.r) };
+}
+function ndwRender(d) {
+  const root = document.getElementById('ndw-root'), J = ndw.j; if (!root || !J) return;
+  const W = J.wheel || [], otm = (J.rules || {}).call_otm_pct || 5, call = ndwCalls(d), rs = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
+  const info = r => ndwInfo(r, call, J);
   const R = W.map(r => Object.assign({ r }, info(r))), cnt = k => R.filter(x => k === 'all' || x.st === k).length, buys = W.filter(r => r.plan.status === 'buy');
   const stages = [['all', 'All'], ['breach', 'Call breached'], ['sell', 'Full lot · sell a call'], ['open', 'Call open'], ['build', 'Building a lot'], ['nolot', 'Hold only']];
   const tabs = '<div class="mf-range mf-tabs" role="tablist" aria-label="Wheel views" style="margin-bottom:12px">' + [['wheel', 'Wheel'], ['charts', 'Charts']].map(t => '<button class="d2-chip d2-chip-btn' + (t[0] === ndw.view ? ' mf-on' : '') + '" role="tab" aria-selected="' + (t[0] === ndw.view) + '" onclick="ndwView(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>';
