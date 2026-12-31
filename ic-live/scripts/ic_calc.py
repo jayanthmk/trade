@@ -56,11 +56,12 @@ def wheel_parts(depth, bands):
     return t
 
 
-def wheel_plan(held, lot, price, depth, bands, den=10, avg_cost=None, add_rs=5000):
+def wheel_plan(held, lot, price, depth, bands, den=10, avg_cost=None, add_rs=5000, allow_exit=True, allow_add=True, buy_rs=None):
     """Weekly action for a wheel stock -> dict(status, parts, den, shares, rs, to_lot, pl_abs, pl_pct). depth is None when the close is NOT below the 50-day EMA.
     status: no_lot | exit | full | buy | add | wait. User 2026-12-31:
       exit  = below the EMA and the held shares are in profit (close above the average cost): sell the shares (overrides 'shares are never sold'; close any open call first);
       buy   = more than 5% below the EMA: 1/10 of one lot (unchanged); add = at or above the EMA: about Rs add_rs of shares, rounded UP to whole shares (min 1);
+      IC (user 2026-12-31): buy_rs set = the more-than-5%-below buy is about Rs buy_rs of shares rounded UP (min 1) instead of 1/10 of a lot;
       both capped at the shares still missing to one lot; none once a full lot is held (the covered-call stage); no_lot = no F&O lot, hold only."""
     pl_abs = pl_pct = None
     if held and avg_cost:
@@ -69,16 +70,18 @@ def wheel_plan(held, lot, price, depth, bands, den=10, avg_cost=None, add_rs=500
     base = {"den": den, "pl_abs": pl_abs, "pl_pct": pl_pct}
     if not lot:
         return {**base, "status": "no_lot", "parts": 0, "shares": 0, "rs": 0, "to_lot": None}
-    if depth is not None and held and pl_abs is not None and pl_abs > 0:
+    if allow_exit and depth is not None and held and pl_abs is not None and pl_abs > 0:   # IC runs the dividend wheel and keeps selling calls and puts by hand: rules.json wheel_exit_enabled / wheel_add_enabled are false there
         return {**base, "status": "exit", "parts": 0, "shares": held, "rs": round(held * price, 2), "to_lot": max(0, lot - held)}
     to_lot = max(0, lot - (held or 0))
     if to_lot == 0:
         return {**base, "status": "full", "parts": 0, "shares": 0, "rs": 0, "to_lot": 0}
+    if depth is None and not allow_add:
+        return {**base, "status": "wait", "parts": 0, "shares": 0, "rs": 0, "to_lot": to_lot}
     if depth is None:
         shares = min(to_lot, max(1, math.ceil(add_rs / price)))
         return {**base, "status": "add", "parts": 0, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
     parts = wheel_parts(depth, bands)
     if parts == 0:
         return {**base, "status": "wait", "parts": 0, "shares": 0, "rs": 0, "to_lot": to_lot}
-    shares = min(to_lot, max(1, math.floor(lot * parts / den)))
-    return {**base, "status": "buy", "parts": parts, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
+    shares = min(to_lot, max(1, math.ceil(buy_rs / price) if buy_rs else math.floor(lot * parts / den)))
+    return {**base, "status": "buy", "buy_rs": buy_rs, "parts": parts, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}

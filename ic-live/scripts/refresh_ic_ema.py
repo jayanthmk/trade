@@ -89,7 +89,7 @@ def main():
             lot = (sig.get(s) or {}).get("lot")
             held = (hold.get(s) or {}).get("qty", 0)
             row.update({"lot": lot, "held": held, "avg_cost": (hold.get(s) or {}).get("avg_cost"),
-                        "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10), (hold.get(s) or {}).get("avg_cost"), R.get("wheel_add_rs", 5000))})
+                        "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10), (hold.get(s) or {}).get("avg_cost"), R.get("wheel_add_rs", 5000), R.get("wheel_exit_enabled", True), R.get("wheel_add_enabled", True), R.get("wheel_buy_rs"))})
             wheel.append(row)
     etfs.sort(key=lambda r: r["symbol"])
     wheel.sort(key=lambda r: r["symbol"])

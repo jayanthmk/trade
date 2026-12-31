@@ -36,4 +36,12 @@ assert wheel_plan(990, 1000, 100, None, B, 10, 100, 5000)["shares"] == 10       
 assert wheel_plan(1000, 1000, 100, None, B, 10, 100, 5000)["status"] == "full"  # full lot: no add (covered-call stage)
 assert wheel_plan(1000, 1000, 120, 2.0, B, 10, 100, 5000)["status"] == "exit"   # full lot below the EMA in profit: exit comes first
 assert wheel_plan(0, 1000, 120, None, B, 10, None, 5000)["pl_abs"] is None      # no shares or no average cost: no P/L
+assert wheel_plan(100, 1000, 120, 2.0, B, 10, 100, 5000, False, False)["status"] == "wait"   # IC (dividend strategy): in profit below the EMA is no Exit
+assert wheel_plan(100, 1000, 120, None, B, 10, 100, 5000, False, False)["status"] == "wait"  # IC: above the EMA is no weekly add
+assert wheel_plan(100, 1000, 90, 8.0, B, 10, 100, 5000, False, False)["status"] == "buy"    # IC: the 1/10 lot buy more than 5% below stays
+q = wheel_plan(100, 1000, 90, 8.0, B, 10, 100, 5000, False, False, 5000)
+assert q["status"] == "buy" and q["shares"] == 56 and q["buy_rs"] == 5000   # IC: Rs 5,000 rounded up (5000/90 = 55.6 -> 56) instead of 1/10 of a lot (100)
+assert wheel_plan(100, 1000, 90, 8.0, B, 10, 100, 5000, False, False, 5000)["status"] == "buy"
+assert wheel_plan(990, 1000, 90, 8.0, B, 10, 100, 5000, False, False, 5000)["shares"] == 10   # capped at the shares missing to one lot
+assert wheel_plan(100, 1000, 96, 4.0, B, 10, 100, 5000, False, False, 5000)["status"] == "wait"   # not more than 5% below
 print("ic calc ok")
