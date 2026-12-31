@@ -130,7 +130,7 @@ function icxWheelTab(J, W, buys, full, nolot, call) {
   let pop = null, shown = null;
   const el = () => pop || (pop = Object.assign(document.body.appendChild(document.createElement('div')), { className: 'cc-hapop' }));
   const hide = () => { shown = null; if (pop) pop.style.display = 'none'; };
-  const at = e => { const t = e.target && e.target.closest ? e.target.closest('.icx-hv') : null; return t && t.closest('#ic-root') ? t : null; };
+  const at = e => { const t = e.target && e.target.closest ? e.target.closest('.icx-hv') : null; return t && t.closest('#ic-root, #ic-today') ? t : null; };   // also the chips of the Today panel (user 2026-12-31)
   document.addEventListener('mouseover', e => {
     const t = at(e); if (!t || !icx.j) return; const sym = t.dataset.s, r = icxRow(sym); if (!r || shown === sym) return;
     const p = el(); shown = sym;
