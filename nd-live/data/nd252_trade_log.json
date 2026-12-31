@@ -3575,6 +3575,76 @@
       "value": 1104.2,
       "source": "nd_mcp_tradebook",
       "order_id": "3452612297189"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 1,
+      "price": 2676.4,
+      "value": 2676.4,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612309307"
+    },
+    {
+      "symbol": "SMSPHARMA",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 2,
+      "price": 465.05,
+      "value": 930.1,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2252612309308"
+    },
+    {
+      "symbol": "AVTNPL",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 19,
+      "price": 94.38,
+      "value": 1793.22,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612307229"
+    },
+    {
+      "symbol": "GRAPHITE",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 5,
+      "price": 770.0,
+      "value": 3850.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "2352612307230"
+    },
+    {
+      "symbol": "DIFFNKG",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 10,
+      "price": 413.5,
+      "value": 4135.0,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612309332"
+    },
+    {
+      "symbol": "ZENTEC",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 2,
+      "price": 1773.1,
+      "value": 3546.2,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3252612309334"
+    },
+    {
+      "symbol": "SBC",
+      "date": "2026-12-31",
+      "action": "SELL",
+      "qty": 15,
+      "price": 67.85,
+      "value": 1017.75,
+      "source": "nd_mcp_tradebook",
+      "order_id": "3452612307226"
     }
   ],
   "initial_capital": 5000000,

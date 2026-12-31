@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T23:43:41+05:30",
+ "fetched_at": "2026-12-31T09:35:23+05:30",
  "stale_inputs": [],
  "open_legs": 49,
  "shorts": 33,
@@ -211,7 +211,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 3200CE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 13, premium 14.15)",
+   "concern": "No super order matches this short (300 @ 13, premium 14)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -227,7 +227,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4400CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 113.4, premium 45.15)",
+   "concern": "No super order matches this short (200 @ 113.3, premium 44.2)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -235,7 +235,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4700CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 24.75, premium 16.05)",
+   "concern": "No super order matches this short (200 @ 24.75, premium 15.35)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -259,7 +259,7 @@
    "severity": "WARN",
    "symbol": "DIXON",
    "leg": "DIXON 13000CE 2027-01-25",
-   "concern": "No super order matches this short (50 @ 57.7, premium 66.05)",
+   "concern": "No super order matches this short (50 @ 57.7, premium 56.7)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -267,7 +267,7 @@
    "severity": "WARN",
    "symbol": "DIXON",
    "leg": "DIXON 14000CE 2027-01-25",
-   "concern": "No super order matches this short (50 @ 61.9, premium 22)",
+   "concern": "No super order matches this short (50 @ 61.9, premium 19.9)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -275,7 +275,7 @@
    "severity": "WARN",
    "symbol": "HCLTECH",
    "leg": "HCLTECH 1600CE 2027-01-25",
-   "concern": "No super order matches this short (400 @ 7.25, premium 6.1)",
+   "concern": "No super order matches this short (400 @ 7.25, premium 5.55)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -283,7 +283,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4450CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 18.6, premium 17.95)",
+   "concern": "No super order matches this short (225 @ 18.6, premium 18.85)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -291,7 +291,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4500CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 14.1, premium 17)",
+   "concern": "No super order matches this short (225 @ 14.1, premium 16.05)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -299,7 +299,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4650CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 38.38, premium 8.8)",
+   "concern": "No super order matches this short (225 @ 38.38, premium 9.6)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -315,7 +315,7 @@
    "severity": "WARN",
    "symbol": "SOLARINDS",
    "leg": "SOLARINDS 18000PE 2027-01-25",
-   "concern": "No super order matches this short (25 @ 159.3, premium 91.75)",
+   "concern": "No super order matches this short (25 @ 159.3, premium 80)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -363,7 +363,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4400CE 2027-01-25",
-   "concern": "S2 NO STOP: No super order matches this short (200 @ 113.4): no stop protects it",
+   "concern": "S2 NO STOP: No super order matches this short (200 @ 113.3): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {

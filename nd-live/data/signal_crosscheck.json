@@ -1,66 +1,23 @@
 {
- "generated_at": "2026-12-30T18:13:27.292975+00:00",
+ "generated_at": "2026-12-31T04:05:07.372583+00:00",
  "market_data_date": "2026-12-30",
  "feed_last_bars": [
   "2026-12-30"
  ],
- "bars_after_signal_date_ignored": [],
- "checked": 9,
+ "bars_after_signal_date_ignored": [
+  "2026-12-31"
+ ],
+ "checked": 2,
  "flagged": 0,
  "results": [
-  {
-   "symbol": "AVTNPL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 93.93,
-   "published_close": 93.93,
-   "closing_high_252": 111.72,
-   "intraday_high_252": 113.75,
-   "flip_bars_ago": 177,
-   "pct_from_intraday_high": -17.42,
-   "flagged": false
-  },
-  {
-   "symbol": "DIFFNKG",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 413.5,
-   "published_close": 413.5,
-   "closing_high_252": 499.25,
-   "intraday_high_252": 519.9,
-   "flip_bars_ago": 32,
-   "pct_from_intraday_high": -20.47,
-   "flagged": false
-  },
-  {
-   "symbol": "GRAPHITE",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 765.7,
-   "published_close": 765.7,
-   "closing_high_252": 868.35,
-   "intraday_high_252": 874.35,
-   "flip_bars_ago": 32,
-   "pct_from_intraday_high": -12.43,
-   "flagged": false
-  },
   {
    "symbol": "HMAAGRO",
    "kind": "exit",
    "ok": true,
    "reasons": [],
+   "nd_bars_added": [
+    "2026-12-30"
+   ],
    "published_colour": "red",
    "recomputed_colour": "red",
    "feed_last_bar": "2026-12-30",
@@ -73,26 +30,13 @@
    "flagged": false
   },
   {
-   "symbol": "LAURUSLABS",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 2631.3,
-   "published_close": 2631.3,
-   "closing_high_252": 2916.0,
-   "intraday_high_252": 2931.3,
-   "flip_bars_ago": 21,
-   "pct_from_intraday_high": -10.23,
-   "flagged": false
-  },
-  {
    "symbol": "RATNAVEER",
    "kind": "exit",
    "ok": true,
    "reasons": [],
+   "nd_bars_added": [
+    "2026-12-30"
+   ],
    "published_colour": "red",
    "recomputed_colour": "red",
    "feed_last_bar": "2026-12-30",
@@ -102,54 +46,6 @@
    "intraday_high_252": 534.5,
    "flip_bars_ago": 178,
    "pct_from_intraday_high": -57.31,
-   "flagged": false
-  },
-  {
-   "symbol": "SBC",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 65.19,
-   "published_close": 65.19,
-   "closing_high_252": 83.54,
-   "intraday_high_252": 86.97,
-   "flip_bars_ago": 80,
-   "pct_from_intraday_high": -25.04,
-   "flagged": false
-  },
-  {
-   "symbol": "SMSPHARMA",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 462.0,
-   "published_close": 462.0,
-   "closing_high_252": 525.5,
-   "intraday_high_252": 535.0,
-   "flip_bars_ago": 78,
-   "pct_from_intraday_high": -13.64,
-   "flagged": false
-  },
-  {
-   "symbol": "ZENTEC",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 1773.1,
-   "published_close": 1773.1,
-   "closing_high_252": 2040.2,
-   "intraday_high_252": 2124.0,
-   "flip_bars_ago": 51,
-   "pct_from_intraday_high": -16.52,
    "flagged": false
   }
  ]

@@ -1,8 +1,8 @@
 {
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
- "as_of": "2026-12-30",
- "positions_fetched_at": "2026-12-30T23:42:13.728945+05:30",
+ "as_of": "2026-12-31",
+ "positions_fetched_at": "2026-12-31T09:32:07.051477+05:30",
  "open": {
   "DIXON|2027-01-25|11000PE": {
    "symbol": "DIXON",
@@ -84,7 +84,7 @@
    "level": 3455.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 124.1157,
+   "atr": 126.2477,
    "spot_at_first_seen": 4053.0,
    "ha_colour": "green",
    "ivp": 63,
@@ -117,7 +117,7 @@
    "level": 4178.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 124.1157,
+   "atr": 126.2477,
    "spot_at_first_seen": 4053.0,
    "ha_colour": "green",
    "ivp": 63,
@@ -134,7 +134,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "CGPOWER|2027-01-25|940CE": {
    "symbol": "CGPOWER",
@@ -150,7 +152,7 @@
    "level": 834.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 22.2371,
+   "atr": 20.4322,
    "spot_at_first_seen": 814.0,
    "ha_colour": "green",
    "ivp": 40,
@@ -218,7 +220,7 @@
    "level": 4430.5,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 125.4633,
+   "atr": 117.3913,
    "spot_at_first_seen": 4275.0,
    "ha_colour": "red",
    "ivp": 47,
@@ -284,7 +286,7 @@
    "level": 3472.1,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 99.3974,
+   "atr": 99.3588,
    "spot_at_first_seen": 3757.3,
    "ha_colour": "red",
    "ivp": 59,
@@ -317,7 +319,7 @@
    "level": 771.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 22.2371,
+   "atr": 20.4322,
    "spot_at_first_seen": 790.0,
    "ha_colour": "green",
    "ivp": 38,
@@ -614,7 +616,7 @@
    "level": 20765.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 550.7217,
+   "atr": 528.8542,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -647,7 +649,7 @@
    "level": 18050.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 550.7217,
+   "atr": 528.8542,
    "spot_at_first_seen": 19580.0,
    "ha_colour": "red",
    "ivp": 43,
@@ -878,7 +880,7 @@
    "level": 4178.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 124.1157,
+   "atr": 126.2477,
    "spot_at_first_seen": 3869.0,
    "ha_colour": "green",
    "ivp": 35,
@@ -895,7 +897,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "SHRIRAMFIN|2027-01-25|960CE": {
    "symbol": "SHRIRAMFIN",
@@ -944,7 +948,7 @@
    "level": 834.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 22.2371,
+   "atr": 20.4322,
    "spot_at_first_seen": 775.7,
    "ha_colour": "red",
    "ivp": 29,
@@ -1012,7 +1016,7 @@
    "level": 4064.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 99.3974,
+   "atr": 99.3588,
    "spot_at_first_seen": 3791.0,
    "ha_colour": "green",
    "ivp": 31,
@@ -1045,7 +1049,7 @@
    "level": 4178.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 124.1157,
+   "atr": 126.2477,
    "spot_at_first_seen": 3809.8,
    "ha_colour": "red",
    "ivp": 52,
@@ -1062,7 +1066,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "DIXON|2027-01-25|13000CE": {
    "symbol": "DIXON",

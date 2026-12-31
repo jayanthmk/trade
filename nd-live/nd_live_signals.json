@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-30T18:13:26.251818+00:00",
+  "generated_at": "2026-12-31T04:05:06.516907+00:00",
   "market_data_date": "2026-12-30",
   "source_generated_at": {
-    "market_screens": "2026-12-30T18:01:48.123053+00:00",
-    "supertrend": "2026-12-30T18:02:01.301764+00:00"
+    "market_screens": "2026-12-30T21:00:16.762270+00:00",
+    "supertrend": "2026-12-30T21:00:31.298929+00:00"
   },
   "sizing": {
-    "closed_trades_count": 83,
+    "closed_trades_count": 90,
     "base_tier_rs": 2500,
     "total_positions_ever_opened": 250,
-    "realized_pl_rs": -31314.64,
-    "unrealized_pl_rs": 17232.72,
-    "combined_pl_rs": -14081.92,
+    "realized_pl_rs": -32797.22,
+    "unrealized_pl_rs": 18836.4,
+    "combined_pl_rs": -13960.82,
     "effective_tier_rs": 2500,
     "doubled": false
   },
-  "nd252_position_count": 167,
+  "nd252_position_count": 160,
   "option_hedge_portfolio": [
     "BPCL",
     "BSE",
@@ -30,8 +30,8 @@
   "excluded_universe_entries": [
     "NXST"
   ],
-  "nd_holdings_count_total": 183,
-  "nd_holdings_out_of_scope": 16,
+  "nd_holdings_count_total": 179,
+  "nd_holdings_out_of_scope": 19,
   "no_data": [],
   "exited_outside_tracking": [],
   "rules": {
@@ -393,10 +393,17 @@
     },
     {
       "date": "2026-12-30",
-      "pnl": -13955.37,
+      "pnl": -9613.76,
       "realised": -31314.64,
       "invested": 540649.23,
-      "equity": 4986044.63
+      "equity": 4990386.25
+    },
+    {
+      "date": "2026-12-31",
+      "pnl": -19233.31,
+      "realised": -32797.22,
+      "invested": 521217.98,
+      "equity": 4980766.7
     }
   ],
   "closed_trades": [
@@ -1395,6 +1402,90 @@
       "pl_pct": -10.54,
       "hold_days": 23,
       "num_adds": 0
+    },
+    {
+      "symbol": "SBC",
+      "entry_date": "2026-10-21",
+      "exit_date": "2026-12-31",
+      "qty": 15,
+      "entry_price": 63.9,
+      "exit_price": 67.85,
+      "pl_rs": 59.25,
+      "pl_pct": 6.18,
+      "hold_days": 71,
+      "num_adds": 0
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "entry_date": "2026-10-28",
+      "exit_date": "2026-12-31",
+      "qty": 1,
+      "entry_price": 2164.0,
+      "exit_price": 2676.4,
+      "pl_rs": 512.4,
+      "pl_pct": 23.68,
+      "hold_days": 64,
+      "num_adds": 0
+    },
+    {
+      "symbol": "SMSPHARMA",
+      "entry_date": "2026-10-30",
+      "exit_date": "2026-12-31",
+      "qty": 2,
+      "entry_price": 497.0,
+      "exit_price": 465.05,
+      "pl_rs": -63.9,
+      "pl_pct": -6.43,
+      "hold_days": 62,
+      "num_adds": 0
+    },
+    {
+      "symbol": "AVTNPL",
+      "entry_date": "2026-11-18",
+      "exit_date": "2026-12-31",
+      "qty": 19,
+      "entry_price": 101.15,
+      "exit_price": 94.38,
+      "pl_rs": -128.63,
+      "pl_pct": -6.69,
+      "hold_days": 43,
+      "num_adds": 0
+    },
+    {
+      "symbol": "ZENTEC",
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-31",
+      "qty": 2,
+      "entry_price": 2046.5,
+      "exit_price": 1773.1,
+      "pl_rs": -546.8,
+      "pl_pct": -13.36,
+      "hold_days": 21,
+      "num_adds": 0
+    },
+    {
+      "symbol": "DIFFNKG",
+      "entry_date": "2026-12-16",
+      "exit_date": "2026-12-31",
+      "qty": 10,
+      "entry_price": 497.5,
+      "exit_price": 413.5,
+      "pl_rs": -840.0,
+      "pl_pct": -16.88,
+      "hold_days": 15,
+      "num_adds": 0
+    },
+    {
+      "symbol": "GRAPHITE",
+      "entry_date": "2026-12-21",
+      "exit_date": "2026-12-31",
+      "qty": 5,
+      "entry_price": 864.98,
+      "exit_price": 770.0,
+      "pl_rs": -474.9,
+      "pl_pct": -10.98,
+      "hold_days": 10,
+      "num_adds": 0
     }
   ],
   "hot_sectors": {
@@ -1424,66 +1515,6 @@
   ],
   "exits": [
     {
-      "entry_date": "2026-11-18",
-      "symbol": "AVTNPL",
-      "qty": 19,
-      "avg_cost": 101.15,
-      "cmp": 93.93,
-      "pl_pct": -7.1379,
-      "notional_pl_rs": -137.18,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -15.92,
-      "num_adds": 0,
-      "age_days": 42,
-      "rsi14": 36.2,
-      "sector": "Basic Materials",
-      "sma200": 80.42,
-      "sma50": 100.1,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-12-16",
-      "symbol": "DIFFNKG",
-      "qty": 10,
-      "avg_cost": 497.5,
-      "cmp": 413.5,
-      "pl_pct": -16.8844,
-      "notional_pl_rs": -840.0,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -17.18,
-      "num_adds": 0,
-      "age_days": 14,
-      "rsi14": 37.5,
-      "sector": "Industrials",
-      "sma200": 382.93,
-      "sma50": 437.08,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-12-21",
-      "symbol": "GRAPHITE",
-      "qty": 5,
-      "avg_cost": 864.97,
-      "cmp": 765.7,
-      "pl_pct": -11.4767,
-      "notional_pl_rs": -496.35,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -11.82,
-      "num_adds": 0,
-      "age_days": 9,
-      "rsi14": 42.3,
-      "sector": "Industrials",
-      "sma200": 719.9,
-      "sma50": 780.28,
-      "sma_asof": "2026-12-30"
-    },
-    {
       "entry_date": "2026-11-23",
       "symbol": "HMAAGRO",
       "qty": 58,
@@ -1496,32 +1527,12 @@
       "flip_date": "2026-12-30",
       "pct_from_52w_high": -25.82,
       "num_adds": 0,
-      "age_days": 37,
+      "age_days": 38,
       "rsi14": 41.3,
       "sector": "Consumer Defensive",
-      "sma200": 25.51,
-      "sma50": 33.39,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-10-28",
-      "symbol": "LAURUSLABS",
-      "qty": 1,
-      "avg_cost": 2164.0,
-      "cmp": 2631.3,
-      "pl_pct": 21.5943,
-      "notional_pl_rs": 467.3,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -9.76,
-      "num_adds": 0,
-      "age_days": 63,
-      "rsi14": 48.1,
-      "sector": "Healthcare",
-      "sma200": 1758.03,
-      "sma50": 2475.31,
-      "sma_asof": "2026-12-30"
+      "sma200": 25.5,
+      "sma50": 33.36,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-21",
@@ -1536,72 +1547,12 @@
       "flip_date": "2026-12-22",
       "pct_from_52w_high": -55.65,
       "num_adds": 0,
-      "age_days": 70,
+      "age_days": 71,
       "rsi14": 18.9,
       "sector": "Basic Materials",
-      "sma200": 254.35,
-      "sma50": 393.27,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-10-21",
-      "symbol": "SBC",
-      "qty": 15,
-      "avg_cost": 63.9,
-      "cmp": 65.19,
-      "pl_pct": 2.0188,
-      "notional_pl_rs": 19.35,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -21.97,
-      "num_adds": 0,
-      "age_days": 70,
-      "rsi14": 32.5,
-      "sector": "Consumer Cyclical",
-      "sma200": 48.17,
-      "sma50": 71.0,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-10-30",
-      "symbol": "SMSPHARMA",
-      "qty": 2,
-      "avg_cost": 497.0,
-      "cmp": 462.0,
-      "pl_pct": -7.0423,
-      "notional_pl_rs": -70.0,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -12.08,
-      "num_adds": 0,
-      "age_days": 61,
-      "rsi14": 36.9,
-      "sector": "Healthcare",
-      "sma200": 420.5,
-      "sma50": 486.8,
-      "sma_asof": "2026-12-30"
-    },
-    {
-      "entry_date": "2026-12-10",
-      "symbol": "ZENTEC",
-      "qty": 2,
-      "avg_cost": 2046.5,
-      "cmp": 1773.1,
-      "pl_pct": -13.3594,
-      "notional_pl_rs": -546.8,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -13.09,
-      "num_adds": 0,
-      "age_days": 20,
-      "rsi14": 41.6,
-      "sector": "Industrials",
-      "sma200": 1702.47,
-      "sma50": 1778.55,
-      "sma_asof": "2026-12-30"
+      "sma200": 254.29,
+      "sma50": 393.04,
+      "sma_asof": "2026-12-31"
     }
   ],
   "addons": [],
@@ -1619,12 +1570,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -2.39,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 55.4,
       "sector": "Financial Services",
-      "sma200": 1111.65,
-      "sma50": 1172.69,
-      "sma_asof": "2026-12-30"
+      "sma200": 1112.86,
+      "sma50": 1176.73,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-08",
@@ -1639,12 +1590,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": -6.4,
       "num_adds": 0,
-      "age_days": 22,
+      "age_days": 23,
       "rsi14": 49.1,
       "sector": "Healthcare",
-      "sma200": 415.19,
-      "sma50": 486.2,
-      "sma_asof": "2026-12-30"
+      "sma200": 415.97,
+      "sma50": 488.35,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-18",
@@ -1659,12 +1610,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -5.74,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 56.4,
       "sector": "Healthcare",
-      "sma200": 813.28,
-      "sma50": 1028.67,
-      "sma_asof": "2026-12-30"
+      "sma200": 813.23,
+      "sma50": 1028.49,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -1679,12 +1630,12 @@
       "flip_date": "2026-11-02",
       "pct_from_52w_high": -7.5,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 40.4,
       "sector": "Financial Services",
-      "sma200": 378.28,
-      "sma50": 398.59,
-      "sma_asof": "2026-12-30"
+      "sma200": 378.3,
+      "sma50": 398.7,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-27",
@@ -1699,12 +1650,12 @@
       "flip_date": "2026-11-06",
       "pct_from_52w_high": -4.55,
       "num_adds": 0,
-      "age_days": 33,
+      "age_days": 34,
       "rsi14": 54.9,
       "sector": "Industrials",
-      "sma200": 1055.91,
-      "sma50": 1216.94,
-      "sma_asof": "2026-12-30"
+      "sma200": 1058.13,
+      "sma50": 1220.09,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-28",
@@ -1719,12 +1670,12 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": -7.49,
       "num_adds": 0,
-      "age_days": 63,
+      "age_days": 64,
       "rsi14": 48.6,
       "sector": "Basic Materials",
-      "sma200": 3255.24,
-      "sma50": 3997.07,
-      "sma_asof": "2026-12-30"
+      "sma200": 3255.23,
+      "sma50": 3997.01,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-24",
@@ -1739,12 +1690,12 @@
       "flip_date": "2026-12-03",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 6,
+      "age_days": 7,
       "rsi14": 74.1,
       "sector": "Energy",
-      "sma200": 1106.99,
-      "sma50": 1311.06,
-      "sma_asof": "2026-12-30"
+      "sma200": 1111.73,
+      "sma50": 1315.64,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-24",
@@ -1759,12 +1710,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -3.25,
       "num_adds": 0,
-      "age_days": 6,
+      "age_days": 7,
       "rsi14": 58.9,
       "sector": "Energy",
-      "sma200": 251.81,
-      "sma50": 281.53,
-      "sma_asof": "2026-12-30"
+      "sma200": 251.8,
+      "sma50": 281.47,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -1779,12 +1730,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 71.1,
       "sector": "Basic Materials",
-      "sma200": 1463.22,
-      "sma50": 1751.83,
-      "sma_asof": "2026-12-30"
+      "sma200": 1468.68,
+      "sma50": 1762.61,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-26",
@@ -1799,12 +1750,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -5.84,
       "num_adds": 0,
-      "age_days": 34,
+      "age_days": 35,
       "rsi14": 54.1,
       "sector": "Healthcare",
-      "sma200": 489.87,
-      "sma50": 542.19,
-      "sma_asof": "2026-12-30"
+      "sma200": 489.85,
+      "sma50": 542.11,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -1819,12 +1770,12 @@
       "flip_date": "2026-11-18",
       "pct_from_52w_high": -2.3,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 69.7,
       "sector": "Industrials",
-      "sma200": 562.46,
-      "sma50": 605.52,
-      "sma_asof": "2026-12-30"
+      "sma200": 562.48,
+      "sma50": 605.57,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-18",
@@ -1839,7 +1790,7 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -10.47,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 45.9,
       "sector": "Financial Services"
     },
@@ -1856,12 +1807,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -7.25,
       "num_adds": 0,
-      "age_days": 23,
+      "age_days": 24,
       "rsi14": 53.5,
       "sector": "Healthcare",
-      "sma200": 675.8,
-      "sma50": 798.67,
-      "sma_asof": "2026-12-30"
+      "sma200": 675.74,
+      "sma50": 798.42,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -1876,12 +1827,12 @@
       "flip_date": "2026-08-03",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 63.5,
       "sector": "Industrials",
-      "sma200": 758.63,
-      "sma50": 957.75,
-      "sma_asof": "2026-12-30"
+      "sma200": 758.72,
+      "sma50": 958.12,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-03",
@@ -1896,12 +1847,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": -1.57,
       "num_adds": 0,
-      "age_days": 57,
+      "age_days": 58,
       "rsi14": 65.4,
       "sector": "Healthcare",
-      "sma200": 1231.07,
-      "sma50": 1421.33,
-      "sma_asof": "2026-12-30"
+      "sma200": 1230.99,
+      "sma50": 1421.0,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-26",
@@ -1916,12 +1867,12 @@
       "flip_date": "2026-10-23",
       "pct_from_52w_high": -2.95,
       "num_adds": 0,
-      "age_days": 65,
+      "age_days": 66,
       "rsi14": 55.5,
       "sector": "Financial Services",
-      "sma200": 2044.41,
-      "sma50": 2378.33,
-      "sma_asof": "2026-12-30"
+      "sma200": 2044.4,
+      "sma50": 2378.29,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-27",
@@ -1936,12 +1887,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -7.82,
       "num_adds": 0,
-      "age_days": 33,
+      "age_days": 34,
       "rsi14": 49.0,
       "sector": "Financial Services",
-      "sma200": 313.89,
-      "sma50": 350.61,
-      "sma_asof": "2026-12-30"
+      "sma200": 314.68,
+      "sma50": 352.14,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -1956,12 +1907,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -2.41,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 63.3,
       "sector": "Healthcare",
       "sma200": 835.23,
-      "sma50": 957.57,
-      "sma_asof": "2026-12-30"
+      "sma50": 957.58,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -1976,12 +1927,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -4.88,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 60.5,
       "sector": "Healthcare",
-      "sma200": 833.1,
-      "sma50": 993.68,
-      "sma_asof": "2026-12-30"
+      "sma200": 835.21,
+      "sma50": 1000.43,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -1996,12 +1947,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -14.74,
       "num_adds": 1,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 37.9,
       "sector": "Industrials",
-      "sma200": 371.98,
-      "sma50": 426.62,
-      "sma_asof": "2026-12-30"
+      "sma200": 372.94,
+      "sma50": 426.08,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-25",
@@ -2016,12 +1967,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -2.64,
       "num_adds": 0,
-      "age_days": 35,
+      "age_days": 36,
       "rsi14": 54.4,
       "sector": "Healthcare",
-      "sma200": 8453.43,
-      "sma50": 8870.55,
-      "sma_asof": "2026-12-30"
+      "sma200": 8454.0,
+      "sma50": 8872.82,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-04",
@@ -2036,12 +1987,12 @@
       "flip_date": "2026-12-03",
       "pct_from_52w_high": -8.01,
       "num_adds": 0,
-      "age_days": 26,
+      "age_days": 27,
       "rsi14": 53.6,
       "sector": "Basic Materials",
-      "sma200": 92.38,
-      "sma50": 102.66,
-      "sma_asof": "2026-12-30"
+      "sma200": 92.39,
+      "sma50": 102.67,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-04",
@@ -2056,12 +2007,12 @@
       "flip_date": "2026-09-23",
       "pct_from_52w_high": -7.73,
       "num_adds": 0,
-      "age_days": 26,
+      "age_days": 27,
       "rsi14": 48.7,
       "sector": "Real Estate",
-      "sma200": 607.46,
-      "sma50": 629.62,
-      "sma_asof": "2026-12-30"
+      "sma200": 607.47,
+      "sma50": 629.66,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -2076,12 +2027,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -8.38,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 44.6,
       "sector": "Consumer Cyclical",
-      "sma200": 942.29,
-      "sma50": 1100.93,
-      "sma_asof": "2026-12-30"
+      "sma200": 942.26,
+      "sma50": 1100.78,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-17",
@@ -2096,12 +2047,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -1.34,
       "num_adds": 0,
-      "age_days": 13,
+      "age_days": 14,
       "rsi14": 63.7,
       "sector": "Healthcare",
-      "sma200": 750.39,
-      "sma50": 758.7,
-      "sma_asof": "2026-12-30"
+      "sma200": 751.38,
+      "sma50": 762.33,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-28",
@@ -2116,12 +2067,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -1.54,
       "num_adds": 0,
-      "age_days": 2,
+      "age_days": 3,
       "rsi14": 60.0,
       "sector": "Technology",
-      "sma200": 1510.92,
-      "sma50": 1682.71,
-      "sma_asof": "2026-12-30"
+      "sma200": 1510.8,
+      "sma50": 1682.24,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -2136,12 +2087,12 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": -4.76,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 57.6,
       "sector": "Consumer Cyclical",
-      "sma200": 1343.34,
-      "sma50": 1896.95,
-      "sma_asof": "2026-12-30"
+      "sma200": 1350.1,
+      "sma50": 1908.23,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -2156,12 +2107,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -0.72,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 62.4,
       "sector": "Healthcare",
-      "sma200": 1592.77,
-      "sma50": 1808.0,
-      "sma_asof": "2026-12-30"
+      "sma200": 1592.66,
+      "sma50": 1807.58,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-23",
@@ -2176,12 +2127,12 @@
       "flip_date": "2026-10-15",
       "pct_from_52w_high": -4.91,
       "num_adds": 0,
-      "age_days": 37,
+      "age_days": 38,
       "rsi14": 49.6,
       "sector": "Financial Services",
-      "sma200": 1292.91,
-      "sma50": 1351.24,
-      "sma_asof": "2026-12-30"
+      "sma200": 1293.45,
+      "sma50": 1353.38,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-17",
@@ -2196,12 +2147,12 @@
       "flip_date": "2026-11-25",
       "pct_from_52w_high": -9.9,
       "num_adds": 0,
-      "age_days": 13,
+      "age_days": 14,
       "rsi14": 64.6,
       "sector": "Healthcare",
-      "sma200": 332.35,
-      "sma50": 362.33,
-      "sma_asof": "2026-12-30"
+      "sma200": 333.24,
+      "sma50": 365.33,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-10",
@@ -2216,12 +2167,12 @@
       "flip_date": "2026-11-19",
       "pct_from_52w_high": -14.64,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 45.1,
       "sector": "Technology",
-      "sma200": 814.56,
-      "sma50": 928.41,
-      "sma_asof": "2026-12-30"
+      "sma200": 814.67,
+      "sma50": 928.82,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-22",
@@ -2236,12 +2187,12 @@
       "flip_date": "2026-11-16",
       "pct_from_52w_high": -6.32,
       "num_adds": 0,
-      "age_days": 8,
+      "age_days": 9,
       "rsi14": 64.0,
       "sector": "Consumer Cyclical",
-      "sma200": 226.94,
-      "sma50": 236.3,
-      "sma_asof": "2026-12-30"
+      "sma200": 227.34,
+      "sma50": 237.13,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -2256,12 +2207,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -2.91,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 56.6,
       "sector": "Industrials",
-      "sma200": 1904.99,
-      "sma50": 2181.32,
-      "sma_asof": "2026-12-30"
+      "sma200": 1908.93,
+      "sma50": 2189.27,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-21",
@@ -2276,12 +2227,12 @@
       "flip_date": "2026-12-11",
       "pct_from_52w_high": -8.21,
       "num_adds": 0,
-      "age_days": 9,
+      "age_days": 10,
       "rsi14": 50.2,
       "sector": "Healthcare",
-      "sma200": 503.45,
-      "sma50": 669.16,
-      "sma_asof": "2026-12-30"
+      "sma200": 503.27,
+      "sma50": 668.46,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-16",
@@ -2296,12 +2247,12 @@
       "flip_date": "2026-12-09",
       "pct_from_52w_high": -6.86,
       "num_adds": 0,
-      "age_days": 14,
+      "age_days": 15,
       "rsi14": 64.0,
       "sector": "Industrials",
-      "sma200": 131.39,
-      "sma50": 155.79,
-      "sma_asof": "2026-12-30"
+      "sma200": 131.99,
+      "sma50": 156.54,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-08",
@@ -2316,12 +2267,12 @@
       "flip_date": "2026-12-02",
       "pct_from_52w_high": -10.14,
       "num_adds": 0,
-      "age_days": 22,
+      "age_days": 23,
       "rsi14": 55.0,
       "sector": "Consumer Cyclical",
-      "sma200": 533.22,
-      "sma50": 537.82,
-      "sma_asof": "2026-12-30"
+      "sma200": 533.2,
+      "sma50": 537.76,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-21",
@@ -2336,12 +2287,12 @@
       "flip_date": "2026-11-23",
       "pct_from_52w_high": -0.05,
       "num_adds": 0,
-      "age_days": 9,
+      "age_days": 10,
       "rsi14": 70.8,
       "sector": "Consumer Cyclical",
-      "sma200": 821.62,
-      "sma50": 857.68,
-      "sma_asof": "2026-12-30"
+      "sma200": 822.64,
+      "sma50": 859.46,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-11",
@@ -2356,12 +2307,12 @@
       "flip_date": "2026-09-22",
       "pct_from_52w_high": -6.43,
       "num_adds": 0,
-      "age_days": 19,
+      "age_days": 20,
       "rsi14": 59.7,
       "sector": "Basic Materials",
-      "sma200": 224.85,
-      "sma50": 262.16,
-      "sma_asof": "2026-12-30"
+      "sma200": 224.86,
+      "sma50": 262.18,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-16",
@@ -2376,12 +2327,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -4.78,
       "num_adds": 0,
-      "age_days": 14,
+      "age_days": 15,
       "rsi14": 54.1,
       "sector": "Healthcare",
-      "sma200": 1386.02,
-      "sma50": 1438.32,
-      "sma_asof": "2026-12-30"
+      "sma200": 1386.89,
+      "sma50": 1441.78,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -2396,12 +2347,12 @@
       "flip_date": "2026-10-15",
       "pct_from_52w_high": -1.67,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 59.7,
       "sector": "Technology",
-      "sma200": 1669.92,
-      "sma50": 2111.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 1675.33,
+      "sma50": 2117.96,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-09",
@@ -2416,12 +2367,12 @@
       "flip_date": "2026-04-10",
       "pct_from_52w_high": -4.08,
       "num_adds": 0,
-      "age_days": 21,
+      "age_days": 22,
       "rsi14": 60.6,
       "sector": "Healthcare",
-      "sma200": 439.97,
-      "sma50": 502.74,
-      "sma_asof": "2026-12-30"
+      "sma200": 440.04,
+      "sma50": 503.02,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-08",
@@ -2436,12 +2387,12 @@
       "flip_date": "2026-12-07",
       "pct_from_52w_high": -4.45,
       "num_adds": 0,
-      "age_days": 22,
+      "age_days": 23,
       "rsi14": 58.6,
       "sector": "Healthcare",
-      "sma200": 2008.96,
-      "sma50": 2376.58,
-      "sma_asof": "2026-12-30"
+      "sma200": 2008.87,
+      "sma50": 2376.23,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-09",
@@ -2456,12 +2407,12 @@
       "flip_date": "2026-10-05",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 21,
+      "age_days": 22,
       "rsi14": 65.8,
       "sector": "Industrials",
-      "sma200": 3358.25,
-      "sma50": 4183.15,
-      "sma_asof": "2026-12-30"
+      "sma200": 3372.8,
+      "sma50": 4192.91,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-26",
@@ -2476,12 +2427,12 @@
       "flip_date": "2026-08-20",
       "pct_from_52w_high": -6.76,
       "num_adds": 2,
-      "age_days": 65,
+      "age_days": 66,
       "rsi14": 56.5,
       "sector": "Industrials",
-      "sma200": 1009.5,
-      "sma50": 1256.46,
-      "sma_asof": "2026-12-30"
+      "sma200": 1012.24,
+      "sma50": 1260.7,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -2496,12 +2447,12 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -5.0,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 52.0,
       "sector": "Consumer Defensive",
       "sma200": 122.48,
-      "sma50": 144.21,
-      "sma_asof": "2026-12-30"
+      "sma50": 144.18,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -2516,12 +2467,12 @@
       "flip_date": "2026-09-21",
       "pct_from_52w_high": -14.84,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 42.3,
       "sector": "Consumer Cyclical",
-      "sma200": 67.82,
-      "sma50": 76.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 67.91,
+      "sma50": 76.83,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-10",
@@ -2536,12 +2487,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -8.18,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 47.6,
       "sector": "Industrials",
-      "sma200": 278.11,
-      "sma50": 372.41,
-      "sma_asof": "2026-12-30"
+      "sma200": 278.04,
+      "sma50": 372.14,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -2556,12 +2507,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 74.1,
       "sector": "Healthcare",
-      "sma200": 8458.73,
-      "sma50": 11435.53,
-      "sma_asof": "2026-12-30"
+      "sma200": 8492.49,
+      "sma50": 11514.3,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-23",
@@ -2576,12 +2527,12 @@
       "flip_date": "2026-09-23",
       "pct_from_52w_high": -4.56,
       "num_adds": 0,
-      "age_days": 37,
+      "age_days": 38,
       "rsi14": 45.7,
       "sector": "Real Estate",
-      "sma200": 655.07,
-      "sma50": 757.48,
-      "sma_asof": "2026-12-30"
+      "sma200": 656.05,
+      "sma50": 759.42,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-23",
@@ -2596,12 +2547,12 @@
       "flip_date": "2026-10-16",
       "pct_from_52w_high": -1.15,
       "num_adds": 0,
-      "age_days": 37,
+      "age_days": 38,
       "rsi14": 59.1,
       "sector": "Consumer Cyclical",
-      "sma200": 7499.36,
-      "sma50": 7882.89,
-      "sma_asof": "2026-12-30"
+      "sma200": 7499.61,
+      "sma50": 7883.89,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -2616,12 +2567,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -6.36,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 49.2,
       "sector": "Healthcare",
-      "sma200": 1874.1,
-      "sma50": 2157.15,
-      "sma_asof": "2026-12-30"
+      "sma200": 1877.5,
+      "sma50": 2164.73,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-10",
@@ -2636,12 +2587,12 @@
       "flip_date": "2026-11-02",
       "pct_from_52w_high": -1.85,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 64.4,
       "sector": "Industrials",
-      "sma200": 256.97,
-      "sma50": 297.69,
-      "sma_asof": "2026-12-30"
+      "sma200": 257.66,
+      "sma50": 298.89,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -2656,12 +2607,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 66.1,
       "sector": "Consumer Cyclical",
-      "sma200": 302.0,
-      "sma50": 370.27,
-      "sma_asof": "2026-12-30"
+      "sma200": 302.89,
+      "sma50": 371.93,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -2676,12 +2627,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -8.17,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 53.7,
       "sector": "Consumer Cyclical",
-      "sma200": 509.29,
-      "sma50": 554.89,
-      "sma_asof": "2026-12-30"
+      "sma200": 510.2,
+      "sma50": 559.11,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -2696,12 +2647,12 @@
       "flip_date": "2026-11-17",
       "pct_from_52w_high": -11.83,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 45.5,
       "sector": "Consumer Cyclical",
-      "sma200": 74.24,
-      "sma50": 104.93,
-      "sma_asof": "2026-12-30"
+      "sma200": 74.22,
+      "sma50": 104.87,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-20",
@@ -2716,12 +2667,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -1.1,
       "num_adds": 0,
-      "age_days": 40,
+      "age_days": 41,
       "rsi14": 60.1,
       "sector": "Basic Materials",
-      "sma200": 4226.56,
-      "sma50": 4939.06,
-      "sma_asof": "2026-12-30"
+      "sma200": 4225.97,
+      "sma50": 4936.72,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-16",
@@ -2736,12 +2687,12 @@
       "flip_date": "2026-09-23",
       "pct_from_52w_high": -10.97,
       "num_adds": 0,
-      "age_days": 14,
+      "age_days": 15,
       "rsi14": 54.4,
       "sector": "Industrials",
-      "sma200": 1025.63,
-      "sma50": 1194.08,
-      "sma_asof": "2026-12-30"
+      "sma200": 1028.61,
+      "sma50": 1198.85,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -2756,12 +2707,12 @@
       "flip_date": "2026-04-17",
       "pct_from_52w_high": -3.88,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 53.9,
       "sector": "Healthcare",
-      "sma200": 2583.91,
-      "sma50": 3259.1,
-      "sma_asof": "2026-12-30"
+      "sma200": 2592.2,
+      "sma50": 3264.92,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -2776,12 +2727,12 @@
       "flip_date": "2026-11-02",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 75.5,
       "sector": "Healthcare",
-      "sma200": 2398.37,
-      "sma50": 2761.3,
-      "sma_asof": "2026-12-30"
+      "sma200": 2404.38,
+      "sma50": 2783.14,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-03",
@@ -2796,12 +2747,12 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -11.13,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 48.1,
       "sector": "Industrials",
-      "sma200": 1061.58,
-      "sma50": 1354.34,
-      "sma_asof": "2026-12-30"
+      "sma200": 1064.44,
+      "sma50": 1356.77,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -2816,12 +2767,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -3.58,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 64.0,
       "sector": "Consumer Cyclical",
-      "sma200": 742.88,
-      "sma50": 779.27,
-      "sma_asof": "2026-12-30"
+      "sma200": 742.77,
+      "sma50": 778.84,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-19",
@@ -2836,12 +2787,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -6.84,
       "num_adds": 0,
-      "age_days": 41,
+      "age_days": 42,
       "rsi14": 58.3,
       "sector": "Industrials",
-      "sma200": 213.23,
-      "sma50": 282.38,
-      "sma_asof": "2026-12-30"
+      "sma200": 213.21,
+      "sma50": 282.3,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -2856,12 +2807,12 @@
       "flip_date": "2026-10-15",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 69.3,
       "sector": "Financial Services",
-      "sma200": 199.27,
-      "sma50": 221.0,
-      "sma_asof": "2026-12-30"
+      "sma200": 199.75,
+      "sma50": 221.87,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-22",
@@ -2876,7 +2827,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -7.36,
       "num_adds": 0,
-      "age_days": 8,
+      "age_days": 9,
       "rsi14": 54.4,
       "sector": "Consumer Cyclical"
     },
@@ -2893,12 +2844,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -4.58,
       "num_adds": 0,
-      "age_days": 7,
+      "age_days": 8,
       "rsi14": 67.1,
       "sector": "Industrials",
-      "sma200": 419.04,
-      "sma50": 445.63,
-      "sma_asof": "2026-12-30"
+      "sma200": 419.84,
+      "sma50": 447.02,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-17",
@@ -2913,12 +2864,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -15.68,
       "num_adds": 0,
-      "age_days": 43,
+      "age_days": 44,
       "rsi14": 45.9,
       "sector": "Energy",
-      "sma200": 169.21,
-      "sma50": 196.05,
-      "sma_asof": "2026-12-30"
+      "sma200": 169.22,
+      "sma50": 196.08,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-17",
@@ -2933,12 +2884,12 @@
       "flip_date": "2026-12-15",
       "pct_from_52w_high": -9.55,
       "num_adds": 0,
-      "age_days": 13,
+      "age_days": 14,
       "rsi14": 56.3,
       "sector": "Industrials",
-      "sma200": 378.85,
-      "sma50": 431.24,
-      "sma_asof": "2026-12-30"
+      "sma200": 379.72,
+      "sma50": 432.61,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-18",
@@ -2953,12 +2904,12 @@
       "flip_date": "2026-10-06",
       "pct_from_52w_high": -0.59,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 62.3,
       "sector": "Consumer Defensive",
-      "sma200": 435.99,
-      "sma50": 511.3,
-      "sma_asof": "2026-12-30"
+      "sma200": 437.38,
+      "sma50": 513.55,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -2973,12 +2924,12 @@
       "flip_date": "2026-10-07",
       "pct_from_52w_high": -4.34,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 48.0,
       "sector": "Financial Services",
-      "sma200": 1398.86,
-      "sma50": 1565.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 1400.64,
+      "sma50": 1570.72,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-19",
@@ -2993,12 +2944,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -5.86,
       "num_adds": 0,
-      "age_days": 41,
+      "age_days": 42,
       "rsi14": 55.2,
       "sector": "Consumer Cyclical",
-      "sma200": 416.8,
-      "sma50": 579.52,
-      "sma_asof": "2026-12-30"
+      "sma200": 416.69,
+      "sma50": 579.07,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-26",
@@ -3013,12 +2964,12 @@
       "flip_date": "2026-10-22",
       "pct_from_52w_high": -11.09,
       "num_adds": 0,
-      "age_days": 65,
+      "age_days": 66,
       "rsi14": 45.7,
       "sector": "Basic Materials",
-      "sma200": 364.8,
-      "sma50": 433.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 365.34,
+      "sma50": 436.28,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-03",
@@ -3033,12 +2984,12 @@
       "flip_date": "2026-08-03",
       "pct_from_52w_high": -1.86,
       "num_adds": 0,
-      "age_days": 57,
+      "age_days": 58,
       "rsi14": 57.9,
       "sector": "Healthcare",
-      "sma200": 559.58,
-      "sma50": 656.15,
-      "sma_asof": "2026-12-30"
+      "sma200": 559.54,
+      "sma50": 655.97,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-27",
@@ -3053,12 +3004,12 @@
       "flip_date": "2026-04-15",
       "pct_from_52w_high": -1.52,
       "num_adds": 0,
-      "age_days": 64,
+      "age_days": 65,
       "rsi14": 55.6,
       "sector": "Consumer Cyclical",
-      "sma200": 735.1,
-      "sma50": 872.74,
-      "sma_asof": "2026-12-30"
+      "sma200": 736.63,
+      "sma50": 875.65,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-07",
@@ -3073,12 +3024,12 @@
       "flip_date": "2026-11-18",
       "pct_from_52w_high": -4.19,
       "num_adds": 0,
-      "age_days": 23,
+      "age_days": 24,
       "rsi14": 65.4,
       "sector": "Industrials",
-      "sma200": 1859.84,
-      "sma50": 2190.02,
-      "sma_asof": "2026-12-30"
+      "sma200": 1859.87,
+      "sma50": 2190.14,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -3093,12 +3044,12 @@
       "flip_date": "2026-09-24",
       "pct_from_52w_high": -2.46,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 60.1,
       "sector": "Consumer Cyclical",
-      "sma200": 166.93,
-      "sma50": 184.35,
-      "sma_asof": "2026-12-30"
+      "sma200": 167.11,
+      "sma50": 185.09,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -3113,12 +3064,12 @@
       "flip_date": "2026-11-16",
       "pct_from_52w_high": -5.4,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 60.2,
       "sector": "Technology",
-      "sma200": 251.4,
-      "sma50": 246.53,
-      "sma_asof": "2026-12-30"
+      "sma200": 251.9,
+      "sma50": 248.5,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-10",
@@ -3133,12 +3084,12 @@
       "flip_date": "2026-10-26",
       "pct_from_52w_high": -5.28,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 42.3,
       "sector": "Basic Materials",
-      "sma200": 1265.51,
-      "sma50": 1306.47,
-      "sma_asof": "2026-12-30"
+      "sma200": 1266.09,
+      "sma50": 1308.32,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -3153,12 +3104,12 @@
       "flip_date": "2026-12-07",
       "pct_from_52w_high": -4.07,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 61.9,
       "sector": "Healthcare",
-      "sma200": 961.53,
-      "sma50": 1005.36,
-      "sma_asof": "2026-12-30"
+      "sma200": 961.5,
+      "sma50": 1005.23,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -3173,12 +3124,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 62.5,
       "sector": "Industrials",
-      "sma200": 883.41,
-      "sma50": 1071.81,
-      "sma_asof": "2026-12-30"
+      "sma200": 885.53,
+      "sma50": 1075.81,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-03",
@@ -3193,12 +3144,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -1.52,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 57.5,
       "sector": "Consumer Cyclical",
-      "sma200": 516.48,
-      "sma50": 639.87,
-      "sma_asof": "2026-12-30"
+      "sma200": 518.0,
+      "sma50": 642.56,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-18",
@@ -3213,12 +3164,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -11.81,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 45.8,
       "sector": "Consumer Cyclical",
-      "sma200": 3398.06,
-      "sma50": 4267.8,
-      "sma_asof": "2026-12-30"
+      "sma200": 3398.13,
+      "sma50": 4268.07,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3233,12 +3184,12 @@
       "flip_date": "2026-06-22",
       "pct_from_52w_high": -7.49,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 48.0,
       "sector": "Industrials",
-      "sma200": 517.26,
-      "sma50": 691.03,
-      "sma_asof": "2026-12-30"
+      "sma200": 517.19,
+      "sma50": 690.78,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-30",
@@ -3253,12 +3204,12 @@
       "flip_date": "2026-10-06",
       "pct_from_52w_high": -4.46,
       "num_adds": 0,
-      "age_days": 61,
+      "age_days": 62,
       "rsi14": 48.0,
       "sector": "Financial Services",
-      "sma200": 417.57,
-      "sma50": 492.42,
-      "sma_asof": "2026-12-30"
+      "sma200": 418.21,
+      "sma50": 493.78,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -3273,7 +3224,7 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -0.8,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 63.7,
       "sector": "Healthcare"
     },
@@ -3290,12 +3241,12 @@
       "flip_date": "2026-11-02",
       "pct_from_52w_high": -2.63,
       "num_adds": 0,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 52.2,
       "sector": "Consumer Cyclical",
-      "sma200": 1068.0,
-      "sma50": 1177.68,
-      "sma_asof": "2026-12-30"
+      "sma200": 1067.91,
+      "sma50": 1177.32,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-21",
@@ -3310,12 +3261,12 @@
       "flip_date": "2026-10-14",
       "pct_from_52w_high": -3.27,
       "num_adds": 0,
-      "age_days": 70,
+      "age_days": 71,
       "rsi14": 56.5,
       "sector": "Basic Materials",
       "sma200": 172.14,
-      "sma50": 238.04,
-      "sma_asof": "2026-12-30"
+      "sma50": 238.02,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -3330,12 +3281,12 @@
       "flip_date": "2026-10-05",
       "pct_from_52w_high": -11.29,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 47.8,
       "sector": "Industrials",
-      "sma200": 1170.13,
-      "sma50": 1326.91,
-      "sma_asof": "2026-12-30"
+      "sma200": 1170.09,
+      "sma50": 1326.76,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-10",
@@ -3350,12 +3301,12 @@
       "flip_date": "2026-04-15",
       "pct_from_52w_high": -3.97,
       "num_adds": 0,
-      "age_days": 20,
+      "age_days": 21,
       "rsi14": 47.3,
       "sector": "Healthcare",
-      "sma200": 1753.73,
-      "sma50": 1965.86,
-      "sma_asof": "2026-12-30"
+      "sma200": 1753.66,
+      "sma50": 1965.57,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3370,12 +3321,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 63.4,
       "sector": "Healthcare",
-      "sma200": 599.91,
-      "sma50": 706.55,
-      "sma_asof": "2026-12-30"
+      "sma200": 601.01,
+      "sma50": 708.16,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-23",
@@ -3390,12 +3341,12 @@
       "flip_date": "2026-10-13",
       "pct_from_52w_high": -5.51,
       "num_adds": 0,
-      "age_days": 7,
+      "age_days": 8,
       "rsi14": 51.8,
       "sector": "Technology",
-      "sma200": 3626.67,
-      "sma50": 4285.03,
-      "sma_asof": "2026-12-30"
+      "sma200": 3626.48,
+      "sma50": 4284.29,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3410,12 +3361,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 73.5,
       "sector": "Consumer Cyclical",
-      "sma200": 1863.94,
-      "sma50": 2288.35,
-      "sma_asof": "2026-12-30"
+      "sma200": 1863.67,
+      "sma50": 2287.3,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3430,12 +3381,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -11.2,
       "num_adds": 1,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 47.0,
       "sector": "Industrials",
-      "sma200": 1607.31,
-      "sma50": 2253.61,
-      "sma_asof": "2026-12-30"
+      "sma200": 1607.08,
+      "sma50": 2252.66,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -3450,12 +3401,12 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": -2.32,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 53.5,
       "sector": "Healthcare",
-      "sma200": 2427.73,
-      "sma50": 2635.28,
-      "sma_asof": "2026-12-30"
+      "sma200": 2427.79,
+      "sma50": 2635.53,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -3470,12 +3421,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -4.72,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 47.6,
       "sector": "Consumer Defensive",
-      "sma200": 833.85,
-      "sma50": 897.01,
-      "sma_asof": "2026-12-30"
+      "sma200": 834.61,
+      "sma50": 899.9,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -3490,12 +3441,12 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -7.79,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 43.7,
       "sector": "Real Estate",
-      "sma200": 476.32,
-      "sma50": 566.03,
-      "sma_asof": "2026-12-30"
+      "sma200": 476.28,
+      "sma50": 565.86,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-30",
@@ -3510,12 +3461,12 @@
       "flip_date": "2026-02-05",
       "pct_from_52w_high": -1.88,
       "num_adds": 0,
-      "age_days": 61,
+      "age_days": 62,
       "rsi14": 54.2,
       "sector": "Basic Materials",
-      "sma200": 144.92,
-      "sma50": 188.18,
-      "sma_asof": "2026-12-30"
+      "sma200": 145.44,
+      "sma50": 188.73,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-26",
@@ -3530,12 +3481,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -0.63,
       "num_adds": 0,
-      "age_days": 34,
+      "age_days": 35,
       "rsi14": 63.1,
       "sector": "Healthcare",
-      "sma200": 1315.32,
-      "sma50": 1435.3,
-      "sma_asof": "2026-12-30"
+      "sma200": 1317.83,
+      "sma50": 1442.32,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -3550,12 +3501,12 @@
       "flip_date": "2026-06-29",
       "pct_from_52w_high": -0.15,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 63.0,
       "sector": "Consumer Cyclical",
-      "sma200": 203.36,
-      "sma50": 250.24,
-      "sma_asof": "2026-12-30"
+      "sma200": 203.99,
+      "sma50": 251.05,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -3570,12 +3521,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -2.2,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 60.0,
       "sector": "Healthcare",
-      "sma200": 546.78,
-      "sma50": 589.92,
-      "sma_asof": "2026-12-30"
+      "sma200": 547.79,
+      "sma50": 592.3,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-20",
@@ -3590,12 +3541,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -1.62,
       "num_adds": 0,
-      "age_days": 40,
+      "age_days": 41,
       "rsi14": 68.9,
       "sector": "Consumer Cyclical",
-      "sma200": 649.18,
-      "sma50": 717.79,
-      "sma_asof": "2026-12-30"
+      "sma200": 649.02,
+      "sma50": 717.14,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -3610,12 +3561,12 @@
       "flip_date": "2026-11-06",
       "pct_from_52w_high": -7.74,
       "num_adds": 1,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 50.3,
       "sector": "Industrials",
-      "sma200": 544.89,
-      "sma50": 624.71,
-      "sma_asof": "2026-12-30"
+      "sma200": 544.84,
+      "sma50": 624.51,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -3630,12 +3581,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -4.45,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 49.3,
       "sector": "Consumer Cyclical",
-      "sma200": 148.21,
-      "sma50": 163.64,
-      "sma_asof": "2026-12-30"
+      "sma200": 148.43,
+      "sma50": 163.69,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3650,12 +3601,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 65.3,
       "sector": "Financial Services",
-      "sma200": 962.38,
-      "sma50": 1175.56,
-      "sma_asof": "2026-12-30"
+      "sma200": 965.52,
+      "sma50": 1180.8,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3670,12 +3621,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": -3.52,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 61.0,
       "sector": "Basic Materials",
-      "sma200": 8115.03,
-      "sma50": 10132.83,
-      "sma_asof": "2026-12-30"
+      "sma200": 8139.64,
+      "sma50": 10195.69,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -3690,12 +3641,12 @@
       "flip_date": "2026-09-30",
       "pct_from_52w_high": -3.28,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 74.1,
       "sector": "Technology",
-      "sma200": 769.87,
-      "sma50": 1101.87,
-      "sma_asof": "2026-12-30"
+      "sma200": 769.52,
+      "sma50": 1100.44,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-03",
@@ -3710,12 +3661,12 @@
       "flip_date": "2026-02-03",
       "pct_from_52w_high": -7.14,
       "num_adds": 0,
-      "age_days": 57,
+      "age_days": 58,
       "rsi14": 49.1,
       "sector": "Consumer Cyclical",
-      "sma200": 566.69,
-      "sma50": 695.6,
-      "sma_asof": "2026-12-30"
+      "sma200": 566.64,
+      "sma50": 695.4,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-30",
@@ -3730,12 +3681,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -0.31,
       "num_adds": 0,
-      "age_days": 61,
+      "age_days": 62,
       "rsi14": 60.2,
       "sector": "Consumer Cyclical",
-      "sma200": 313.37,
-      "sma50": 359.8,
-      "sma_asof": "2026-12-30"
+      "sma200": 314.01,
+      "sma50": 360.45,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-08",
@@ -3750,12 +3701,12 @@
       "flip_date": "2026-11-26",
       "pct_from_52w_high": -11.88,
       "num_adds": 0,
-      "age_days": 22,
+      "age_days": 23,
       "rsi14": 43.9,
       "sector": "Healthcare",
-      "sma200": 878.44,
-      "sma50": 978.51,
-      "sma_asof": "2026-12-30"
+      "sma200": 878.3,
+      "sma50": 977.97,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-27",
@@ -3770,12 +3721,12 @@
       "flip_date": "2026-04-08",
       "pct_from_52w_high": -0.61,
       "num_adds": 1,
-      "age_days": 64,
+      "age_days": 65,
       "rsi14": 60.0,
       "sector": "Consumer Cyclical",
       "sma200": 132.5,
-      "sma50": 172.69,
-      "sma_asof": "2026-12-30"
+      "sma50": 172.68,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-07",
@@ -3790,12 +3741,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -14.08,
       "num_adds": 0,
-      "age_days": 23,
+      "age_days": 24,
       "rsi14": 45.5,
       "sector": "Consumer Defensive",
-      "sma200": 254.14,
-      "sma50": 323.0,
-      "sma_asof": "2026-12-30"
+      "sma200": 254.86,
+      "sma50": 324.25,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-07",
@@ -3810,12 +3761,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -10.48,
       "num_adds": 0,
-      "age_days": 23,
+      "age_days": 24,
       "rsi14": 49.7,
       "sector": "Industrials",
-      "sma200": 1156.9,
-      "sma50": 1368.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 1160.6,
+      "sma50": 1372.21,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-09",
@@ -3830,12 +3781,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -11.49,
       "num_adds": 0,
-      "age_days": 51,
+      "age_days": 52,
       "rsi14": 46.6,
       "sector": "Industrials",
-      "sma200": 348.84,
-      "sma50": 413.63,
-      "sma_asof": "2026-12-30"
+      "sma200": 348.81,
+      "sma50": 413.5,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -3850,12 +3801,12 @@
       "flip_date": "2026-04-27",
       "pct_from_52w_high": -3.69,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 51.2,
       "sector": "Energy",
-      "sma200": 289.9,
-      "sma50": 323.07,
-      "sma_asof": "2026-12-30"
+      "sma200": 290.18,
+      "sma50": 323.9,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -3870,12 +3821,12 @@
       "flip_date": "2026-04-16",
       "pct_from_52w_high": -4.42,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 61.1,
       "sector": "Consumer Cyclical",
-      "sma200": 1091.35,
-      "sma50": 1447.19,
-      "sma_asof": "2026-12-30"
+      "sma200": 1090.98,
+      "sma50": 1445.69,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -3890,12 +3841,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 64.1,
       "sector": "Real Estate",
-      "sma200": 1925.03,
-      "sma50": 2176.91,
-      "sma_asof": "2026-12-30"
+      "sma200": 1929.28,
+      "sma50": 2187.55,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -3910,12 +3861,12 @@
       "flip_date": "2026-10-19",
       "pct_from_52w_high": -7.1,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 50.9,
       "sector": "Financial Services",
-      "sma200": 117.89,
-      "sma50": 139.21,
-      "sma_asof": "2026-12-30"
+      "sma200": 118.03,
+      "sma50": 139.73,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-23",
@@ -3930,12 +3881,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -5.68,
       "num_adds": 0,
-      "age_days": 7,
+      "age_days": 8,
       "rsi14": 63.0,
       "sector": "Healthcare",
-      "sma200": 1592.36,
-      "sma50": 1641.09,
-      "sma_asof": "2026-12-30"
+      "sma200": 1595.48,
+      "sma50": 1648.07,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-20",
@@ -3950,12 +3901,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -3.07,
       "num_adds": 0,
-      "age_days": 40,
+      "age_days": 41,
       "rsi14": 55.4,
       "sector": "Financial Services",
-      "sma200": 450.88,
-      "sma50": 490.76,
-      "sma_asof": "2026-12-30"
+      "sma200": 451.45,
+      "sma50": 492.34,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-29",
@@ -3970,12 +3921,12 @@
       "flip_date": "2026-10-28",
       "pct_from_52w_high": -4.88,
       "num_adds": 0,
-      "age_days": 62,
+      "age_days": 63,
       "rsi14": 52.3,
       "sector": "Healthcare",
-      "sma200": 195.24,
-      "sma50": 242.6,
-      "sma_asof": "2026-12-30"
+      "sma200": 195.23,
+      "sma50": 242.55,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-08",
@@ -3990,12 +3941,12 @@
       "flip_date": "2026-11-20",
       "pct_from_52w_high": -2.7,
       "num_adds": 0,
-      "age_days": 22,
+      "age_days": 23,
       "rsi14": 63.2,
       "sector": "Basic Materials",
-      "sma200": 3434.46,
-      "sma50": 3642.05,
-      "sma_asof": "2026-12-30"
+      "sma200": 3434.26,
+      "sma50": 3641.26,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-28",
@@ -4010,12 +3961,12 @@
       "flip_date": "2026-10-12",
       "pct_from_52w_high": -7.11,
       "num_adds": 0,
-      "age_days": 63,
+      "age_days": 64,
       "rsi14": 47.0,
       "sector": "Communication Services",
-      "sma200": 1211.67,
-      "sma50": 1606.08,
-      "sma_asof": "2026-12-30"
+      "sma200": 1211.56,
+      "sma50": 1605.62,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-04",
@@ -4030,12 +3981,12 @@
       "flip_date": "2026-11-17",
       "pct_from_52w_high": -5.99,
       "num_adds": 0,
-      "age_days": 26,
+      "age_days": 27,
       "rsi14": 50.0,
       "sector": "Industrials",
-      "sma200": 1299.0,
-      "sma50": 1554.06,
-      "sma_asof": "2026-12-30"
+      "sma200": 1303.11,
+      "sma50": 1557.32,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-17",
@@ -4050,12 +4001,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -4.64,
       "num_adds": 0,
-      "age_days": 43,
+      "age_days": 44,
       "rsi14": 57.9,
       "sector": "Industrials",
-      "sma200": 656.55,
-      "sma50": 776.02,
-      "sma_asof": "2026-12-30"
+      "sma200": 656.66,
+      "sma50": 776.45,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-09",
@@ -4070,12 +4021,12 @@
       "flip_date": "2026-12-08",
       "pct_from_52w_high": -13.17,
       "num_adds": 0,
-      "age_days": 21,
+      "age_days": 22,
       "rsi14": 43.1,
       "sector": "Industrials",
-      "sma200": 1162.18,
-      "sma50": 1530.23,
-      "sma_asof": "2026-12-30"
+      "sma200": 1166.21,
+      "sma50": 1529.86,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -4090,12 +4041,12 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -14.12,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 44.0,
       "sector": "Industrials",
-      "sma200": 64.13,
-      "sma50": 69.52,
-      "sma_asof": "2026-12-30"
+      "sma200": 64.12,
+      "sma50": 69.51,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -4110,12 +4061,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -2.06,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 63.8,
       "sector": "Healthcare",
-      "sma200": 1434.03,
-      "sma50": 1815.41,
-      "sma_asof": "2026-12-30"
+      "sma200": 1433.8,
+      "sma50": 1814.5,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -4130,12 +4081,12 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -0.92,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 71.8,
       "sector": "Healthcare",
-      "sma200": 1399.87,
-      "sma50": 1828.01,
-      "sma_asof": "2026-12-30"
+      "sma200": 1399.6,
+      "sma50": 1826.91,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-07",
@@ -4150,12 +4101,12 @@
       "flip_date": "2026-07-09",
       "pct_from_52w_high": -3.1,
       "num_adds": 0,
-      "age_days": 23,
+      "age_days": 24,
       "rsi14": 54.5,
       "sector": "Basic Materials",
-      "sma200": 133.03,
-      "sma50": 172.39,
-      "sma_asof": "2026-12-30"
+      "sma200": 133.02,
+      "sma50": 172.36,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-17",
@@ -4170,12 +4121,12 @@
       "flip_date": "2026-06-22",
       "pct_from_52w_high": -2.51,
       "num_adds": 1,
-      "age_days": 43,
+      "age_days": 44,
       "rsi14": 57.4,
       "sector": "Consumer Cyclical",
-      "sma200": 478.74,
-      "sma50": 572.99,
-      "sma_asof": "2026-12-30"
+      "sma200": 478.71,
+      "sma50": 572.89,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-19",
@@ -4190,12 +4141,12 @@
       "flip_date": "2026-04-20",
       "pct_from_52w_high": -4.24,
       "num_adds": 0,
-      "age_days": 41,
+      "age_days": 42,
       "rsi14": 52.8,
       "sector": "Consumer Cyclical",
-      "sma200": 574.02,
-      "sma50": 668.38,
-      "sma_asof": "2026-12-30"
+      "sma200": 573.99,
+      "sma50": 668.25,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -4210,12 +4161,12 @@
       "flip_date": "2026-11-09",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 67.2,
       "sector": "Consumer Cyclical",
-      "sma200": 3570.94,
-      "sma50": 4782.55,
-      "sma_asof": "2026-12-30"
+      "sma200": 3587.47,
+      "sma50": 4808.2,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-27",
@@ -4230,12 +4181,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 33,
+      "age_days": 34,
       "rsi14": 88.2,
       "sector": "Consumer Defensive",
-      "sma200": 546.95,
-      "sma50": 689.76,
-      "sma_asof": "2026-12-30"
+      "sma200": 549.93,
+      "sma50": 696.34,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -4250,7 +4201,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 66.7,
       "sector": "Consumer Cyclical"
     },
@@ -4267,12 +4218,12 @@
       "flip_date": "2026-04-08",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 41,
+      "age_days": 42,
       "rsi14": 62.3,
       "sector": "Industrials",
-      "sma200": 231.85,
-      "sma50": 303.34,
-      "sma_asof": "2026-12-30"
+      "sma200": 232.92,
+      "sma50": 304.13,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-04",
@@ -4287,12 +4238,12 @@
       "flip_date": "2026-11-26",
       "pct_from_52w_high": -3.08,
       "num_adds": 0,
-      "age_days": 26,
+      "age_days": 27,
       "rsi14": 62.3,
       "sector": "Basic Materials",
-      "sma200": 2931.96,
-      "sma50": 3310.41,
-      "sma_asof": "2026-12-30"
+      "sma200": 2931.56,
+      "sma50": 3308.84,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-26",
@@ -4307,12 +4258,12 @@
       "flip_date": "2026-11-13",
       "pct_from_52w_high": -3.81,
       "num_adds": 0,
-      "age_days": 34,
+      "age_days": 35,
       "rsi14": 56.0,
       "sector": "Consumer Cyclical",
-      "sma200": 897.71,
-      "sma50": 998.6,
-      "sma_asof": "2026-12-30"
+      "sma200": 897.53,
+      "sma50": 997.89,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -4327,12 +4278,12 @@
       "flip_date": "2026-12-15",
       "pct_from_52w_high": -10.1,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 52.7,
       "sector": "Healthcare",
-      "sma200": 588.77,
-      "sma50": 666.72,
-      "sma_asof": "2026-12-30"
+      "sma200": 588.78,
+      "sma50": 666.76,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-28",
@@ -4347,12 +4298,12 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 63,
+      "age_days": 64,
       "rsi14": 68.9,
       "sector": "Consumer Cyclical",
-      "sma200": 731.54,
-      "sma50": 918.06,
-      "sma_asof": "2026-12-30"
+      "sma200": 734.08,
+      "sma50": 922.25,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-09",
@@ -4367,12 +4318,12 @@
       "flip_date": "2026-12-04",
       "pct_from_52w_high": -4.63,
       "num_adds": 0,
-      "age_days": 21,
+      "age_days": 22,
       "rsi14": 54.6,
       "sector": "Financial Services",
-      "sma200": 549.1,
-      "sma50": 577.59,
-      "sma_asof": "2026-12-30"
+      "sma200": 549.08,
+      "sma50": 577.49,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-03",
@@ -4387,12 +4338,12 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -4.41,
       "num_adds": 0,
-      "age_days": 27,
+      "age_days": 28,
       "rsi14": 58.9,
       "sector": "Healthcare",
-      "sma200": 972.74,
-      "sma50": 1295.35,
-      "sma_asof": "2026-12-30"
+      "sma200": 972.7,
+      "sma50": 1295.21,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-16",
@@ -4407,12 +4358,12 @@
       "flip_date": "2026-11-06",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 14,
+      "age_days": 15,
       "rsi14": 75.7,
       "sector": "Healthcare",
-      "sma200": 1859.77,
-      "sma50": 1914.69,
-      "sma_asof": "2026-12-30"
+      "sma200": 1861.44,
+      "sma50": 1922.37,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-15",
@@ -4427,7 +4378,7 @@
       "flip_date": "2026-12-11",
       "pct_from_52w_high": -6.15,
       "num_adds": 0,
-      "age_days": 15,
+      "age_days": 16,
       "rsi14": 63.5,
       "sector": null
     },
@@ -4444,12 +4395,12 @@
       "flip_date": "2026-11-25",
       "pct_from_52w_high": -6.15,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 56.6,
       "sector": "Healthcare",
-      "sma200": 17.77,
-      "sma50": 24.68,
-      "sma_asof": "2026-12-30"
+      "sma200": 17.85,
+      "sma50": 24.82,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-18",
@@ -4464,12 +4415,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": 0.0,
       "num_adds": 1,
-      "age_days": 42,
+      "age_days": 43,
       "rsi14": 66.6,
       "sector": "Consumer Cyclical",
-      "sma200": 3443.6,
-      "sma50": 4358.8,
-      "sma_asof": "2026-12-30"
+      "sma200": 3442.91,
+      "sma50": 4356.03,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-11",
@@ -4484,12 +4435,12 @@
       "flip_date": "2026-11-09",
       "pct_from_52w_high": -6.03,
       "num_adds": 2,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 49.0,
       "sector": "Real Estate",
       "sma200": 110.47,
       "sma50": 122.81,
-      "sma_asof": "2026-12-30"
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-21",
@@ -4504,12 +4455,12 @@
       "flip_date": "2026-06-15",
       "pct_from_52w_high": -4.05,
       "num_adds": 0,
-      "age_days": 70,
+      "age_days": 71,
       "rsi14": 58.1,
       "sector": "Consumer Cyclical",
-      "sma200": 530.97,
-      "sma50": 691.91,
-      "sma_asof": "2026-12-30"
+      "sma200": 531.04,
+      "sma50": 692.18,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-10-21",
@@ -4524,12 +4475,12 @@
       "flip_date": "2026-10-13",
       "pct_from_52w_high": -9.1,
       "num_adds": 0,
-      "age_days": 70,
+      "age_days": 71,
       "rsi14": 46.4,
       "sector": "Communication Services",
-      "sma200": 670.6,
-      "sma50": 776.27,
-      "sma_asof": "2026-12-30"
+      "sma200": 670.59,
+      "sma50": 776.24,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-21",
@@ -4544,12 +4495,12 @@
       "flip_date": "2026-11-11",
       "pct_from_52w_high": -4.87,
       "num_adds": 0,
-      "age_days": 9,
+      "age_days": 10,
       "rsi14": 53.8,
       "sector": "Industrials",
-      "sma200": 1364.68,
-      "sma50": 1823.83,
-      "sma_asof": "2026-12-30"
+      "sma200": 1364.53,
+      "sma50": 1823.21,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -4564,12 +4515,12 @@
       "flip_date": "2026-12-02",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 88.5,
       "sector": "Healthcare",
-      "sma200": 461.54,
-      "sma50": 510.44,
-      "sma_asof": "2026-12-30"
+      "sma200": 460.53,
+      "sma50": 505.67,
+      "sma_asof": "2026-12-29"
     },
     {
       "entry_date": "2026-11-11",
@@ -4584,12 +4535,12 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -3.82,
       "num_adds": 0,
-      "age_days": 49,
+      "age_days": 50,
       "rsi14": 54.3,
       "sector": "Consumer Cyclical",
-      "sma200": 1184.6,
-      "sma50": 1310.6,
-      "sma_asof": "2026-12-30"
+      "sma200": 1184.54,
+      "sma50": 1310.38,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -4604,12 +4555,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -3.43,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 59.0,
       "sector": "Technology",
-      "sma200": 147.98,
-      "sma50": 173.81,
-      "sma_asof": "2026-12-30"
+      "sma200": 148.42,
+      "sma50": 174.55,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-23",
@@ -4624,12 +4575,12 @@
       "flip_date": "2026-11-18",
       "pct_from_52w_high": -6.42,
       "num_adds": 0,
-      "age_days": 37,
+      "age_days": 38,
       "rsi14": 45.8,
       "sector": "Healthcare",
-      "sma200": 1344.15,
-      "sma50": 1515.83,
-      "sma_asof": "2026-12-30"
+      "sma200": 1344.14,
+      "sma50": 1515.8,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-16",
@@ -4644,12 +4595,12 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -10.78,
       "num_adds": 1,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 40.5,
       "sector": "Industrials",
-      "sma200": 273.76,
-      "sma50": 312.08,
-      "sma_asof": "2026-12-30"
+      "sma200": 273.75,
+      "sma50": 312.04,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-18",
@@ -4664,12 +4615,12 @@
       "flip_date": "2026-12-10",
       "pct_from_52w_high": -4.69,
       "num_adds": 0,
-      "age_days": 12,
+      "age_days": 13,
       "rsi14": 54.3,
       "sector": "Basic Materials",
-      "sma200": 321.89,
-      "sma50": 378.0,
-      "sma_asof": "2026-12-30"
+      "sma200": 321.88,
+      "sma50": 377.96,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-03",
@@ -4684,12 +4635,12 @@
       "flip_date": "2026-11-02",
       "pct_from_52w_high": -7.77,
       "num_adds": 0,
-      "age_days": 57,
+      "age_days": 58,
       "rsi14": 47.9,
       "sector": "Consumer Cyclical",
-      "sma200": 186.06,
-      "sma50": 260.04,
-      "sma_asof": "2026-12-30"
+      "sma200": 186.79,
+      "sma50": 260.9,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-02",
@@ -4704,12 +4655,12 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -7.55,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 54.1,
       "sector": "Healthcare",
-      "sma200": 1869.98,
-      "sma50": 2142.78,
-      "sma_asof": "2026-12-30"
+      "sma200": 1874.73,
+      "sma50": 2148.06,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-12-01",
@@ -4724,12 +4675,12 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -2.63,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 63.9,
       "sector": "Healthcare",
-      "sma200": 117.86,
-      "sma50": 146.48,
-      "sma_asof": "2026-12-30"
+      "sma200": 117.87,
+      "sma50": 146.53,
+      "sma_asof": "2026-12-31"
     },
     {
       "entry_date": "2026-11-02",
@@ -4744,13 +4695,13 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -2.45,
       "num_adds": 0,
-      "age_days": 58,
+      "age_days": 59,
       "rsi14": 62.0,
       "sector": "Healthcare",
-      "sma200": 1100.11,
-      "sma50": 1219.83,
-      "sma_asof": "2026-12-30"
+      "sma200": 1102.01,
+      "sma50": 1223.15,
+      "sma_asof": "2026-12-31"
     }
   ],
-  "holdings_fetched_at": "2026-12-30T23:41:31+05:30"
+  "holdings_fetched_at": "2026-12-31T09:30:54+05:30"
 }

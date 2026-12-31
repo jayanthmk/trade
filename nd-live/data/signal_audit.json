@@ -1,26 +1,14 @@
 {
- "generated_at": "2026-12-30T23:42:40+05:30",
+ "generated_at": "2026-12-31T09:34:18+05:30",
  "market_data_date": "2026-12-30",
  "special_sessions": [
   "2026-11-08"
  ],
  "requested": 380,
  "no_data": 15,
- "checked": 340,
- "skipped_no_bar": 40,
+ "checked": 153,
+ "skipped_no_bar": 227,
  "corrected": [
-  {
-   "symbol": "BAFNAPH",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-23"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-22",
-    "flip_trading_days_ago": 5
-   }
-  },
   {
    "symbol": "BOSCHLTD",
    "published": {
@@ -31,18 +19,6 @@
     "colour": "red",
     "flip_date": "2026-11-09",
     "flip_trading_days_ago": 34
-   }
-  },
-  {
-   "symbol": "GRAPHITE",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-30",
-    "flip_trading_days_ago": 0
    }
   },
   {
@@ -70,18 +46,6 @@
    }
   },
   {
-   "symbol": "INDIGO",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-24"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-23",
-    "flip_trading_days_ago": 4
-   }
-  },
-  {
    "symbol": "NRAIL",
    "published": {
     "colour": "green",
@@ -94,18 +58,6 @@
    }
   },
   {
-   "symbol": "SPORTKING",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-28"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 3
-   }
-  },
-  {
    "symbol": "TECHM",
    "published": {
     "colour": "green",
@@ -115,18 +67,6 @@
     "colour": "red",
     "flip_date": "2026-11-09",
     "flip_trading_days_ago": 34
-   }
-  },
-  {
-   "symbol": "TVSMOTOR",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 3
    }
   }
  ],

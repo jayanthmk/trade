@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T23:41:31+05:30",
+ "fetched_at": "2026-12-31T09:30:54+05:30",
  "source": "ND connector portfolio holdings",
  "holdings": [
   {
@@ -37,12 +37,6 @@
    "qty": 3,
    "avg_cost": 1349.0,
    "invested": 4047.0
-  },
-  {
-   "symbol": "STYLEBAAZA",
-   "qty": 2,
-   "avg_cost": 467.35,
-   "invested": 934.7
   },
   {
    "symbol": "BPCL",
@@ -729,12 +723,6 @@
    "invested": 1921.85
   },
   {
-   "symbol": "DALMIASUG",
-   "qty": 9,
-   "avg_cost": 529.0,
-   "invested": 4761.0
-  },
-  {
    "symbol": "SANGAMIND",
    "qty": 2,
    "avg_cost": 688.35,
@@ -793,12 +781,6 @@
    "qty": 3,
    "avg_cost": 1499.2,
    "invested": 4497.6
-  },
-  {
-   "symbol": "KPL",
-   "qty": 1,
-   "avg_cost": 3887.2,
-   "invested": 3887.2
   },
   {
    "symbol": "SAILIFE",
@@ -945,12 +927,6 @@
    "invested": 4948.2
   },
   {
-   "symbol": "SHYAMMETL",
-   "qty": 1,
-   "avg_cost": 1212.9,
-   "invested": 1212.9
-  },
-  {
    "symbol": "SMSPHARMA",
    "qty": 2,
    "avg_cost": 497.0,
@@ -1036,9 +1012,9 @@
   },
   {
    "symbol": "DIXON",
-   "qty": 14,
-   "avg_cost": 13815.07,
-   "invested": 193410.99
+   "qty": 16,
+   "avg_cost": 13482.19,
+   "invested": 215715.0
   },
   {
    "symbol": "PGIL",

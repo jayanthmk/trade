@@ -1,37 +1,7 @@
 {
- "fetched_at": "2026-12-30T23:49:07+05:30",
+ "fetched_at": "2026-12-31T09:31:34+05:30",
  "source": "nd-order exits",
  "orders": [
-  {
-   "order_id": "3252612309334",
-   "symbol": "ZENTEC",
-   "side": "SELL",
-   "qty": 2,
-   "order_type": "MARKET",
-   "price": 1773.1,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2252612309308",
-   "symbol": "SMSPHARMA",
-   "side": "SELL",
-   "qty": 2,
-   "order_type": "MARKET",
-   "price": 462.0,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "3452612307226",
-   "symbol": "SBC",
-   "side": "SELL",
-   "qty": 15,
-   "order_type": "MARKET",
-   "price": 65.19,
-   "status": "PENDING",
-   "amo": true
-  },
   {
    "order_id": "3252612309333",
    "symbol": "RATNAVEER",
@@ -43,52 +13,12 @@
    "amo": true
   },
   {
-   "order_id": "2252612309307",
-   "symbol": "LAURUSLABS",
-   "side": "SELL",
-   "qty": 1,
-   "order_type": "MARKET",
-   "price": 2631.3,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
    "order_id": "3452612307225",
    "symbol": "HMAAGRO",
    "side": "SELL",
    "qty": 58,
    "order_type": "MARKET",
    "price": 34.22,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612307230",
-   "symbol": "GRAPHITE",
-   "side": "SELL",
-   "qty": 5,
-   "order_type": "MARKET",
-   "price": 765.7,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "3252612309332",
-   "symbol": "DIFFNKG",
-   "side": "SELL",
-   "qty": 10,
-   "order_type": "MARKET",
-   "price": 413.5,
-   "status": "PENDING",
-   "amo": true
-  },
-  {
-   "order_id": "2352612307229",
-   "symbol": "AVTNPL",
-   "side": "SELL",
-   "qty": 19,
-   "order_type": "MARKET",
-   "price": 93.93,
    "status": "PENDING",
    "amo": true
   }

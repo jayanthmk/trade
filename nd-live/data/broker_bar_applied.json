@@ -1,0 +1,9 @@
+{
+ "generated_at": "2026-12-31T09:34:40+05:30",
+ "market_data_date": "2026-12-30",
+ "overlay_stocks": 2,
+ "agreed": 2,
+ "applied": [],
+ "skipped_no_history": [],
+ "dry_run": false
+}
