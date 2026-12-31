@@ -1,8 +1,11 @@
 {
-  "generated_at": "2026-12-31T20:47:58.449678+00:00",
+  "generated_at": "2026-12-31T21:09:10.983096+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
-  "skipped": [],
+  "skipped": [
+    "AONESTEELS.NS",
+    "GERMAN.NS"
+  ],
   "week52_high": [
     {
       "symbol": "AEGISLOG.NS",
@@ -1814,15 +1817,6 @@
       "low_52w": 1097.7,
       "pct_from_low": 16.09,
       "date": "2026-12-31"
-    },
-    {
-      "symbol": "AONESTEELS.NS",
-      "close": 385.75,
-      "high_52w": 573.2,
-      "pct_from_high": -32.7,
-      "low_52w": 355.05,
-      "pct_from_low": 8.65,
-      "date": "2026-12-30"
     },
     {
       "symbol": "APARINDS.NS",
@@ -7232,15 +7226,6 @@
       "low_52w": 51.54,
       "pct_from_low": 40.29,
       "date": "2026-12-31"
-    },
-    {
-      "symbol": "GERMAN.NS",
-      "close": 100.11,
-      "high_52w": 128.33,
-      "pct_from_high": -21.99,
-      "low_52w": 98.67,
-      "pct_from_low": 1.46,
-      "date": "2026-12-30"
     },
     {
       "symbol": "GESHIP.NS",
@@ -24427,12 +24412,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "AONESTEELS.NS",
-      "close": 385.75,
-      "rsi14": 29.3,
-      "date": "2026-12-30"
-    },
-    {
       "symbol": "EIDPARRY.NS",
       "close": 607.45,
       "rsi14": 29.3,
@@ -25555,12 +25534,6 @@
       "close": 1274.3,
       "rsi14": 34.2,
       "date": "2026-12-31"
-    },
-    {
-      "symbol": "AONESTEELS.NS",
-      "close": 385.75,
-      "rsi14": 29.3,
-      "date": "2026-12-30"
     },
     {
       "symbol": "APARINDS.NS",
@@ -29167,12 +29140,6 @@
       "close": 72.31,
       "rsi14": 40.9,
       "date": "2026-12-31"
-    },
-    {
-      "symbol": "GERMAN.NS",
-      "close": 100.11,
-      "rsi14": 36.4,
-      "date": "2026-12-30"
     },
     {
       "symbol": "GESHIP.NS",
