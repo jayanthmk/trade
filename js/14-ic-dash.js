@@ -99,9 +99,10 @@ function icxEtfTab(J, E, eb, n) {
 const icxBuyish = r => r.plan.status === 'buy' || r.plan.status === 'add';
 const icxPlTxt = p => (p.pl_abs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(p.pl_abs)).toLocaleString('en-IN') + ' · ' + (p.pl_pct >= 0 ? '+' : '−') + Math.abs(p.pl_pct).toFixed(1) + '%';
 function icxPlCells(r) {
-  const p = r.plan || {}; if (p.pl_abs == null) return '<span class="icx-dim">—</span><span class="icx-dim">—</span>';
+  // the two cells sit in one wrapper (display:contents on desktop, so the grid is unchanged); in the stacked phone card each carries its label (data-l), user 2026-12-31 UI review
+  const p = r.plan || {}; if (p.pl_abs == null) return '<span class="icx-plw"><span class="icx-dim" data-l="P/L ₹">—</span><span class="icx-dim" data-l="P/L %">—</span></span>';
   const c = p.pl_abs >= 0 ? 'var(--green)' : 'var(--red)';
-  return '<span style="color:' + c + ';font-weight:600">' + (p.pl_abs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(p.pl_abs)).toLocaleString('en-IN') + '</span><span style="color:' + c + ';font-weight:600">' + (p.pl_pct >= 0 ? '+' : '−') + Math.abs(p.pl_pct).toFixed(1) + '%</span>';
+  return '<span class="icx-plw"><span data-l="P/L ₹" style="color:' + c + ';font-weight:600">' + (p.pl_abs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(p.pl_abs)).toLocaleString('en-IN') + '</span><span data-l="P/L %" style="color:' + c + ';font-weight:600">' + (p.pl_pct >= 0 ? '+' : '−') + Math.abs(p.pl_pct).toFixed(1) + '%</span></span>';
 }
 const icxFrac = r => r.plan.status === 'add' ? 'about ₹5,000 add' : r.plan.buy_rs ? 'about ₹' + r.plan.buy_rs.toLocaleString('en-IN') + ' a week' : r.plan.parts + '/' + r.plan.den + ' of a lot';
 const icxDepthTxt = r => r.depth_pct >= 0 ? r.depth_pct.toFixed(1) + '% below' : Math.abs(r.depth_pct).toFixed(1) + '% above';

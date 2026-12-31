@@ -1123,6 +1123,24 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .ws-empty .ws-empty-mark { font-size:var(--fs-xs); font-weight: 750; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
 .ws-empty h2 { font-size:20px; margin: 8px 0 6px; letter-spacing: -.02em; }
 .ws-empty p { font-size:var(--fs-md); color: var(--text-muted); line-height: 1.6; }
+/* tablet portrait (user 2026-12-31 UI review): the three-column header was 872px wide in an 820px viewport; use the compact two-row header up to 900px */
+@media (max-width: 900px) {
+  .app-header .topbar { grid-template-columns: auto minmax(0, 1fr); height: auto; min-height: 50px; padding: 6px 14px; row-gap: 6px; }
+  .app-header .topbar .nav-right { min-width: 0; grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .app-header .topbar .ws-switch { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .ws-fresh { white-space: normal; min-width: 0; text-align: right; font-size: var(--fs-2xs); }
+}
+@media (min-width: 641px) and (max-width: 900px) {   /* tablet portrait: logo, workspace buttons and status share one row, so the header stays about 100px */
+  .app-header .topbar { grid-template-columns: auto auto minmax(0, 1fr); row-gap: 0; min-height: 54px; }
+  .app-header .topbar .ws-switch { grid-column: 2; grid-row: 1; }
+  .app-header .topbar .nav-right { grid-column: 3; }
+}
+/* touch (user 2026-12-31 UI review): chips and header buttons reach a 40px tap height */
+@media (pointer: coarse) {
+  .d2-ch { padding: 10px 12px; min-height: 40px; display: inline-flex; align-items: center; }
+  .d2-chip-btn, .btn-icon, .ws-btn, .copy-btn { min-height: 40px; }
+  .d2-act-chips { gap: 8px; }
+}
 @media (max-width: 640px) {
   .app-header .topbar { grid-template-columns: auto minmax(0, 1fr); height: auto; min-height: 50px; padding: 6px 10px; row-gap: 6px; }
   .app-header .topbar .nav-right { min-width: 0; }
@@ -1179,6 +1197,8 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .icx-dim { color:var(--text-muted); font-size:12px; } .icx-hv { cursor:default; border-bottom:1px dotted var(--text-muted); }
 .icx-stages b { margin-left:3px; }
 @media (max-width:900px) { .icx-lh { display:none; } .icx-row { grid-template-columns:1fr 1fr; } .icx-do { grid-column:1 / -1; } }
+.icx-plw { display:contents; }
+@media (max-width:900px) { .icx-plw { display:flex; gap:16px; align-items:baseline; } .icx-plw > span::before { content:attr(data-l); display:block; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); font-weight:500; margin-bottom:1px; } .icx-s { grid-column:1; } }
 .mf-chips { display:flex; flex-wrap:wrap; gap:8px; padding:4px 2px 2px; }
 .mf-chip { display:flex; flex-direction:column; gap:2px; border:1px solid var(--red); border-radius:var(--r-md); padding:7px 11px; font-size:12.5px; min-width:190px; }
 .nf-alert { border:1px solid var(--border); border-radius:10px; padding:11px 14px; margin-bottom:13px; font-size:14px; background:var(--surface); }
@@ -4376,7 +4396,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=fb43b4d1"></script>
+<script src="js/04-dashboard.js?v=63828045"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=e23d84c9"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
@@ -4386,7 +4406,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/11-momentum.js?v=c07e8d2d"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=3ed9834c"></script>
-<script src="js/14-ic-dash.js?v=ddc1892e"></script>
+<script src="js/14-ic-dash.js?v=52981cfe"></script>
 <script src="js/15-nd-wheel.js?v=ba792202"></script>
 <script src="js/16-az-wheel.js?v=b2a102a6"></script>
 </body>
