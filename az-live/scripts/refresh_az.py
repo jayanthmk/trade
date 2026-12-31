@@ -40,6 +40,7 @@ def main():
     if args.options_only:
         run([py, SCRIPTS / "compute_covered_call.py"])
         subprocess.run([py, str(SCRIPTS / "wheel.py")], check=False)   # WHEEL tab data (user, 2026-12-13); a failure never blocks
+        subprocess.run([py, str(SCRIPTS / "refresh_az_wheel.py")], check=False)   # AZ Wheel page: 50-day EMA of the seven wheel stocks (user 2026-12-31); a failure never blocks
         run([py, SCRIPTS / "guardrails.py"])
         return
     cache = DATA / "cache"
@@ -89,6 +90,7 @@ def main():
         print("WARNING: fetch_option_events.py failed - keeping the previous data/option_events.json")
     run([py, SCRIPTS / "compute_covered_call.py"])
     subprocess.run([py, str(SCRIPTS / "wheel.py")], check=False)   # WHEEL tab data (user, 2026-12-13); a failure never blocks
+    subprocess.run([py, str(SCRIPTS / "refresh_az_wheel.py")], check=False)   # AZ Wheel page: 50-day EMA of the seven wheel stocks (user 2026-12-31); a failure never blocks
     run([py, SCRIPTS / "guardrails.py"])          # checks and balances over everything above
     run([py, SCRIPTS / "test_guardrails.py"])     # the checks themselves must still fire
     print("\nDone. Review `git diff --stat`, then commit az-live/ if the numbers look right.")

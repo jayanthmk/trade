@@ -1,0 +1,38 @@
+{
+ "workspace": "AZ",
+ "decided": "user 2026-12-31",
+ "strategy": "The AZ Wheel page runs the 50-day-EMA wheel like ND and IC on the seven stocks below: a fraction of ONE F&O lot per week while 5% or more below the 50-day EMA until a full lot is held, then a covered call about 5% out of the money by hand. Shares are never sold automatically. Information only. Replaces the RSI-below-30 put-spread wheel page in the UI; wheel.json (which keeps those stocks out of the swing universe) is NOT changed.",
+ "rules": {
+  "ema_days": 50,
+  "stale_after_days": 5,
+  "call_otm_pct": 5,
+  "wheel_stocks": [
+   "ABCAPITAL",
+   "BAJAJ-AUTO",
+   "IDFCFIRSTB",
+   "TVSMOTOR",
+   "PERSISTENT",
+   "POWERINDIA",
+   "FEDERALBNK"
+  ],
+  "wheel_bands": [
+   {
+    "from_pct": 5,
+    "tenths": 1
+   },
+   {
+    "from_pct": 10,
+    "tenths": 2
+   },
+   {
+    "from_pct": 15,
+    "tenths": 3
+   },
+   {
+    "from_pct": 20,
+    "tenths": 4
+   }
+  ],
+  "wheel_bands_basis": "same as IC and ND"
+ }
+}

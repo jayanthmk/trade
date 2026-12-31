@@ -74,6 +74,7 @@ async function whLoad(force) {
   return window._wh;
 }
 function whEnsure() {
+  if (typeof azwPage === 'function') { azwPage(); return; }   // AZ Wheel page = the 50-day-EMA wheel (js/16-az-wheel.js, user 2026-12-31); the RSI put-spread view below is no longer shown
   whLoad(false).then(whRender).catch(e => { const r = document.getElementById('wh-root'); if (r) r.innerHTML = `<div class="a2-pending"><b>Could not load the wheel data.</b><br>${ndEsc(e.message)}. Run /az-refresh (or /opr az) to build az-live/data/wheel_state.json.</div>`; console.error('Wheel load error:', e); });
 }
 const whPill = (t, k) => `<span class="wh-pill ${k || ''}">${t}</span>`;

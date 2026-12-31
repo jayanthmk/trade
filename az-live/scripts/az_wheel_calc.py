@@ -1,0 +1,60 @@
+"""AZ wheel calculations (own copy of the IC functions, user 2026-12-31) (pure functions, no network): 50-day EMA of daily closes, the ETF weekend buy amount and the wheel weekly buy size.
+
+User 2026-12-30. Two kinds of stock, both flagged when the latest close is strictly below its 50-day EMA (depth = (1 - close / EMA) x 100, not rounded):
+ - the two long-term ETFs (NIFTYIETF, GOLDBEES): a rupee amount by depth (same tiers as the MF workspace; boundaries belong to the lower tier);
+ - every other dividend stock (wheel): a fraction of ONE F&O lot per week by depth (5% = 1/10, 10% = 2/10, 15% = 3/10, 20% or more = 4/10; a depth between two steps takes the lower one),
+   whole shares rounded down, at least 1, never more than the shares still missing to one full lot; no buy once a full lot is held.
+EMA seed = plain average of the first n closes, then the recursive EMA (the same convention as the MF and NF workspaces; each workspace keeps its own copy).
+"""
+import math
+
+
+def ema(values, n):
+    out = [None] * len(values)
+    if len(values) < n:
+        return out
+    prev = sum(values[:n]) / n
+    out[n - 1] = prev
+    k = 2.0 / (n + 1)
+    for i in range(n, len(values)):
+        prev = values[i] * k + prev * (1 - k)
+        out[i] = prev
+    return out
+
+
+def state(closes, emas):
+    """(ema, depth_pct, below, days_below); depth_pct = (1 - close / ema) x 100 (positive = below the EMA)."""
+    if not closes or emas[-1] is None:
+        return None, None, False, 0
+    e, c = emas[-1], closes[-1]
+    days = 0
+    for v, x in zip(reversed(closes), reversed(emas)):
+        if x is None or not v < x:
+            break
+        days += 1
+    return e, (1 - c / e) * 100, c < e, days
+
+
+def wheel_tenths(depth, bands):
+    """Tenths of a lot for a depth. bands = [{from_pct, tenths}] ascending; the highest band whose from_pct is reached wins, 0 below the first."""
+    t = 0
+    if depth is None:
+        return 0
+    for b in bands:
+        if depth >= b["from_pct"]:
+            t = b["tenths"]
+    return t
+
+
+def wheel_plan(held, lot, price, depth, bands):
+    """Weekly buy for a wheel stock -> dict(status, tenths, shares, rs, to_lot). status: no_lot | full | wait | buy."""
+    if not lot:
+        return {"status": "no_lot", "tenths": 0, "shares": 0, "rs": 0, "to_lot": None}
+    to_lot = max(0, lot - (held or 0))
+    if to_lot == 0:
+        return {"status": "full", "tenths": 0, "shares": 0, "rs": 0, "to_lot": 0}
+    tenths = wheel_tenths(depth, bands)
+    if tenths == 0:
+        return {"status": "wait", "tenths": 0, "shares": 0, "rs": 0, "to_lot": to_lot}
+    shares = min(to_lot, max(1, math.floor(lot * tenths / 10)))
+    return {"status": "buy", "tenths": tenths, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
