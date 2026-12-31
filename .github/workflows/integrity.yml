@@ -54,7 +54,7 @@ jobs:
 
       # same versions the baseline was frozen with: a different pandas can change a rounded figure without any code change
       - name: Install dependencies
-        run: pip install "pandas==3.0.5" "numpy==2.5.3"
+        run: pip install "pandas==3.0.5" "numpy==2.5.3" "pyarrow==27.0.0"   # pyarrow: the momentum ranking tests write and read parquet price files
 
       - name: Separation
         run: python scripts/check_separation.py
