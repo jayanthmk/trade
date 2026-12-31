@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:29:42.205736+00:00",
+  "generated_at": "2026-12-31T18:09:22.743345+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -46936,7 +46936,7 @@
     {
       "symbol": "ULTRACEMCO.NS",
       "month": "2017-09",
-      "return_pct": -3.65,
+      "return_pct": -3.64,
       "status": "Win",
       "rsi_at_start": 48.6
     },
@@ -106583,7 +106583,7 @@
     {
       "symbol": "KEI.NS",
       "month": "2018-03",
-      "return_pct": 0.0,
+      "return_pct": -0.0,
       "status": "Win",
       "rsi_at_start": 52.0
     },
@@ -159818,7 +159818,7 @@
     {
       "symbol": "VOLTAS.NS",
       "month": "2021-11",
-      "return_pct": 0.0,
+      "return_pct": -0.0,
       "status": "Win",
       "rsi_at_start": 54.4
     },

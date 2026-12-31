@@ -1,12 +1,12 @@
 {
-  "last_run_started_utc": "2026-12-31T13:21:31.902244+00:00",
-  "last_run_finished_utc": "2026-12-31T13:28:55.587458+00:00",
+  "last_run_started_utc": "2026-12-31T17:59:34.126469+00:00",
+  "last_run_finished_utc": "2026-12-31T18:09:02.288116+00:00",
   "latest_trading_date": "2026-12-31",
   "newest_date_any_symbol": "2026-12-31",
-  "symbols_behind_newest_date": 43,
+  "symbols_behind_newest_date": 42,
   "last_date_coverage": {
-    "2026-12-31": 2374,
-    "2026-12-30": 41,
+    "2026-12-31": 2375,
+    "2026-12-30": 40,
     "2026-12-15": 1,
     "2026-11-23": 1
   },
@@ -24,15 +24,15 @@
   "pending": 0,
   "incremental": {
     "attempted": 2294,
-    "updated": 2252,
-    "unchanged": 42,
+    "updated": 1,
+    "unchanged": 2293,
     "failed": 0
   },
   "full_refresh": {
     "attempted": 123,
     "gap_heals_promoted": 1,
-    "refreshed": 123,
-    "failed": 0,
+    "refreshed": 121,
+    "failed": 2,
     "outage_breaker_tripped": 0,
     "ended_in_outage_mode": false
   },

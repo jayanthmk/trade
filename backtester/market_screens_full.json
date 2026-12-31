@@ -1,8 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:29:38.100186+00:00",
+  "generated_at": "2026-12-31T18:09:20.176150+00:00",
   "universe": "full_backtester_universe",
   "universe_size": 2417,
-  "skipped": [],
+  "skipped": [
+    "AONESTEELS.NS",
+    "GERMAN.NS"
+  ],
   "week52_high": [
     {
       "symbol": "AEGISLOG.NS",
@@ -1813,15 +1816,6 @@
       "pct_from_high": -11.55,
       "low_52w": 1097.7,
       "pct_from_low": 16.09,
-      "date": "2026-12-31"
-    },
-    {
-      "symbol": "AONESTEELS.NS",
-      "close": 403.05,
-      "high_52w": 573.2,
-      "pct_from_high": -29.68,
-      "low_52w": 355.05,
-      "pct_from_low": 13.52,
       "date": "2026-12-31"
     },
     {
@@ -7234,15 +7228,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "GERMAN.NS",
-      "close": 101.62,
-      "high_52w": 128.33,
-      "pct_from_high": -20.81,
-      "low_52w": 98.67,
-      "pct_from_low": 2.99,
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "GESHIP.NS",
       "close": 1510.6,
       "high_52w": 1725.9,
@@ -12068,12 +12053,12 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12510.0,
+      "close": 12607.0,
       "high_52w": 14064.87,
-      "pct_from_high": -11.05,
+      "pct_from_high": -10.37,
       "low_52w": 10926.34,
-      "pct_from_low": 14.49,
-      "date": "2026-12-30"
+      "pct_from_low": 15.38,
+      "date": "2026-12-31"
     },
     {
       "symbol": "MAHSEAMLES.NS",
@@ -25551,12 +25536,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "AONESTEELS.NS",
-      "close": 403.05,
-      "rsi14": 33.4,
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "APARINDS.NS",
       "close": 14449.0,
       "rsi14": 44.0,
@@ -29163,12 +29142,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "GERMAN.NS",
-      "close": 101.62,
-      "rsi14": 40.0,
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "GESHIP.NS",
       "close": 1510.6,
       "rsi14": 42.8,
@@ -32386,9 +32359,9 @@
     },
     {
       "symbol": "MAHSCOOTER.NS",
-      "close": 12510.0,
-      "rsi14": 42.6,
-      "date": "2026-12-30"
+      "close": 12607.0,
+      "rsi14": 48.0,
+      "date": "2026-12-31"
     },
     {
       "symbol": "MAHSEAMLES.NS",
