@@ -1,60 +1,9 @@
 {
- "generated_at": "2026-12-30T18:03:31.631614+00:00",
+ "generated_at": "2026-12-31T03:53:03.831327+00:00",
  "market_data_date": "2026-12-30",
- "feed_last_bars": [
-  "2026-12-30"
- ],
+ "feed_last_bars": [],
  "bars_after_signal_date_ignored": [],
- "checked": 2,
+ "checked": 0,
  "flagged": 0,
- "results": [
-  {
-   "symbol": "JAYNECOIND",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "az_bars_added": [
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24",
-    "2026-12-28",
-    "2026-12-29",
-    "2026-12-30"
-   ],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 85.2,
-   "published_close": 85.11,
-   "closing_high_252": 115.24,
-   "intraday_high_252": 117.0,
-   "flip_bars_ago": 15,
-   "pct_from_intraday_high": -27.18,
-   "flagged": false
-  },
-  {
-   "symbol": "JINDALSTEL",
-   "kind": "exit",
-   "ok": true,
-   "reasons": [],
-   "az_bars_added": [
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24",
-    "2026-12-28",
-    "2026-12-29",
-    "2026-12-30"
-   ],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 1072.6,
-   "published_close": 1075.6,
-   "closing_high_252": 1288.8,
-   "intraday_high_252": 1306.2,
-   "flip_bars_ago": 38,
-   "pct_from_intraday_high": -17.88,
-   "flagged": false
-  }
- ]
+ "results": []
 }

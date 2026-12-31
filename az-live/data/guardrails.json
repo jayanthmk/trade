@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T23:38:05+05:30",
+ "generated_at": "2026-12-31T09:23:16+05:30",
  "broker": "az",
  "market_data_date": "2026-12-30",
- "signals_generated_at": "2026-12-30T18:03:30.893270+00:00",
+ "signals_generated_at": "2026-12-31T03:53:03.319512+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -16,13 +16,13 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR (data/signal_audit.json)"
+   "msg": "signal audit: 3 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, TECHM (data/signal_audit.json)"
   },
   {
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "10 open option exit / strike-breach alerts on 7 stocks (ACUTAAS, ASHOKLEY, CAMS, HAL, LAURUSLABS, POWERINDIA, RVNL) - see the Options alerts"
+   "msg": "9 open option exit / strike-breach alerts on 8 stocks (ACUTAAS, ASHOKLEY, CAMS, HAL, KEI, LAURUSLABS, POWERINDIA, RVNL) - see the Options alerts"
   }
  ]
 }

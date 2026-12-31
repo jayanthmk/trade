@@ -1,49 +1,8 @@
 {
  "label": "AZ",
  "as_of": "2026-12-30",
- "generated_at": "2026-12-30T23:38:12+05:30",
+ "generated_at": "2026-12-31T09:23:06+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
- "rows": {
-  "JAYNECOIND": {
-   "reason": "Supertrend turned red on 2026-12-30; the close 85.11 is under its 98.74 line. Rule: sell the whole position.",
-   "concerns": [],
-   "tests_passed": 3,
-   "figures": {
-    "eps_growth_pct": 119.4,
-    "sales_growth_pct": 23.2,
-    "roe_pct": 23.4,
-    "debt_to_equity_pct": 45.1,
-    "pe": 12.6
-   },
-   "qty": 254,
-   "cmp": 85.11,
-   "pl_pct": -15.6262,
-   "est_value": 21618,
-   "exchange": "NSE",
-   "shorts_open": [],
-   "sell_ordered": false
-  },
-  "JINDALSTEL": {
-   "reason": "Supertrend turned red on 2026-12-30; the close 1075.6 is under its 1160 line. Rule: sell the whole position.",
-   "concerns": [
-    "low return on equity (5.5%)"
-   ],
-   "tests_passed": 1,
-   "figures": {
-    "eps_growth_pct": 21.2,
-    "sales_growth_pct": 42.7,
-    "roe_pct": 5.5,
-    "debt_to_equity_pct": 41.6,
-    "pe": 38.9
-   },
-   "qty": 18,
-   "cmp": 1075.6,
-   "pl_pct": -4.7383,
-   "est_value": 19361,
-   "exchange": "BSE",
-   "shorts_open": [],
-   "sell_ordered": false
-  }
- },
+ "rows": {},
  "entry_rows": {}
 }

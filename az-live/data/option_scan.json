@@ -1,11 +1,11 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2026-12-30T23:22:02+05:30",
+ "fetched_at": "2026-12-31T09:22:22+05:30",
  "inputs": {
-  "positions": "2026-12-30T17:51:44.570314+00:00",
-  "gtts": "2026-12-30T23:22:01+05:30",
-  "orders": "2026-12-30T23:21:09+05:30",
-  "gtt_scan": "2026-12-30T23:22:01+05:30"
+  "positions": "2026-12-31T03:51:40.468817+00:00",
+  "gtts": "2026-12-31T09:22:21+05:30",
+  "orders": "2026-12-31T09:21:36+05:30",
+  "gtt_scan": "2026-12-31T09:22:21+05:30"
  },
  "stale_inputs": [],
  "open_legs": 191,
@@ -786,6 +786,14 @@
    "tradingsymbol": "ZYDUSLIFE27JAN1460CE",
    "concern": "Short 1460CE (450 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "BHEL",
+   "tradingsymbol": "BHEL27JAN400PE",
+   "concern": "No active buy-back GTT (premium 3.8, sold 3.35)",
+   "action": "Place the protective GTT (az-gtt-order) (spread: stop-only at 3x)"
   }
  ]
 }

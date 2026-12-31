@@ -1,28 +1,5 @@
 {
- "fetched_at": "2026-12-30T23:40:36+05:30",
+ "fetched_at": "2026-12-31T09:21:36+05:30",
  "source": "az-order exits",
- "orders": [
-  {
-   "order_id": "261230151477328",
-   "symbol": "JAYNECOIND",
-   "side": "SELL",
-   "qty": 254,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-30T23:39:18+05:30"
-  },
-  {
-   "order_id": "261230151477363",
-   "symbol": "JINDALSTEL",
-   "side": "SELL",
-   "qty": 18,
-   "order_type": "MARKET",
-   "price": null,
-   "status": "AMO REQ RECEIVED",
-   "amo": true,
-   "placed": "2026-12-30T23:40:17+05:30"
-  }
- ]
+ "orders": []
 }

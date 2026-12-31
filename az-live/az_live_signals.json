@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-30T18:03:30.893270+00:00",
+  "generated_at": "2026-12-31T03:53:03.319512+00:00",
   "market_data_date": "2026-12-30",
   "source_generated_at": {
-    "supertrend": "2026-12-30T18:02:01.301764+00:00",
-    "market_screens": "2026-12-30T18:01:48.123053+00:00"
+    "supertrend": "2026-12-30T21:00:31.298929+00:00",
+    "market_screens": "2026-12-30T21:00:16.762270+00:00"
   },
   "sizing": {
-    "closed_trades_count": 27,
+    "closed_trades_count": 29,
     "base_tier_rs": 20000,
     "total_positions_ever_opened": 59,
-    "realized_pl_rs": -34394.11,
-    "unrealized_pl_rs": 24029.73,
-    "combined_pl_rs": -10364.38,
+    "realized_pl_rs": -39269.66,
+    "unrealized_pl_rs": 28996.42,
+    "combined_pl_rs": -10273.24,
     "effective_tier_rs": 20000,
     "doubled": false,
     "tier_note": "59 trades (open + closed) \u00b7 next +5,000 at 100"
   },
-  "nd252_position_count": 32,
+  "nd252_position_count": 30,
   "option_hedge_portfolio": [],
-  "holdings_count_total": 163,
+  "holdings_count_total": 161,
   "holdings_out_of_scope": 131,
   "no_data": [],
   "exited_outside_tracking": [],
@@ -272,10 +272,10 @@
     },
     {
       "date": "2026-12-30",
-      "pnl": -10364.38,
-      "realised": -34394.11,
-      "invested": 738981.23,
-      "equity": 2989635.62
+      "pnl": -10273.24,
+      "realised": -39269.66,
+      "invested": 693035.8,
+      "equity": 2989726.76
     }
   ],
   "closed_trades": [
@@ -575,6 +575,28 @@
       "pl_rs": -1978.5,
       "pl_pct": -10.35,
       "hold_days": 18
+    },
+    {
+      "symbol": "JAYNECOIND",
+      "entry_date": "2026-12-29",
+      "exit_date": "2026-12-31",
+      "qty": 254,
+      "entry_price": 100.87255905511812,
+      "exit_price": 85.32,
+      "pl_rs": -3950.35,
+      "pl_pct": -15.42,
+      "hold_days": 2
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "entry_date": "2026-08-20",
+      "exit_date": "2026-12-31",
+      "qty": 18,
+      "entry_price": 1129.1,
+      "exit_price": 1077.7,
+      "pl_rs": -925.2,
+      "pl_pct": -4.55,
+      "hold_days": 133
     }
   ],
   "hot_sectors": {
@@ -583,42 +605,7 @@
   },
   "entries": [],
   "entries_suppressed": [],
-  "exits": [
-    {
-      "entry_date": "2026-12-29",
-      "symbol": "JAYNECOIND",
-      "qty": 254,
-      "avg_cost": 100.87255905511812,
-      "cmp": 85.11,
-      "pl_pct": -15.6262,
-      "notional_pl_rs": -4003.69,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -26.15,
-      "num_adds": 0,
-      "age_days": 1,
-      "rsi14": 31.2,
-      "sector": "Basic Materials"
-    },
-    {
-      "entry_date": "2026-08-20",
-      "symbol": "JINDALSTEL",
-      "qty": 18,
-      "avg_cost": 1129.1,
-      "cmp": 1075.6,
-      "pl_pct": -4.7383,
-      "notional_pl_rs": -963.0,
-      "supertrend_color": "red",
-      "flip_label": "Flipped to RED (0)",
-      "flip_date": "2026-12-30",
-      "pct_from_52w_high": -16.39,
-      "num_adds": 0,
-      "age_days": 132,
-      "rsi14": 39.7,
-      "sector": "Basic Materials"
-    }
-  ],
+  "exits": [],
   "addons": [],
   "holds": [
     {
@@ -634,7 +621,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -2.39,
       "num_adds": 0,
-      "age_days": 148,
+      "age_days": 149,
       "rsi14": 55.4,
       "sector": "Financial Services"
     },
@@ -651,7 +638,7 @@
       "flip_date": "2026-11-13",
       "pct_from_52w_high": -3.75,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 52.8,
       "sector": "Industrials"
     },
@@ -668,7 +655,7 @@
       "flip_date": "2026-10-23",
       "pct_from_52w_high": -2.95,
       "num_adds": 0,
-      "age_days": 139,
+      "age_days": 140,
       "rsi14": 55.5,
       "sector": "Financial Services"
     },
@@ -685,7 +672,7 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -7.82,
       "num_adds": 0,
-      "age_days": 76,
+      "age_days": 77,
       "rsi14": 49.0,
       "sector": "Financial Services"
     },
@@ -702,7 +689,7 @@
       "flip_date": "2026-10-15",
       "pct_from_52w_high": -4.91,
       "num_adds": 0,
-      "age_days": 54,
+      "age_days": 55,
       "rsi14": 49.6,
       "sector": "Financial Services"
     },
@@ -719,7 +706,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -3.75,
       "num_adds": 0,
-      "age_days": 152,
+      "age_days": 153,
       "rsi14": 58.9,
       "sector": "Financial Services"
     },
@@ -736,7 +723,7 @@
       "flip_date": "2026-12-08",
       "pct_from_52w_high": -21.86,
       "num_adds": 0,
-      "age_days": 21,
+      "age_days": 22,
       "rsi14": 40.2,
       "sector": "Industrials"
     },
@@ -753,7 +740,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -8.19,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 41.9,
       "sector": "Industrials"
     },
@@ -770,7 +757,7 @@
       "flip_date": "2026-12-18",
       "pct_from_52w_high": -29.48,
       "num_adds": 0,
-      "age_days": 9,
+      "age_days": 10,
       "rsi14": 49.2,
       "sector": "Consumer Cyclical"
     },
@@ -787,7 +774,7 @@
       "flip_date": "2026-11-12",
       "pct_from_52w_high": -4.3,
       "num_adds": 0,
-      "age_days": 132,
+      "age_days": 133,
       "rsi14": 62.1,
       "sector": "Industrials"
     },
@@ -804,7 +791,7 @@
       "flip_date": "2026-09-23",
       "pct_from_52w_high": -4.56,
       "num_adds": 0,
-      "age_days": 128,
+      "age_days": 129,
       "rsi14": 45.7,
       "sector": "Real Estate"
     },
@@ -821,7 +808,7 @@
       "flip_date": "2026-10-16",
       "pct_from_52w_high": -1.15,
       "num_adds": 0,
-      "age_days": 155,
+      "age_days": 156,
       "rsi14": 59.1,
       "sector": "Consumer Cyclical"
     },
@@ -838,7 +825,7 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -8.94,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 42.5,
       "sector": "Industrials"
     },
@@ -846,7 +833,7 @@
       "entry_date": "2026-12-29",
       "symbol": "HCG",
       "qty": 37,
-      "avg_cost": 728.9364864864865,
+      "avg_cost": 728.936486,
       "cmp": 642.85,
       "pl_pct": -11.8099,
       "notional_pl_rs": -3185.2,
@@ -855,7 +842,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -13.74,
       "num_adds": 0,
-      "age_days": 1,
+      "age_days": 2,
       "rsi14": 56.7,
       "sector": "Healthcare"
     },
@@ -872,7 +859,7 @@
       "flip_date": "2026-10-26",
       "pct_from_52w_high": -5.28,
       "num_adds": 0,
-      "age_days": 153,
+      "age_days": 154,
       "rsi14": 42.3,
       "sector": "Basic Materials"
     },
@@ -889,7 +876,7 @@
       "flip_date": "2026-11-05",
       "pct_from_52w_high": -1.52,
       "num_adds": 0,
-      "age_days": 154,
+      "age_days": 155,
       "rsi14": 57.5,
       "sector": "Consumer Cyclical"
     },
@@ -906,7 +893,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -7.99,
       "num_adds": 0,
-      "age_days": 131,
+      "age_days": 132,
       "rsi14": 56.7,
       "sector": "Technology"
     },
@@ -923,7 +910,7 @@
       "flip_date": "2026-11-04",
       "pct_from_52w_high": -6.99,
       "num_adds": 0,
-      "age_days": 155,
+      "age_days": 156,
       "rsi14": 51.1,
       "sector": "Real Estate"
     },
@@ -940,7 +927,7 @@
       "flip_date": "2026-10-30",
       "pct_from_52w_high": -4.29,
       "num_adds": 0,
-      "age_days": 146,
+      "age_days": 147,
       "rsi14": 51.0,
       "sector": "Industrials"
     },
@@ -957,7 +944,7 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -14.22,
       "num_adds": 0,
-      "age_days": 29,
+      "age_days": 30,
       "rsi14": 55.6,
       "sector": "Healthcare"
     },
@@ -974,7 +961,7 @@
       "flip_date": "2026-10-27",
       "pct_from_52w_high": -2.32,
       "num_adds": 0,
-      "age_days": 154,
+      "age_days": 155,
       "rsi14": 53.5,
       "sector": "Healthcare"
     },
@@ -991,7 +978,7 @@
       "flip_date": "2026-11-03",
       "pct_from_52w_high": -4.72,
       "num_adds": 0,
-      "age_days": 155,
+      "age_days": 156,
       "rsi14": 47.6,
       "sector": "Consumer Defensive"
     },
@@ -1008,7 +995,7 @@
       "flip_date": "2026-12-01",
       "pct_from_52w_high": -7.77,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 57.2,
       "sector": "Utilities"
     },
@@ -1025,7 +1012,7 @@
       "flip_date": "2026-10-29",
       "pct_from_52w_high": -0.31,
       "num_adds": 0,
-      "age_days": 152,
+      "age_days": 153,
       "rsi14": 60.2,
       "sector": "Consumer Cyclical"
     },
@@ -1042,7 +1029,7 @@
       "flip_date": "2026-10-09",
       "pct_from_52w_high": -5.81,
       "num_adds": 0,
-      "age_days": 79,
+      "age_days": 80,
       "rsi14": 47.3,
       "sector": "Technology"
     },
@@ -1059,7 +1046,7 @@
       "flip_date": "2026-11-13",
       "pct_from_52w_high": -33.62,
       "num_adds": 0,
-      "age_days": 44,
+      "age_days": 45,
       "rsi14": 63.9,
       "sector": "Financial Services"
     },
@@ -1076,7 +1063,7 @@
       "flip_date": "2026-11-30",
       "pct_from_52w_high": -9.15,
       "num_adds": 0,
-      "age_days": 28,
+      "age_days": 29,
       "rsi14": 60.5,
       "sector": "Basic Materials"
     },
@@ -1093,7 +1080,7 @@
       "flip_date": "2026-11-06",
       "pct_from_52w_high": 0.0,
       "num_adds": 0,
-      "age_days": 156,
+      "age_days": 157,
       "rsi14": 75.7,
       "sector": "Healthcare"
     },
@@ -1110,7 +1097,7 @@
       "flip_date": "2026-12-11",
       "pct_from_52w_high": -50.18,
       "num_adds": 0,
-      "age_days": 14,
+      "age_days": 15,
       "rsi14": 50.8,
       "sector": "Consumer Cyclical"
     },
@@ -1127,7 +1114,7 @@
       "flip_date": "2026-11-25",
       "pct_from_52w_high": -1.45,
       "num_adds": 0,
-      "age_days": 33,
+      "age_days": 34,
       "rsi14": 60.3,
       "sector": "Healthcare"
     }
@@ -1163,10 +1150,6 @@
         "holdings_qty": 37,
         "sheet_qty_at_cutoff": 0
       },
-      "JAYNECOIND": {
-        "holdings_qty": 254,
-        "sheet_qty_at_cutoff": 0
-      },
       "LUPIN": {
         "holdings_qty": 9,
         "sheet_qty_at_cutoff": 0
@@ -1197,7 +1180,7 @@
       }
     }
   },
-  "holdings_fetched_at": "2026-12-30T23:20:12+05:30",
+  "holdings_fetched_at": "2026-12-31T09:20:46+05:30",
   "universe": {
     "month": "2026-12",
     "count": 210,

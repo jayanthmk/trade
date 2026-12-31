@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T17:51:44.570314+00:00",
+ "fetched_at": "2026-12-31T03:51:40.468817+00:00",
  "track_from": "2026-11-01",
  "legs": [
   {
@@ -34,8 +34,8 @@
    "side": "SHORT",
    "qty": 1550,
    "avg": 1.4,
-   "ltp": 1.7,
-   "pnl_rs": -465,
+   "ltp": 1.5,
+   "pnl_rs": -155,
    "tradingsymbol": "ABCAPITAL27JAN360PE"
   },
   {
@@ -46,8 +46,8 @@
    "side": "SHORT",
    "qty": 1550,
    "avg": 2.2,
-   "ltp": 1.25,
-   "pnl_rs": 1472.5000000000005,
+   "ltp": 1.2,
+   "pnl_rs": 1550.0000000000005,
    "tradingsymbol": "ABCAPITAL27JAN450CE"
   },
   {
@@ -58,8 +58,8 @@
    "side": "LONG",
    "qty": 150,
    "avg": 27.2,
-   "ltp": 83.05,
-   "pnl_rs": 8377.5,
+   "ltp": 74.25,
+   "pnl_rs": 7057.5,
    "tradingsymbol": "ACUTAAS27JAN3800PE"
   },
   {
@@ -70,8 +70,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 50.95,
-   "ltp": 146,
-   "pnl_rs": -14257.5,
+   "ltp": 111.3,
+   "pnl_rs": -9052.5,
    "tradingsymbol": "ACUTAAS27JAN4000PE"
   },
   {
@@ -82,8 +82,8 @@
    "side": "SHORT",
    "qty": 618,
    "avg": 13.25,
-   "ltp": 5.3,
-   "pnl_rs": 4913.1,
+   "ltp": 4.45,
+   "pnl_rs": 5438.4,
    "tradingsymbol": "ADANIENT27JAN2600CE"
   },
   {
@@ -94,8 +94,8 @@
    "side": "LONG",
    "qty": 618,
    "avg": 8.65,
-   "ltp": 3.6,
-   "pnl_rs": -3120.8999999999996,
+   "ltp": 3.15,
+   "pnl_rs": -3399,
    "tradingsymbol": "ADANIENT27JAN2700CE"
   },
   {
@@ -106,8 +106,8 @@
    "side": "SHORT",
    "qty": 1200,
    "avg": 8.85,
-   "ltp": 6.1,
-   "pnl_rs": 3300,
+   "ltp": 6,
+   "pnl_rs": 3420,
    "tradingsymbol": "ADANIGREEN27JAN1220CE"
   },
   {
@@ -118,8 +118,8 @@
    "side": "LONG",
    "qty": 1200,
    "avg": 6.4,
-   "ltp": 4.05,
-   "pnl_rs": -2820,
+   "ltp": 3.9,
+   "pnl_rs": -3000,
    "tradingsymbol": "ADANIGREEN27JAN1260CE"
   },
   {
@@ -130,8 +130,8 @@
    "side": "SHORT",
    "qty": 950,
    "avg": 8.425,
-   "ltp": 5.85,
-   "pnl_rs": 2446.250000000001,
+   "ltp": 5.5,
+   "pnl_rs": 2778.750000000001,
    "tradingsymbol": "ADANIPORTS27JAN1980CE"
   },
   {
@@ -154,8 +154,8 @@
    "side": "SHORT",
    "qty": 3550,
    "avg": 0.6,
-   "ltp": 0.43,
-   "pnl_rs": 603.5,
+   "ltp": 0.45,
+   "pnl_rs": 532.5,
    "tradingsymbol": "ADANIPOWER27JAN215CE"
   },
   {
@@ -166,8 +166,8 @@
    "side": "LONG",
    "qty": 3550,
    "avg": 1.46,
-   "ltp": 0.1,
-   "pnl_rs": -4828,
+   "ltp": 0.15,
+   "pnl_rs": -4650.5,
    "tradingsymbol": "ADANIPOWER27JAN240CE"
   },
   {
@@ -190,8 +190,8 @@
    "side": "LONG",
    "qty": 250,
    "avg": 14.625,
-   "ltp": 8.55,
-   "pnl_rs": -1518.75,
+   "ltp": 8.6,
+   "pnl_rs": -1506.25,
    "tradingsymbol": "ALKEM27JAN6000CE"
   },
   {
@@ -202,13 +202,9 @@
    "side": "SHORT",
    "qty": 100,
    "avg": 25.25,
-   "ltp": 25.5,
-   "pnl_rs": -25,
-   "tradingsymbol": "AMBER27JAN7000CE",
-   "open_avg": 25.25,
-   "open_pnl": -25.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "ltp": 17.45,
+   "pnl_rs": 780,
+   "tradingsymbol": "AMBER27JAN7000CE"
   },
   {
    "symbol": "AMBER",
@@ -218,8 +214,8 @@
    "side": "SHORT",
    "qty": 200,
    "avg": 31.175,
-   "ltp": 19.5,
-   "pnl_rs": 2335,
+   "ltp": 18.5,
+   "pnl_rs": 2535,
    "tradingsymbol": "AMBER27JAN7200CE"
   },
   {
@@ -230,8 +226,8 @@
    "side": "LONG",
    "qty": 200,
    "avg": 20.725,
-   "ltp": 9.45,
-   "pnl_rs": -2255,
+   "ltp": 8.45,
+   "pnl_rs": -2455,
    "tradingsymbol": "AMBER27JAN7500CE"
   },
   {
@@ -242,8 +238,8 @@
    "side": "LONG",
    "qty": 2500,
    "avg": 2,
-   "ltp": 1.75,
-   "pnl_rs": -625,
+   "ltp": 1.8,
+   "pnl_rs": -500,
    "tradingsymbol": "ANGELONE27JAN320PE"
   },
   {
@@ -254,8 +250,8 @@
    "side": "SHORT",
    "qty": 2500,
    "avg": 3,
-   "ltp": 3.15,
-   "pnl_rs": -375,
+   "ltp": 3.05,
+   "pnl_rs": -125,
    "tradingsymbol": "ANGELONE27JAN330PE"
   },
   {
@@ -278,8 +274,8 @@
    "side": "LONG",
    "qty": 5000,
    "avg": 2.55,
-   "ltp": 1.35,
-   "pnl_rs": -6000,
+   "ltp": 1.4,
+   "pnl_rs": -5750,
    "tradingsymbol": "ANGELONE27JAN460CE"
   },
   {
@@ -290,8 +286,8 @@
    "side": "LONG",
    "qty": 5000,
    "avg": 1,
-   "ltp": 3.52,
-   "pnl_rs": 12600,
+   "ltp": 3.51,
+   "pnl_rs": 12550,
    "tradingsymbol": "ASHOKLEY27JAN130PE"
   },
   {
@@ -302,8 +298,8 @@
    "side": "SHORT",
    "qty": 5000,
    "avg": 2.61,
-   "ltp": 4.59,
-   "pnl_rs": -9900,
+   "ltp": 4.8,
+   "pnl_rs": -10950,
    "tradingsymbol": "ASHOKLEY27JAN132.5PE"
   },
   {
@@ -314,8 +310,8 @@
    "side": "SHORT",
    "qty": 5000,
    "avg": 0.55,
-   "ltp": 0.2,
-   "pnl_rs": 1750,
+   "ltp": 0.22,
+   "pnl_rs": 1650,
    "tradingsymbol": "ASHOKLEY27JAN165CE"
   },
   {
@@ -362,8 +358,8 @@
    "side": "SHORT",
    "qty": 850,
    "avg": 6.55,
-   "ltp": 2.6,
-   "pnl_rs": 3357.5,
+   "ltp": 2.55,
+   "pnl_rs": 3400,
    "tradingsymbol": "ASTRAL27JAN1300CE"
   },
   {
@@ -386,8 +382,8 @@
    "side": "SHORT",
    "qty": 500,
    "avg": 5.5,
-   "ltp": 2.35,
-   "pnl_rs": 1575,
+   "ltp": 2,
+   "pnl_rs": 1750,
    "tradingsymbol": "AUBANK27JAN1100CE"
   },
   {
@@ -398,8 +394,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 41,
-   "ltp": 52.1,
-   "pnl_rs": -1665,
+   "ltp": 54.05,
+   "pnl_rs": -1957.5,
    "tradingsymbol": "BAJAJ-AUTO27JAN11300CE"
   },
   {
@@ -410,8 +406,8 @@
    "side": "LONG",
    "qty": 150,
    "avg": 29.05,
-   "ltp": 37.05,
-   "pnl_rs": 1200,
+   "ltp": 35.75,
+   "pnl_rs": 1005,
    "tradingsymbol": "BAJAJ-AUTO27JAN11500CE"
   },
   {
@@ -422,13 +418,9 @@
    "side": "LONG",
    "qty": 1500,
    "avg": 4,
-   "ltp": 4.5,
-   "pnl_rs": 750,
-   "tradingsymbol": "BAJFINANCE27JAN1000PE",
-   "open_avg": 4.0,
-   "open_pnl": 750.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "ltp": 4.35,
+   "pnl_rs": 524.9999999999991,
+   "tradingsymbol": "BAJFINANCE27JAN1000PE"
   },
   {
    "symbol": "BAJFINANCE",
@@ -440,11 +432,7 @@
    "avg": 6.15,
    "ltp": 6.85,
    "pnl_rs": -1050,
-   "tradingsymbol": "BAJFINANCE27JAN1020PE",
-   "open_avg": 6.15,
-   "open_pnl": -1050.0,
-   "booked_rs": -0.0,
-   "booked_prem": 0.0
+   "tradingsymbol": "BAJFINANCE27JAN1020PE"
   },
   {
    "symbol": "BAJFINANCE",
@@ -454,8 +442,8 @@
    "side": "SHORT",
    "qty": 1500,
    "avg": 3.225,
-   "ltp": 6,
-   "pnl_rs": -4162.5,
+   "ltp": 4.3,
+   "pnl_rs": -1612.5,
    "tradingsymbol": "BAJFINANCE27JAN1190CE"
   },
   {
@@ -466,8 +454,8 @@
    "side": "LONG",
    "qty": 1500,
    "avg": 2.425,
-   "ltp": 0.95,
-   "pnl_rs": -2212.4999999999995,
+   "ltp": 0.9,
+   "pnl_rs": -2287.4999999999995,
    "tradingsymbol": "BAJFINANCE27JAN1300CE"
   },
   {
@@ -478,8 +466,8 @@
    "side": "SHORT",
    "qty": 425,
    "avg": 5.45,
-   "ltp": 4,
-   "pnl_rs": 616.25,
+   "ltp": 3.7,
+   "pnl_rs": 743.75,
    "tradingsymbol": "BDL27JAN1240CE"
   },
   {
@@ -502,8 +490,8 @@
    "side": "SHORT",
    "qty": 1425,
    "avg": 1.5,
-   "ltp": 3.05,
-   "pnl_rs": -2208.75,
+   "ltp": 3.6,
+   "pnl_rs": -2992.5,
    "tradingsymbol": "BEL27JAN380PE"
   },
   {
@@ -514,8 +502,8 @@
    "side": "SHORT",
    "qty": 1425,
    "avg": 1.55,
-   "ltp": 0.6,
-   "pnl_rs": 1353.75,
+   "ltp": 0.5,
+   "pnl_rs": 1496.25,
    "tradingsymbol": "BEL27JAN465CE"
   },
   {
@@ -526,8 +514,8 @@
    "side": "SHORT",
    "qty": 475,
    "avg": 6.5,
-   "ltp": 3.7,
-   "pnl_rs": 1330,
+   "ltp": 3,
+   "pnl_rs": 1662.5,
    "tradingsymbol": "BHARTIARTL27JAN2120CE"
   },
   {
@@ -538,8 +526,8 @@
    "side": "LONG",
    "qty": 1250,
    "avg": 1.8,
-   "ltp": 2.05,
-   "pnl_rs": 312.5,
+   "ltp": 1.8,
+   "pnl_rs": 0,
    "tradingsymbol": "BHEL27JAN380PE"
   },
   {
@@ -550,8 +538,8 @@
    "side": "SHORT",
    "qty": 1250,
    "avg": 3.35,
-   "ltp": 4.55,
-   "pnl_rs": -1500,
+   "ltp": 3.8,
+   "pnl_rs": -562.5,
    "tradingsymbol": "BHEL27JAN400PE"
   },
   {
@@ -562,8 +550,8 @@
    "side": "SHORT",
    "qty": 1250,
    "avg": 2.65,
-   "ltp": 1.3,
-   "pnl_rs": 1687.5,
+   "ltp": 1.35,
+   "pnl_rs": 1625,
    "tradingsymbol": "BHEL27JAN520CE"
   },
   {
@@ -586,8 +574,8 @@
    "side": "SHORT",
    "qty": 5000,
    "avg": 1.8,
-   "ltp": 0.8,
-   "pnl_rs": 5000,
+   "ltp": 0.85,
+   "pnl_rs": 4750,
    "tradingsymbol": "BIOCON27JAN380PE"
   },
   {
@@ -598,8 +586,8 @@
    "side": "SHORT",
    "qty": 5000,
    "avg": 1.85,
-   "ltp": 3.45,
-   "pnl_rs": -8000,
+   "ltp": 3,
+   "pnl_rs": -5750,
    "tradingsymbol": "BIOCON27JAN475CE"
   },
   {
@@ -634,8 +622,8 @@
    "side": "LONG",
    "qty": 800,
    "avg": 26.825,
-   "ltp": 29,
-   "pnl_rs": 1740,
+   "ltp": 22.9,
+   "pnl_rs": -3140,
    "tradingsymbol": "BSE27JAN3600PE"
   },
   {
@@ -646,8 +634,8 @@
    "side": "SHORT",
    "qty": 800,
    "avg": 31.825,
-   "ltp": 44.65,
-   "pnl_rs": -10260,
+   "ltp": 35.4,
+   "pnl_rs": -2860,
    "tradingsymbol": "BSE27JAN3700PE"
   },
   {
@@ -658,8 +646,8 @@
    "side": "SHORT",
    "qty": 400,
    "avg": 73,
-   "ltp": 31.95,
-   "pnl_rs": 16420,
+   "ltp": 34.2,
+   "pnl_rs": 15519.999999999998,
    "tradingsymbol": "BSE27JAN4500CE"
   },
   {
@@ -670,8 +658,8 @@
    "side": "LONG",
    "qty": 400,
    "avg": 56,
-   "ltp": 22.4,
-   "pnl_rs": -13440,
+   "ltp": 22.9,
+   "pnl_rs": -13240,
    "tradingsymbol": "BSE27JAN4600CE"
   },
   {
@@ -682,8 +670,8 @@
    "side": "SHORT",
    "qty": 825,
    "avg": 9.1,
-   "ltp": 27.55,
-   "pnl_rs": -15221.25,
+   "ltp": 26,
+   "pnl_rs": -13942.5,
    "tradingsymbol": "CAMS27JAN700PE"
   },
   {
@@ -694,8 +682,8 @@
    "side": "LONG",
    "qty": 825,
    "avg": 26.7,
-   "ltp": 33.85,
-   "pnl_rs": 5898.75,
+   "ltp": 31.25,
+   "pnl_rs": 3753.75,
    "tradingsymbol": "CAMS27JAN710PE"
   },
   {
@@ -706,8 +694,8 @@
    "side": "SHORT",
    "qty": 825,
    "avg": 8.5,
-   "ltp": 2.65,
-   "pnl_rs": 4826.25,
+   "ltp": 2.75,
+   "pnl_rs": 4743.75,
    "tradingsymbol": "CAMS27JAN800CE"
   },
   {
@@ -730,13 +718,9 @@
    "side": "SHORT",
    "qty": 6750,
    "avg": 0.47,
-   "ltp": 0.43,
-   "pnl_rs": 270,
-   "tradingsymbol": "CANBK27JAN139CE",
-   "open_avg": 0.47,
-   "open_pnl": 270.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "ltp": 0.41,
+   "pnl_rs": 405,
+   "tradingsymbol": "CANBK27JAN139CE"
   },
   {
    "symbol": "CANBK",
@@ -758,8 +742,8 @@
    "side": "SHORT",
    "qty": 475,
    "avg": 6.4,
-   "ltp": 4.8,
-   "pnl_rs": 760,
+   "ltp": 4.4,
+   "pnl_rs": 950,
    "tradingsymbol": "CDSL27JAN1500CE"
   },
   {
@@ -782,8 +766,8 @@
    "side": "LONG",
    "qty": 950,
    "avg": 10.3,
-   "ltp": 8.5,
-   "pnl_rs": -1710,
+   "ltp": 7.9,
+   "pnl_rs": -2280,
    "tradingsymbol": "COFORGE27JAN1900PE"
   },
   {
@@ -806,8 +790,8 @@
    "side": "SHORT",
    "qty": 475,
    "avg": 12.6,
-   "ltp": 9.3,
-   "pnl_rs": 1567.5,
+   "ltp": 7,
+   "pnl_rs": 2660,
    "tradingsymbol": "COFORGE27JAN2600CE"
   },
   {
@@ -818,13 +802,9 @@
    "side": "SHORT",
    "qty": 300,
    "avg": 20.25,
-   "ltp": 15.15,
-   "pnl_rs": 1530,
-   "tradingsymbol": "COROMANDEL27JAN2200CE",
-   "open_avg": 20.25,
-   "open_pnl": 1530.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "ltp": 13,
+   "pnl_rs": 2175,
+   "tradingsymbol": "COROMANDEL27JAN2200CE"
   },
   {
    "symbol": "CUB",
@@ -846,13 +826,9 @@
    "side": "LONG",
    "qty": 50,
    "avg": 146.6,
-   "ltp": 80,
-   "pnl_rs": -3330,
-   "tradingsymbol": "DIXON27JAN10000PE",
-   "open_avg": 146.6,
-   "open_pnl": -3330.0,
-   "booked_rs": -0.0,
-   "booked_prem": 0.0
+   "ltp": 76.2,
+   "pnl_rs": -3520,
+   "tradingsymbol": "DIXON27JAN10000PE"
   },
   {
    "symbol": "DIXON",
@@ -862,13 +838,9 @@
    "side": "SHORT",
    "qty": 50,
    "avg": 262.8,
-   "ltp": 150,
-   "pnl_rs": 5640,
-   "tradingsymbol": "DIXON27JAN10500PE",
-   "open_avg": 262.8,
-   "open_pnl": 5640.0,
-   "booked_rs": -0.0,
-   "booked_prem": 0.0
+   "ltp": 150.9,
+   "pnl_rs": 5595,
+   "tradingsymbol": "DIXON27JAN10500PE"
   },
   {
    "symbol": "DIXON",
@@ -878,13 +850,9 @@
    "side": "SHORT",
    "qty": 50,
    "avg": 57.4,
-   "ltp": 66.05,
-   "pnl_rs": -432.5,
-   "tradingsymbol": "DIXON27JAN13000CE",
-   "open_avg": 57.4,
-   "open_pnl": -432.5,
-   "booked_rs": -0.0,
-   "booked_prem": 0.0
+   "ltp": 58.45,
+   "pnl_rs": -52.5,
+   "tradingsymbol": "DIXON27JAN13000CE"
   },
   {
    "symbol": "ENRIN",
@@ -942,8 +910,8 @@
    "side": "SHORT",
    "qty": 4850,
    "avg": 2.9,
-   "ltp": 1.5,
-   "pnl_rs": 6790,
+   "ltp": 1.55,
+   "pnl_rs": 6547.5,
    "tradingsymbol": "ETERNAL27JAN365PE"
   },
   {
@@ -954,8 +922,8 @@
    "side": "SHORT",
    "qty": 5000,
    "avg": 1.8,
-   "ltp": 1.15,
-   "pnl_rs": 3250,
+   "ltp": 1.1,
+   "pnl_rs": 3500,
    "tradingsymbol": "FEDERALBNK27JAN380CE"
   },
   {
@@ -966,8 +934,8 @@
    "side": "LONG",
    "qty": 5000,
    "avg": 1.1,
-   "ltp": 0.6,
-   "pnl_rs": -2500,
+   "ltp": 0.5,
+   "pnl_rs": -3000,
    "tradingsymbol": "FEDERALBNK27JAN390CE"
   },
   {
@@ -990,8 +958,8 @@
    "side": "SHORT",
    "qty": 30,
    "avg": 360,
-   "ltp": 304,
-   "pnl_rs": 1680,
+   "ltp": 301.65,
+   "pnl_rs": 1750.5,
    "tradingsymbol": "FORCEMOT27JAN24000PE"
   },
   {
@@ -1002,8 +970,8 @@
    "side": "SHORT",
    "qty": 30,
    "avg": 385.8,
-   "ltp": 450,
-   "pnl_rs": -1926,
+   "ltp": 428.65,
+   "pnl_rs": -1285.5,
    "tradingsymbol": "FORCEMOT27JAN29000CE"
   },
   {
@@ -1014,8 +982,8 @@
    "side": "LONG",
    "qty": 1550,
    "avg": 3.2,
-   "ltp": 2.5,
-   "pnl_rs": -1085,
+   "ltp": 2.6,
+   "pnl_rs": -930,
    "tradingsymbol": "FORTIS27JAN800PE"
   },
   {
@@ -1026,8 +994,8 @@
    "side": "SHORT",
    "qty": 1550,
    "avg": 4.4,
-   "ltp": 3.1,
-   "pnl_rs": 2015.000000000001,
+   "ltp": 3.3,
+   "pnl_rs": 1705.000000000001,
    "tradingsymbol": "FORTIS27JAN820PE"
   },
   {
@@ -1050,8 +1018,8 @@
    "side": "SHORT",
    "qty": 325,
    "avg": 7.4,
-   "ltp": 10.35,
-   "pnl_rs": -958.75,
+   "ltp": 10.05,
+   "pnl_rs": -861.2500000000005,
    "tradingsymbol": "GODREJPROP27JAN1980CE"
   },
   {
@@ -1062,8 +1030,8 @@
    "side": "LONG",
    "qty": 300,
    "avg": 25.2,
-   "ltp": 86,
-   "pnl_rs": 18240,
+   "ltp": 70.15,
+   "pnl_rs": 13485,
    "tradingsymbol": "HAL27JAN5200PE"
   },
   {
@@ -1074,8 +1042,8 @@
    "side": "SHORT",
    "qty": 300,
    "avg": 34.1,
-   "ltp": 114.45,
-   "pnl_rs": -24105,
+   "ltp": 108,
+   "pnl_rs": -22170,
    "tradingsymbol": "HAL27JAN5300PE"
   },
   {
@@ -1086,8 +1054,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 19,
-   "ltp": 9.65,
-   "pnl_rs": 1402.5,
+   "ltp": 11.5,
+   "pnl_rs": 1125,
    "tradingsymbol": "HAL27JAN6200CE"
   },
   {
@@ -1098,8 +1066,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 25.95,
-   "ltp": 20.2,
-   "pnl_rs": 862.5,
+   "ltp": 15.55,
+   "pnl_rs": 1560,
    "tradingsymbol": "HEROMOTOCO27JAN5800CE"
   },
   {
@@ -1134,8 +1102,8 @@
    "side": "SHORT",
    "qty": 18550,
    "avg": 0.91,
-   "ltp": 0.76,
-   "pnl_rs": 2782.5,
+   "ltp": 0.65,
+   "pnl_rs": 4823,
    "tradingsymbol": "IDFCFIRSTB27JAN88CE"
   },
   {
@@ -1146,8 +1114,8 @@
    "side": "LONG",
    "qty": 18550,
    "avg": 0.65,
-   "ltp": 0.47,
-   "pnl_rs": -3339,
+   "ltp": 0.44,
+   "pnl_rs": -3895.5,
    "tradingsymbol": "IDFCFIRSTB27JAN90CE"
   },
   {
@@ -1172,11 +1140,7 @@
    "avg": 2.8,
    "ltp": 2.25,
    "pnl_rs": 550,
-   "tradingsymbol": "INDIANB27JAN970CE",
-   "open_avg": 2.8,
-   "open_pnl": 550.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "tradingsymbol": "INDIANB27JAN970CE"
   },
   {
    "symbol": "INDIGO",
@@ -1186,8 +1150,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 19.6,
-   "ltp": 23,
-   "pnl_rs": -510,
+   "ltp": 18.75,
+   "pnl_rs": 127.5,
    "tradingsymbol": "INDIGO27JAN6000CE"
   },
   {
@@ -1198,8 +1162,8 @@
    "side": "SHORT",
    "qty": 1700,
    "avg": 2,
-   "ltp": 0.85,
-   "pnl_rs": 1955,
+   "ltp": 0.8,
+   "pnl_rs": 2040,
    "tradingsymbol": "INDUSTOWER27JAN400CE"
   },
   {
@@ -1222,8 +1186,8 @@
    "side": "SHORT",
    "qty": 6450,
    "avg": 0.45,
-   "ltp": 0.25,
-   "pnl_rs": 1290,
+   "ltp": 0.23,
+   "pnl_rs": 1419,
    "tradingsymbol": "IRFC27JAN90CE"
   },
   {
@@ -1258,8 +1222,8 @@
    "side": "SHORT",
    "qty": 2700,
    "avg": 13.1,
-   "ltp": 11.85,
-   "pnl_rs": 3375,
+   "ltp": 11.4,
+   "pnl_rs": 4590,
    "tradingsymbol": "KALYANKJIL27JAN800CE"
   },
   {
@@ -1270,8 +1234,8 @@
    "side": "LONG",
    "qty": 2700,
    "avg": 10.225,
-   "ltp": 8.9,
-   "pnl_rs": -3577.5,
+   "ltp": 8.8,
+   "pnl_rs": -3847.4999999999964,
    "tradingsymbol": "KALYANKJIL27JAN820CE"
   },
   {
@@ -1294,8 +1258,8 @@
    "side": "LONG",
    "qty": 4650,
    "avg": 1.85,
-   "ltp": 0.35,
-   "pnl_rs": -6975,
+   "ltp": 0.4,
+   "pnl_rs": -6742.5,
    "tradingsymbol": "KARURVYSYA27JAN400CE"
   },
   {
@@ -1306,8 +1270,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 21.5,
-   "ltp": 16.3,
-   "pnl_rs": 910,
+   "ltp": 45.6,
+   "pnl_rs": -4217.5,
    "tradingsymbol": "KEI27JAN4000CE"
   },
   {
@@ -1330,8 +1294,8 @@
    "side": "LONG",
    "qty": 4000,
    "avg": 1.625,
-   "ltp": 1.4,
-   "pnl_rs": -900,
+   "ltp": 1.15,
+   "pnl_rs": -1900,
    "tradingsymbol": "KOTAKBANK27JAN465PE"
   },
   {
@@ -1342,8 +1306,8 @@
    "side": "SHORT",
    "qty": 4000,
    "avg": 2.4,
-   "ltp": 2.25,
-   "pnl_rs": 600,
+   "ltp": 1.9,
+   "pnl_rs": 2000,
    "tradingsymbol": "KOTAKBANK27JAN475PE"
   },
   {
@@ -1354,8 +1318,8 @@
    "side": "SHORT",
    "qty": 2000,
    "avg": 1.6,
-   "ltp": 1.5,
-   "pnl_rs": 200,
+   "ltp": 1.6,
+   "pnl_rs": 0,
    "tradingsymbol": "KOTAKBANK27JAN565CE"
   },
   {
@@ -1366,8 +1330,8 @@
    "side": "LONG",
    "qty": 850,
    "avg": 14.1,
-   "ltp": 60,
-   "pnl_rs": 39015,
+   "ltp": 46.65,
+   "pnl_rs": 27667.5,
    "tradingsymbol": "LAURUSLABS27JAN2460PE"
   },
   {
@@ -1378,8 +1342,8 @@
    "side": "SHORT",
    "qty": 850,
    "avg": 17.5,
-   "ltp": 64.55,
-   "pnl_rs": -39992.5,
+   "ltp": 58.2,
+   "pnl_rs": -34595,
    "tradingsymbol": "LAURUSLABS27JAN2500PE"
   },
   {
@@ -1390,13 +1354,9 @@
    "side": "SHORT",
    "qty": 425,
    "avg": 14.4,
-   "ltp": 18,
-   "pnl_rs": -1530,
-   "tradingsymbol": "LAURUSLABS27JAN3200CE",
-   "open_avg": 14.4,
-   "open_pnl": -1530.0,
-   "booked_rs": -0.0,
-   "booked_prem": 0.0
+   "ltp": 15.35,
+   "pnl_rs": -403.75,
+   "tradingsymbol": "LAURUSLABS27JAN3200CE"
   },
   {
    "symbol": "LODHA",
@@ -1406,8 +1366,8 @@
    "side": "LONG",
    "qty": 625,
    "avg": 5.4,
-   "ltp": 5.3,
-   "pnl_rs": -62.5,
+   "ltp": 4.5,
+   "pnl_rs": -562.5,
    "tradingsymbol": "LODHA27JAN1000PE"
   },
   {
@@ -1418,8 +1378,8 @@
    "side": "SHORT",
    "qty": 625,
    "avg": 9.35,
-   "ltp": 8.95,
-   "pnl_rs": 250,
+   "ltp": 8.45,
+   "pnl_rs": 562.5,
    "tradingsymbol": "LODHA27JAN1040PE"
   },
   {
@@ -1430,8 +1390,8 @@
    "side": "SHORT",
    "qty": 625,
    "avg": 5.8,
-   "ltp": 3.4,
-   "pnl_rs": 1500,
+   "ltp": 2.55,
+   "pnl_rs": 2031.25,
    "tradingsymbol": "LODHA27JAN1400CE"
   },
   {
@@ -1442,8 +1402,8 @@
    "side": "SHORT",
    "qty": 2250,
    "avg": 1.35,
-   "ltp": 0.95,
-   "pnl_rs": 900,
+   "ltp": 0.75,
+   "pnl_rs": 1350,
    "tradingsymbol": "LTF27JAN300CE"
   },
   {
@@ -1454,8 +1414,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 18.55,
-   "ltp": 11.85,
-   "pnl_rs": 1005,
+   "ltp": 9.85,
+   "pnl_rs": 1305,
    "tradingsymbol": "LTM27JAN4800CE"
   },
   {
@@ -1466,8 +1426,8 @@
    "side": "SHORT",
    "qty": 850,
    "avg": 8.45,
-   "ltp": 5.05,
-   "pnl_rs": 2889.999999999999,
+   "ltp": 4.5,
+   "pnl_rs": 3357.499999999999,
    "tradingsymbol": "LUPIN27JAN2400CE"
   },
   {
@@ -1478,8 +1438,8 @@
    "side": "LONG",
    "qty": 850,
    "avg": 6.4,
-   "ltp": 3.5,
-   "pnl_rs": -2465,
+   "ltp": 3.3,
+   "pnl_rs": -2635,
    "tradingsymbol": "LUPIN27JAN2440CE"
   },
   {
@@ -1490,8 +1450,8 @@
    "side": "SHORT",
    "qty": 13000,
    "avg": 0.53,
-   "ltp": 0.26,
-   "pnl_rs": 3510,
+   "ltp": 0.35,
+   "pnl_rs": 2340,
    "tradingsymbol": "MAHABANK27JAN105CE"
   },
   {
@@ -1502,8 +1462,8 @@
    "side": "LONG",
    "qty": 13000,
    "avg": 0.35,
-   "ltp": 0.16,
-   "pnl_rs": -2470,
+   "ltp": 0.2,
+   "pnl_rs": -1950,
    "tradingsymbol": "MAHABANK27JAN110CE"
   },
   {
@@ -1514,8 +1474,8 @@
    "side": "SHORT",
    "qty": 50,
    "avg": 43.55,
-   "ltp": 21.8,
-   "pnl_rs": 1087.5,
+   "ltp": 14.8,
+   "pnl_rs": 1437.5,
    "tradingsymbol": "MARUTI27JAN14700CE"
   },
   {
@@ -1526,13 +1486,9 @@
    "side": "SHORT",
    "qty": 675,
    "avg": 8.8,
-   "ltp": 9,
-   "pnl_rs": -134.9999999999991,
-   "tradingsymbol": "MAZDOCK27JAN2100CE",
-   "open_avg": 8.8,
-   "open_pnl": -135.0,
-   "booked_rs": 0.0,
-   "booked_prem": 0.0
+   "ltp": 8.5,
+   "pnl_rs": 202.5000000000009,
+   "tradingsymbol": "MAZDOCK27JAN2100CE"
   },
   {
    "symbol": "MAZDOCK",
@@ -1542,8 +1498,8 @@
    "side": "LONG",
    "qty": 675,
    "avg": 11.866667,
-   "ltp": 3,
-   "pnl_rs": -5985.000225,
+   "ltp": 2.85,
+   "pnl_rs": -6086.250225,
    "tradingsymbol": "MAZDOCK27JAN2280CE"
   },
   {
@@ -1554,8 +1510,8 @@
    "side": "SHORT",
    "qty": 275,
    "avg": 11.7,
-   "ltp": 8.85,
-   "pnl_rs": 783.75,
+   "ltp": 8.7,
+   "pnl_rs": 825,
    "tradingsymbol": "MPHASIS27JAN2600CE"
   },
   {
@@ -1566,8 +1522,8 @@
    "side": "SHORT",
    "qty": 550,
    "avg": 5.05,
-   "ltp": 3,
-   "pnl_rs": 1127.5,
+   "ltp": 3.1,
+   "pnl_rs": 1072.5,
    "tradingsymbol": "NAUKRI27JAN1320CE"
   },
   {
@@ -1578,8 +1534,8 @@
    "side": "SHORT",
    "qty": 50,
    "avg": 62.1,
-   "ltp": 14.55,
-   "pnl_rs": 2377.5,
+   "ltp": 14.5,
+   "pnl_rs": 2380,
    "tradingsymbol": "OFSS27JAN11000CE"
   },
   {
@@ -1590,8 +1546,8 @@
    "side": "LONG",
    "qty": 650,
    "avg": 8.05,
-   "ltp": 4,
-   "pnl_rs": -2632.500000000001,
+   "ltp": 3.65,
+   "pnl_rs": -2860.000000000001,
    "tradingsymbol": "PAYTM27JAN1400PE"
   },
   {
@@ -1602,8 +1558,8 @@
    "side": "SHORT",
    "qty": 650,
    "avg": 11.85,
-   "ltp": 4.2,
-   "pnl_rs": 4972.5,
+   "ltp": 4.7,
+   "pnl_rs": 4647.5,
    "tradingsymbol": "PAYTM27JAN1440PE"
   },
   {
@@ -1614,8 +1570,8 @@
    "side": "SHORT",
    "qty": 325,
    "avg": 7.2,
-   "ltp": 8.2,
-   "pnl_rs": -324.99999999999955,
+   "ltp": 8.7,
+   "pnl_rs": -487.49999999999955,
    "tradingsymbol": "PAYTM27JAN1900CE"
   },
   {
@@ -1626,8 +1582,8 @@
    "side": "LONG",
    "qty": 250,
    "avg": 15.85,
-   "ltp": 12.25,
-   "pnl_rs": -900,
+   "ltp": 12.05,
+   "pnl_rs": -950,
    "tradingsymbol": "PERSISTENT27JAN5200PE"
   },
   {
@@ -1638,8 +1594,8 @@
    "side": "SHORT",
    "qty": 250,
    "avg": 40.7,
-   "ltp": 34,
-   "pnl_rs": 1675,
+   "ltp": 26.1,
+   "pnl_rs": 3650,
    "tradingsymbol": "PERSISTENT27JAN5500PE"
   },
   {
@@ -1650,8 +1606,8 @@
    "side": "SHORT",
    "qty": 250,
    "avg": 27.55,
-   "ltp": 25.8,
-   "pnl_rs": 437.5,
+   "ltp": 25.15,
+   "pnl_rs": 600,
    "tradingsymbol": "PERSISTENT27JAN6900CE"
   },
   {
@@ -1674,8 +1630,8 @@
    "side": "SHORT",
    "qty": 950,
    "avg": 4.55,
-   "ltp": 1.6,
-   "pnl_rs": 2802.5,
+   "ltp": 1.2,
+   "pnl_rs": 3182.5,
    "tradingsymbol": "PGEL27JAN650CE"
   },
   {
@@ -1698,8 +1654,8 @@
    "side": "SHORT",
    "qty": 8000,
    "avg": 0.7,
-   "ltp": 0.56,
-   "pnl_rs": 1120,
+   "ltp": 0.57,
+   "pnl_rs": 1040,
    "tradingsymbol": "PNB27JAN125PE"
   },
   {
@@ -1710,8 +1666,8 @@
    "side": "SHORT",
    "qty": 8000,
    "avg": 0.51,
-   "ltp": 0.52,
-   "pnl_rs": -80,
+   "ltp": 0.48,
+   "pnl_rs": 240,
    "tradingsymbol": "PNB27JAN165CE"
   },
   {
@@ -1722,8 +1678,8 @@
    "side": "SHORT",
    "qty": 150,
    "avg": 34.775,
-   "ltp": 16.05,
-   "pnl_rs": 2808.75,
+   "ltp": 42.7,
+   "pnl_rs": -1188.75,
    "tradingsymbol": "POLYCAB27JAN8000CE"
   },
   {
@@ -1734,8 +1690,8 @@
    "side": "LONG",
    "qty": 150,
    "avg": 23.775,
-   "ltp": 11,
-   "pnl_rs": -1916.25,
+   "ltp": 11.55,
+   "pnl_rs": -1833.75,
    "tradingsymbol": "POLYCAB27JAN8200CE"
   },
   {
@@ -1746,8 +1702,8 @@
    "side": "LONG",
    "qty": 1900,
    "avg": 1.05,
-   "ltp": 0.7,
-   "pnl_rs": -665,
+   "ltp": 0.85,
+   "pnl_rs": -380,
    "tradingsymbol": "POWERGRID27JAN250PE"
   },
   {
@@ -1758,8 +1714,8 @@
    "side": "SHORT",
    "qty": 1900,
    "avg": 1.7,
-   "ltp": 1.25,
-   "pnl_rs": 855,
+   "ltp": 1.3,
+   "pnl_rs": 760,
    "tradingsymbol": "POWERGRID27JAN255PE"
   },
   {
@@ -1770,8 +1726,8 @@
    "side": "SHORT",
    "qty": 1900,
    "avg": 0.9,
-   "ltp": 1.05,
-   "pnl_rs": -285,
+   "ltp": 0.9,
+   "pnl_rs": 0,
    "tradingsymbol": "POWERGRID27JAN290CE"
   },
   {
@@ -1782,8 +1738,8 @@
    "side": "LONG",
    "qty": 25,
    "avg": 291.95,
-   "ltp": 786,
-   "pnl_rs": 12351.25,
+   "ltp": 661.15,
+   "pnl_rs": 9230,
    "tradingsymbol": "POWERINDIA27JAN28500PE"
   },
   {
@@ -1794,8 +1750,8 @@
    "side": "SHORT",
    "qty": 25,
    "avg": 385.3,
-   "ltp": 840,
-   "pnl_rs": -11367.5,
+   "ltp": 917.8,
+   "pnl_rs": -13312.5,
    "tradingsymbol": "POWERINDIA27JAN29000PE"
   },
   {
@@ -1806,8 +1762,8 @@
    "side": "SHORT",
    "qty": 25,
    "avg": 123.2,
-   "ltp": 52.25,
-   "pnl_rs": 1773.75,
+   "ltp": 42,
+   "pnl_rs": 2030,
    "tradingsymbol": "POWERINDIA27JAN36000CE"
   },
   {
@@ -1818,8 +1774,8 @@
    "side": "SHORT",
    "qty": 5025,
    "avg": 4.45,
-   "ltp": 1.5,
-   "pnl_rs": 14823.75,
+   "ltp": 1.6,
+   "pnl_rs": 14321.25,
    "tradingsymbol": "RECLTD27JAN300CE"
   },
   {
@@ -1830,8 +1786,8 @@
    "side": "LONG",
    "qty": 5025,
    "avg": 2.85,
-   "ltp": 0.85,
-   "pnl_rs": -10050,
+   "ltp": 0.8,
+   "pnl_rs": -10301.25,
    "tradingsymbol": "RECLTD27JAN310CE"
   },
   {
@@ -1878,8 +1834,8 @@
    "side": "SHORT",
    "qty": 800,
    "avg": 3,
-   "ltp": 0.9,
-   "pnl_rs": 1680,
+   "ltp": 0.8,
+   "pnl_rs": 1760,
    "tradingsymbol": "SBICARD27JAN620CE"
   },
   {
@@ -1914,8 +1870,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 13.95,
-   "ltp": 8.2,
-   "pnl_rs": 1006.2500000000002,
+   "ltp": 7.65,
+   "pnl_rs": 1102.5,
    "tradingsymbol": "SUPREMEIND27JAN3400CE"
   },
   {
@@ -1926,8 +1882,8 @@
    "side": "SHORT",
    "qty": 550,
    "avg": 3.9,
-   "ltp": 3.8,
-   "pnl_rs": 55,
+   "ltp": 3.6,
+   "pnl_rs": 165,
    "tradingsymbol": "TATACONSUM27JAN1180CE"
   },
   {
@@ -1938,8 +1894,8 @@
    "side": "SHORT",
    "qty": 1450,
    "avg": 1.45,
-   "ltp": 1.15,
-   "pnl_rs": 435.0000000000002,
+   "ltp": 0.85,
+   "pnl_rs": 870,
    "tradingsymbol": "TATAPOWER27JAN350CE"
   },
   {
@@ -1962,8 +1918,8 @@
    "side": "LONG",
    "qty": 1200,
    "avg": 4.75,
-   "ltp": 4,
-   "pnl_rs": -900,
+   "ltp": 4.1,
+   "pnl_rs": -780,
    "tradingsymbol": "TECHM27JAN810PE"
   },
   {
@@ -1986,8 +1942,8 @@
    "side": "SHORT",
    "qty": 400,
    "avg": 10.95,
-   "ltp": 6.05,
-   "pnl_rs": 1960,
+   "ltp": 6.1,
+   "pnl_rs": 1940,
    "tradingsymbol": "TIINDIA27JAN2300CE"
   },
   {
@@ -2010,8 +1966,8 @@
    "side": "LONG",
    "qty": 175,
    "avg": 10.05,
-   "ltp": 8.05,
-   "pnl_rs": -350,
+   "ltp": 8.95,
+   "pnl_rs": -192.50000000000045,
    "tradingsymbol": "TITAN27JAN4300PE"
   },
   {
@@ -2022,8 +1978,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 14.85,
-   "ltp": 14.3,
-   "pnl_rs": 96.25,
+   "ltp": 16.05,
+   "pnl_rs": -210,
    "tradingsymbol": "TITAN27JAN4400PE"
   },
   {
@@ -2034,8 +1990,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 15.95,
-   "ltp": 9.4,
-   "pnl_rs": 1146.25,
+   "ltp": 7.55,
+   "pnl_rs": 1470,
    "tradingsymbol": "TITAN27JAN5300CE"
   },
   {
@@ -2046,8 +2002,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 17.8,
-   "ltp": 7.35,
-   "pnl_rs": 1828.75,
+   "ltp": 6,
+   "pnl_rs": 2065,
    "tradingsymbol": "TITAN27JAN5400CE"
   },
   {
@@ -2058,8 +2014,8 @@
    "side": "SHORT",
    "qty": 3500,
    "avg": 2,
-   "ltp": 0.45,
-   "pnl_rs": 5425,
+   "ltp": 0.4,
+   "pnl_rs": 5600,
    "tradingsymbol": "TMPV27JAN300CE"
   },
   {
@@ -2070,8 +2026,8 @@
    "side": "LONG",
    "qty": 3500,
    "avg": 1,
-   "ltp": 0.15,
-   "pnl_rs": -2975,
+   "ltp": 0.2,
+   "pnl_rs": -2800,
    "tradingsymbol": "TMPV27JAN320CE"
   },
   {
@@ -2082,8 +2038,8 @@
    "side": "LONG",
    "qty": 175,
    "avg": 11.75,
-   "ltp": 9.85,
-   "pnl_rs": -332.5,
+   "ltp": 13,
+   "pnl_rs": 218.75,
    "tradingsymbol": "TVSMOTOR27JAN3800PE"
   },
   {
@@ -2094,8 +2050,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 19.15,
-   "ltp": 17.25,
-   "pnl_rs": 332.49999999999955,
+   "ltp": 23.55,
+   "pnl_rs": -770.0000000000005,
    "tradingsymbol": "TVSMOTOR27JAN3900PE"
   },
   {
@@ -2106,8 +2062,8 @@
    "side": "SHORT",
    "qty": 175,
    "avg": 16.25,
-   "ltp": 16.25,
-   "pnl_rs": 0,
+   "ltp": 12.55,
+   "pnl_rs": 647.5,
    "tradingsymbol": "TVSMOTOR27JAN4800CE"
   },
   {
@@ -2142,8 +2098,8 @@
    "side": "LONG",
    "qty": 800,
    "avg": 7.3,
-   "ltp": 4.6,
-   "pnl_rs": -2160.0000000000005,
+   "ltp": 4.95,
+   "pnl_rs": -1880,
    "tradingsymbol": "UNITDSPR27JAN1460CE"
   },
   {
@@ -2154,8 +2110,8 @@
    "side": "SHORT",
    "qty": 400,
    "avg": 6.35,
-   "ltp": 3.55,
-   "pnl_rs": 1120,
+   "ltp": 3.8,
+   "pnl_rs": 1020,
    "tradingsymbol": "UNITDSPR27JAN1480CE"
   },
   {
@@ -2166,8 +2122,8 @@
    "side": "SHORT",
    "qty": 800,
    "avg": 4.35,
-   "ltp": 2.75,
-   "pnl_rs": 1279.9999999999995,
+   "ltp": 2.9,
+   "pnl_rs": 1159.9999999999995,
    "tradingsymbol": "UNITDSPR27JAN1500CE"
   },
   {
@@ -2178,8 +2134,8 @@
    "side": "SHORT",
    "qty": 550,
    "avg": 7.5,
-   "ltp": 5.5,
-   "pnl_rs": 1100,
+   "ltp": 5,
+   "pnl_rs": 1375,
    "tradingsymbol": "UNOMINDA27JAN1600CE"
   },
   {
@@ -2190,8 +2146,8 @@
    "side": "SHORT",
    "qty": 2710,
    "avg": 4.7,
-   "ltp": 1.05,
-   "pnl_rs": 9891.5,
+   "ltp": 1,
+   "pnl_rs": 10027,
    "tradingsymbol": "UPL27JAN550CE"
   },
   {
@@ -2226,8 +2182,8 @@
    "side": "SHORT",
    "qty": 3950,
    "avg": 1.69,
-   "ltp": 0.3,
-   "pnl_rs": 5490.5,
+   "ltp": 0.53,
+   "pnl_rs": 4582,
    "tradingsymbol": "VEDL27JAN270CE"
   },
   {
@@ -2238,8 +2194,8 @@
    "side": "LONG",
    "qty": 3950,
    "avg": 0.85,
-   "ltp": 0.12,
-   "pnl_rs": -2883.5,
+   "ltp": 0.25,
+   "pnl_rs": -2370,
    "tradingsymbol": "VEDL27JAN290CE"
   },
   {
@@ -2262,8 +2218,8 @@
    "side": "SHORT",
    "qty": 475,
    "avg": 3.5,
-   "ltp": 1.5,
-   "pnl_rs": 950,
+   "ltp": 9.5,
+   "pnl_rs": -2850,
    "tradingsymbol": "VOLTAS27JAN1400CE"
   },
   {
@@ -2274,8 +2230,8 @@
    "side": "SHORT",
    "qty": 225,
    "avg": 6.05,
-   "ltp": 1.6,
-   "pnl_rs": 1001.25,
+   "ltp": 1.65,
+   "pnl_rs": 990,
    "tradingsymbol": "WAAREEENER27JAN2600CE"
   },
   {
@@ -2286,8 +2242,8 @@
    "side": "SHORT",
    "qty": 3000,
    "avg": 0.82,
-   "ltp": 1.03,
-   "pnl_rs": -630,
+   "ltp": 0.96,
+   "pnl_rs": -420,
    "tradingsymbol": "WIPRO27JAN205CE"
   },
   {
@@ -2298,8 +2254,8 @@
    "side": "LONG",
    "qty": 3000,
    "avg": 0.8,
-   "ltp": 0.14,
-   "pnl_rs": -1980,
+   "ltp": 0.16,
+   "pnl_rs": -1920,
    "tradingsymbol": "WIPRO27JAN230CE"
   },
   {
@@ -2310,8 +2266,8 @@
    "side": "LONG",
    "qty": 900,
    "avg": 7.65,
-   "ltp": 6.35,
-   "pnl_rs": -1170,
+   "ltp": 6.2,
+   "pnl_rs": -1305,
    "tradingsymbol": "ZYDUSLIFE27JAN1200PE"
   },
   {
@@ -2322,8 +2278,8 @@
    "side": "SHORT",
    "qty": 900,
    "avg": 9.6,
-   "ltp": 8.55,
-   "pnl_rs": 944.9999999999991,
+   "ltp": 9.25,
+   "pnl_rs": 315,
    "tradingsymbol": "ZYDUSLIFE27JAN1220PE"
   },
   {
@@ -2334,62 +2290,11 @@
    "side": "SHORT",
    "qty": 450,
    "avg": 4.3,
-   "ltp": 6.05,
-   "pnl_rs": -787.5,
+   "ltp": 5.85,
+   "pnl_rs": -697.5,
    "tradingsymbol": "ZYDUSLIFE27JAN1460CE"
   }
  ],
  "ignored_legs": 15,
- "closed_today": [
-  {
-   "tradingsymbol": "AMBER27JAN7600CE",
-   "pnl_rs": 2640.0000000000005,
-   "buy_qty": 100,
-   "buy_price": 9.05,
-   "sell_qty": 100,
-   "sell_price": 35.45,
-   "day_buy_qty": 100,
-   "day_sell_qty": 0
-  },
-  {
-   "tradingsymbol": "CANBK27JAN145CE",
-   "pnl_rs": 6412.5,
-   "buy_qty": 6750,
-   "buy_price": 0.26,
-   "sell_qty": 6750,
-   "sell_price": 1.21,
-   "day_buy_qty": 6750,
-   "day_sell_qty": 0
-  },
-  {
-   "tradingsymbol": "INDIANB27JAN1040CE",
-   "pnl_rs": 3400,
-   "buy_qty": 1000,
-   "buy_price": 1.45,
-   "sell_qty": 1000,
-   "sell_price": 4.85,
-   "day_buy_qty": 1000,
-   "day_sell_qty": 0
-  },
-  {
-   "tradingsymbol": "MAZDOCK27JAN2200CE",
-   "pnl_rs": 8021.249774999998,
-   "buy_qty": 675,
-   "buy_price": 5.15,
-   "sell_qty": 675,
-   "sell_price": 17.033333,
-   "day_buy_qty": 675,
-   "day_sell_qty": 0
-  },
-  {
-   "tradingsymbol": "WIPRO27JAN220CE",
-   "pnl_rs": 3420,
-   "buy_qty": 3000,
-   "buy_price": 0.26,
-   "sell_qty": 3000,
-   "sell_price": 1.4,
-   "day_buy_qty": 3000,
-   "day_sell_qty": 0
-  }
- ]
+ "closed_today": []
 }

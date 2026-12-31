@@ -1,20 +1,20 @@
 {
  "as_of": "2026-12-30",
- "written_at": "2026-12-30T23:40:36+05:30",
+ "written_at": "2026-12-31T09:23:49+05:30",
  "confidence": "low",
- "maturity": "27 closed trades, 28 open swing positions.",
- "headline": "Early, cannot conclude: 27 closed trades won 22% of the time and this month's live expectancy is -4.5% a trade, while the 28 open positions are 79% green with a median of +3.9%.",
+ "maturity": "29 closed trades, 30 open swing positions.",
+ "headline": "Early, cannot conclude: 29 closed trades won 21% of the time and this month's live expectancy is -4.99% a trade against 8.26% in the backtest, while the 30 open positions are 73% green with a median of +3.2%.",
  "points": [
   {
-   "label": "Exit signals on the broker's close",
-   "text": "4 exits were signalled on a last-traded price; on the broker's official close 2 turn green, so 2 swing exits stand. The broker's candle is now final for the signal day.",
+   "label": "Today's two exits",
+   "text": "JAYNECOIND and JINDALSTEL filled at the open and lost Rs4,875 together. Both ran on the rules; JAYNECOIND was a 2-day-old extra swing stock and closed 15% down.",
    "facts": [
     "swing.today"
    ]
   },
   {
    "label": "Open against closed",
-   "text": "21 positions older than 30 days are 95% green with a median of +6.5%, while closed trades won 22% of the time. The stop has cut the losers so far; the open winners have not met a red flip yet.",
+   "text": "21 positions older than 30 days are 95% green with a median of +6.5%, while closed trades won 21% of the time. The stop has cut the losers so far; the open winners have not met a red flip yet.",
    "facts": [
     "strategy_layers.book_shape"
    ]
@@ -28,11 +28,12 @@
   },
   {
    "label": "Short puts without a hedge",
-   "text": "BEL and ABCAPITAL still carry no hedge put. Each has a stop GTT, and both are in the 27 Jan series.",
+   "text": "BEL and ABCAPITAL still carry no hedge put, and BHEL has no stop GTT. All three are in the 27 Jan series.",
    "facts": [
-    "behaviour.naked"
+    "behaviour.naked",
+    "risk_daily.discipline_checks"
    ]
   }
  ],
- "action": "2 swing exits placed as AMO for the 31 Dec open; after the open run /az-refresh to record the fills."
+ "action": "No swing orders pending. BHEL needs its 3x stop GTT; BEL and ABCAPITAL still need their hedge puts."
 }

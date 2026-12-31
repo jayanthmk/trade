@@ -1,8 +1,8 @@
 {
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
- "as_of": "2026-12-30",
- "positions_fetched_at": "2026-12-30T17:51:44.570314+00:00",
+ "as_of": "2026-12-31",
+ "positions_fetched_at": "2026-12-31T03:51:40.468817+00:00",
  "open": {
   "ASIANPAINT27JAN2920CE": {
    "symbol": "ASIANPAINT",
@@ -153,7 +153,7 @@
    "level": 4929.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 103.0428,
+   "atr": 104.0231,
    "spot_at_first_seen": 4662.6,
    "ha_colour": "red",
    "ivp": 72,
@@ -219,7 +219,7 @@
    "level": 4635.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 107.7002,
+   "atr": 108.5848,
    "spot_at_first_seen": 4350.3,
    "ha_colour": "green",
    "ivp": 66,
@@ -252,7 +252,7 @@
    "level": 1475.7,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 40.9625,
+   "atr": 40.975,
    "spot_at_first_seen": 1377.0,
    "ha_colour": "red",
    "ivp": 33,
@@ -419,7 +419,7 @@
    "level": 4644.1,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 156.2949,
+   "atr": 150.0484,
    "spot_at_first_seen": 5561.5,
    "ha_colour": "green",
    "ivp": 19,
@@ -437,8 +437,7 @@
     "rule_age": null
    },
    "last_alerts": [
-    "spread 2x loss",
-    "beyond strike"
+    "spread 2x loss"
    ]
   },
   "KALYANKJIL27JAN800CE": {
@@ -488,7 +487,7 @@
    "level": 600.55,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 19.7989,
+   "atr": 19.4873,
    "spot_at_first_seen": 566.0,
    "ha_colour": "green",
    "ivp": 52,
@@ -505,7 +504,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "WAAREEENER27JAN2600CE": {
    "symbol": "WAAREEENER",
@@ -589,7 +590,7 @@
    "level": 401.4,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 10.23,
+   "atr": 9.4169,
    "spot_at_first_seen": 409.35,
    "ha_colour": "red",
    "ivp": 33,
@@ -622,7 +623,7 @@
    "level": 427.45,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 10.23,
+   "atr": 9.4169,
    "spot_at_first_seen": 409.35,
    "ha_colour": "red",
    "ivp": 33,
@@ -787,7 +788,7 @@
    "level": 3720.2,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 152.6382,
+   "atr": 135.7643,
    "spot_at_first_seen": 4525.0,
    "ha_colour": "green",
    "ivp": null,
@@ -888,7 +889,7 @@
    "level": 1952.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 38.9612,
+   "atr": 39.2813,
    "spot_at_first_seen": 1823.9,
    "ha_colour": "green",
    "ivp": 15,
@@ -987,7 +988,7 @@
    "level": 1287.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 28.6103,
+   "atr": 27.1649,
    "spot_at_first_seen": 1167.7,
    "ha_colour": "green",
    "ivp": 41,
@@ -1350,7 +1351,7 @@
    "level": 801.75,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 25.5977,
+   "atr": 24.336,
    "spot_at_first_seen": 906.0,
    "ha_colour": "green",
    "ivp": 33,
@@ -1515,7 +1516,7 @@
    "level": 388.85,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 8.2692,
+   "atr": 7.9169,
    "spot_at_first_seen": 371.0,
    "ha_colour": "green",
    "ivp": 25,
@@ -1715,7 +1716,7 @@
    "level": 2285.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 53.1976,
+   "atr": 51.7436,
    "spot_at_first_seen": 2153.3,
    "ha_colour": "green",
    "ivp": 68,
@@ -1880,7 +1881,7 @@
    "level": 29425.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 1065.6164,
+   "atr": 993.3561,
    "spot_at_first_seen": 30840.0,
    "ha_colour": "red",
    "ivp": 32,
@@ -1898,8 +1899,7 @@
     "rule_age": null
    },
    "last_alerts": [
-    "spread 2x loss",
-    "beyond strike"
+    "spread 2x loss"
    ]
   },
   "POWERINDIA27JAN36000CE": {
@@ -1916,7 +1916,7 @@
    "level": 33600.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 1065.6164,
+   "atr": 993.3561,
    "spot_at_first_seen": 30840.0,
    "ha_colour": "red",
    "ivp": 32,
@@ -2215,7 +2215,7 @@
    "level": 1520.1,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 38.1912,
+   "atr": 38.8829,
    "spot_at_first_seen": 1390.7,
    "ha_colour": "green",
    "ivp": 64,
@@ -2248,7 +2248,7 @@
    "level": 1520.1,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 38.1912,
+   "atr": 38.8829,
    "spot_at_first_seen": 1390.7,
    "ha_colour": "green",
    "ivp": 64,
@@ -2613,7 +2613,7 @@
    "level": 4538.0,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 103.0428,
+   "atr": 104.0231,
    "spot_at_first_seen": 4845.0,
    "ha_colour": "green",
    "ivp": 46,
@@ -2646,7 +2646,7 @@
    "level": 4929.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 103.0428,
+   "atr": 104.0231,
    "spot_at_first_seen": 4845.0,
    "ha_colour": "green",
    "ivp": 46,
@@ -2729,7 +2729,9 @@
     "rule_size": "full",
     "rule_age": 2
    },
-   "last_alerts": []
+   "last_alerts": [
+    "spread 2x loss"
+   ]
   },
   "ASHOKLEY27JAN132.5PE": {
    "symbol": "ASHOKLEY",
@@ -2813,7 +2815,7 @@
    "level": 1849.8,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 55.4875,
+   "atr": 54.9789,
    "spot_at_first_seen": 1615.0,
    "ha_colour": "red",
    "ivp": 13,
@@ -2945,7 +2947,7 @@
    "level": 5822.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 136.9038,
+   "atr": 136.3194,
    "spot_at_first_seen": 5300.0,
    "ha_colour": "red",
    "ivp": 41,
@@ -3110,7 +3112,7 @@
    "level": 2574.9,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 76.1698,
+   "atr": 77.8521,
    "spot_at_first_seen": 2267.0,
    "ha_colour": "red",
    "ivp": 38,
@@ -3275,7 +3277,7 @@
    "level": 4201.7,
    "level_src": "ha_sup",
    "level_override": null,
-   "atr": 107.7002,
+   "atr": 108.5848,
    "spot_at_first_seen": 4240.0,
    "ha_colour": "red",
    "ivp": 48,
@@ -3308,7 +3310,7 @@
    "level": 4635.4,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 107.7002,
+   "atr": 108.5848,
    "spot_at_first_seen": 4240.0,
    "ha_colour": "red",
    "ivp": 48,
@@ -3407,7 +3409,7 @@
    "level": 5965.0,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 156.2949,
+   "atr": 150.0484,
    "spot_at_first_seen": 5645.0,
    "ha_colour": "red",
    "ivp": 30,
@@ -3671,7 +3673,7 @@
    "level": 211.7,
    "level_src": "ha_res",
    "level_override": null,
-   "atr": 5.2069,
+   "atr": 5.0151,
    "spot_at_first_seen": 186.9,
    "ha_colour": "red",
    "ivp": 36,
