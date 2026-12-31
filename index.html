@@ -1243,6 +1243,9 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .mf-readout { font-size:12px; color:var(--text-muted); min-height:16px; margin-bottom:2px; }
 .mf-chart { display:block; cursor:crosshair; }
 @media (max-width:760px) { .mf-grid { grid-template-columns:1fr; } .d2-kpis.d2-kpis4 { grid-template-columns:repeat(2,1fr); } }
+/* 4-tile strips (NF, MF): the 3-column rules above (3rd tile loses its divider, 4th gets a top border) hit a strip that is still 4 across or 2 x 2 (re-audit 2026-12-31) */
+.d2-kpis4 .d2-kpi { border-top:0; border-right:1px solid var(--border); } .d2-kpis4 .d2-kpi:last-child { border-right:0; }
+@media (max-width:760px) { .d2-kpis4 .d2-kpi:nth-child(even) { border-right:0; } .d2-kpis4 .d2-kpi:nth-child(n+3) { border-top:1px solid var(--border); } }
 .mom-watch-reason { display:block; margin-top:3px; padding:3px 7px; border-left:3px solid var(--amber); background:color-mix(in srgb, var(--amber) 16%, var(--surface)); font-size:11.5px; line-height:1.35; white-space:normal; max-width:430px; }
 .mom-sticky thead th { position:sticky; top:0; background:var(--surface); z-index:1; }
 .mom-sub { display:none; }
