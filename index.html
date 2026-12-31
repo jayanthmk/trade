@@ -1301,6 +1301,22 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
   .d2-panel-head { flex-wrap:wrap; gap:8px; }
 }
 
+/* phone header (user 2026-12-31 UI review): one 52px row (logo mark, six workspace buttons, freshness dot, refresh, theme) plus the tab row, about 98px instead of 143px;
+   the two freshness lines open from the dot as a panel */
+.ws-dot { display:none; }
+@media (max-width: 640px) {
+  .app-header .topbar { grid-template-columns: auto minmax(0, 1fr) auto; height: 52px; min-height: 52px; padding: 0 8px; gap: 6px; row-gap: 0; }
+  .app-header .topbar .nav-logo-text { display: none; }
+  .app-header .topbar .ws-switch { grid-column: 2; grid-row: 1; gap: 4px; }
+  .app-header .topbar .ws-switch .ws-btn { flex: 1 1 0; min-width: 0; padding: 6px 0; text-align: center; }
+  .app-header .topbar .nav-right { grid-column: 3; grid-row: 1; gap: 2px; }
+  .btn-icon { padding-left: 8px; padding-right: 8px; }
+  .ws-dot { display: inline-flex; align-items: center; justify-content: center; }
+  .ws-dot i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); display: block; }
+  .ws-dot.bad i { background: var(--red); }
+  .ws-fresh { display: none; }
+  .ws-fresh.open { display: flex; position: fixed; left: 10px; right: 10px; top: 58px; z-index: 300; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; align-items: flex-start; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: var(--fs-xs); gap: 6px; }
+}
 /* keyboard focus on every control, and no motion for people who ask for none (design pass, user 2026-12-28) */
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible, .d2-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
@@ -1338,6 +1354,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
         <div id="ws-status" class="ws-status"></div>
         <div id="ws-fresh" class="ws-fresh"></div>
       </div>
+      <button class="btn-icon ws-dot" id="ws-dot" title="Data freshness" aria-label="Data freshness: tap for the details" onclick="document.getElementById('ws-fresh').classList.toggle('open')"><i></i></button>
       <button class="btn-icon" title="Refresh" onclick="wsRefresh()">↻</button>
       <button class="btn-icon" title="Toggle theme" onclick="toggleTheme()">☀️</button>
     </div>
@@ -4396,7 +4413,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=63828045"></script>
+<script src="js/04-dashboard.js?v=25c12208"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=e23d84c9"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>

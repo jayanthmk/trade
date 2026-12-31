@@ -775,3 +775,12 @@ function d2Ensure() {
 }
 
 const icFreshPaint = (el, marketDate) => { if (!el) return; const ok = !!marketDate && marketDate >= ndExpectedSession(ndNowIst()); el.style.color = ok ? 'var(--green)' : 'var(--red)'; el.style.borderColor = ok ? 'var(--green)' : 'var(--red)'; el.title = ok ? 'Up to date as of the last market close' : 'NOT up to date: the latest published close is ' + ndFmtDate(ndExpectedSession(ndNowIst())); };
+
+// Phone header (user 2026-12-31 UI review): the freshness lines live in a panel opened from the dot; the dot turns red when either line is late, a tap anywhere else closes the panel
+(function () {
+  const f = document.getElementById('ws-fresh'), dot = document.getElementById('ws-dot'); if (!f || !dot) return;
+  const upd = () => { dot.classList.toggle('bad', !!f.querySelector('.bad')); dot.style.visibility = f.children.length ? '' : 'hidden'; };
+  if (window.MutationObserver) new MutationObserver(upd).observe(f, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => { if (!f.contains(e.target) && !dot.contains(e.target)) f.classList.remove('open'); });
+  upd();
+})();
