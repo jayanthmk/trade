@@ -311,11 +311,32 @@ function p2ProjDraw(d, j) {
     + `<b>Stop-out floor:</b> if every open position closed on its own Supertrend line today (${j.positions_with_stop_line} of ${j.open_positions} have a green line), total P&amp;L would be about ${d2Signed(j.stop_out.pnl_if_all_hit_line)} (a further ${d2Signed(j.stop_out.extra_loss_if_all_hit_line)} from here, before any gap).<br>`
     + `<span style="color:var(--text-muted)">${(j.caveats || []).map(ndEsc).join(' ')} Simulated ${j.runs} runs on ${ndEsc(j.market_data_date)} data. Information only.</span>`;
 }
+// Performance sub-tabs (user 2026-12-31): Overview (equity, months, trade quality), Options & projection, Trades (contributors, by stock, comparison), Calendar & quarters
+const p2St = { tab: 'overview' };
+// Long lists on a phone (user 2026-12-31 UI review): a table of more than 20 rows shows its first 15 stacked cards with a 'Show all N' button; desktop and tablet are unchanged (the button and the row limit are phone-only CSS)
+function p2Long() {
+  document.querySelectorAll('#page-performance2 table.p2-table').forEach(t => {
+    const n = t.tBodies[0] ? t.tBodies[0].rows.length : 0; let b = t.nextElementSibling && t.nextElementSibling.classList.contains('p2-more') ? t.nextElementSibling : null;
+    if (n <= 20) { t.classList.remove('p2-long', 'p2-all'); if (b) b.remove(); return; }
+    t.classList.add('p2-long');
+    if (!b) { b = document.createElement('button'); b.className = 'd2-chip d2-chip-btn p2-more'; b.onclick = () => { t.classList.toggle('p2-all'); p2Long(); }; t.after(b); }
+    b.textContent = t.classList.contains('p2-all') ? 'Show fewer' : 'Show all ' + n + ' rows';
+  });
+}
+function p2Tab(name) {
+  if (name) p2St.tab = name;
+  const t = p2St.tab, pg = document.getElementById('page-performance2'); if (!pg) return;
+  p2Long();
+  pg.querySelectorAll('[data-ptab]').forEach(el => el.classList.toggle('p2-off', el.dataset.ptab !== t));
+  pg.querySelectorAll('#p2-tabs [data-p2tab]').forEach(b => { const on = b.dataset.p2tab === t; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+  const em = document.getElementById('p2-opt-empty');   // shown only when the Options tab is open and neither options panel has data for this workspace
+  if (em) { const has = ['p2-opt-panel', 'p2-proj-panel'].some(i => { const e = document.getElementById(i); return e && e.style.display !== 'none'; }); em.style.display = t === 'options' && !has ? '' : 'none'; }
+}
 function p2Ensure() {
-  const id = WS.id;
-  if (WS.data[id]) { p2Render(WS.data[id]); return; }
+  const id = WS.id, done = d => { p2Render(d); p2Tab(); setTimeout(p2Tab, 1200); };   // the options panels fill in after their own fetch, so the empty note is re-checked
+  if (WS.data[id]) { done(WS.data[id]); return; }
   if (!WS_ADAPTERS[id]) return;
-  wsLoad(id).then(p2Render).catch(e => console.error('Performance load error:', e));
+  wsLoad(id).then(done).catch(e => console.error('Performance load error:', e));
 }
 
 // ── ANALYSIS 2.0 (renders the active workspace's contract data) ──────────────

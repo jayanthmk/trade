@@ -1301,6 +1301,11 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
   .d2-panel-head { flex-wrap:wrap; gap:8px; }
 }
 
+/* Performance sub-tabs (user 2026-12-31 UI review): one section at a time; the KPI strip stays on every tab */
+.p2-off { display:none !important; }
+.p2-more { display:none; margin:8px 0 0; }
+@media (max-width: 640px) { #page-performance2 table.p2-long:not(.p2-all) tbody tr:nth-child(n+16) { display:none; } #page-performance2 .p2-more { display:inline-block; } }
+@media (max-width: 640px) { #page-performance2 table.p2-table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; } }
 /* phone header (user 2026-12-31 UI review): one 52px row (logo mark, six workspace buttons, freshness dot, refresh, theme) plus the tab row, about 98px instead of 143px;
    the two freshness lines open from the dot as a panel */
 .ws-dot { display:none; }
@@ -1441,7 +1446,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div class="d2-kpi"><div class="d2-label">Closed trades</div><div class="d2-value" id="p2-k-closed">—</div><div class="d2-note">FY to date</div></div>
   </section>
 
-  <div class="d2-layout">
+  <div class="ndm-tabs" id="p2-tabs" role="tablist" aria-label="Performance sections" style="margin-bottom:13px">
+    <button class="ndm-tab active" role="tab" data-p2tab="overview" onclick="p2Tab('overview')">Overview</button>
+    <button class="ndm-tab" role="tab" data-p2tab="options" onclick="p2Tab('options')">Options &amp; projection</button>
+    <button class="ndm-tab" role="tab" data-p2tab="trades" onclick="p2Tab('trades')">Trades</button>
+    <button class="ndm-tab" role="tab" data-p2tab="calendar" onclick="p2Tab('calendar')">Calendar &amp; quarters</button>
+  </div>
+
+  <div class="d2-layout" data-ptab="overview">
     <section class="d2-panel">
       <div class="d2-panel-head">
         <div><div class="d2-title">Equity curve</div><div class="d2-hint">Starting capital + cumulative P&amp;L (realised + unrealised) · unaffected by deposits</div></div>
@@ -1455,12 +1467,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </section>
   </div>
 
-  <section class="d2-panel" id="p2-opt-panel" style="display:none">
+  <div class="a2-pending" id="p2-opt-empty" data-ptab="options" style="display:none">Options performance and the equity projection are not available for this workspace.</div>
+  <section class="d2-panel" id="p2-opt-panel" data-ptab="options" style="display:none">
     <div class="d2-panel-head"><div><div class="d2-title" id="p2-opt-title">Options performance</div></div></div>
     <div class="p2-body" id="p2-opt-body"></div>
   </section>
 
-  <section class="d2-panel" id="p2-proj-panel" style="display:none">
+  <section class="d2-panel" id="p2-proj-panel" data-ptab="options" style="display:none">
     <div class="d2-panel-head">
       <div><div class="d2-title">Equity projection · next 12 months</div><div class="d2-hint" id="p2-proj-hint">Total P&amp;L (realised + unrealised) from today's book and sizing, simulated from the backtest trades</div></div>
       <div class="d2-filters" id="p2-proj-tabs"></div>
@@ -1469,11 +1482,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div class="p2-body"><table class="p2-table" id="p2-proj-table"></table><div class="d2-title" style="margin:16px 0 6px;font-size:13px">Sizing and capital assumptions</div><table class="p2-table" id="p2-proj-size"></table><div class="d2-note" id="p2-proj-note" style="margin-top:12px"></div></div>
   </section>
 
-  <div class="p2-grid3" id="p2-grid3" style="grid-template-columns:1fr 1fr">
-    <section class="d2-panel">
+
+    <section class="d2-panel" data-ptab="overview" style="margin-top:13px">
       <div class="d2-panel-head"><div><div class="d2-title">Trade quality</div><div class="d2-hint">Closed-trade statistics · not live positions</div></div></div>
       <table class="p2-table" id="p2-quality"></table>
     </section>
+
+  <div class="p2-grid3" id="p2-grid3" data-ptab="trades" style="grid-template-columns:1fr 1fr">
     <section class="d2-panel" id="p2-compare-panel" style="display:none">
       <div class="d2-panel-head"><div><div class="d2-title">Workspace comparison</div><div class="d2-hint">Compare broker workspaces without mixing live open-book values</div></div></div>
       <table class="p2-table" id="p2-compare"></table>
@@ -1485,12 +1500,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </section>
   </div>
 
-  <section class="d2-panel" id="p2-bystock-panel" style="margin-top:13px;display:none">
+  <section class="d2-panel" id="p2-bystock-panel" data-ptab="trades" style="margin-top:13px;display:none">
     <div class="d2-panel-head"><div><div class="d2-title">Closed trades by stock</div><div class="d2-hint" id="p2-bystock-hint">Every closed round trip, grouped by stock</div></div></div>
     <div class="p2-body"><div class="d2-note" id="p2-bystock-sum" style="margin-bottom:8px">—</div><table class="p2-table" id="p2-bystock"></table></div>
   </section>
 
-  <div class="d2-layout" style="margin-top:13px">
+  <div class="d2-layout" data-ptab="calendar" style="margin-top:13px">
     <section class="d2-panel">
       <div class="d2-panel-head">
         <div><div class="d2-title">P&amp;L calendar</div><div class="d2-hint">Realised P&amp;L per day (closed trades, by exit date)</div></div>
@@ -4416,7 +4431,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/04-dashboard.js?v=25c12208"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=e23d84c9"></script>
-<script src="js/07-performance-analysis.js?v=1527d3e7"></script>
+<script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=26c9ba24"></script>
