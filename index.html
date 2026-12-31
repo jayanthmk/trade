@@ -905,7 +905,20 @@ tr.cc-det td { background:var(--surface2); white-space:normal !important; paddin
 #cc-root .p2-table th, #cc-root .p2-table td { padding-left:10px; padding-right:10px; }
 .nd-blotter thead th, .p2-table th, .a2-t th, .d2-attn-drawer th { text-transform:none; letter-spacing:.005em; font-size:var(--fs-xs); }
 #cc-root .cc-dim td { opacity:.8; } #cc-root .cc-act td:first-child { box-shadow:inset 3px 0 0 var(--accent); }
-@media (max-width: 720px) { .d2-act-row { grid-template-columns:1fr; } .d2-act-st { text-align:left; max-width:none; } }
+.d2-act-sum { display:none; }
+@media (max-width: 720px) {
+  .d2-act-row { grid-template-columns:minmax(0,1fr) auto; row-gap:0; padding:0; cursor:pointer; }
+  .d2-act-row > .d2-act-lab { grid-column:1; padding:12px 0 12px 14px; min-width:0; }
+  .d2-act-row > .d2-act-lab > span { display:none; }
+  .d2-act-row > .d2-act-sum { display:flex; align-items:center; gap:8px; grid-column:2; padding:12px 14px 12px 8px; font-size:var(--fs-sm); color:var(--text-secondary); text-align:right; min-width:0; max-width:210px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .d2-act-sum.sell { color:var(--red); } .d2-act-sum.blk { color:var(--amber); }
+  .d2-act-sum::after { content:'›'; font-size:18px; line-height:1; color:var(--text-muted); transform:rotate(90deg); transition:transform .15s; flex:none; }
+  .d2-act-row.open > .d2-act-sum::after { transform:rotate(-90deg); }
+  .d2-act-row > .d2-act-chips, .d2-act-row > .d2-act-st { display:none; grid-column:1 / -1; padding:0 14px 12px; }
+  .d2-act-row.open > .d2-act-chips { display:flex; } .d2-act-row.open > .d2-act-st { display:block; text-align:left; max-width:none; }
+  .d2-act-row.open > .d2-act-lab > span { display:block; }
+  .d2-act-row.open { padding-bottom:0; }
+}
 .d2-layout { display:grid; grid-template-columns:1.55fr 1fr; gap:13px; }
 .d2-panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md); overflow:hidden; }
 .d2-panel-head { display:flex; align-items:center; justify-content:space-between; padding:12px 15px; border-bottom:1px solid var(--border); gap:10px; flex-wrap:wrap; }
@@ -4434,7 +4447,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=26c9ba24"></script>
+<script src="js/10-today.js?v=786b9a64"></script>
 <script src="js/11-momentum.js?v=c07e8d2d"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=3ed9834c"></script>

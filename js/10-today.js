@@ -160,3 +160,33 @@ function n500Alert() {
   if (el.nextElementSibling !== target) target.parentNode.insertBefore(el, target);
   el.innerHTML = n500Html();
 }
+
+// ── Phone: one line per Today row (user 2026-12-31 UI review) ──
+// On a phone each strategy row shows its code, name and a short summary on one line; a tap opens the chips and the status text (CSS under 721px; on wider screens the rows are unchanged).
+// The summary comes from the row's own chips (a few short chips joined, else the count, red when any chip is a sell, amber when blocked) or its status text.
+function todayFoldRow(row) {
+  let s = row.querySelector(':scope > .d2-act-sum');
+  if (!s) { s = document.createElement('span'); s.className = 'd2-act-sum'; const lab = row.querySelector(':scope > .d2-act-lab'); if (lab) lab.after(s); else row.prepend(s); }
+  const chips = row.querySelector(':scope > .d2-act-chips'), st = row.querySelector(':scope > .d2-act-st');
+  const cs = chips ? [...chips.querySelectorAll('.d2-ch')] : [], joined = cs.map(c => c.textContent.trim().replace(/\s+/g, ' ')).join(' · ');
+  const stT = st ? st.textContent.trim().replace(/\s+/g, ' ') : '', plain = chips ? chips.textContent.trim().replace(/\s+/g, ' ') : '';
+  let txt = cs.length ? (cs.length <= 4 && joined.length <= 34 ? joined : cs.length + (cs.length === 1 ? ' item' : ' items')) : (plain && plain.length <= 28 ? plain : stT.split(' · ')[0] || plain.slice(0, 28));
+  if (/\+\d+ more/.test(plain) && stT) txt = stT.split(' · ').slice(0, 2).join(' · ');   // a capped chip list ('+12 more buys') is summarised by its own status line, not the chip count
+  if (!txt) txt = '—';
+  const cls = 'd2-act-sum' + (cs.some(c => c.classList.contains('sell')) ? ' sell' : cs.some(c => c.classList.contains('blk')) ? ' blk' : '');
+  if (s.textContent !== txt) s.textContent = txt;
+  if (s.className !== cls) s.className = cls;
+}
+const TODAY_FOLD_IN = ['d2-act-body', 'ic-today', 'mc-today'];
+function todayFold() { document.querySelectorAll('#d2-act-body .d2-act-row, #ic-today .d2-act-row, #mc-today .d2-act-row').forEach(todayFoldRow); }
+(function () {
+  TODAY_FOLD_IN.map(id => document.getElementById(id)).filter(Boolean).forEach(body => {
+    if (window.MutationObserver) new MutationObserver(() => todayFold()).observe(body, { childList: true, subtree: true, characterData: true });
+    body.addEventListener('click', e => {
+      if (window.innerWidth > 720) return;
+      const row = e.target.closest('.d2-act-row'); if (!row || e.target.closest('.d2-ch, a, button')) return;
+      row.classList.toggle('open');
+    });
+  });
+  todayFold();
+})();
