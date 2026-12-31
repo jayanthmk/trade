@@ -13,7 +13,7 @@
       "BE"
     ],
     "exclude_series_note": "BZ (trade-to-trade, surveillance) and SME stocks are left out until the user decides",
-    "refetch_days": 7
+    "refetch_days": 30
   },
   "broker": "MC",
   "strategy": {
