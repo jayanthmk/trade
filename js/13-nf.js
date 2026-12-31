@@ -7,6 +7,16 @@ const NF_COL = { 10: '#14b8a6', 20: '#f59e0b', 50: '#3b82f6', 100: '#a855f7', 20
 const nfNum = (v, d) => v == null ? '–' : v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
 const nfPct = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
 const nfSw = n => '<i class="nf-sw" style="background:' + NF_COL[n] + '"></i>';
+// Every workspace refresh also runs scripts/nf_market_refresh.py (user 2026-12-31), which stamps nf-live/data/market_refresh.json; show that time next to the data date and on both market panels
+async function nfStamp() {
+  try {
+    const r = await fetch('nf-live/data/market_refresh.json?t=' + Date.now()); if (!r.ok) return;
+    const m = await r.json(), t = m.refreshed_at, hm = t.slice(11, 16) + ' IST', stale = Object.values(m.ok || {}).some(v => !v);
+    const txt = 'refreshed ' + ndFmtDate(t.slice(0, 10)) + ' ' + hm + ' · ' + wsAgo(t) + (stale ? ' · a part failed' : '');
+    const asof = document.getElementById('nf-asof'); if (asof && nfSt.j) asof.textContent = 'Close of ' + ndFmtDate(nfSt.j.as_of) + ' · ' + txt;
+    [['d2-nifty', 'nifty'], ['d2-metals', 'metals']].forEach(([id, k]) => { const ti = document.querySelector('#' + id + ' .d2-title'); if (!ti) return; let sp = ti.querySelector('.nf-stamp'); if (!sp) { sp = document.createElement('span'); sp.className = 'nf-stamp'; sp.style.cssText = 'font-weight:400;font-size:11px;color:var(--text-muted);margin-left:10px'; ti.appendChild(sp); } sp.textContent = 'data of ' + ndFmtDate((m.as_of || {})[k] || '') + ' · ' + txt; });
+  } catch (e) { /* the stamp is optional */ }
+}
 async function nfEnsure(force) {
   const root = document.getElementById('nf-root'); if (!root) return;
   try {
@@ -16,6 +26,7 @@ async function nfEnsure(force) {
     }
     nfRender();
     d2RenderNifty(); d2RenderMetals();   // market data panels live on this page (user 2026-12-31)
+    nfSt.stamped = true; nfStamp();
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the NF data.</b><br>' + ndEsc(e.message) + ' — run python nf-live/scripts/refresh_nf.py to generate it.</div>'; }
 }
 function nfSetRange(r) { nfSt.range = r; nfRender(); }
@@ -61,6 +72,7 @@ function nfChart(J) {
 function nfRender() {
   const root = document.getElementById('nf-root'), J = nfSt.j; if (!root || !J) return;
   const asof = document.getElementById('nf-asof'); if (asof) asof.textContent = 'Close of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at);
+  if (nfSt.stamped) nfStamp();
   const S = J.state, T = J.tranches, openN = J.open_tranches, below = S.filter(s => s.below), chg = (J.close / J.prev_close - 1) * 100, ev = J.latest_events || [];
   const near = S.slice().sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct))[0];
   const kpi = (l, v, sub, cls) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value"' + (cls ? ' style="color:var(--' + cls + ')"' : '') + '>' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';

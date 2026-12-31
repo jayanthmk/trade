@@ -1,0 +1,13 @@
+{
+ "refreshed_at": "2026-12-31T13:28:57+05:30",
+ "ok": {
+  "candles": true,
+  "nifty": true,
+  "metals": true
+ },
+ "as_of": {
+  "candles": "2026-12-30",
+  "nifty": "2026-12-30",
+  "metals": "2026-12-30"
+ }
+}

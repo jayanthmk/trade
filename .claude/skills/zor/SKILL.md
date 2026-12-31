@@ -25,6 +25,7 @@ Replaces running `/opr az`, `/az-option-check` and `/az-option-v2-signal` separa
 Run `python az-live/scripts/option_exit_signals.py` and `python az-live/scripts/option_v2_signal.py`. Say `market_data_date` and the live-prices time. The engine reads the last COMPLETED daily bar, so entry / hedge / release signals do not move intraday; a forming bar is `/option-scan` (separate, optional, heavier).
 
 ## Step 5: push (only after a real pull)
+**NF market data (user 2026-12-31, every refresh):** run `python scripts/nf_market_refresh.py` (NF candles, Nifty direction, Gold and silver, one stamp; ~15 s, a failure never blocks) and stage `nf-live/data/nf_chart.json`, `nifty_trend.json`, `metals_trend.json`, `market_refresh.json` with the refresh, so the NF page shows the refresh time. 
 Standing permission (data refresh): stage ONLY `az-live/data/cc_positions.json`, `cc_live_prices.json`, `cc_live_ohlc.json`, `cc_gtts.json`, `gtt_scan.json`, `cc_orders_today.json` (if changed), `option_scan.json`, `az-live/covered_call_signals.json`, `az-live/data/guardrails.json`, `option_trades_v2.json`. Never code, skills, `.playwright-mcp/`, or other engine files (`ha_*`, `cc_tags`, `st_distance`, `wheel_state`: `git checkout --` them). Message `AZ option prices <HH:MM IST>`. Never push while a guardrail BLOCK is open.
 
 ## Report (one screen, AZ only)
