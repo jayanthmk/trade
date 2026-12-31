@@ -89,13 +89,13 @@ def main():
             lot = (sig.get(s) or {}).get("lot")
             held = (hold.get(s) or {}).get("qty", 0)
             row.update({"lot": lot, "held": held, "avg_cost": (hold.get(s) or {}).get("avg_cost"),
-                        "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"])})
+                        "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10))})
             wheel.append(row)
     etfs.sort(key=lambda r: r["symbol"])
     wheel.sort(key=lambda r: r["symbol"])
     asof = max([r["latest_date"] for r in etfs + wheel] or [""])
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "source": "price feed, daily closes", "as_of": asof, "ema_days": n,
-           "holdings_as_of": hold_asof, "rules": {k: R[k] for k in ("etf_buy_tiers", "wheel_bands", "call_otm_pct")}, "missing": missing,
+           "holdings_as_of": hold_asof, "rules": {k: R[k] for k in ("etf_buy_tiers", "wheel_bands", "wheel_denominator", "call_otm_pct")}, "missing": missing,
            "etf_buy_total_rs": sum(r["buy_rs"] or 0 for r in etfs),
            "wheel_buy_total_rs": round(sum(r["plan"]["rs"] for r in wheel)), "etfs": etfs, "wheel": wheel}
     (ROOT / "data" / "ic_ema.json").write_text(json.dumps(out, separators=(",", ":")))

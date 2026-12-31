@@ -87,11 +87,11 @@ def main():
         wheel.append({"symbol": s,  "latest_date": d[-1], "close": c[-1], "ema": None if em is None else round(em, 2),
                       "depth_pct": None if depth is None else round(depth, 2), "below": below, "days_below": days, "enough_history": em is not None,
                       "stale": (today - date.fromisoformat(d[-1])).days > R["stale_after_days"], "sessions": len(c), "lot": lot, "held": held,
-                      "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"]),
+                      "plan": wheel_plan(held, lot, c[-1], depth if below else None, R["wheel_bands"], R.get("wheel_denominator", 10)),
                       "series": {"d": d[k:], "c": c[k:], "e": [None if v is None else round(v, 2) for v in e[k:]]}})
     asof = max([r["latest_date"] for r in wheel] or [""])
     out = {"info_only": True, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "source": "price feed, daily closes", "as_of": asof, "ema_days": n,
-           "rules": {k: R[k] for k in ("wheel_bands", "call_otm_pct")}, "missing": missing,
+           "rules": {k: R[k] for k in ("wheel_bands", "wheel_denominator", "call_otm_pct")}, "missing": missing,
            "wheel_buy_total_rs": round(sum(r["plan"]["rs"] for r in wheel)), "wheel": wheel}
     (ROOT / "data" / "az_wheel.json").write_text(json.dumps(out, separators=(",", ":")))
     st = lambda k: sum(r["plan"]["status"] == k for r in wheel)  # noqa: E731

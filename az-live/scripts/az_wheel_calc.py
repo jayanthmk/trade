@@ -2,7 +2,7 @@
 
 User 2026-12-30. Two kinds of stock, both flagged when the latest close is strictly below its 50-day EMA (depth = (1 - close / EMA) x 100, not rounded):
  - the two long-term ETFs (NIFTYIETF, GOLDBEES): a rupee amount by depth (same tiers as the MF workspace; boundaries belong to the lower tier);
- - every other dividend stock (wheel): a fraction of ONE F&O lot per week by depth (5% = 1/10, 10% = 2/10, 15% = 3/10, 20% or more = 4/10; a depth between two steps takes the lower one),
+ - every other dividend stock (wheel): a fraction of ONE F&O lot per week by depth (twentieths from 2026-12-31: 5% = 1/20, 7.5% = 2/20 ... 20% = 7/20, 22.5% or more = 8/20; a depth between two steps takes the lower one),
    whole shares rounded down, at least 1, never more than the shares still missing to one full lot; no buy once a full lot is held.
 EMA seed = plain average of the first n closes, then the recursive EMA (the same convention as the MF and NF workspaces; each workspace keeps its own copy).
 """
@@ -35,26 +35,26 @@ def state(closes, emas):
     return e, (1 - c / e) * 100, c < e, days
 
 
-def wheel_tenths(depth, bands):
-    """Tenths of a lot for a depth. bands = [{from_pct, tenths}] ascending; the highest band whose from_pct is reached wins, 0 below the first."""
+def wheel_parts(depth, bands):
+    """Parts of a lot for a depth. bands = [{from_pct, parts}] ascending; the highest band whose from_pct is STRICTLY exceeded wins (user 2026-12-31: more than 5% below the EMA), 0 otherwise."""
     t = 0
     if depth is None:
         return 0
     for b in bands:
-        if depth >= b["from_pct"]:
-            t = b["tenths"]
+        if depth > b["from_pct"]:
+            t = b["parts"]
     return t
 
 
-def wheel_plan(held, lot, price, depth, bands):
-    """Weekly buy for a wheel stock -> dict(status, tenths, shares, rs, to_lot). status: no_lot | full | wait | buy."""
+def wheel_plan(held, lot, price, depth, bands, den=10):
+    """Weekly buy for a wheel stock -> dict(status, parts, den, shares, rs, to_lot); parts/den of ONE lot (flat 1/10 from 2026-12-31). status: no_lot | full | wait | buy."""
     if not lot:
-        return {"status": "no_lot", "tenths": 0, "shares": 0, "rs": 0, "to_lot": None}
+        return {"status": "no_lot", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": None}
     to_lot = max(0, lot - (held or 0))
     if to_lot == 0:
-        return {"status": "full", "tenths": 0, "shares": 0, "rs": 0, "to_lot": 0}
-    tenths = wheel_tenths(depth, bands)
-    if tenths == 0:
-        return {"status": "wait", "tenths": 0, "shares": 0, "rs": 0, "to_lot": to_lot}
-    shares = min(to_lot, max(1, math.floor(lot * tenths / 10)))
-    return {"status": "buy", "tenths": tenths, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}
+        return {"status": "full", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": 0}
+    parts = wheel_parts(depth, bands)
+    if parts == 0:
+        return {"status": "wait", "parts": 0, "den": den, "shares": 0, "rs": 0, "to_lot": to_lot}
+    shares = min(to_lot, max(1, math.floor(lot * parts / den)))
+    return {"status": "buy", "parts": parts, "den": den, "shares": shares, "rs": round(shares * price, 2), "to_lot": to_lot}

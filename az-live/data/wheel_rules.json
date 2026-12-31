@@ -18,21 +18,10 @@
   "wheel_bands": [
    {
     "from_pct": 5,
-    "tenths": 1
-   },
-   {
-    "from_pct": 10,
-    "tenths": 2
-   },
-   {
-    "from_pct": 15,
-    "tenths": 3
-   },
-   {
-    "from_pct": 20,
-    "tenths": 4
+    "parts": 1
    }
   ],
-  "wheel_bands_basis": "same as IC and ND"
+  "wheel_bands_basis": "flat 1/10 of ONE F&O lot per week while the close is MORE than 5% below the 50-day EMA (strictly: exactly 5.0% buys nothing); user 2026-12-31, replaces the tenths ladder (5/10/15/20%) and the twentieths ladder tried the same day; whole shares rounded down, at least 1, capped at the shares still missing to one lot; no buy once a full lot is held",
+  "wheel_denominator": 10
  }
 }

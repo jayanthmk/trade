@@ -31,7 +31,7 @@ function azwInfo(r, call, J) {
       }
       return { st: 'sell', rank: 1, txt: '<b style="color:var(--amber)">Full lot: sell ' + lots + ' call lot' + (lots === 1 ? '' : 's') + '</b> · about ' + otm + '% out of the money = ' + icNum(r.close * (1 + otm / 100), 0) + ' or the next strike above' };
     }
-    return { st: 'build', rank: 3, txt: pl.status === 'buy' ? '<b style="color:var(--red)">Buy ' + pl.shares.toLocaleString('en-IN') + ' sh</b> (' + pl.tenths + '/10 of a lot) · ' + rs(pl.rs) + ' · lot ' + Math.round((r.held + pl.shares) / r.lot * 100) + '% after' : '<span class="icx-dim">Wait: not 5% below the EMA</span>' };
+    return { st: 'build', rank: 3, txt: pl.status === 'buy' ? '<b style="color:var(--red)">Buy ' + pl.shares.toLocaleString('en-IN') + ' sh</b> (' + pl.parts + '/' + pl.den + ' of a lot) · ' + rs(pl.rs) + ' · lot ' + Math.round((r.held + pl.shares) / r.lot * 100) + '% after' : '<span class="icx-dim">Wait: not more than 5% below the EMA</span>' };
 }
 // Today panel (AZ): the wheel's own to-dos, same rows the page shows
 function azwToday() {
@@ -53,9 +53,9 @@ function azwRender() {
     return;
   }
   let h = tabs + '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">This week\'s wheel buys</div><div class="d2-hint">' + (buys.length
-    ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + rs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is 5% or more below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';
+    ? 'A fraction of one lot per stock, by how far it sits below its ' + J.ema_days + '-day EMA, until a full lot is held. ' + rs(J.wheel_buy_total_rs) + ' in total.' : 'No wheel stock is more than 5% below its ' + J.ema_days + '-day EMA, so nothing to buy this week.') + '</div></div></div>';
   if (buys.length) h += '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th>Depth</th><th>Fraction</th><th>Buy (shares)</th><th>Value</th><th>Lot after</th></tr></thead><tbody>'
-    + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td>' + r.depth_pct.toFixed(1) + '% below</td><td>' + r.plan.tenths + '/10 of a lot</td><td>' + r.plan.shares.toLocaleString('en-IN')
+    + buys.slice().sort((a, b) => b.depth_pct - a.depth_pct).map(r => '<tr><td class="txt"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b></td><td>' + r.depth_pct.toFixed(1) + '% below</td><td>' + r.plan.parts + '/' + r.plan.den + ' of a lot</td><td>' + r.plan.shares.toLocaleString('en-IN')
     + '</td><td>' + rs(r.plan.rs) + '</td><td>' + Math.round((r.held + r.plan.shares) / r.lot * 100) + '%</td></tr>').join('') + '</tbody></table></div>';
   h += '</section><div class="mf-range icx-stages" role="group" aria-label="Wheel stage">' + stages.map(s => '<button class="d2-chip d2-chip-btn' + (s[0] === azw.stage ? ' mf-on' : '') + '" onclick="azwStage(\'' + s[0] + '\')" aria-pressed="' + (s[0] === azw.stage) + '">' + s[1] + ' <b>' + cnt(s[0]) + '</b></button>').join('') + '</div>';
   const list = R.filter(x => azw.stage === 'all' || x.st === azw.stage).sort((a, b) => a.rank - b.rank || (b.r.lot ? b.r.held / b.r.lot : 0) - (a.r.lot ? a.r.held / a.r.lot : 0) || a.r.symbol.localeCompare(b.r.symbol));

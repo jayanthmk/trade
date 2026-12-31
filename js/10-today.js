@@ -18,7 +18,7 @@ function todayAzWheel() {
   if (!T) { w.innerHTML = todayNone('Loading the wheel…'); if (!todayAsked.azw) { todayAsked.azw = 1; azwLoad().then(() => todayRefresh()).catch(() => { w.innerHTML = todayNone('Wheel data not available'); }); } return; }
   const n = T.breach.length + T.sell.length + T.buys.length;
   w.innerHTML = n ? T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
-    + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing to buy or sell on the wheel');
+    + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.parts}/${r.plan.den} of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('') : todayNone('Nothing to buy or sell on the wheel');
   document.getElementById('d2-r-whl-s').textContent = n ? `${n} to act on` : '';
   window._azwN = n;
 }
@@ -36,7 +36,7 @@ function todayOpt() {
     if (!T) return { loaded: false, n: 0, html: todayNone('Loading the wheel…'), st: '' };
     const go = "todayGoWheel()";
     pre = T.breach.map(r => todayChip('sell', `${r.symbol} call breached`, 'Roll out or let it go', go)).join('') + T.sell.map(r => todayChip('', `${r.symbol} sell call`, 'Full lot held: sell a call about 5% out of the money', go)).join('')
-      + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.tenths}/10 of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('');
+      + T.buys.map(r => todayChip('', `${r.symbol} ×${r.plan.shares}`, `Wheel buy: ${r.plan.parts}/${r.plan.den} of a lot, ${r.depth_pct.toFixed(1)}% below its 50-day EMA`, go)).join('');
     n += T.breach.length + T.sell.length + T.buys.length;
   }
   return { loaded: true, n, html: pre + (hit.length ? hit.map(([k, l]) => todayChip(k === 'exit' ? 'sell' : '', `${l} ${N[k]}`, `Open the ${l} tab on the Options page`, `todayGoOpt('${k}')`)).join('') : (pre ? '' : todayNone(nd ? 'Nothing to do on the wheel or the open option legs' : 'Nothing flagged on the option legs'))), st: hit.length ? `${n} stock${n === 1 ? '' : 's'} flagged` : '' };
