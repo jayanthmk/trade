@@ -245,28 +245,6 @@ def pending_deposit(L):
     return sum(d["amount"] for d in L["deposits"] if d["amount"] > 0 and d.get("note") != "initial sleeve capital" and not d.get("deployed"))
 
 
-N500_FILE = ROOT / "market-data" / "n500_regime.json"
-
-
-def buy_gate(buys, as_of):
-    """Market gate (user 2026-12-31, all three sleeves): while the Nifty 500 closes below its 200-day EMA no NEW stock is bought (and no fresh money is deployed) until it reclaims the EMA;
-    the rank-based sells stay on. Reads market-data/n500_regime.json (scripts/n500_regime.py, run by every refresh). A missing or stale (over 5 days) file does NOT block: it is reported in
-    the gate so the page can say the state is unknown. Returns (buys_to_show, gate_dict)."""
-    try:
-        j = json.loads(N500_FILE.read_text())
-    except Exception:
-        return buys, {"blocked": False, "state": "unknown", "reason": "n500_regime.json missing: run scripts/n500_regime.py", "would_buy": []}
-    age = (as_of.date() - datetime.strptime(j["as_of"], "%Y-%m-%d").date()).days if as_of is not None else 0
-    stale = age > 5
-    blocked = j.get("state") == "below" and not stale
-    gate = {"blocked": blocked, "state": "unknown" if stale else j.get("state"), "n500_as_of": j.get("as_of"), "since": j.get("since"), "close": j.get("close"), "ema200": j.get("ema200"),
-            "vs_ema_pct": j.get("vs_ema_pct"), "stale": stale,
-            "reason": ("Nifty 500 closed below its 200 EMA: no new buys until it reclaims the EMA; sells continue" if blocked else
-                       ("n500_regime.json is %d days old: run scripts/n500_regime.py, the gate is not applied" % age if stale else "Nifty 500 above its 200 EMA"))}
-    gate["would_buy"] = list(buys) if blocked else []
-    return ([] if blocked else buys), gate
-
-
 def deploy_list(broker, keeps, buys, rows, sleeve_pos):
     """Deploy fresh money (user 2026-12-29): after the normal sells and buys, split the undeployed deposit equally in rupees across every stock in the book
     (kept holdings and new buys), whole shares, never into a stock being sold. Winners stay bigger: this scales the book, it does not average down.
@@ -412,7 +390,6 @@ def run(broker, raw, as_of_arg):
             keeps.append({"symbol": s, "rank": rk})
     kept = {k["symbol"] for k in keeps}
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
-    buys, gate = buy_gate(buys, as_of)
     top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
     sector, name = sector_name_maps(broker)
     cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n   # compounding slots: the sleeve's value now / 20
@@ -426,11 +403,9 @@ def run(broker, raw, as_of_arg):
                     "close": round(rows[s]["close"], 2), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
-    if gate["blocked"]:    # fresh money waits too: deploying it would be buying
-        dep = {**dep, "rows": [], "each_rs": 0, "leftover_rs": dep.get("pending_rs", 0), "blocked": True}
     sleeve = {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "slot_pct": round(100 / hold_n, 1), "deployed_rs": round(used), **binfo,
               "deployed_pct": round(100 * used / cap, 1), "cash_rs": round(cap - used), "over_slot": [x["symbol"] for x in sug if x["value"] > slot]}
-    out = {"info_only": True, "buy_gate": gate, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
+    out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "universe": desc,
            "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked), "as_of": str(as_of.date()), "rebalance_day": is_rebalance_day(as_of.date()),
            "rule": RULE, "holdings_file_found": pf_file.exists(), "held": held, "sleeve_positions": sleeve_pos,
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "qty": bq[s]} for s in buys],
@@ -683,7 +658,6 @@ def run_roc(raw, as_of_arg):
             keeps.append({"symbol": s, "rank": rk})
     kept = {k["symbol"] for k in keeps}
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
-    buys, gate = buy_gate(buys, as_of)
     flag_syms = sorted(set(held) | {x for x in ranked if rows[x]["rank"] <= sell_rank})
     flags = move_flags(raw, flag_syms, as_of)
     sector, name = sector_name_maps(broker)
@@ -694,13 +668,11 @@ def run_roc(raw, as_of_arg):
                 "watch": watch.get(s)}
     bq, binfo = size_buys(buys, rows, sleeve_pos, sells, slot)
     dep = deploy_list(broker, keeps, buys, rows, sleeve_pos)
-    if gate["blocked"]:    # fresh money waits too: deploying it would be buying
-        dep = {**dep, "rows": [], "each_rs": 0, "leftover_rs": dep.get("pending_rs", 0), "blocked": True}
     sug, used = [], 0.0
     for s in ranked[:hold_n]:
         q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
         sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
-    out = {"info_only": True, "buy_gate": gate, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
+    out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
            "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
            "held": held, "sleeve_positions": sleeve_pos,
            "sleeve": {"capital": round(cap), "base": SLEEVE_CAPITAL[broker], "positions": hold_n, "slot_rs": round(slot), "deployed_rs": round(used), "cash_rs": round(cap - used), **binfo,

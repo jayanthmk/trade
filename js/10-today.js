@@ -62,13 +62,12 @@ async function todayMom() {
   const { j, hol } = window._todayMom, st = document.getElementById('d2-r-mom-s'); let n = 0;
   if (!j) { m.innerHTML = todayNone('No ranking yet: run /mom-rank'); if (st) st.textContent = ''; return; }
   const rb = momRebal(hol), go = "document.querySelector('.app-header .nav-tab[data-page=momentum]').click()", SP = j.sleeve_positions || {}, cap = 8;
-  const sells = j.sell || [], gate = (j.buy_gate || {}).blocked, buys = gate ? [] : (j.buy || []);   // gate: Nifty 500 under its 200 EMA = no new buys (user 2026-12-31)
+  const sells = j.sell || [], buys = j.buy || [];
   if (rb.days > 6) m.innerHTML = todayNone(`Next rebalance ${momDay(rb.last)} (${rb.days} days)`);
   else {
     n = sells.length + buys.length;
     m.innerHTML = (sells.map(x => todayChip('sell', `${x.symbol}${(SP[x.symbol] || {}).qty ? ' ×' + SP[x.symbol].qty : ''}`, x.reason || 'Ranked below the sell line', go)).join('')
-      + (gate ? '<span class="d2-none-chip" title="' + ndEsc(j.buy_gate.reason || '') + '">Buys on hold: Nifty 500 below its 200 EMA (' + (j.buy_gate.would_buy || []).length + ' waiting)</span>' : '')
-      + buys.slice(0, cap).map(b => todayChip('', `${b.symbol}${b.qty ? ' ×' + b.qty : ''} #${b.rank}`, `Rank ${b.rank}, score ${b.score}, close ${b.close}`, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more buys</span>` : '')) || todayNone(gate ? 'No sells · buys on hold: Nifty 500 is below its 200 EMA' : 'No sells or buys: the sleeve matches the ranking');
+      + buys.slice(0, cap).map(b => todayChip('', `${b.symbol}${b.qty ? ' ×' + b.qty : ''} #${b.rank}`, `Rank ${b.rank}, score ${b.score}, close ${b.close}`, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more buys</span>` : '')) || todayNone('No sells or buys: the sleeve matches the ranking');
   }
   if (st) st.textContent = n ? `${sells.length} to sell · ${buys.length} to buy · ranked ${ndFmtDate(j.as_of)}` : '';
   if (window._d2Sum) { window._d2Sum.mom = n; try { d2ActSummary(); } catch (e) {} }
@@ -124,11 +123,11 @@ async function mcToday() {
   if (!j) { todayPanel('mc-today', [todayRow(todayCode('MI') + 'Weekly ROC', 'Rank Thursday close, orders for Friday\'s open', todayNone('No ranking yet: run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc)'), '')], 0, ''); return; }
   const rb = momRebalWeek(hol), sl = j.sleeve || {}, SP = j.sleeve_positions || {}, px = {}; (j.table || []).forEach(r => px[r.symbol] = r.close);
   const fresh = j.as_of >= momIso(rb.last) || (rb.placing ? false : j.as_of >= momIso(momAdd(rb.last, -7)));
-  const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), gate = (j.buy_gate || {}).blocked, buys = gate ? [] : (j.buy || []), cap = 12;
+  const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), buys = j.buy || [], cap = 12;
   const when = rb.placing ? `Weekend: place the orders for ${momDay(rb.order)} open` : rb.days === 0 ? 'Rebalance day: rank after the close' : `Next weekly rebalance ${momDay(rb.last)} (${rb.days} day${rb.days === 1 ? '' : 's'})`;
   const stale = rb.placing && j.as_of < momIso(rb.last) ? ' · ranking is from ' + ndFmtDate(j.as_of) + ', re-run it first' : ' · ranked ' + ndFmtDate(j.as_of) + (j.week_end ? ' (week-end)' : ' (interim look)');
   const sellChips = sells.length ? sells.map(s => todayChip('sell', `${s.symbol}${s.qty ? ' ×' + s.qty : ''}`, s.reason, goMom)).join('') : todayNone(Object.keys(SP).length ? 'No sells: every holding is inside the top ' + (j.rule || {}).sell_below_rank : 'No sleeve holdings yet');
-  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone(gate ? `Buys on hold: Nifty 500 is below its 200 EMA (${(j.buy_gate.would_buy || []).length} waiting)` : 'Sleeve is full');
+  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
   const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
     todayRow(todayCode('MI') + 'Weekly ROC rebalance', 'Rank Thursday close, orders for Friday\'s open', todayNone(when), stale.replace(/^ · /, '')),
@@ -147,9 +146,9 @@ function n500Html() {
   const j = n500St.j; if (!j) { n500Ensure(); return ''; }
   const below = j.state === 'below', d = x => new Date(x + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const stale = (Date.now() - new Date(j.as_of + 'T00:00:00').getTime()) / 864e5 > 5;
-  const head = below ? 'Nifty 500 is BELOW its 200 EMA: no new momentum buys' : 'Nifty 500 is above its 200 EMA: momentum buys allowed';
+  const head = below ? 'Nifty 500 is BELOW its 200 EMA: momentum cash signal' : 'Nifty 500 is above its 200 EMA: momentum positions allowed';
   const body = (below ? 'Below since ' : 'Above since ') + d(j.since) + ' (' + j.age_td + ' session' + (j.age_td === 1 ? '' : 's') + ') · close ' + Math.round(j.close).toLocaleString('en-IN') + ' vs EMA ' + Math.round(j.ema200).toLocaleString('en-IN') + ' (' + (j.vs_ema_pct >= 0 ? '+' : '') + j.vs_ema_pct.toFixed(1) + '%) · ' + j.crossings_12m + ' crossings in 12 months'
-    + (below ? '. New buys wait until it reclaims the EMA; stocks that give a rank sell signal are still sold. Information only.' : '.') + (stale ? ' Data is from ' + d(j.as_of) + ': run the refresh.' : '');
+    + (below ? '. The backtests hold no momentum positions in this state; information only, nothing is sold for you.' : '.') + (stale ? ' Data is from ' + d(j.as_of) + ': run the refresh.' : '');
   return '<div class="mom-alert ' + (below ? 'mom-alert-on' : '') + '" role="status"><b>' + (below ? '● ' : '') + ndEsc(head) + '</b><span>' + ndEsc(body) + '</span></div>';
 }
 // Dashboard: one banner just above this workspace's Today panel (ND / AZ: d2-actions, IC: ic-today, MC: mc-today)

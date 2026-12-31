@@ -50,8 +50,9 @@ def run(C, fee, reb, roc, sel, regime, mode, dates, s_idx):
                     if q >= 1:
                         cash -= q * C[t, j] * (1 + fee); qty[j] = q; ent[j] = C[t, j]; entt[j] = t; bought += q * C[t, j]
                         if first is None and t >= s_idx: first = t
-        on = bool(regime[t]) if mode != "none" else True; prev = bool(regime[t - 1]) if (t and mode != "none") else True
-        acts = (t in reb) or (mode == "imm" and on and not prev) or (mode != "none" and prev and not on)
+        gate_off = mode == "gate" and not bool(regime[t])      # buy gate (user 2026-12-31): below the EMA no NEW buys, the weekly rank sells go on, nothing is sold for the gate
+        on = bool(regime[t]) if mode not in ("none", "gate") else True; prev = bool(regime[t - 1]) if (t and mode not in ("none", "gate")) else True
+        acts = (t in reb) or (mode == "imm" and on and not prev) or (mode not in ("none", "gate") and prev and not on)
         if acts and t >= s_idx - 1:
             if not on:
                 plan = ([j for j in range(S) if qty[j] > 0], [])
@@ -60,7 +61,7 @@ def run(C, fee, reb, roc, sel, regime, mode, dates, s_idx):
                 ranked = idx[np.argsort(-roc[t, idx], kind="stable")]; rank = np.full(S, 10 ** 9); rank[ranked] = np.arange(len(ranked))
                 if t in reb or (mode == "imm" and not prev):
                     sells = [j for j in range(S) if qty[j] > 0 and rank[j] >= KEEP]; held = int((qty > 0).sum()) - len(sells)
-                    plan = (sells, [j for j in ranked if qty[j] == 0][:max(N_HOLD - held, 0)])
+                    plan = (sells, [] if gate_off else [j for j in ranked if qty[j] == 0][:max(N_HOLD - held, 0)])
         h = qty > 0; inv[t] = float((qty[h] * lc[h] * (1 - fee)).sum()); eq[t] = cash + inv[t]
     return eq, inv, trades, bought, first
 
@@ -82,7 +83,7 @@ def stats(dates, e, inv, trades, bought):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--start", default="2010-01-01"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--start", default="2010-01-01"); ap.add_argument("--gate", action="store_true", help="only the buy-gate comparison runs"); a = ap.parse_args()
     df, TV, mcap_t = load(); dates = df.index; C = df.values; T, S = C.shape
     ix = pd.read_csv(ROOT / "market-data" / "nifty500_daily.csv", index_col=0, parse_dates=True)["close"]
     ema = ix.ewm(span=200, adjust=False).mean(); regime = (ix >= ema).reindex(dates, method="ffill").fillna(False).values.astype(bool)
@@ -98,6 +99,9 @@ def main():
     runs = [("A spec: weekly, filter, 0.35%/side", "spec", elig, 0.0035), ("B no filter", "none", elig, 0.0035), ("C filter, re-enter on the cross", "imm", elig, 0.0035),
             ("D spec + Rs1 Cr/day liquidity rule", "spec", elig & liq, 0.0035), ("E spec, cost 0.15%/side", "spec", elig, 0.0015), ("F spec, cost 0.60%/side", "spec", elig, 0.006),
             ("G no filter + liquidity rule", "none", elig & liq, 0.0035)]
+    if a.gate:
+        runs = [("B no filter (live rule before the gate)", "none", elig & liq, 0.0035), ("H BUY GATE: no new buys below the EMA", "gate", elig & liq, 0.0035),
+                ("D cash switch (sell all below the EMA)", "spec", elig & liq, 0.0035), ("B2 no filter, no liquidity rule", "none", elig, 0.0035), ("H2 gate, no liquidity rule", "gate", elig, 0.0035)]
     out = {}
     for name, mode, sel, fee in runs:
         eq, inv, tr, bought, first = run(C, fee, reb, roc, sel, regime, mode, dates, s_idx)
@@ -106,7 +110,7 @@ def main():
     s0 = int(np.searchsorted(dates, pd.Timestamp(out[runs[0][0]]["start"])))
     ib = ix.reindex(dates, method="ffill").values[s0:]; yrs = (dates[-1] - dates[s0]).days / 365.25
     print(f"Nifty 500 buy and hold: CAGR {100 * ((ib[-1] / ib[0]) ** (1 / yrs) - 1):.1f}%  maxDD {100 * dd_series(ib).min():.1f}%")
-    json.dump(out, open(ROOT / "tmp" / "mom_roc_test.json", "w"), indent=1)
+    json.dump(out, open(ROOT / "tmp" / ("mom_roc_gate.json" if a.gate else "mom_roc_test.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

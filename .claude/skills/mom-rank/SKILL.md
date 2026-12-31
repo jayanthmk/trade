@@ -16,7 +16,7 @@ Runs `scripts/mom_rank.py`. It reads the backtester's price bars (one file per s
 | Sell | A holding whose rank is below 40 |
 | Buy | Each empty slot gets the best-ranked stock not held |
 | Liquidity (user 2026-12-29) | Rank everyone, then skip any stock under Rs 1 Cr a day (60-session median of close x volume). The buy list and the sell-below-40 test count liquid stocks only, so an illiquid holding is sold. The page greys skipped rows. |
-| Buy gate (user 2026-12-31) | Nifty 500 closing below its 200 EMA: no new buys and no fresh-money deployment until it reclaims the EMA; rank sells continue (`buy_gate` in the ranking file, `would_buy` lists what waits). Not used: stops |
+| Not used | No stops, no market filter, no 200 EMA filter |
 
 | Sleeve | Universe |
 |---|---|
