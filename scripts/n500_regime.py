@@ -3,7 +3,7 @@
   python scripts/n500_regime.py        writes market-data/n500_regime.json (market-wide, shared by every workspace page)
 
 Daily closes of ^CRSLDX from the price feed (completed sessions only; today's bar is dropped until 15:45 IST), EMA(200) seeded at the first close
-(the same EMA as the backtests). The dashboards show the state as an alert; nothing is sold or blocked by it. Rewritten only when the data changed.
+(the same EMA as the backtests). The dashboards show the state as a banner and `mom_rank.py` `buy_gate()` reads it (user 2026-12-31): below the EMA = no new momentum buys until it reclaims the EMA, sells continue; nothing is sold because of it. Rewritten only when the data changed.
 """
 import json
 import urllib.request

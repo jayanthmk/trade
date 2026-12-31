@@ -18,7 +18,7 @@ Run from the repo root on `main`. Everything MC lives under `mc-live/`; MC impor
 | Rebalance | Rank on Thursday's close (last trading day up to Thursday); orders for the next session's open, normally Friday (AMO after the ranking, or Friday morning before the open) |
 | Book | Hold 20 at 5% of the sleeve's value (Rs 10,000 slots on the Rs 2 lakh sleeve), whole shares; sell a holding ranked below 40 and refill from the top; buys are paid from the sales, split equally |
 | Exclusions | The ten hard rules in `mom-rank` (five automatic, five by weekly web search); watch stocks stay in the list with their reason |
-| Alert only | Nifty 500 vs its 200 EMA: a banner, never a sale |
+| Buy gate (user 2026-12-31) | Nifty 500 below its 200 EMA: no new buys until it reclaims the EMA; sells by rank continue; a banner and 'Buys on hold' rows show it |
 
 ## Steps
 1. **Prep.** `git status`, `git pull --ff-only`; stop on unrelated uncommitted changes.
