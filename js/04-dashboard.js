@@ -495,6 +495,7 @@ function d2RenderActions(d) {
 }
 
 function d2Render(d) {
+  if (typeof momDashStrip === 'function') momDashStrip().catch(e => console.error('momentum strip', e));
   const set = (id, v, cls) => { const el = document.getElementById(id); if (!el) return; el.innerHTML = v; if (cls !== undefined) el.className = el.className.replace(/\b(pos|neg)\b/g, '').trim() + (cls ? ' ' + cls : ''); };
   const ws = WORKSPACES[WS.id], P = d.positions, closed = d.closed || [];
   const fy = d2FyBounds(new Date());
@@ -585,7 +586,6 @@ function d2Render(d) {
     + `Marked to market at the last close.`);
 
   try { d2RenderScore(d); } catch (e) { console.error('Scorecard error:', e); }
-  d2RenderNifty(); d2RenderMetals();
   d2RenderInsights();
 
   // Attention queues

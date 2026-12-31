@@ -414,3 +414,24 @@ function momPerformance(c) {
 })();
 // the nav badge needs the calendar only: paint it once the page has loaded and after each workspace switch
 setTimeout(() => { try { momNavInit(); } catch (e) {} }, 800);
+
+// Momentum portfolio strip on the ND / AZ Dashboard (user 2026-12-31): the sleeve's own value, return, realised and open profit, invested and the next rebalance,
+// from the same files as the Momentum tab's Live tracking (mom_rank.json sleeve + positions, mom_ledger.json, mom_live_prices.json); an empty sleeve shows its starting capital
+async function momDashStrip() {
+  const wrap = document.getElementById('d2-mom-wrap'), el = document.getElementById('d2-mom-kpis'); if (!wrap || !el) return;
+  const ws = WS.id, on = ws === 'nd' || ws === 'az';
+  const sw = document.getElementById('d2-sw-title'); if (sw) sw.innerHTML = 'Swing portfolio <b>' + ws.toUpperCase() + 'SW</b>';
+  wrap.style.display = on ? '' : 'none'; if (!on) return;
+  const tt = document.getElementById('d2-mom-title'); if (tt) tt.innerHTML = 'Momentum portfolio <b>' + ws.toUpperCase() + 'MI</b>';
+  const c = await momLoad(ws); if (WS.id !== ws || !c.rank) { if (!c.rank) wrap.style.display = 'none'; return; }
+  const R = c.rank, sl = R.sleeve || {}, SP = R.sleeve_positions || {}, tb = {}; (R.table || []).forEach(r => tb[r.symbol] = r);
+  const LG = c.ledger || { deposits: [], closed: [] }, base = sl.base || sl.capital || 0;
+  const dep = (LG.deposits || []).reduce((a, d) => a + d.amount, 0) || base, real = (LG.closed || []).reduce((a, x) => a + (x.pnl || 0), 0);
+  let inv = 0, val = 0; Object.keys(SP).forEach(s => { const p = SP[s], px = momPx(c, s, tb[s]); inv += (p.avg_cost || 0) * p.qty; val += (px != null ? px : p.avg_cost || 0) * p.qty; });
+  const open = val - inv, tot = val + dep + real - inv, profit = tot - dep, n = Object.keys(SP).length, rb = momRb(new Set(((c.hol || {}).holidays) || []));
+  const kpi = (l, v, sub, st, tip) => '<div class="d2-kpi"' + (tip ? ' title="' + tip + '"' : '') + '><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
+  el.innerHTML = kpi('Sleeve value', momCr(tot), 'Start ' + momCr(dep) + ' + P&amp;L') + kpi('Return', momPct(dep ? 100 * profit / dep : null, 2), 'On money put in', momCol(profit))
+    + kpi('Return on invested', inv ? momPct(100 * open / inv, 2) : '—', inv ? 'Open profit on cost' : 'Nothing held yet', momCol(open)) + kpi('Realised P&amp;L', momSigned(real), (LG.closed || []).length + ' closed trades', momCol(real))
+    + kpi('Unrealised MTM', momSigned(open), 'Open book', momCol(open)) + kpi('Total P&amp;L', momSigned(profit), 'Realised + unrealised', momCol(profit))
+    + kpi('Invested', inv ? momCr(inv) : '₹0', n + ' open positions', '', 'Cost of the sleeve shares held') + kpi('Next rebalance', momDay(rb.last), (sl.positions || 20) + ' positions at ' + (sl.slot_pct || 5) + '% each');
+}

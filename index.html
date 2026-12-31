@@ -1284,6 +1284,7 @@ b.stk, #cc-root td b.stk, #page-dashboard-ic b.stk, #page-icuniverse b.stk { fon
 /* keyboard focus on every control, and no motion for people who ask for none (design pass, user 2026-12-28) */
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible, .d2-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+.d2-strip-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:2px 2px 6px}.d2-strip-title b{color:var(--blue);font-family:var(--mono,monospace);margin-left:6px}
 .d2-code{display:inline-block;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;padding:3px 5px;margin-right:7px;border-radius:4px;color:var(--accent);background:rgba(88,134,255,.14);vertical-align:1px}
 </style>
 </head>
@@ -1303,12 +1304,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
       <span class="nav-logo-text">TradeIQ</span>
     </div>
     <div class="ws-switch" id="ws-switch" role="group" aria-label="Broker workspace">
+      <button class="ws-btn" data-ws="nf" onclick="wsSelect('nf')" aria-pressed="false">NF</button>
       <button class="ws-btn" data-ws="az" onclick="wsSelect('az')" aria-pressed="false">AZ</button>
       <button class="ws-btn" data-ws="nd" onclick="wsSelect('nd')" aria-pressed="false">ND</button>
       <button class="ws-btn" data-ws="ic" onclick="wsSelect('ic')" aria-pressed="false">IC</button>
       <button class="ws-btn" data-ws="mc" onclick="wsSelect('mc')" aria-pressed="false">MC</button>
       <button class="ws-btn" data-ws="mf" onclick="wsSelect('mf')" aria-pressed="false">MF</button>
-      <button class="ws-btn" data-ws="nf" onclick="wsSelect('nf')" aria-pressed="false">NF</button>
     </div>
     <div class="nav-right">
       <div style="text-align:right;line-height:1.4">
@@ -1535,6 +1536,17 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </div>
   </div>
   <div id="nf-root"><div class="a2-pending">Loading NF data…</div></div>
+  <!-- Market data moved here from the AZ / ND dashboards 2026-12-31 (user): Nifty direction and Gold and silver -->
+  <section class="d2-panel" id="d2-nifty" style="display:none;margin-top:13px">
+    <div class="d2-panel-head"><div><div class="d2-title">Nifty direction</div><div class="d2-hint" id="d2-nf-sub" style="display:none"></div></div><span class="d2-pill muted" id="d2-nf-pill">—</span></div>
+    <div class="d2-nf" id="d2-nf-body"></div>
+    <div class="d2-nf-line" id="d2-nf-line" style="display:none"></div>
+  </section>
+
+  <section class="d2-panel" id="d2-metals" style="display:none;margin-top:13px">
+    <div class="d2-panel-head"><div><div class="d2-title">Gold and silver</div></div><span class="d2-pill muted" id="d2-mt-pill">—</span></div>
+    <div class="d2-nf" id="d2-mt-body"></div>
+  </section>
 </div>
 
 <!-- MC Open positions tab (user, 2026-12-27: 'i need another tab on open positions, show existing as well'): the holdings against the MC add / exit rules -->
@@ -1621,6 +1633,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </div>
   </section>
 
+  <div class="d2-strip-title" id="d2-sw-title">Swing portfolio</div>
   <section class="d2-kpis d2-kpis8" aria-label="Financial snapshot">
     <div class="d2-kpi"><div class="d2-label">Portfolio value</div><div class="d2-value" id="d2-k-value">—</div><div class="d2-note" title="Later deposits are deliberately ignored">Start <span id="d2-k-deployed">—</span> + P&amp;L<span id="d2-k-deployed-n" style="display:none"></span></div></div>
     <div class="d2-kpi"><div class="d2-label">FY return</div><div class="d2-value" id="d2-k-ret">—</div><div class="d2-note">On starting capital</div></div>
@@ -1632,16 +1645,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div class="d2-kpi"><div class="d2-label">Position tier</div><div class="d2-value" id="d2-a-tier">—</div><div class="d2-note" id="d2-a-tier-n">—</div></div>
   </section>
 
-  <section class="d2-panel" id="d2-nifty" style="display:none;margin-bottom:13px">
-    <div class="d2-panel-head"><div><div class="d2-title">Nifty direction</div><div class="d2-hint" id="d2-nf-sub" style="display:none"></div></div><span class="d2-pill muted" id="d2-nf-pill">—</span></div>
-    <div class="d2-nf" id="d2-nf-body"></div>
-    <div class="d2-nf-line" id="d2-nf-line" style="display:none"></div>
-  </section>
+  <div id="d2-mom-wrap" style="display:none"><div class="d2-strip-title" id="d2-mom-title">Momentum portfolio</div><section class="d2-kpis d2-kpis8" id="d2-mom-kpis" aria-label="Momentum portfolio snapshot"></section></div>
 
-  <section class="d2-panel" id="d2-metals" style="display:none;margin-bottom:13px">
-    <div class="d2-panel-head"><div><div class="d2-title">Gold and silver</div></div><span class="d2-pill muted" id="d2-mt-pill">—</span></div>
-    <div class="d2-nf" id="d2-mt-body"></div>
-  </section>
 
   <section class="d2-panel" id="d2-insights" style="display:none;margin-bottom:13px">
     <div class="d2-panel-head"><div><div class="d2-title">Strategy insights</div><div class="d2-hint" id="d2-ins-sub">Written by Claude at each end-of-day refresh</div></div><span class="d2-pill muted" id="d2-ins-pill">—</span></div>
@@ -4369,18 +4374,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=665afa3e"></script>
+<script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=5fd4b2b9"></script>
+<script src="js/04-dashboard.js?v=fb43b4d1"></script>
 <script src="js/05-ic-mc-wheel.js?v=e1ad9169"></script>
 <script src="js/06-options.js?v=e23d84c9"></script>
 <script src="js/07-performance-analysis.js?v=1527d3e7"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=26c9ba24"></script>
-<script src="js/11-momentum.js?v=a207c2a7"></script>
+<script src="js/11-momentum.js?v=c07e8d2d"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
-<script src="js/13-nf.js?v=eba2c47f"></script>
+<script src="js/13-nf.js?v=dddad8b7"></script>
 <script src="js/14-ic-dash.js?v=ddc1892e"></script>
 <script src="js/15-nd-wheel.js?v=ba792202"></script>
 <script src="js/16-az-wheel.js?v=b2a102a6"></script>

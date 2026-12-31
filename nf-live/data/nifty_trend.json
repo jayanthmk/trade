@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:22:27+05:30",
+ "generated_at": "2026-12-31T13:26:18+05:30",
  "as_of": "2026-12-30",
  "source": "the price feed ^NSEI daily candles, Supertrend(10,3), completed sessions only",
  "close": 25078.65,
@@ -212,11 +212,11 @@
   },
   "date": "2026-12-30",
   "prov": {
-   "colour": "red",
+   "colour": "green",
    "side": "above",
-   "vs_ema_pct": 0.32,
+   "vs_ema_pct": 0.7,
    "cross_today": false,
-   "at": "09:22"
+   "at": "13:26"
   }
  },
  "events": []

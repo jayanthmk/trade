@@ -20,7 +20,7 @@ const WS_KEY = 'tj_workspace';
 const WORKSPACES = {
   nd:    { id: 'nd',    label: 'ND',      strategy: 'nd252', source: 'MCP snapshot',  status: 'live',
              snapshotUrl: 'nd-live/nd_live_signals.json', insightsUrl: 'nd-live/insights.json', banUrl: 'nd-live/data/fno_ban.json',
-             ordersUrl: 'nd-live/data/orders_snapshot.json', swingChartUrl: 'nd-live/data/swing_chart.json', exitNotesUrl: 'nd-live/data/exit_notes.json', projectionUrl: 'nd-live/data/projection.json', optLedgerUrl: 'nd-live/data/option_ledger.json', niftyUrl: 'nd-live/data/nifty_trend.json', metalsUrl: 'nd-live/data/metals_trend.json', crosscheckUrl: 'nd-live/data/signal_crosscheck.json', guardUrl: 'nd-live/data/guardrails.json',
+             ordersUrl: 'nd-live/data/orders_snapshot.json', swingChartUrl: 'nd-live/data/swing_chart.json', exitNotesUrl: 'nd-live/data/exit_notes.json', projectionUrl: 'nd-live/data/projection.json', optLedgerUrl: 'nd-live/data/option_ledger.json', crosscheckUrl: 'nd-live/data/signal_crosscheck.json', guardUrl: 'nd-live/data/guardrails.json',
              copy: { refreshCmd: '/nd-refresh', hasCC: true, strat: 'nd252', liveTitle: 'ND Live · nd252',
                      liveSub: "Live ND positions vs. backtester's daily Supertrend / 52-week-high signals", logoA: 'dh', logoB: '252', logoSub: '52-week-high swing',
                      entryShort: '52-week high, trend green', addShort: 'Down 6%+, trend green',
@@ -36,7 +36,7 @@ const WORKSPACES = {
              pages: { live: true, covcall: true, dashboard: 'v2', performance: 'v2', analysis: 'v2', momentum: true } },   // 'v2' = contract-driven page-dashboard2
   az: { id: 'az', label: 'AZ',      strategy: 'F&O Supertrend', source: 'MCP snapshot', status: 'live',
              snapshotUrl: 'az-live/az_live_signals.json', wheelUrl: 'az-live/data/wheel_state.json', insightsUrl: 'az-live/insights.json', banUrl: 'az-live/data/fno_ban.json',
-             ordersUrl: 'az-live/data/orders_snapshot.json', swingChartUrl: 'az-live/data/swing_chart.json', exitNotesUrl: 'az-live/data/exit_notes.json', projectionUrl: 'az-live/data/projection.json', optLedgerUrl: 'az-live/data/option_ledger.json', niftyUrl: 'az-live/data/nifty_trend.json', metalsUrl: 'az-live/data/metals_trend.json', crosscheckUrl: 'az-live/data/signal_crosscheck.json', guardUrl: 'az-live/data/guardrails.json',
+             ordersUrl: 'az-live/data/orders_snapshot.json', swingChartUrl: 'az-live/data/swing_chart.json', exitNotesUrl: 'az-live/data/exit_notes.json', projectionUrl: 'az-live/data/projection.json', optLedgerUrl: 'az-live/data/option_ledger.json', crosscheckUrl: 'az-live/data/signal_crosscheck.json', guardUrl: 'az-live/data/guardrails.json',
              ccUrl: 'az-live/covered_call_signals.json',
              cfg: { staleDays: 3, addTriggerPct: -6, addCooldownDays: 7, addFraction: 0.1,
                     bt: { label: '10-yr backtest · Rs30L start · Rs20k + Rs5k ladder · flip-today entry · 6% on idle cash', cagr: 20.21, maxDd: -21.32, winRate: 41.2, pf: 1.75, avgWin: 21.0, avgLoss: -6.8, holdWin: 106, holdLoss: 36, maxPos: 136, trades: 3656 } },
@@ -65,7 +65,7 @@ const WORKSPACES = {
              alt: { dashboard: { el: 'page-dashboard-mf', fn: 'mfEnsure' } },   // MF has one page: its Dashboard (NAV chart, 50-day EMA, below-EMA alert), user 2026-12-30
              pages: { dashboard: 'v2' } },
   nf:      { id: 'nf',       label: 'NF',      strategy: 'Nifty hedge · sell calls on a close below the 10 / 20 / 50 / 100 / 200 EMA, close 1/5 on each way back', source: 'price feed, Nifty daily', status: 'live',
-             snapshotUrl: 'nf-live/data/nf_chart.json', configUrl: 'nf-live/data/rules.json', copy: { refreshCmd: 'python nf-live/scripts/refresh_nf.py' },
+             snapshotUrl: 'nf-live/data/nf_chart.json', niftyUrl: 'nf-live/data/nifty_trend.json', metalsUrl: 'nf-live/data/metals_trend.json', configUrl: 'nf-live/data/rules.json', copy: { refreshCmd: 'python nf-live/scripts/refresh_nf.py' },
              alt: { dashboard: { el: 'page-dashboard-nf', fn: 'nfEnsure' } },   // NF has one page: its Dashboard (Nifty candles with five EMAs, end-of-day cross alert, hedge ladder), user 2026-12-30
              pages: { dashboard: 'v2' } },
 };

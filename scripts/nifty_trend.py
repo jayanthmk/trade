@@ -1,7 +1,7 @@
 """Nifty 50 direction from the Supertrend(10,3) (user, 2026-11-28: 'in the dashboard I need nifty direction based on supertrend').
 
   python scripts/nifty_trend.py            writes nd-live/data/nifty_trend.json and az-live/data/nifty_trend.json (one separate copy per broker, like ivp.json)
-  python scripts/nifty_trend.py --broker nd|az   writes only that broker's copy (each refresh uses its own)
+  python scripts/nifty_trend.py --broker nd|az|nf   writes only that broker's copy (each refresh uses its own)
 A file is rewritten only when its data changed (generated_at is ignored), so an unchanged day keeps its original timestamp.
 
 Daily candles of ^NSEI from the price feed, Supertrend(10,3) on completed sessions only (today's bar is dropped until 15:45 IST), the same indicator the stock signals use.
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "swing-backtest"))
 from indicators import compute_supertrend  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
-OUT = {"nd": "nd-live/data/nifty_trend.json", "az": "az-live/data/nifty_trend.json"}
+OUT = {"nd": "nd-live/data/nifty_trend.json", "az": "az-live/data/nifty_trend.json", "nf": "nf-live/data/nifty_trend.json"}   # NF carries the page copy since 2026-12-31 (user: market data moved to the NF tab); nd / az copies are no longer read by a page
 
 
 ALPHA = 2 / 52                                           # 50-day EMA, same as the stock engines (v3_signals.py)

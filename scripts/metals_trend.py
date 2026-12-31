@@ -21,7 +21,7 @@ from indicators import compute_supertrend  # noqa: E402
 from nifty_trend import ha_block, write_if_changed  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
-OUT = {"nd": "nd-live/data/metals_trend.json", "az": "az-live/data/metals_trend.json"}
+OUT = {"nd": "nd-live/data/metals_trend.json", "az": "az-live/data/metals_trend.json", "nf": "nf-live/data/metals_trend.json"}
 OZ_G = 31.1035
 
 

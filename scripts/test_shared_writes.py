@@ -21,6 +21,6 @@ with tempfile.TemporaryDirectory() as d:
     check("ivp: first write creates dir", iu.write_if_changed(q, "x") is True)
     check("ivp: identical -> skipped", iu.write_if_changed(q, "x") is False)
     check("ivp: changed -> written", iu.write_if_changed(q, "y") is True)
-check("nifty: broker choices are nd/az only", sorted(nt.OUT) == ["az", "nd"])
+check("nifty: broker choices are nd, az and nf (nf carries the page copy)", sorted(nt.OUT) == ["az", "nd", "nf"])
 check("ivp: broker choices are nd/az/ic", sorted(iu.BROKERS) == ["az", "ic", "nd"])
 sys.exit(1 if fails else 0)

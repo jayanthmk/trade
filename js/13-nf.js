@@ -15,6 +15,7 @@ async function nfEnsure(force) {
       nfSt.j = await r.json();
     }
     nfRender();
+    d2RenderNifty(); d2RenderMetals();   // market data panels live on this page (user 2026-12-31)
   } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the NF data.</b><br>' + ndEsc(e.message) + ' — run python nf-live/scripts/refresh_nf.py to generate it.</div>'; }
 }
 function nfSetRange(r) { nfSt.range = r; nfRender(); }
