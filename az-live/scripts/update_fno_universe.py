@@ -13,7 +13,7 @@ import io
 import json
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "fno_universe.json"
@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="re-download even if this month's list already exists")
     ap.add_argument("--csv", help="read NSE's lot file from this local path instead of downloading (tests)")
     args = ap.parse_args()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(timezone(timedelta(hours=5, minutes=30)))   # IST, the same clock as scripts/mom_rank.py (user 2026-12-31: the UTC month ran 5.5 hours behind it)
     month = now.strftime("%Y-%m")
     if OUT.exists() and not args.force:
         cur = json.loads(OUT.read_text())

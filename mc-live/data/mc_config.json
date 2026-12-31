@@ -3,7 +3,7 @@
   "label": "Microcap",
   "universe": {
     "mcap_min_cr": 100,
-    "mcap_max_cr": 10000,
+    "mcap_max_cr": 100000000,
     "exchanges": [
       "NSE",
       "BSE"

@@ -36,16 +36,19 @@ def main():
     assert M.is_week_end(_d(2026, 12, 31)) and not M.is_week_end(_d(2026, 12, 30)) and not M.is_week_end(_d(2027, 1, 1)) and not M.is_week_end(_d(2027, 1, 2))
     raw = Path(__file__).parent / "_none"
     assert M.move_flags(raw, ["NOFILE"], idx[-1], {}) == []                                                      # missing price file is skipped, not an error
-    # screen: only plain EQ trades, a symbol absent from the NSE day is out, a hand-kept red flag excludes
+    # screen: only plain EQ trades, a symbol absent from the NSE day is out, a red flag is an alert and excludes only after the user confirmed the drop (2026-12-31)
     ser = {"date": "2026-12-29", "series": {"A": "EQ", "B": "BE", "C": "SM", "D": "EQ"}}
     assert M.screen_reason("A", ser, {}) is None
     assert "BE" in M.screen_reason("B", ser, {}) and "SM" in M.screen_reason("C", ser, {})
     assert "no NSE trade" in M.screen_reason("Z", ser, {})
-    assert M.screen_reason("D", ser, {"D": {"reason": "auditor resigned"}}) == "red flag: auditor resigned"
-    assert M.screen_reason("A", None, {}) is None and M.screen_reason("A", None, {"A": {"reason": "x"}}) == "red flag: x"   # no series file: only flags apply
+    assert M.screen_reason("D", ser, {"D": {"reason": "auditor resigned"}}) is None                              # an unconfirmed flag never excludes
+    assert M.screen_reason("D", ser, {"D": {"action": "exclude", "reason": "auditor resigned"}}) is None        # even with action exclude, until the user confirms
+    ok = {"D": {"action": "exclude", "reason": "auditor resigned", "user_confirmed": "2026-12-31"}}
+    assert M.screen_reason("D", ser, ok) == "dropped by you after a red flag: auditor resigned" and M.is_dropped(ok["D"])
+    assert M.screen_reason("A", None, {}) is None and M.screen_reason("A", None, {"A": {"action": "exclude", "reason": "x", "user_confirmed": "2026-12-31"}}) is not None   # no series file: only confirmed drops apply
     assert M.screen_reason("A", ser, {"A": {"action": "watch", "reason": "x"}}) is None                       # a watch note never excludes
     fl = {"A": {"action": "exclude", "checked": "2026-12-20"}, "B": {"action": "exclude", "checked": "2026-12-29"}, "C": {"action": "watch", "checked": "2026-01-01"}, "D": {"action": "exclude"}}
-    assert M.stale_flags(fl, "2026-12-30") == ["A", "D"], M.stale_flags(fl, "2026-12-30")                     # old or undated exclusions are due a re-check; watch notes are not
+    assert M.stale_flags(fl, "2026-12-30") == ["A", "C", "D"], M.stale_flags(fl, "2026-12-30")                # every flag, old or undated, is due a weekly re-check
     print("move_flags: all checks passed")
 
 

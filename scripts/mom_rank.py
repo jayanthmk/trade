@@ -470,9 +470,15 @@ def is_week_end(d):
 
 
 def roc_universe(raw):
-    """NSE stocks (the _NS price files) with a market cap of at least Rs 1,000 Cr today. Market cap comes from the MC universe file (Rs100 to 10,000 Cr band, refreshed
-    by /mc-refresh); a stock outside that band that is in the Nifty 500 or F&O is above Rs 10,000 Cr. Anything else has no cap on file and is left out."""
+    """NSE stocks (the _NS price files) with a market cap of at least Rs 1,000 Cr today and no upper limit (user 2026-12-31; the old Rs 10,000 Cr ceiling came from the
+    first MC strategy and wrongly dropped large caps outside the Nifty 500 and F&O). Market cap comes from the MC universe file (refreshed monthly by /mc-refresh); a
+    Nifty 500 or F&O stock with no cap on file still counts as large. Anything else has no cap on file and is left out (it shows in `screened_top`)."""
     mcu = {r["symbol"]: r.get("mcap_cr") for r in json.loads((ROOT / "mc-live" / "data" / "mc_universe.json").read_text()).get("stocks", [])}
+    scr_f = ROOT / "mc-live" / "data" / "screener_caps.json"      # the user's screener export: fills only the symbols the price feed has no cap for (2026-12-31)
+    scr = {k: v["mcap_cr"] for k, v in json.loads(scr_f.read_text())["caps"].items()} if scr_f.exists() else {}
+    for k, v in scr.items():
+        if mcu.get(k) is None:
+            mcu[k] = v
     big = set(json.loads(LISTS.read_text())["nifty500"]) | set(fno_live()["symbols"])
     stems = {f.name[:-len("_NS.parquet")] for f in raw.glob("*_NS.parquet")}
     out, caps = [], {}
@@ -582,12 +588,16 @@ def fetch_series(as_of, tries=6):
     return json.loads(SERIES_FILE.read_text()) if SERIES_FILE.exists() else None
 
 
+def is_dropped(f):
+    """A red flag removes a stock from the MC ranking only when the user confirmed the drop (user 2026-12-31: flags are alerts, the stock is ranked as usual and the
+    user decides). A record with action "exclude" and no `user_confirmed` date is treated as an alert."""
+    return bool(f) and f.get("action") == "exclude" and bool(f.get("user_confirmed"))
+
+
 def stale_flags(flags, as_of, max_days=8):
-    """Exclusions whose last web-search check is older than max_days: the weekly run must re-check them (an ASM listing in particular can be lifted)."""
+    """Flags whose last web-search check is older than max_days: the weekly run must re-check them (an ASM listing in particular can be lifted)."""
     out = []
     for sym, f in flags.items():
-        if f.get("action", "exclude") != "exclude":
-            continue
         try:
             if (pd.Timestamp(as_of) - pd.Timestamp(f["checked"])).days > max_days:
                 out.append(sym)
@@ -599,7 +609,8 @@ def stale_flags(flags, as_of, max_days=8):
 def screen_reason(sym, series, flags):
     """Why a stock is kept out of the MC ranking, or None (user 2026-12-30: decent, liquid NSE stocks only). Only the plain EQ series is allowed: BE (trade-for-trade,
     delivery-only, tight price bands), SM / ST (SME) and the rest are out, and so is a symbol that did not trade on the latest NSE day. red_flags.json holds the
-    hand-kept findings (liquidity, management, bad news) written from web search; they exclude the stock."""
+    hand-kept findings (liquidity, management, bad news) written from web search; since 2026-12-31 they are alerts (the stock is ranked as usual) and exclude it only after
+    the user confirmed a drop (`user_confirmed`)."""
     if series:
         ser = series["series"].get(sym)
         if ser is None:
@@ -607,7 +618,45 @@ def screen_reason(sym, series, flags):
         if ser != "EQ":
             return f"series {ser}, not plain EQ (trade-for-trade or SME: delivery-only, tight price bands)"
     f = flags.get(sym)
-    return f"red flag: {f['reason']}" if f and f.get("action", "exclude") == "exclude" else None      # action "watch" is a note only
+    return f"dropped by you after a red flag: {f['reason']}" if is_dropped(f) else None      # an unconfirmed flag is an alert only
+
+
+def screened_top(raw, as_of, rows, ranked, warn, syms, keep_rank):
+    """Stocks that would have made the top `keep_rank` on ROC but were screened out, each with the reason (user 2026-12-31: a hole in the universe must show up in every
+    run, not only when the user cross-checks a screener). Report only; it never changes the ranking. Candidates: series / red-flag drops, stocks under the liquidity
+    rule, and price files outside the universe (market cap under Rs 1,000 Cr or none on file)."""
+    liq_rocs = sorted((rows[x]["roc"] for x in ranked), reverse=True)
+    if len(liq_rocs) < keep_rank:
+        return []
+    cut = liq_rocs[keep_rank - 1]
+    mcu = {r["symbol"]: r.get("mcap_cr") for r in json.loads((ROOT / "mc-live" / "data" / "mc_universe.json").read_text()).get("stocks", [])}
+    scr_f = ROOT / "mc-live" / "data" / "screener_caps.json"
+    for k, v in (json.loads(scr_f.read_text())["caps"].items() if scr_f.exists() else []):
+        if mcu.get(k) is None:
+            mcu[k] = v["mcap_cr"]
+    inu = set(syms); out = []
+    def add(sym, r, why):
+        if r["roc"] >= cut:
+            out.append({"symbol": sym, "roc12_pct": round(r["roc"], 1), "would_rank": 1 + sum(1 for v in liq_rocs if v > r["roc"]), "close": round(r["close"], 2), "reason": why})
+    for sym, why in warn["screened"].items():
+        r, _ = score_roc(raw / f"{sym}_NS.parquet", as_of)
+        if r:
+            add(sym, r, why)
+    for sym, r in rows.items():
+        if r.get("rank") is None:
+            add(sym, r, f"liquidity: Rs {r['tv_cr']:.2f} Cr a day, {r.get('med_vol', 0):,.0f} shares a day")
+    for f in sorted(raw.glob("*_NS.parquet")):
+        sym = f.name[:-len("_NS.parquet")]
+        if sym in inu or is_etf(sym):
+            continue
+        try:
+            r, _ = score_roc(f, as_of)
+        except Exception:
+            continue
+        if r:
+            m = mcu.get(sym)
+            add(sym, r, f"market cap Rs {m:,.0f} Cr, under Rs {ROC_RULE['min_mcap_cr']:,.0f} Cr" if m is not None else "no market cap on file")
+    return sorted(out, key=lambda x: -x["roc12_pct"])
 
 
 def run_roc(raw, as_of_arg):
@@ -617,7 +666,7 @@ def run_roc(raw, as_of_arg):
     rows, warn = {}, {"excluded": {}, "blanked": {}, "screened": {}}
     series = fetch_series(as_of); flags = json.loads(RED_FLAGS.read_text()) if RED_FLAGS.exists() else {}
     warn["recheck_flags"] = stale_flags(flags, as_of)
-    watch = {x: f["reason"] for x, f in flags.items() if f.get("action") == "watch"}       # watch stocks stay in the ranking and the buy list; the reason travels with them (user 2026-12-30)
+    watch = {x: f["reason"] for x, f in flags.items() if not is_dropped(f)}       # flagged stocks stay in the ranking and the buy list; the reason travels with them (user 2026-12-30, alerts for every flag from 2026-12-31)
     if series is None:
         warn["series_filter"] = "NOT APPLIED: the NSE series file could not be fetched and none is stored"
     for s in syms:
@@ -651,7 +700,7 @@ def run_roc(raw, as_of_arg):
         if s in rows and rk is None:
             sells.append({"symbol": s, "rank": None, "reason": f"under Rs {ROC_RULE['min_traded_cr']:g} Cr a day ({rows[s]['tv_cr']:.2f}) or under {ROC_RULE['min_median_volume']:,} shares a day: sell"})
         elif rk is None:
-            sells.append({"symbol": s, "rank": None, "reason": "not rankable here (cap under Rs 1,000 Cr, short history or stale): review by hand"})
+            sells.append({"symbol": s, "rank": None, "reason": (f"dropped by you after a red flag ({flags[s]['reason']}): sell and replace with the next rank" if is_dropped(flags.get(s)) else "not rankable here (cap under Rs 1,000 Cr, short history or stale): review by hand")})
         elif rk > sell_rank:
             sells.append({"symbol": s, "rank": rk, "reason": f"rank {rk} is below {sell_rank}"})
         else:
@@ -672,6 +721,7 @@ def run_roc(raw, as_of_arg):
     for s in ranked[:hold_n]:
         q = max(1, int(slot // rows[s]["close"])); v = q * rows[s]["close"]; used += v   # min 1 share (user 2026-12-30)
         sug.append({**row(s), "qty": q, "value": round(v), "weight_pct": round(100 * v / cap, 2)})
+    sct = screened_top(raw, as_of, rows, ranked, warn, syms, sell_rank)
     out = {"info_only": True, "deploy": dep, "generated_at": datetime.now(IST).isoformat(timespec="seconds"), "broker": broker, "strategy": "weekly 12-month ROC", "as_of": str(as_of.date()),
            "week_end": is_week_end(as_of.date()), "rule": ROC_RULE, "universe_size": len(syms), "ranked": len(ranked_all), "tradable": len(ranked),
            "held": held, "sleeve_positions": sleeve_pos,
@@ -680,7 +730,7 @@ def run_roc(raw, as_of_arg):
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "roc12_pct": round(rows[s]["roc"], 1), "close": round(rows[s]["close"], 2), "qty": bq[s], "watch": watch.get(s)} for s in buys],
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps],
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": json.loads(RED_FLAGS.read_text())[x].get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None)],
-           "move_flags": flags, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
+           "move_flags": flags, "screened_top": sct, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
     write_chart(broker, raw, as_of, ranked[:CHART_TOP] + [s for s in held if s in rows])    # hover candles for the ROC top 100 and the held stocks (the old RSI chart file missed the ROC leaders, e.g. CUPID)
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
@@ -704,6 +754,12 @@ def show_roc(o):
         print(f"| SELL | {s['symbol']} | {s['rank'] or '-'} | {s['reason']} |")
     for b in o["buy"]:
         print(f"| BUY | {b['symbol']} | {b['rank']} | ROC {b['roc12_pct']}%, close {b['close']}" + (f", WATCH: {b['watch']}" if b.get("watch") else "") + " |")
+    st = o.get("screened_top") or []
+    print(f"\nWould have made the top {o['rule']['sell_below_rank']} on ROC but screened out ({len(st)}; report only, the ranking is unchanged)")
+    if st:
+        print("\n| Stock | ROC 12m % | Would-be rank | Close | Reason |\n|---|---|---|---|---|")
+        for x in st:
+            print(f"| {x['symbol']} | {x['roc12_pct']} | {x['would_rank']} | {x['close']} | {x['reason']} |")
     sc = (o.get("warnings") or {}).get("screened") or {}
     be = sorted(x for x, w in sc.items() if w.startswith(("series", "no NSE")))
     rf = {x: w for x, w in sc.items() if w.startswith("red flag")}

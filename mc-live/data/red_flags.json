@@ -4,7 +4,8 @@
   "reason": "bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale; also ASM long-term stage 1 since 2026-08-12",
   "source": "web search 2026-12-30 (NSE filing index, Screener)",
   "checked": "2026-12-30",
-  "type": "pledge invoked"
+  "type": "pledge invoked",
+  "user_confirmed": "2026-12-31 (standing rule: hard fundamental flags are dropped)"
  },
  "CUPID": {
   "action": "watch",
@@ -14,7 +15,7 @@
   "user_decision": "2026-12-30: keep on watch, do not exclude (user). Open point: confirm whether the auditor resignation is Cupid's own; if it is, rule 8 applies and the user decides again."
  },
  "WHEELS": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -22,7 +23,7 @@
   "checked": "2026-12-30"
  },
  "HFCL": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -30,7 +31,7 @@
   "checked": "2026-12-30"
  },
  "WELCORP": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -38,7 +39,7 @@
   "checked": "2026-12-30"
  },
  "ACUTAAS": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -46,7 +47,7 @@
   "checked": "2026-12-30"
  },
  "YASHO": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -54,7 +55,7 @@
   "checked": "2026-12-30"
  },
  "BODALCHEM": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -62,7 +63,7 @@
   "checked": "2026-12-30"
  },
  "MTARTECH": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM stage not stated); only the entry date was found, current status unconfirmed",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -70,7 +71,7 @@
   "checked": "2026-12-30"
  },
  "NGLFINE": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -84,7 +85,7 @@
   "checked": "2026-12-30"
  },
  "RUBICON": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM short-term stage 1 since 16 Jun 2026); tracker lists it as current",
   "source": "web search 2026-12-30 (Trendlyne ASM page, third-party: verify on NSE)",
@@ -92,7 +93,7 @@
   "checked": "2026-12-30"
  },
  "CPPLUS": {
-  "action": "exclude",
+  "action": "watch",
   "type": "ASM",
   "reason": "exchange surveillance (ASM long-term stage 1 since 3 Jun 2026); tracker lists it as current; also a SEBI administrative warning for an insider-trading compliance lapse (7 May 2026)",
   "source": "web search 2026-12-30 (Trendlyne ASM page, Screener: verify on NSE)",
@@ -104,5 +105,42 @@
   "reason": "ASM long-term stage 1 from 29 May 2026; one listing shows it exited on 4 Sep 2026, another still says current: conflicting, re-check next run",
   "source": "web search 2026-12-30",
   "checked": "2026-12-30"
+ },
+ "SANSERA": {
+  "action": "watch",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-31 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-08-17",
+  "checked": "2026-12-31"
+ },
+ "AEGISLOG": {
+  "action": "watch",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-31 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-07-02",
+  "checked": "2026-12-31"
+ },
+ "MENONBE": {
+  "action": "watch",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM long-term stage 1 (entry date unclear)); listed as currently on it",
+  "source": "web search 2026-12-31 (Trendlyne ASM page, third-party: verify on NSE)",
+  "checked": "2026-12-31"
+ },
+ "CENTUM": {
+  "action": "watch",
+  "type": "ASM",
+  "reason": "exchange surveillance (ASM short-term stage 1); listed as currently on it",
+  "source": "web search 2026-12-31 (Trendlyne ASM page, third-party: verify on NSE)",
+  "asm_since": "2026-09-23",
+  "checked": "2026-12-31"
+ },
+ "MBAPL": {
+  "action": "watch",
+  "reason": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found",
+  "source": "web search 2026-12-31",
+  "checked": "2026-12-31"
  }
 }

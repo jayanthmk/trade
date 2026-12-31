@@ -1,24 +1,19 @@
 {
- "generated_at": "2026-12-31T13:28:56+05:30",
- "as_of": "2026-12-30",
+ "generated_at": "2026-12-31T23:21:18+05:30",
+ "as_of": "2026-12-31",
  "source": "the price feed ^NSEI daily candles, Supertrend(10,3), completed sessions only",
- "close": 25078.65,
- "prev_close": 25274.85,
- "chg_pct": -0.78,
+ "close": 25309.9,
+ "prev_close": 25078.65,
+ "chg_pct": 0.92,
  "st": "GREEN",
  "since": "2026-10-16",
- "age_td": 49,
+ "age_td": 50,
  "line": 24975.17,
- "to_flip_pct": 0.41,
- "vs_sma50_pct": 0.74,
- "vs_sma200_pct": 4.38,
- "ret_20d_pct": -3.15,
+ "to_flip_pct": 1.34,
+ "vs_sma50_pct": 1.49,
+ "vs_sma200_pct": 5.31,
+ "ret_20d_pct": -1.4,
  "recent": [
-  {
-   "date": "2026-11-17",
-   "close": 25387.4,
-   "st": "GREEN"
-  },
   {
    "date": "2026-11-18",
    "close": 25227.95,
@@ -163,6 +158,11 @@
    "date": "2026-12-30",
    "close": 25078.65,
    "st": "GREEN"
+  },
+  {
+   "date": "2026-12-31",
+   "close": 25309.9,
+   "st": "GREEN"
   }
  ],
  "flips": [
@@ -198,26 +198,19 @@
   }
  ],
  "ha": {
-  "colour": "red",
-  "run": 2,
-  "ema": 25022.91,
-  "hc": 25078.65,
+  "colour": "green",
+  "run": 1,
+  "ema": 25033.95,
+  "hc": 25309.9,
   "side": "above",
-  "vs_ema_pct": 0.22,
+  "vs_ema_pct": 1.1,
   "xc": {
    "side": "above",
-   "age": 39,
+   "age": 40,
    "colour": "green",
    "date": "2026-11-02"
   },
-  "date": "2026-12-30",
-  "prov": {
-   "colour": "green",
-   "side": "above",
-   "vs_ema_pct": 0.6,
-   "cross_today": false,
-   "at": "13:28"
-  }
+  "date": "2026-12-31"
  },
  "events": []
 }

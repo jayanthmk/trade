@@ -1,8 +1,8 @@
 {
- "month": "2026-12",
- "fetched_at": "2026-12-01T15:04:10.605732+00:00",
+ "month": "2027-01",
+ "fetched_at": "2027-01-01T00:01:29.623607+05:30",
  "source": "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv",
- "count": 218,
+ "count": 224,
  "symbols": [
   "360ONE",
   "ABB",
@@ -60,6 +60,7 @@
   "CROMPTON",
   "CUB",
   "CUMMINSIND",
+  "CUPID",
   "DABUR",
   "DATAPATTNS",
   "DELHIVERY",
@@ -81,9 +82,11 @@
   "GODREJCP",
   "GODREJPROP",
   "GRASIM",
+  "GROWW",
   "GVT&D",
   "HAL",
   "HAVELLS",
+  "HBLENGINE",
   "HCLTECH",
   "HDFCAMC",
   "HDFCBANK",
@@ -105,7 +108,6 @@
   "INDUSINDBK",
   "INDUSTOWER",
   "INFY",
-  "INOXWIND",
   "IOC",
   "IRFC",
   "ITC",
@@ -122,8 +124,10 @@
   "KOTAKBANK",
   "KPITTECH",
   "LAURUSLABS",
+  "LENSKART",
   "LICHSGFIN",
   "LICI",
+  "LLOYDSME",
   "LODHA",
   "LT",
   "LTF",
@@ -201,6 +205,7 @@
   "TATAPOWER",
   "TATASTEEL",
   "TCS",
+  "TDPOWERSYS",
   "TECHM",
   "TIINDIA",
   "TITAN",
@@ -220,7 +225,25 @@
   "VOLTAS",
   "WAAREEENER",
   "WIPRO",
+  "WOCKPHARMA",
   "YESBANK",
   "ZYDUSLIFE"
- ]
+ ],
+ "changes": {
+  "month": "2027-01",
+  "since": "2026-12",
+  "added": [
+   "CUPID",
+   "GROWW",
+   "HBLENGINE",
+   "LENSKART",
+   "LLOYDSME",
+   "TDPOWERSYS",
+   "WOCKPHARMA"
+  ],
+  "removed": [
+   "INOXWIND"
+  ],
+  "checked_at": "2027-01-01T00:01:29.623607+05:30"
+ }
 }
