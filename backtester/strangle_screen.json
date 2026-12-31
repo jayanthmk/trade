@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:54:51.080608+00:00",
+  "generated_at": "2026-12-31T13:29:42.205736+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -106583,7 +106583,7 @@
     {
       "symbol": "KEI.NS",
       "month": "2018-03",
-      "return_pct": -0.0,
+      "return_pct": 0.0,
       "status": "Win",
       "rsi_at_start": 52.0
     },
@@ -106681,7 +106681,7 @@
     {
       "symbol": "KEI.NS",
       "month": "2019-05",
-      "return_pct": 30.29,
+      "return_pct": 30.28,
       "status": "Loose",
       "rsi_at_start": 52.8
     },
@@ -116306,7 +116306,7 @@
     {
       "symbol": "MAZDOCK.NS",
       "month": "2022-03",
-      "return_pct": -0.13,
+      "return_pct": -0.12,
       "status": "Win",
       "rsi_at_start": 43.9
     },
@@ -159818,7 +159818,7 @@
     {
       "symbol": "VOLTAS.NS",
       "month": "2021-11",
-      "return_pct": -0.0,
+      "return_pct": 0.0,
       "status": "Win",
       "rsi_at_start": 54.4
     },
