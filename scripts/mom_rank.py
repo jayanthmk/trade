@@ -95,7 +95,22 @@ def price_file(raw, s):
         f = raw / f"{s}{suf}.parquet"
         if f.exists():
             return f
-    return None
+    f = BSE_DIR / f"{s}_BO.parquet"       # BSE-only stocks (user 2026-12-31): bars kept in the repo by scripts/fetch_bse_bars.py
+    return f if f.exists() else None
+
+
+BSE_DIR = ROOT / "market-data" / "bse_bars"
+
+
+def bse_only():
+    """Symbols whose bars come from BSE (no NSE listing): the backtester's own `_BO` files that have no `_NS` twin, plus the repo registry
+    written by scripts/fetch_bse_bars.py (the fallback for a stock the backtester does not have yet)."""
+    f = ROOT / "market-data" / "bse_only.json"
+    out = set(json.loads(f.read_text())) if f.exists() else set()
+    raw = ROOT / "tmp" / "backtester_checkpoints" / "checkpoints" / "raw"
+    if raw.exists():
+        out |= {x.name[:-len("_BO.parquet")] for x in raw.glob("*_BO.parquet") if not (raw / (x.name[:-len("_BO.parquet")] + "_NS.parquet")).exists()}
+    return out
 
 
 ND_STATIC_FILE = ROOT / "nd-live" / "data" / "nd_static_universe.json"
@@ -388,6 +403,8 @@ def common_flags(s, tv_cr, med_vol, min_cr, min_vol, series, surv, stale, closes
     fl = []
     if tv_cr < min_cr or (min_vol and med_vol < min_vol):
         fl.append(f"LIQ Rs {tv_cr:.2f} Cr a day" + (f", {med_vol:,.0f} shares a day" if min_vol else ""))
+    if s in bse_only():       # no NSE series, ASM or GSM list covers a BSE-only stock: say so instead of a false "no NSE trade"
+        return [x for x in fl if x] + ["BSE only: no NSE series, ASM or GSM check"]
     if series:
         ser = series["series"].get(s)
         fl.append(f"no NSE trade on {series['date']}" if ser is None else f"series {ser}" if ser != "EQ" else "")
@@ -560,7 +577,7 @@ def roc_universe(raw):
     for k, v in scr.items():
         if mcu.get(k) is None:
             mcu[k] = v
-    stems = {f.name[:-len("_NS.parquet")] for f in raw.glob("*_NS.parquet")}
+    stems = {f.name[:-len("_NS.parquet")] for f in raw.glob("*_NS.parquet")} | {f.name[:-len("_BO.parquet")] for f in list(raw.glob("*_BO.parquet")) + list(BSE_DIR.glob("*_BO.parquet"))}      # BSE-only stocks too (user 2026-12-31)
     st = static_list()
     if st is not None:        # the user's own list is the universe: no cap, series or liquidity screen here, those are flags on the ranked row (user 2026-12-31)
         return [x for x in st["symbols"] if x in stems], {x: (mcu.get(x) if mcu.get(x) is not None else st["caps"].get(x)) for x in st["symbols"]}
@@ -654,8 +671,8 @@ def move_flags(raw, syms, as_of, labels=None):
     labels = labels if labels is not None else (json.loads(MOVE_LABELS.read_text()) if MOVE_LABELS.exists() else {})
     out = []
     for s in syms:
-        f = raw / f"{s}_NS.parquet"
-        if not f.exists():
+        f = price_file(raw, s)
+        if f is None:
             continue
         for m in big_moves(pd.read_parquet(f, columns=["Close", "Stock Splits"]), as_of):
             out.append({"symbol": s, **m, **label_move(m, s, labels)})
@@ -741,7 +758,7 @@ def split_suspects(raw, as_of, rows, ranked, keep_rank):
     for s in rows:
         if s in done:
             continue
-        c = pd.read_parquet(raw / f"{s}_NS.parquet", columns=["Close"])["Close"].dropna(); c = c[c.index <= as_of]
+        c = pd.read_parquet(price_file(raw, s), columns=["Close"])["Close"].dropna(); c = c[c.index <= as_of]
         ch = c.pct_change(); w = ch[(ch.index > start) & (ch <= -0.35)]
         base = c[c.index <= start]
         if w.empty or base.empty:
@@ -771,7 +788,7 @@ def screened_top(raw, as_of, rows, ranked, warn, syms, keep_rank):
         if r["roc"] >= cut:
             out.append({"symbol": sym, "roc12_pct": round(r["roc"], 1), "would_rank": 1 + sum(1 for v in liq_rocs if v > r["roc"]), "close": round(r["close"], 2), "reason": why})
     for sym, why in warn["screened"].items():
-        r, _ = score_roc(raw / f"{sym}_NS.parquet", as_of)
+        r, _ = score_roc(price_file(raw, sym), as_of)
         if r:
             add(sym, r, why)
     for sym, r in rows.items():
@@ -794,7 +811,7 @@ def screened_top(raw, as_of, rows, ranked, warn, syms, keep_rank):
 def run_roc(raw, as_of_arg):
     broker = "mc"
     syms, caps = roc_universe(raw)
-    as_of = pd.Timestamp(as_of_arg) if as_of_arg else max(pd.read_parquet(raw / f"{s}_NS.parquet", columns=["Close"]).dropna().index[-1] for s in syms[:15])
+    as_of = pd.Timestamp(as_of_arg) if as_of_arg else max(pd.read_parquet(price_file(raw, s), columns=["Close"]).dropna().index[-1] for s in syms[:15])
     rows, warn = {}, {"excluded": {}, "blanked": {}, "screened": {}}
     series = fetch_series(as_of); flags = json.loads(RED_FLAGS.read_text()) if RED_FLAGS.exists() else {}
     warn["recheck_flags"] = stale_flags(flags, as_of)
@@ -806,7 +823,7 @@ def run_roc(raw, as_of_arg):
     for x, a in (((surv or {}).get("asm") or {}).items() if static_list() is None else []):       # official NSE stage I listings stay in the list and are tagged (user 2026-12-31)
         watch[x] = f"{a['term']}-ASM stage I (NSE official, {surv['as_of']})" + (f"; {watch[x]}" if x in watch else "")
     for x in syms:
-        if series and x not in series["series"] and x not in watch:
+        if series and x not in series["series"] and x not in watch and x not in bse_only():
             watch[x] = f"no NSE trade on {series['date']} (the close is the last traded one)"       # flagged stocks stay in the ranking and the buy list; the reason travels with them (user 2026-12-30, alerts for every flag from 2026-12-31)
     if series is None:
         warn["series_filter"] = "NOT APPLIED: the NSE series file could not be fetched and none is stored"
@@ -815,7 +832,7 @@ def run_roc(raw, as_of_arg):
         if why:
             warn["screened"][s] = why
             continue
-        r, w = score_roc(raw / f"{s}_NS.parquet", as_of)
+        r, w = score_roc(price_file(raw, s), as_of)
         if r is None:
             warn["excluded"][s] = w
         else:
@@ -832,7 +849,7 @@ def run_roc(raw, as_of_arg):
         stale = (surv is None or (as_of - pd.Timestamp(surv["as_of"])).days > 7)
         for s in ranked_all:
             r = rows[s]
-            cs = pd.read_parquet(raw / f"{s}_NS.parquet", columns=["Close"])["Close"].dropna(); cs = cs[cs.index <= as_of]; cs = cs[cs.index > as_of - pd.DateOffset(years=1)]
+            cs = pd.read_parquet(price_file(raw, s), columns=["Close"])["Close"].dropna(); cs = cs[cs.index <= as_of]; cs = cs[cs.index > as_of - pd.DateOffset(years=1)]
             fl = common_flags(s, r["tv_cr"], r.get("med_vol", 0), ROC_RULE["min_traded_cr"], ROC_RULE["min_median_volume"], series, surv, stale, cs, "last 12 months")
             c = caps.get(s)
             fl.append("CAP unknown" if c is None else f"CAP Rs {c:,.0f} Cr" if c < ROC_RULE["min_mcap_cr"] else "")

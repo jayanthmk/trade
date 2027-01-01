@@ -2,7 +2,7 @@
 """Add stocks to the ND or MC static list (user 2026-12-31, skill stock-check). AZ is the Nifty F&O list and is never edited here.
 Usage: python scripts/megaverse_add.py SYM:CAP_CR[:INDUSTRY GROUP] [...] [--to nd|mc] [--force] [--apply]
   The portfolio is chosen by market cap (Rs 10,000 Cr and above = ND, Rs 500 to 10,000 Cr = MC, under Rs 500 Cr = refused) unless --to is given (needs --force when the cap is outside the band).
-  A stock already in any portfolio (or in F&O) or not listed on NSE (scripts/listing.py; BSE-only stocks cannot be ranked) is refused. Without --apply nothing is written (a plan is printed). With --apply the symbol, cap and industry go into the list file
+  A stock already in any portfolio (or in F&O) or not listed on NSE is refused, unless it is a BSE-only stock with bars on file (`python scripts/fetch_bse_bars.py SYMBOL:BSECODE` first; it is then ranked from those bars). Without --apply nothing is written (a plan is printed). With --apply the symbol, cap and industry go into the list file
   (`mc-live/data/mc_static_universe.json` or `nd-live/data/nd_static_universe.json`, with an `added` log) and the industry into `market-data/sector_map.json`; run /mom-rank afterwards."""
 import json, sys
 from datetime import datetime, timezone, timedelta
@@ -28,6 +28,7 @@ def main(argv):
     raw = R / "tmp" / "backtester_checkpoints" / "checkpoints" / "raw"
     smap = J("market-data/sector_map.json"); plan, rows = [], []
     nse = LS.nse_listing()
+    BSE = LS.bse_bars()      # BSE-only stocks with price bars (the backtester's _BO files, else scripts/fetch_bse_bars.py): they can be placed and ranked
     for it in items:
         sym, _, rest = it.partition(":"); sym = sym.strip().upper(); cap_s, _, ind = rest.partition(":"); ind = " ".join(ind.split())
         where = [k for k, v in members.items() if sym in v]
@@ -37,7 +38,7 @@ def main(argv):
             cap = None
         if where:
             rows.append((sym, cap, "-", f"refused: already in {' and '.join(where)}")); continue
-        if nse and sym not in nse:
+        if nse and sym not in nse and sym not in BSE:
             b = LS.find_bse(sym)
             rows.append((sym, cap, "-", "refused: not listed on NSE" + (f"; BSE only (code {b[0]['bse_code']}): the price files are NSE only, so it cannot be ranked" if b else " and not among the BSE rows I can read")))
             continue
@@ -49,7 +50,7 @@ def main(argv):
             rows.append((sym, cap, "-", f"refused: cap under Rs 500 Cr, no portfolio (use --to {'nd' if False else 'mc'} --force to override)")); continue
         if not band_ok and not force:
             rows.append((sym, cap, tgt, f"refused: Rs {cap:,.0f} Cr is outside the {tgt} band (--force to override)")); continue
-        note = "" if (raw / f"{sym}_NS.parquet").exists() else " (no price file yet: not ranked until the backtester adds it)"
+        note = " (BSE only: ranked from BSE bars, no NSE series, ASM or GSM check)" if sym in BSE else "" if (raw / f"{sym}_NS.parquet").exists() else " (no price file yet: not ranked until the backtester adds it)"
         if not ind and sym not in smap:
             note += " (no industry given: the older sector sources apply)"
         plan.append((sym, cap, tgt, ind)); rows.append((sym, cap, tgt, ("added" if apply else "would add") + note))

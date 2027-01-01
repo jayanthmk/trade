@@ -36,13 +36,20 @@ if len(sys.argv) > 1:
     if not nse:
         print(f"\nNote: NSE's listing could not be read ({LS.nse_listing.error}); symbols are checked against the lists on file only.")
     print("\n| Stock | Listing | In megaverse | Cap Rs Cr | Suggest |\n|---|---|---|---|---|")
+    BB = LS.bse_bars(); RG = J("market-data/bse_only.json")        # BSE-only stocks with price bars: the backtester's _BO files, else the repo fallback (scripts/fetch_bse_bars.py)
+    CODE = {v["bse_code"]: k for k, v in RG.items() if v.get("bse_code")}
     for tok in sys.argv[1:]:
+        rk = tok.strip().upper() if tok.strip().upper() in BB else CODE.get(tok.strip())
+        if rk:
+            where = [k for k, v in P.items() if rk in v]; cap = cap_of(rk)
+            print(f"| {rk} | BSE only{(' (code ' + str(RG[rk]['bse_code']) + ')') if rk in RG else ''}, bars from the {BB[rk]} | {', '.join(where) if where else 'no'} | {cap if cap is not None else '?'} | {'already in ' + ' and '.join(where) if where else suggest(rk, cap)} |")
+            continue
         s, cands = LS.find_nse(tok, nse) if nse else (tok.strip().upper(), [])
         if s is None and not any(tok.strip().upper() in v for v in P.values()):
             b = LS.find_bse(tok)
             if b:
                 for r in b:
-                    print(f"| {r['name']} | BSE only (code {r['bse_code']}) | no | {r['cap_cr'] if r['cap_cr'] is not None else '?'} | not rankable: not on NSE, the price files and ranking are NSE only; it stays off the lists (tell me if it lists on NSE) |")
+                    print(f"| {r['name']} | BSE only (code {r['bse_code']}) | no | {r['cap_cr'] if r['cap_cr'] is not None else '?'} | BSE only and no bars on file: give me its BSE trading symbol and I fetch them (`python scripts/fetch_bse_bars.py SYMBOL:CODE`), then it can be ranked |")
                 continue
             print(f"| {tok} | not found | ? | ? | not on NSE's lists" + (f" (did you mean {', '.join(cands)})" if cands else "") + " and not among the BSE rows I can read (BSE's live listing is blocked here): give me the BSE code or a screener row |")
             continue

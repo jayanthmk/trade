@@ -62,3 +62,18 @@ def find_bse(token):
         if t == str(r.get("bse_code")) or t.upper() == r.get("isin") or (len(q) >= 3 and q in squash(r["name"])):
             out.append(r)
     return out
+
+
+def bse_bars():
+    """{SYMBOL: source} for every BSE-only stock that has price bars: the backtester's `_BO` files without an `_NS` twin ("backtester"), else the repo fallback ("repo")."""
+    out = {}
+    f = R / "market-data" / "bse_only.json"
+    if f.exists():
+        out.update({k: "repo" for k in json.loads(f.read_text())})
+    raw = R / "tmp" / "backtester_checkpoints" / "checkpoints" / "raw"
+    if raw.exists():
+        for x in raw.glob("*_BO.parquet"):
+            s = x.name[:-len("_BO.parquet")]
+            if not (raw / f"{s}_NS.parquet").exists():
+                out[s] = "backtester"
+    return out
