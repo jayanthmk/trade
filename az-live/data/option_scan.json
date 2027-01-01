@@ -1,16 +1,24 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2027-01-01T15:20:28+05:30",
+ "fetched_at": "2027-01-01T23:24:21+05:30",
  "inputs": {
-  "positions": "2027-01-01T09:50:05.895205+00:00",
-  "gtts": "2027-01-01T15:20:05+05:30",
+  "positions": "2027-01-01T17:51:57.761147+00:00",
+  "gtts": "2027-01-01T23:24:21+05:30",
   "orders": "2027-01-01T15:20:05+05:30",
-  "gtt_scan": "2027-01-01T15:20:05+05:30"
+  "gtt_scan": "2027-01-01T23:24:21+05:30"
  },
  "stale_inputs": [],
- "open_legs": 190,
+ "open_legs": 192,
  "triggered_gtts": 0,
  "findings": [
+  {
+   "section": "A",
+   "severity": "WARN",
+   "symbol": "VOLTAS",
+   "tradingsymbol": "VOLTAS27JAN1400CE",
+   "concern": "Long 1400CE (475 qty) no short against it; P&L Rs1,259, expiry 2027-01-25",
+   "action": "In profit: book it or let it run"
+  },
   {
    "section": "B",
    "severity": "HIGH",
@@ -303,8 +311,8 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "FORCEMOT",
-   "tradingsymbol": "FORCEMOT27JAN29000CE",
-   "concern": "Short 29000CE (30 qty) is a naked call (by design; covered only by shares you hold)",
+   "tradingsymbol": "FORCEMOT27JAN29500CE",
+   "concern": "Short 29500CE (30 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -582,14 +590,6 @@
   {
    "section": "B",
    "severity": "INFO",
-   "symbol": "SHRIRAMFIN",
-   "tradingsymbol": "SHRIRAMFIN27JAN1020CE",
-   "concern": "Short 1020CE (825 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
    "symbol": "SRF",
    "tradingsymbol": "SRF27JAN2740CE",
    "concern": "Short 2740CE (400 qty) is a naked call (by design; covered only by shares you hold)",
@@ -746,14 +746,6 @@
    "tradingsymbol": "ZYDUSLIFE27JAN1460CE",
    "concern": "Short 1460CE (450 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "C",
-   "severity": "WARN",
-   "symbol": "BHEL",
-   "tradingsymbol": "BHEL27JAN400PE",
-   "concern": "No active buy-back GTT (premium 3.65, sold 3.35)",
-   "action": "Place the protective GTT (az-gtt-order) (spread: stop-only at 3x)"
   }
  ]
 }

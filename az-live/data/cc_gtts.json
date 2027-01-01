@@ -1,6 +1,26 @@
 {
- "fetched_at": "2027-01-01T15:20:05+05:30",
+ "fetched_at": "2027-01-01T23:24:21+05:30",
  "active": {
+  "FORCEMOT27JAN26000PE": [
+   {
+    "id": 351511983,
+    "type": "single",
+    "trigger_values": [
+     1119.15
+    ],
+    "qty": 30
+   }
+  ],
+  "BHEL27JAN400PE": [
+   {
+    "id": 351511977,
+    "type": "single",
+    "trigger_values": [
+     10.05
+    ],
+    "qty": 1250
+   }
+  ],
   "FORCEMOT27JAN24000PE": [
    {
     "id": 350701325,
@@ -53,6 +73,46 @@
   ]
  },
  "gtts": [
+  {
+   "id": 351511983,
+   "type": "single",
+   "created_at": "2027-01-01T23:24:00+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "FORCEMOT27JAN26000PE",
+   "last_price": 354.35,
+   "triggers": [
+    1119.15
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 30,
+     "price": 1130.35,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
+  {
+   "id": 351511977,
+   "type": "single",
+   "created_at": "2027-01-01T23:24:00+05:30",
+   "expires_at": "2027-01-26T00:00:00+05:30",
+   "tradingsymbol": "BHEL27JAN400PE",
+   "last_price": 3.8,
+   "triggers": [
+    10.05
+   ],
+   "orders": [
+    {
+     "side": "BUY",
+     "qty": 1250,
+     "price": 10.15,
+     "product": "NRML",
+     "order_type": "LIMIT"
+    }
+   ]
+  },
   {
    "id": 350701325,
    "type": "single",
