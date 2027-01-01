@@ -135,3 +135,66 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+
+  # Market-driven data for every tab (user 2026-12-31): after each price run, rank the three MOM portfolios, price their open positions, book the
+  # value-log point and refresh the Nifty 500, NF, IC and MF data, then commit only the data folders. Write only on success: scripts/ci_momentum_refresh.py
+  # keeps the committed copy of a ranking that went backwards or shrank, and a failed step leaves that file as it was. Runs even when the price step failed
+  # (live prices and the other feeds still refresh); the last step fails the run when anything failed, so GitHub emails it, after the good files are pushed.
+  # Not done here (needs a broker login or a judgement call): holdings, fills, orders, booking fills into the MOM portfolios, the MC red-flag search.
+  momentum_refresh:
+    needs: daily_update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: momentum-refresh
+      cancel-in-progress: false
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout the price bars
+        uses: actions/checkout@v4
+        with:
+          ref: backfill-checkpoints
+          path: ckpt
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # the versions the integrity workflow and the frozen baseline use
+      - name: Install dependencies
+        run: pip install "pandas==3.0.5" "numpy==2.5.3" "pyarrow==27.0.0" "TA-Lib==0.8.4" yfinance requests
+
+      - name: Refresh the momentum, price and market data
+        id: refresh
+        continue-on-error: true
+        run: python scripts/ci_momentum_refresh.py --checkpoints ckpt/checkpoints/raw
+
+      - name: Commit the data
+        run: |
+          git config user.name "daily-update-bot"
+          git config user.email "actions@github.com"
+          git add -A -- az-live/data nd-live/data mc-live/data ic-live/data mf-live/data nf-live/data market-data
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "Momentum and market data refresh: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi
+
+      - name: Fail the run when a step failed
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "One or more refresh steps failed: see market-data/data_refresh.json"
+          exit 1

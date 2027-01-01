@@ -29,6 +29,7 @@ Fresh money: `python scripts/mom_rank.py --broker nd --deposit 500000` (never co
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -206,7 +207,7 @@ def snapshot_nav(broker, when=None):
     L = lget(broker)
     if not L["deposits"]:
         return None
-    if when is None:   # every live snapshot brings the Nifty 500 along, so the Dashboard curve always has its benchmark (user 2026-12-31; a failure never blocks; tests pass a date and stay offline)
+    if when is None and os.environ.get("MOM_NO_BENCH") != "1":   # every live snapshot brings the Nifty 500 along, so the Dashboard curve always has its benchmark (user 2026-12-31; a failure never blocks; tests pass a date and stay offline)
         try:
             import n500_regime
             n500_regime.main()
@@ -215,9 +216,10 @@ def snapshot_nav(broker, when=None):
     rank = jload(d / rf(broker, d), {})
     close = {r["symbol"]: r["close"] for r in rank.get("table", []) if r.get("close") is not None}
     live = jload(d / "mom_live_prices.json", {})
-    lp = live.get("prices") or {} if (live.get("fetched_at") or "")[:10] >= (rank.get("as_of") or "") else {}
+    pdate = live.get("price_date") or (live.get("fetched_at") or "")[:10]      # the session the live prices belong to (a pre-open run carries yesterday's close)
+    lp = live.get("prices") or {} if pdate >= (rank.get("as_of") or "") else {}
     sl = {s: v for s, v in (jload(d / "mom_portfolio.json", {}).get("sleeve") or {}).items() if (v or {}).get("qty")}
-    date = when or ((live.get("fetched_at") or "")[:10] if lp else rank.get("as_of")) or datetime.now(MR.IST).date().isoformat()
+    date = when or (pdate if lp else rank.get("as_of")) or datetime.now(MR.IST).date().isoformat()
     open_v = cost = 0.0
     for s, v in sl.items():
         px = lp.get(s) or close.get(s)

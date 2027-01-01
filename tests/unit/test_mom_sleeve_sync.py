@@ -1,10 +1,12 @@
 """Sleeve auto-recording from fills (run: python tests/unit/test_mom_sleeve_sync.py)."""
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+os.environ["MOM_NO_BENCH"] = "1"        # the live snapshot would fetch the Nifty 500: no network in unit tests
 sys.path.insert(0, str(ROOT / "scripts"))
 import mom_sleeve_sync as S  # noqa: E402
 
@@ -104,6 +106,13 @@ def main():
         # a deposit dated after a row that already counted it is no new flow (MC-MOM: deposit dated 2027-01-01, first row 2026-12-31)
         r0 = S.snapshot_nav("az", "2026-12-30"); r1 = S.snapshot_nav("az", "2027-01-01")
         assert r0["deposits"] == r1["deposits"] and r1["index"] == round(100 * r1["value"] / r0["value"], 2) == 100.0, (r0, r1)
+        # live prices carry the session they belong to: a pre-open run (yesterday's close) must not make a row dated today, and an older file is ignored
+        (l / "mom_live_prices.json").write_text(json.dumps({"fetched_at": "2027-01-06T08:00:00+05:30", "price_date": "2027-01-05", "prices": {"AAA": 130.0, "BBB": 60.0}}))
+        r = S.snapshot_nav("az")
+        assert r["date"] == "2027-01-05", r
+        (l / "mom_live_prices.json").write_text(json.dumps({"fetched_at": "2027-01-06T08:00:00+05:30", "price_date": "2027-01-02", "prices": {"AAA": 999.0}}))
+        n_before = len(MR.ledger_load("az")["nav"]); S.snapshot_nav("az")
+        assert len(MR.ledger_load("az")["nav"]) == n_before and MR.ledger_load("az")["nav"][-1]["date"] == "2027-01-05", "an older price file must not add a row"
     print("mom_sleeve_sync: all checks passed")
 
 

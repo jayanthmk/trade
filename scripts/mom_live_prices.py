@@ -118,7 +118,8 @@ def main():
         if not prices:
             continue
         out = ROOT / f"{b}-live" / "data" / "mom_live_prices.json"
-        out.write_text(json.dumps({"fetched_at": now, "prices": prices, "sources": sources, "flags": flags}, indent=1) + "\n")
+        pdate = max([ydates[s] for s in prices if sources[s] == "yahoo" and s in ydates] + ([datetime.now(MR.IST).date().isoformat()] if "broker" in sources.values() else []) or [now[:10]])
+        out.write_text(json.dumps({"fetched_at": now, "price_date": pdate, "prices": prices, "sources": sources, "flags": flags}, indent=1) + "\n")
 
 
 if __name__ == "__main__":
