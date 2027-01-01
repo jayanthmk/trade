@@ -11,9 +11,9 @@ for(const id of ['az','nd','ic','mc','mf','nf']){
  await page.route('**/*',route=>{const u=new URL(route.request().url());let rel=decodeURIComponent(u.pathname).replace(/^\/(jayanthmk\/trade\/[^/]+\/|trade\/)?/,'');if(!rel)rel='index.html';const f=path.join(ROOT,rel);if(fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});if(u.hostname==='app.local')errs.push({ctx:'404',err:rel});return route.abort();});
  await page.goto('http://app.local/index.html');await page.waitForTimeout(1500);
  await page.evaluate(i=>wsSelect(i),id);await page.waitForTimeout(3000);
- const tabs=await page.evaluate(()=>[...document.querySelectorAll('[data-page]')].filter(e=>e.offsetParent).map(e=>e.getAttribute('data-page')));
+ const tabs=await page.evaluate(()=>[...document.querySelectorAll('[data-page],.mc-mom-tab')].filter(e=>e.offsetParent).map(e=>e.getAttribute('data-page')||'mt:'+e.dataset.mt));
  for(const t of tabs){cur=id+'/'+t;
-  await page.evaluate(t=>{const b=[...document.querySelectorAll('[data-page]')].find(e=>e.getAttribute('data-page')===t&&e.offsetParent);b&&b.click()},t);await page.waitForTimeout(900);
+  await page.evaluate(t=>{const b=t.startsWith('mt:')?document.querySelector('.mc-mom-tab[data-mt="'+t.slice(3)+'"]'):[...document.querySelectorAll('[data-page]')].find(e=>e.getAttribute('data-page')===t&&e.offsetParent);b&&b.click()},t);await page.waitForTimeout(900);
   // controls inside the active page
   const n=await page.evaluate(()=>{const pg=[...document.querySelectorAll('.page')].find(p=>p.offsetParent);return pg?pg.querySelectorAll('button,select,[role=tab],th,summary,.d2-ch,[onclick]').length:0});
   for(let i=0;i<Math.min(n,160);i++){

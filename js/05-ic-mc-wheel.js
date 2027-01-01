@@ -14,25 +14,6 @@ async function mcEnsure() {
   try { await mcRender(); }
   catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC ranking.</b><br>' + ndEsc(e.message) + ' — run /mc-refresh (or python scripts/mom_rank.py --broker mc --rule roc) to generate it.</div>'; }
 }
-// MC Open positions page (user 2026-12-29): the old add / exit rows (50 EMA, RSI under 30) are retired with the score-80 strategy. This page lists every holding of the MC account with its rank on the weekly 12-month ROC ranking; the MOM view with entry rank and the sell / buy list is on the Momentum Investing tab.
-async function mcposEnsure() {
-  const root = document.getElementById('mcpos-root'); if (!root) return;
-  try {
-    try { const h = await fetch(WORKSPACES.mc.holdingsUrl + '?t=' + Date.now()); window._mcH = h.ok ? await h.json() : null; } catch (e) { window._mcH = null; }
-    await mcToday();   // loads mom_rank_roc.json into window._mcRoc
-    const H = window._mcH, R = window._mcRoc && window._mcRoc.j, tb = {}; ((R && R.table) || []).forEach(r => tb[r.symbol] = r);
-    const SP = (R && R.sleeve_positions) || {}, sb = ((R || {}).rule || {}).sell_below_rank || 40, money = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
-    if (!H) { root.innerHTML = '<div class="a2-pending"><b>No holdings pulled yet.</b><br>Run /mc-refresh.</div>'; return; }
-    const hs = (H.holdings || []).slice().sort((a, b) => b.qty * b.avg_cost - a.qty * a.avg_cost);
-    const rows = hs.map(h => { const t = tb[h.symbol], cmp = t ? t.close : null, inv = h.qty * h.avg_cost, val = cmp == null ? null : h.qty * cmp, pl = val == null ? null : val - inv, sp = SP[h.symbol];
-      const rk = !t ? '<span style="opacity:.75" title="Not in the ROC universe: under ₹1,000 Cr, an ETF, or short history">not ranked</span>' : t.rank == null ? '<b style="color:var(--red)">illiquid</b>' : '<span style="' + (t.rank > sb ? 'color:var(--red);font-weight:600' : t.rank > sb - 10 ? 'color:var(--amber);font-weight:600' : '') + '">#' + t.rank + '</span>';
-      return '<tr><td class="txt"><b class="stk">' + ndEsc(h.symbol) + '</b></td><td class="txt">' + ndEsc(h.name || '') + '</td><td>' + h.qty + '</td><td>' + h.avg_cost.toLocaleString('en-IN') + '</td><td>' + (cmp == null ? '—' : cmp.toLocaleString('en-IN')) + '</td><td>' + money(inv) + '</td><td>' + (val == null ? '—' : money(val)) + '</td>'
-        + '<td style="' + (pl == null ? '' : momCol(pl)) + '">' + (pl == null ? '—' : momSigned(pl)) + '</td><td style="' + (pl == null ? '' : momCol(pl)) + '">' + (pl == null ? '—' : momPct(100 * pl / inv)) + '</td><td>' + rk + '</td><td class="txt">' + (sp ? 'MOM ×' + sp.qty : '<span style="opacity:.75">outside the MOM portfolio</span>') + '</td></tr>'; }).join('');
-    root.innerHTML = '<div style="margin:4px 0 6px;font-weight:600">Your holdings <span style="font-weight:400;opacity:.65;font-size:12px">Pulled ' + (wsFmtT(H.fetched_at, true) || '') + ' IST · ' + wsAgo(H.fetched_at) + (R ? ' · ranking of ' + ndFmtDate(R.as_of) : '') + '. CMP is the ranking day\'s close.</span></div>'
-      + (hs.length ? '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Stock</th><th class="txt">Name</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>Invested</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th title="Rank on the weekly 12-month ROC ranking. Amber from ' + (sb - 9) + ', red below rank ' + sb + '">Rank now</th><th class="txt">MOM</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div style="font-size:12px;opacity:.7">No holdings in the last pull.</div>')
-      + '<div style="margin-top:10px;font-size:12.5px;opacity:.8">Entry rank, the sell and buy list and performance are on the Momentum Investing tab. Information only.</div>';
-  } catch (e) { root.innerHTML = '<div class="a2-pending"><b>Could not load the MC positions.</b><br>' + ndEsc(e.message) + '</div>'; }
-}
 // MC Dashboard (user 2026-12-29): the score-80 / RSI table and its KPIs are retired with that strategy; the page now shows the weekly 12-month ROC book at a glance under the Today panel.
 async function mcRender() {
   const root = document.getElementById('mc-root'); if (!root) return;

@@ -87,19 +87,28 @@ async function momEnsure() {
   momRender();
 }
 function momTab(t) { momSt.tab = t; momRender(); }
+// MC (user 2026-12-31): the four momentum views are top-level tabs beside Dashboard, in this order; ND and AZ keep one Momentum Investing tab with the same four views inside
+function mcMomTab(t, btn) { momSt.tab = t; showPage('momentum', btn); }
+const MOM_TABS = [['positions', 'Open positions'], ['suggested', 'Suggested portfolio'], ['performance', 'Performance'], ['universe', 'Universe']];
 function momRender() {
   const ws = momWs(), c = momCache[ws], root = document.getElementById('mom-root'); if (!root || !c) return;
-  const tabs = [['positions', 'Open positions'], ['suggested', 'Suggested portfolio'], ['performance', 'Performance'], ['universe', 'Universe']];
+  const tabs = MOM_TABS, top = ws === 'mc';
   const hol = new Set(((c.hol || {}).holidays) || []), rb = momRb(hol);
   let body;
   if (!c.rank) body = '<div class="a2-pending"><b>No ranking file for ' + ndEsc(WORKSPACES[ws].label) + ' yet.</b><br>' + (ws === 'mc' ? 'Run python scripts/mom_rank.py --broker mc --rule roc to write ' + ndEsc(momUrl(ws, 'mom_rank_roc.json')) : 'Run /mom-rank to write ' + ndEsc(momUrl(ws, 'mom_rank.json'))) + '.</div>';
   else body = momSt.tab === 'universe' || momSt.tab === 'suggested' ? momUniverse(c, rb, momSt.tab) : momSt.tab === 'positions' ? momPositions(c, rb, hol) : momPerformance(c);
-  root.innerHTML = '<div class="ndm-tabs" role="tablist" style="margin-bottom:12px">' + tabs.map(t => '<button class="ndm-tab' + (momSt.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (momSt.tab === t[0]) + '" onclick="momTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>'
+  if (top) {   // MC: no inner strip, the page title is the tab's name and the top bar follows the tab
+    const nm = (tabs.find(x => x[0] === momSt.tab) || tabs[0])[1], h1 = document.querySelector('#page-momentum h1'), ey = document.getElementById('mom-eyebrow'), sub = document.querySelector('#page-momentum .d2-sub');
+    if (h1) h1.textContent = nm; if (ey) ey.textContent = 'Microcap · MC workspace'; if (sub) sub.textContent = 'Weekly 12-month ROC: rank on Thursday\'s close, orders for Friday\'s open · hold the top 20 at equal weight · sell below rank 40. Information only: nothing is placed.';
+    document.querySelectorAll('.app-header .nav-tab').forEach(x => x.classList.toggle('active', x.dataset.mt === momSt.tab));
+  }
+  root.innerHTML = (top ? '' : '<div class="ndm-tabs" role="tablist" style="margin-bottom:12px">' + tabs.map(t => '<button class="ndm-tab' + (momSt.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (momSt.tab === t[0]) + '" onclick="momTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>')
     + (typeof n500Html === 'function' ? n500Html() : '') + (c.rank ? momAlertHtml(rb, c.rank) : '') + body;
   momNavBadge(rb);
 }
 function momNavBadge(rb) {
-  const b = document.querySelector('.app-header .nav-tab[data-page="momentum"]'); if (!b) return;
+  const b = document.querySelector('.app-header .nav-tab[data-page="momentum"]'), bp = document.querySelector('.app-header .mc-mom-tab[data-mt="positions"]'); if (!b) return;
+  if (bp) bp.classList.toggle('mom-nav-alert', !!rb.week);
   b.classList.toggle('mom-nav-alert', !!rb.week);
   b.title = rb.week ? 'Rebalance week: rank on ' + momDay(rb.last) : 'Next rebalance ' + momDay(rb.last);
 }
@@ -316,7 +325,7 @@ function momPerformance(c) {
   const P = c.perf, R = c.rank;
   if (!P || !P.scenarios || !P.scenarios.length) return '<div class="a2-pending"><b>No performance file yet.</b><br>Run python scripts/mom_perf.py --broker ' + momWs() + ' to write ' + ndEsc(momUrl(momWs(), 'mom_perf.json')) + '.</div>';
   const live = momSt.scen === 'live', S = P.scenarios.find(s => s.key === momSt.scen) || P.scenarios[0], L = P.scenarios.find(s => s.key === 'list'), PT = P.scenarios.find(s => s.key === 'pit');
-  const sw = '<div class="mom-seg" role="tablist">' + P.scenarios.slice().sort((a, b) => a.key === 'pit' ? -1 : 1).map(s => '<button class="ndm-tab' + (s.key === S.key && !live ? ' active' : '') + '" onclick="momScen(\'' + s.key + '\')"><b>' + (s.key === 'pit' ? 'Point-in-time' : 'Today\'s list') + '</b> · ' + s.cagr_pct + '% a year</button>').join('') + '<button class="ndm-tab' + (live ? ' active' : '') + '" onclick="momScen(\'live\')"><b>Live tracking</b> · my open positions</button></div>';
+  const sw = '<div class="mom-seg" role="tablist">' + P.scenarios.slice().sort((a, b) => a.key === 'pit' ? -1 : 1).map(s => '<button class="ndm-tab' + (s.key === S.key && !live ? ' active' : '') + '" role="tab" aria-selected="' + (s.key === S.key && !live) + '" onclick="momScen(\'' + s.key + '\')"><b>' + (s.key === 'pit' ? 'Point-in-time' : 'Today\'s list') + '</b> · ' + s.cagr_pct + '% a year</button>').join('') + '<button class="ndm-tab' + (live ? ' active' : '') + '" role="tab" aria-selected="' + !!live + '" onclick="momScen(\'live\')"><b>Live tracking</b> · my open positions</button></div>';
   if (live) return '<div style="margin-bottom:10px">' + sw + '</div>' + momLive(c);
   const csw = S.cash_switch ? ' Reference: with the Nifty 500 200 EMA cash switch (an alert on the dashboards, not a rule) this view gives ' + S.cash_switch.cagr_pct + '% a year with a ' + S.cash_switch.max_dd_pct + '% worst drop.' : '';
   const note = S.weekly ? (S.key === 'pit' ? 'No hindsight on size: at each weekly rebalance a stock is in only if its market cap then (today\'s cap scaled by its price, so today\'s share count) was at least ₹1,000 Cr and it passes the ₹1 Cr a day rule. Only stocks listed today are in the data, so survivorship still flatters it, most before 2017; orders are filled at the next close, Monday\'s open is untested.'

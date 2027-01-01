@@ -10,8 +10,8 @@ for(const theme of ['dark','light']){for(const id of ['az','nd','ic','mc','mf','
  await page.goto('http://app.local/index.html');await page.waitForTimeout(1200);
  await page.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
  await page.evaluate(i=>wsSelect(i),id);await page.waitForTimeout(3500);
- const tabs=await page.evaluate(()=>[...document.querySelectorAll('[data-page]')].filter(e=>e.offsetParent).map(e=>e.getAttribute('data-page')));
- for(const t of tabs){await page.evaluate(t=>{const b=[...document.querySelectorAll('[data-page]')].find(e=>e.getAttribute('data-page')===t&&e.offsetParent);b&&b.click()},t);await page.waitForTimeout(1200);
+ const tabs=await page.evaluate(()=>[...document.querySelectorAll('[data-page],.mc-mom-tab')].filter(e=>e.offsetParent).map(e=>e.getAttribute('data-page')||'mt:'+e.dataset.mt));
+ for(const t of tabs){await page.evaluate(t=>{const b=t.startsWith('mt:')?document.querySelector('.mc-mom-tab[data-mt="'+t.slice(3)+'"]'):[...document.querySelectorAll('[data-page]')].find(e=>e.getAttribute('data-page')===t&&e.offsetParent);b&&b.click()},t);await page.waitForTimeout(1200);
   await page.evaluate(axeSrc);
   const r=await page.evaluate(async()=>{const a=await axe.run(document.querySelector('.page.active')||document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']});return a.violations.map(v=>({id:v.id,n:v.nodes.length,impact:v.impact,ex:v.nodes.slice(0,3).map(n=>(n.target||[]).join(' ').slice(0,80)+' :: '+((n.any[0]||{}).message||'').slice(0,110))}))});
   res[theme+'/'+id+'/'+t]=r;}

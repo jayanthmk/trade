@@ -1438,7 +1438,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div class="nav-tabs">
       <button class="nav-tab active" id="nav-dashboard" data-page="dashboard" onclick="showPage('dashboard', this)"><span class="nav-label-full">Dashboard</span><span class="nav-label-short">Dash</span></button>
       <button class="nav-tab" data-page="momentum" style="display:none" onclick="showPage('momentum', this)"><span class="nav-label-full">Momentum Investing</span><span class="nav-label-short">Mom</span></button>
-      <button class="nav-tab" data-page="mcpos" style="display:none" onclick="showPage('mcpos', this)"><span class="nav-label-full">Open positions</span><span class="nav-label-short">Pos</span></button>
+      <button class="nav-tab mc-mom-tab" data-mt="positions" style="display:none" onclick="mcMomTab('positions', this)"><span class="nav-label-full">Open positions</span><span class="nav-label-short">Pos</span></button>
+      <button class="nav-tab mc-mom-tab" data-mt="suggested" style="display:none" onclick="mcMomTab('suggested', this)"><span class="nav-label-full">Suggested portfolio</span><span class="nav-label-short">Sugg</span></button>
+      <button class="nav-tab mc-mom-tab" data-mt="performance" style="display:none" onclick="mcMomTab('performance', this)"><span class="nav-label-full">Performance</span><span class="nav-label-short">Perf</span></button>
+      <button class="nav-tab mc-mom-tab" data-mt="universe" style="display:none" onclick="mcMomTab('universe', this)"><span class="nav-label-full">Universe</span><span class="nav-label-short">Univ</span></button>
       <button class="nav-tab" data-page="icuniverse" style="display:none" onclick="showPage('icuniverse', this)"><span class="nav-label-full">Universe</span><span class="nav-label-short">Univ</span></button>
       <button class="nav-tab" data-page="ndlive" onclick="showPage('ndlive', this)"><span class="nav-label-full">Swing Trading</span><span class="nav-label-short">Swing</span></button>
       <button class="nav-tab" data-page="covcall" onclick="showPage('covcall', this)"><span class="nav-label-full">Options</span><span class="nav-label-short">Opt</span></button>
@@ -1672,17 +1675,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 </div>
 
 <!-- MC Open positions tab (user, 2026-12-27: 'i need another tab on open positions, show existing as well'): the holdings against the MC add / exit rules -->
-<div id="page-mcpos" class="page" style="display:none">
-  <div class="d2-head">
-    <div>
-      <div class="d2-eyebrow">Microcap · <span>MC</span> workspace</div>
-      <h1>Open positions</h1>
-      <div class="d2-sub">Every holding in the MC account with its rank on the weekly 12-month ROC ranking. Information only: nothing is placed.</div>
-    </div>
-  </div>
-  <div id="mcpos-root"><div class="a2-pending">Loading positions…</div></div>
-</div>
-
 <!-- Momentum Investing (user, 2026-12-28): AZ, ND and MC; Universe, Open positions, Performance. js/11-momentum.js -->
 <div id="page-momentum" class="page" style="display:none">
   <div class="d2-head">
@@ -4496,16 +4488,16 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=04b644ac"></script>
+<script src="js/02-workspaces.js?v=c9e8b2bf"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
 <script src="js/04-dashboard.js?v=08ed8e42"></script>
-<script src="js/05-ic-mc-wheel.js?v=3b98cb7f"></script>
+<script src="js/05-ic-mc-wheel.js?v=dee7da85"></script>
 <script src="js/06-options.js?v=45ffbbcf"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=82613a41"></script>
-<script src="js/11-momentum.js?v=1276160b"></script>
+<script src="js/11-momentum.js?v=ab6db7c1"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=19a5ad4d"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>

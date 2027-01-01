@@ -59,7 +59,7 @@ const WORKSPACES = {
   mc:      { id: 'mc',       label: 'MC',      strategy: 'Microcap · weekly 12-month ROC momentum', source: 'NSE + the price feed', status: 'live',
              snapshotUrl: 'mc-live/data/mc_universe.json', holdingsUrl: 'mc-live/data/holdings_snapshot.json', configUrl: 'mc-live/data/mc_config.json', copy: { refreshCmd: '/mc-refresh' },
              alt: { dashboard: { el: 'page-dashboard-mc', fn: 'mcEnsure' } },   // MC has its own Dashboard (the weekly ROC book), Open positions and Momentum Investing (user, 2026-12-30)
-             pages: { dashboard: 'v2', mcpos: true, momentum: true } },
+             pages: { dashboard: 'v2', momentum: true } },
   mf:      { id: 'mf',       label: 'MF',      strategy: 'Mutual funds · buy when NAV is below its 50-day EMA', source: 'AMFI NAV + mfapi.in', status: 'live',
              snapshotUrl: 'mf-live/data/mf_nav.json', configUrl: 'mf-live/data/rules.json', copy: { refreshCmd: 'python mf-live/scripts/refresh_mf.py' },
              alt: { dashboard: { el: 'page-dashboard-mf', fn: 'mfEnsure' } },   // MF has one page: its Dashboard (NAV chart, 50-day EMA, below-EMA alert), user 2026-12-30
@@ -69,7 +69,7 @@ const WORKSPACES = {
              alt: { dashboard: { el: 'page-dashboard-nf', fn: 'nfEnsure' } },   // NF has one page: its Dashboard (Nifty candles with five EMAs, end-of-day cross alert, hedge ladder), user 2026-12-30
              pages: { dashboard: 'v2' } },
 };
-const WS_PAGE_ORDER = ['dashboard', 'momentum', 'mcpos', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
+const WS_PAGE_ORDER = ['dashboard', 'momentum', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
 const WS = { id: 'az' }; // AZ is always the workspace on launch (user, 2026-12-05); a saved choice is no longer read
 const WS_ALT = { // pages whose DOM differs per workspace version: legacy page id -> { v2 element, ensure fn }
   dashboard:   { el: 'page-dashboard2',   fn: 'd2Ensure' },
@@ -107,14 +107,13 @@ function wsGate(pageId) {
   if (altEl) altEl.style.display = (ok && useAlt) ? 'block' : 'none';
   if (ok && useAlt && typeof window[alt.fn] === 'function') window[alt.fn]();
   if (ok && pageId === 'icuniverse') icEnsure();
-  if (ok && pageId === 'mcpos') mcposEnsure();
   if (ok && pageId === 'momentum') momEnsure();
   if (ok && pageId === 'wheel') whEnsure();
   let ph = document.getElementById('ws-empty');
   if (!ph) { ph = document.createElement('div'); ph.id = 'ws-empty'; swing.prepend(ph); }
   if (ok) { ph.style.display = 'none'; return; }
   const ws = WORKSPACES[WS.id];
-  const names = { dashboard: 'Dashboard', performance: 'Performance', analysis: 'Analysis', strategy: 'Strategy', ndlive: 'Swing Trading', covcall: 'Options', icuniverse: 'Universe', mcpos: 'Open positions', momentum: 'Momentum Investing', wheel: 'Wheel' };
+  const names = { dashboard: 'Dashboard', performance: 'Performance', analysis: 'Analysis', strategy: 'Strategy', ndlive: 'Swing Trading', covcall: 'Options', icuniverse: 'Universe', momentum: 'Momentum Investing', wheel: 'Wheel' };
   const msg = ws.status === 'pending'
     ? `${ws.label} isn't connected yet. Its data will arrive over MCP — this page lights up automatically once a snapshot exists.`
     : (WS.id === 'nd'
@@ -137,11 +136,11 @@ function wsApply() {
   });
   const st = document.getElementById('ws-status');
   if (st) st.innerHTML = (ws.status === 'live' ? '● ' : '○ ') + `<b>${ws.label}</b> · ${ws.source}` + (ws.strategy ? ` · ${ws.strategy}` : '');
+  document.querySelectorAll('.app-header .mc-mom-tab').forEach(t => { t.style.display = WS.id === 'mc' ? '' : 'none'; });
   document.querySelectorAll('.app-header .nav-tab[data-page]').forEach(t => {
     t.classList.toggle('nav-tab-off', !wsHasPage(WS.id, t.dataset.page));
     if (t.dataset.page === 'sheet') t.style.display = wsHasPage(WS.id, 'sheet') ? '' : 'none'; // only AZ has the old sheet dashboard
-    if (t.dataset.page === 'mcpos') t.style.display = wsHasPage(WS.id, 'mcpos') ? '' : 'none';   // only MC has Open positions
-    if (t.dataset.page === 'momentum') t.style.display = wsHasPage(WS.id, 'momentum') ? '' : 'none';   // AZ, ND and MC (user, 2026-12-28); IC stays on dividends
+    if (t.dataset.page === 'momentum') t.style.display = wsHasPage(WS.id, 'momentum') && WS.id !== 'mc' ? '' : 'none';   // MC shows the four momentum tabs at the top level instead (user 2026-12-31)   // AZ, ND and MC (user, 2026-12-28); IC stays on dividends
     if (t.dataset.page === 'icuniverse') t.style.display = wsHasPage(WS.id, 'icuniverse') ? '' : 'none'; // only IC has the Universe tab
     if (t.dataset.page === 'wheel') t.style.display = wsHasPage(WS.id, 'wheel') ? '' : 'none';   // only AZ has the Wheel tab (user, 2026-12-13)
     if (['ndlive', 'performance', 'analysis'].includes(t.dataset.page)) t.style.display = (WS.id === 'ic' || WS.id === 'mc' || WS.id === 'mf' || WS.id === 'nf') ? 'none' : '';
