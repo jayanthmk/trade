@@ -7,11 +7,23 @@ from pathlib import Path
 import pandas as pd
 
 OUT = Path(__file__).resolve().parents[1] / "market-data" / "sector_map.json"
+IDX = OUT.with_name("listing_index.json")     # rows with a BSE code and no NSE code, for the megaverse check (scripts/listing.py)
 m = json.loads(OUT.read_text()) if OUT.exists() else {}
+idx = json.loads(IDX.read_text()) if IDX.exists() else {"bse_only": []}
+have = {str(r["bse_code"]) for r in idx["bse_only"]}
 for f in sys.argv[1:]:
-    d = pd.read_csv(f).dropna(subset=["NSE Code"])
+    full = pd.read_csv(f)
+    for _, r in full[full["NSE Code"].isna() & full["BSE Code"].notna()].iterrows():
+        code = str(int(r["BSE Code"]))
+        if code not in have:
+            have.add(code)
+            idx["bse_only"].append({"name": str(r["Name"]).strip(), "bse_code": code, "isin": str(r.get("ISIN Code", "") or "").strip(),
+                                    "cap_cr": round(float(r["Market Capitalization"]), 1) if pd.notna(r.get("Market Capitalization")) else None,
+                                    "industry": " ".join(str(r.get("Industry Group", "") or "").split())})
+    d = full.dropna(subset=["NSE Code"])
     for _, r in d.iterrows():
         if pd.notna(r.get("Industry Group")) and str(r["Industry Group"]).strip():
             m.setdefault(str(r["NSE Code"]).strip(), " ".join(str(r["Industry Group"]).split()))
 OUT.write_text(json.dumps(dict(sorted(m.items())), separators=(",", ":")))
-print(f"{len(m)} symbols, {len(set(m.values()))} industry groups -> {OUT.name}")
+IDX.write_text(json.dumps(idx, separators=(",", ":")))
+print(f"{len(m)} symbols, {len(set(m.values()))} industry groups -> {OUT.name}; {len(idx['bse_only'])} BSE-only rows -> {IDX.name}")

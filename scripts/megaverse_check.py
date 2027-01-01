@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Megaverse check (user 2026-12-31): is a stock in any of the three core momentum portfolios (AZ = current Nifty F&O, ND = the user's static list, MC = the user's static list)?
 If yes, says which; if not, suggests the portfolio by market cap (F&O -> AZ; not F&O: Rs 10,000 Cr and above -> ND, Rs 500 to 10,000 Cr -> MC, under Rs 500 Cr none). Read-only, suggests only.
-Also prints any overlap between the three portfolios. Usage: python scripts/megaverse_check.py [SYMBOL ...]   (no symbol = overlap check only)"""
+Also prints any overlap between the three portfolios. Usage: python scripts/megaverse_check.py [SYMBOL or company name ...]   (no symbol = overlap check only)"""
 import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
@@ -16,14 +16,13 @@ for src in (J("mc-live/data/screener_caps.json").get("caps", {}), mc_s.get("caps
 for r in J("mc-live/data/mc_universe.json").get("stocks", []):
     if r.get("mcap_cr"): caps[r["symbol"]] = r["mcap_cr"]
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import listing as LS                                   # noqa: E402  NSE equity lists (official), BSE-only rows from the user's exports
+nse = LS.nse_listing()
+raw = R / "tmp" / "backtester_checkpoints" / "checkpoints" / "raw"
 def cap_of(s):
     if s in caps: return caps[s]
-    try:
-        import yfinance as yf
-        t = yf.Ticker(s + ".NS"); c = t.fast_info["marketCap"]
-        return round(c / 1e7, 1) if c else None
-    except Exception:
-        return None
+    return None       # the price feed's cap lookup is unauthorised and BSE blocks this session: the caller asks the user for the cap
 
 def suggest(s, cap):
     if s in fno: return "AZ (F&O member)"
@@ -34,8 +33,23 @@ print("| Portfolio | Stocks |\n|---|---|"); [print(f"| {k} | {len(v)} |") for k,
 ov = [(a, b, sorted(P[a] & P[b])) for a, b in (("AZ", "ND"), ("AZ", "MC"), ("ND", "MC")) if P[a] & P[b]]
 print("Overlap: " + ("none" if not ov else "; ".join(f"{a}/{b}: {', '.join(x)}" for a, b, x in ov)))
 if len(sys.argv) > 1:
-    print("\n| Stock | In megaverse | Cap Rs Cr | Suggest |\n|---|---|---|---|")
-    for s in (x.upper() for x in sys.argv[1:]):
+    if not nse:
+        print(f"\nNote: NSE's listing could not be read ({LS.nse_listing.error}); symbols are checked against the lists on file only.")
+    print("\n| Stock | Listing | In megaverse | Cap Rs Cr | Suggest |\n|---|---|---|---|---|")
+    for tok in sys.argv[1:]:
+        s, cands = LS.find_nse(tok, nse) if nse else (tok.strip().upper(), [])
+        if s is None and not any(tok.strip().upper() in v for v in P.values()):
+            b = LS.find_bse(tok)
+            if b:
+                for r in b:
+                    print(f"| {r['name']} | BSE only (code {r['bse_code']}) | no | {r['cap_cr'] if r['cap_cr'] is not None else '?'} | not rankable: not on NSE, the price files and ranking are NSE only; it stays off the lists (tell me if it lists on NSE) |")
+                continue
+            print(f"| {tok} | not found | ? | ? | not on NSE's lists" + (f" (did you mean {', '.join(cands)})" if cands else "") + " and not among the BSE rows I can read (BSE's live listing is blocked here): give me the BSE code or a screener row |")
+            continue
         where = [k for k, v in P.items() if s in v]
+        info = nse.get(s)
+        listing = (f"NSE {info['board']} {info['series']}" if info else "NSE (per lists on file)" if where or s in caps else "not on NSE list")
+        if info and info["series"] not in ("EQ",):
+            listing += " (not plain EQ: flagged)"
         cap = cap_of(s)
-        print(f"| {s} | {', '.join(where) if where else 'no'} | {cap if cap is not None else '?'} | {'already in ' + ' and '.join(where) if where else suggest(s, cap)} |")
+        print(f"| {s} | {listing} | {', '.join(where) if where else 'no'} | {cap if cap is not None else '?'} | {'already in ' + ' and '.join(where) if where else suggest(s, cap)} |")
