@@ -46,6 +46,7 @@ def main():
            "close": round(float(s.iloc[-1]), 2), "ema200": round(float(ema.iloc[-1]), 2), "vs_ema_pct": round(100 * (float(s.iloc[-1]) / float(ema.iloc[-1]) - 1), 2),
            "state": "above" if bool(above.iloc[-1]) else "below", "since": str(since.date()), "age_td": run - 1, "crossings_12m": int(len(last12)),
            "recent": [{"date": str(d.date()), "to": "above" if bool(v) else "below"} for d, v in flips.tail(6).items()],
+           "ema200_series": [[str(d.date()), round(float(v), 2)] for d, v in ema.tail(400).items()],   # the NF page draws the Nifty 500 against its 200 EMA (user 2027-01-01)
            "series": [[str(d.date()), round(float(v), 2)] for d, v in s.tail(400).items()]}       # daily closes: the equity curve on each Dashboard compares the MOM portfolio with the Nifty 500 (user 2026-12-31)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if {k: v for k, v in old.items() if k != "generated_at"} != doc:

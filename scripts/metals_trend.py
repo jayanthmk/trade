@@ -63,6 +63,8 @@ def main(argv=None):
     out = {"generated_at": datetime.now(IST).isoformat(timespec="seconds"), "source": "the price feed GC=F / SI=F futures and USDINR, Supertrend(10,3) and Heikin-Ashi 50 EMA on completed daily bars",
            "gold": gold, "silver": silver, "ratio": round(ratio, 2), "ratio_chg_20d_pct": round((ratio / ratio20 - 1) * 100, 2), "usdinr": round(usdinr, 2) if usdinr else None,
            "gold_inr_10g": round(gc[-1] * usdinr / OZ_G * 10) if usdinr else None, "silver_inr_kg": round(sc[-1] * usdinr / OZ_G * 1000) if usdinr else None}
+    if a.broker in (None, "nf"):   # gold closes for the NF page's Nifty vs Gold tab and 30-day correlation (user 2027-01-01)
+        write_if_changed(ROOT / "nf-live" / "data" / "gold_series.json", {"generated_at": out["generated_at"], "source": "the price feed GC=F daily closes (USD/oz), completed sessions", "as_of": gd[-1], "series": [[d, round(c, 2)] for d, c in zip(gd[-520:], gc[-520:])]})
     wrote = [b for b in ([a.broker] if a.broker else sorted(OUT)) if write_if_changed(ROOT / OUT[b], out)]
     print("written: " + (", ".join(wrote) if wrote else "nothing (unchanged)"))
     print(f"Gold {gold['close']} ({gold['chg_pct']:+.2f}%) ST {gold['st']} since {gold['since']}, HA {gold['ha']['colour']} {gold['ha']['side']} 50EMA | Silver {silver['close']} ST {silver['st']} HA {silver['ha']['colour']} | ratio {out['ratio']} | USDINR {out['usdinr']}")

@@ -1275,6 +1275,21 @@ th:focus-visible, tbody tr:focus-visible { outline:2px solid var(--accent); outl
 .nf-sw { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
 .nf-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px 6px; }
 .nf-readout { font-size:12.5px; color:var(--text-secondary); min-height:20px; margin-bottom:4px; font-variant-numeric:tabular-nums; }
+.nf-strip { display:grid; grid-template-columns:1fr 1fr; background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:13px; font-size:13.5px; line-height:1.55; }
+.nf-strip-c { padding:12px 16px; } .nf-strip-c + .nf-strip-c { border-left:1px solid var(--border); }
+.nf-strip-t { font-weight:700; margin-bottom:3px; font-size:14px; } .nf-dim { color:var(--text-muted); font-weight:400; font-size:12px; }
+.nf-badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.3px; padding:2px 8px; border-radius:6px; margin-left:6px; vertical-align:1px; }
+.nf-b-g { color:var(--green); background:color-mix(in srgb, var(--green) 16%, transparent); } .nf-b-r { color:var(--red); background:color-mix(in srgb, var(--red) 16%, transparent); }
+.nf-b-a { color:var(--amber, #f59e0b); background:color-mix(in srgb, var(--amber, #f59e0b) 18%, transparent); } .nf-b-n { color:var(--text-muted); background:color-mix(in srgb, var(--text-muted) 16%, transparent); }
+.nf-grid { display:grid; grid-template-columns:1fr; gap:13px; } @media (min-width:1100px) { .nf-grid { grid-template-columns:1.05fr 1fr; align-items:start; } }
+@media (max-width:640px) { .nf-strip { grid-template-columns:1fr; } .nf-strip-c + .nf-strip-c { border-left:0; border-top:1px solid var(--border); } }
+.nf-pane { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; min-width:0; }
+.nf-pane-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; } .nf-pane-t { font-size:16px; font-weight:700; }
+.nf-tabrow { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; } .nf-tabrow .mf-range { margin:0; }
+.nf-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--text-secondary); margin:4px 0 6px; } .nf-key span { white-space:nowrap; }
+.nf-note { font-size:12.5px; color:var(--text-secondary); margin-top:8px; line-height:1.5; } .nf-sub { font-size:12.5px; font-weight:600; margin:10px 0 0; }
+.nf-pane .nf-card { border:0; padding:0; background:transparent; } .nf-lines { display:block; }
+.nf-lad td, .nf-lad th { padding:8px 8px; } .nf-lad td .nf-dim { margin-top:1px; }
 .nf-scroll { overflow-x:auto; } .nf-scroll svg { min-width:760px; display:block; }
 @media (max-width:640px) { .nf-scroll svg { min-width:0; } }   /* the phone chart is drawn on its own 480-wide canvas (js/13-nf.js), so it fits the screen instead of scrolling sideways */
 .mf-hv { cursor:default; border-bottom:1px dotted var(--text-muted); }
@@ -4502,7 +4517,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/10-today.js?v=82613a41"></script>
 <script src="js/11-momentum.js?v=e831f164"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
-<script src="js/13-nf.js?v=a693f3a5"></script>
+<script src="js/13-nf.js?v=85e61701"></script>
 <script src="js/14-ic-dash.js?v=0abb3a9e"></script>
 <script src="js/15-nd-wheel.js?v=3f388419"></script>
 <script src="js/16-az-wheel.js?v=bf39de52"></script>
