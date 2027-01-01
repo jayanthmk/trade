@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:34:30.416850+00:00",
+  "generated_at": "2027-01-01T19:08:36.031827+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -45069,7 +45069,7 @@
       "month": "2021-01",
       "return_pct": -1.5,
       "status": "Win",
-      "rsi_at_start": 67.5
+      "rsi_at_start": 67.6
     },
     {
       "symbol": "TECHM.NS",
