@@ -225,10 +225,10 @@ function wsFresh(meta, extra) {
   // green = market data is from the last session whose close is published AND the holdings were pulled after that close; red otherwise (user, 2026-11-16)
   const nowI = ndNowIst(), exp = ndExpectedSession(nowI);
   const mdOk = !!m.marketDate && m.marketDate >= exp;
-  const hOk = !m.fetchedAt || new Date(m.fetchedAt) >= new Date(exp + 'T15:30:00+05:30');
+  const pulledAt = [m.fetchedAt, live].filter(x => x && !isNaN(new Date(x))).sort().pop() || null, hOk = !pulledAt || new Date(pulledAt) >= new Date(exp + 'T15:30:00+05:30');   // user 2027-01-01: the newest broker pull counts (holdings OR live option prices), see wsFreshParts
   const ok = mdOk && hOk && !stale;
   const why = [!mdOk ? `Market data is ${m.marketDate ? ndFmtDate(m.marketDate) : 'unknown'}; the latest published close is ${ndFmtDate(exp)}` : null,
-    !hOk ? `Holdings were pulled before the ${ndFmtDate(exp)} close` : null, stale ? 'The market is open and the last refresh is over two hours old' : null].filter(Boolean);
+    !hOk ? `The last broker pull was before the ${ndFmtDate(exp)} close` : null, stale ? 'The market is open and the last refresh is over two hours old' : null].filter(Boolean);
   return { text: parts.join(' · ') + (stale ? ' · refresh overdue' : ''), tip: tip + String.fromCharCode(10) + (ok ? 'Up to date as of the last market close' : 'NOT up to date: ' + why.join('; ')), stale, ok };
 }
 // Two separate sources, shown as two labelled pills (user, 2026-11-17): (1) BROKER data = holdings, positions, orders and live option prices pulled from ND / AZ;
@@ -238,14 +238,14 @@ function wsFreshParts(meta) {
   const nowI = ndNowIst(), exp = ndExpectedSession(nowI), f = wsFresh(m);
   const pulled = [m.fetchedAt, live].filter(x => x && !isNaN(new Date(x))).sort().pop() || null;
   const mdOk = !!m.marketDate && m.marketDate >= exp;
-  const hOk = !m.fetchedAt || new Date(m.fetchedAt) >= new Date(exp + 'T15:30:00+05:30');
+  const hOk = !pulled || new Date(pulled) >= new Date(exp + 'T15:30:00+05:30');   // user 2027-01-01: the newest broker pull counts (holdings OR live option prices); the option refresh pulls positions and prices, not holdings, so the holdings stamp alone kept this red after a post-close pull
   const bOk = hOk && !f.stale;
   const broker = {
     ok: bOk,
     text: pulled ? `<b>${ndEsc(label)} broker data</b> pulled ${wsFmtT(pulled, true)} IST · ${wsAgo(pulled)}` : `<b>${ndEsc(label)} broker data</b> not pulled yet`,
     tip: ['Holdings, positions, orders and live option prices from the broker (ND / AZ MCP).', m.fetchedAt ? 'Holdings pulled: ' + wsFmtT(m.fetchedAt, true) + ' IST' : null,
       live ? 'Live option prices: ' + wsFmtT(live, true) + ' IST' : 'Live option prices: not pulled today',
-      bOk ? 'Up to date.' : (!hOk ? 'Holdings were pulled before the ' + ndFmtDate(exp) + ' close: run the refresh.' : 'The market is open and the last pull is over two hours old: run the refresh.')].filter(Boolean).join('\n')
+      bOk ? 'Up to date.' : (!hOk ? 'The last broker pull (holdings or option prices) was before the ' + ndFmtDate(exp) + ' close: run the refresh.' : 'The market is open and the last pull is over two hours old: run the refresh.')].filter(Boolean).join('\n')
   };
   const signals = {
     ok: mdOk,
