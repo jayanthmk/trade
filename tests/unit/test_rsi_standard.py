@@ -1,6 +1,6 @@
 """The momentum RSI is the standard Wilder RSI (run: python tests/unit/test_rsi_standard.py).
 Checks it against (1) an independent textbook loop, (2) TA-Lib when installed, (3) the young-stock case the old seed got wrong."""
-import sys
+import os, sys
 from pathlib import Path
 
 import numpy as np
@@ -55,6 +55,8 @@ def main():
                 assert np.allclose(M.rsi_wilder(c, n).values, talib.RSI(c.values, n), equal_nan=True, atol=1e-9)
         talib_note = "TA-Lib matched"
     except ImportError:
+        if os.environ.get("REQUIRE_TALIB"):        # CI installs TA-Lib and sets this: a missing reference is a failure, not a skip
+            raise AssertionError("TA-Lib is required here (REQUIRE_TALIB is set) but is not installed")
         talib_note = "TA-Lib not installed, skipped"
     # 4. the young-stock case: a +20% listing-day pop, then 570 ordinary days that fall 70%. Old seed read strong; the standard says weak.
     steps = rng.normal(-0.0021, 0.02, 570)

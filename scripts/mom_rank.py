@@ -317,9 +317,26 @@ def entry_rank(broker, sym, dt):
     return {}
 
 
+VOLATILE = ("generated_at", "fetched_at", "updated")
+
+
+def write_if_changed(path, obj, **dump):
+    """Write JSON only when the content differs from the file, ignoring the top-level time stamps (user 2026-12-31: a re-run with nothing new leaves the tree clean, no commit churn). True = written."""
+    text = json.dumps(obj, **dump) + "\n"
+    try:
+        old = json.loads(Path(path).read_text())
+        strip = lambda d: {k: v for k, v in d.items() if k not in VOLATILE} if isinstance(d, dict) else d
+        if strip(old) == strip(json.loads(text)):
+            return False
+    except (OSError, ValueError):
+        pass
+    Path(path).write_text(text)
+    return True
+
+
 def ledger_save(broker, L):
     L["updated"] = datetime.now(IST).isoformat(timespec="seconds")
-    ledger_path(broker).write_text(json.dumps(L, indent=1) + "\n")
+    write_if_changed(ledger_path(broker), L, indent=1)
 
 
 def ledger_init(broker, L, when):
@@ -466,7 +483,7 @@ def run(broker, raw, as_of_arg):
            "buy": [{"symbol": s, "rank": rows[s]["rank"], "score": round(rows[s]["score"], 2), "close": round(rows[s]["close"], 2), "limit": buy_limit(rows[s]["close"]), "qty": bq[s], "watch": watch.get(s)} for s in buys],
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps], "top": top,
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": None} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and rows[x]["rank"] <= sell_rank)], "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
-    (ROOT / f"{broker}-live" / "data" / "mom_rank.json").write_text(json.dumps(out, indent=1) + "\n")
+    write_if_changed(ROOT / f"{broker}-live" / "data" / "mom_rank.json", out, indent=1)
     if is_rebalance_day(as_of.date()):    # the rule's plan for the month-end, kept so the Live tracking page can compare it with what was done
         L = ledger_load(broker)
         L["plans"] = [x for x in L["plans"] if x["as_of"] != str(as_of.date())] + [{"as_of": str(as_of.date()), "sell": [{"symbol": x["symbol"], "reason": x["reason"]} for x in sells], "buy": [x["symbol"] for x in out["buy"]], "ranks": {x["symbol"]: {"rank": x["rank"], "score": x.get("score", x.get("roc12_pct"))} for x in out["buy"]}, "slot_rs": round(slot), "equity": round(cap)}]
@@ -875,7 +892,7 @@ def run_roc(raw, as_of_arg):
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps],
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": (json.loads(RED_FLAGS.read_text()).get(x) or {}).get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and (static_list() is None or rows[x]["rank"] <= sell_rank))],
            "move_flags": flags, "screened_top": sct, "split_suspects": ssp, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
-    (ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json").write_text(json.dumps(out, indent=1) + "\n")
+    write_if_changed(ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json", out, indent=1)
     write_chart(broker, raw, as_of, ranked[:CHART_TOP] + [s for s in held if s in rows])    # hover candles for the ROC top 100 and the held stocks (the old RSI chart file missed the ROC leaders, e.g. CUPID)
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly
         L = ledger_load(broker)

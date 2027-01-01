@@ -54,7 +54,7 @@ jobs:
 
       # same versions the baseline was frozen with: a different pandas can change a rounded figure without any code change
       - name: Install dependencies
-        run: pip install "pandas==3.0.5" "numpy==2.5.3" "pyarrow==27.0.0"   # pyarrow: the momentum ranking tests write and read parquet price files
+        run: pip install "pandas==3.0.5" "numpy==2.5.3" "pyarrow==27.0.0" "TA-Lib==0.8.4"   # pyarrow: the momentum ranking tests write and read parquet price files; TA-Lib: the RSI reference (tests/unit/test_rsi_standard.py)
 
       - name: Separation
         run: python scripts/check_separation.py
@@ -63,6 +63,8 @@ jobs:
         run: python tests/parity/parity.py check
 
       - name: Unit tests
+        env:
+          REQUIRE_TALIB: "1"   # the RSI test fails instead of skipping when TA-Lib is missing
         run: python scripts/run_unit_tests.py
 
       - name: Page lint (undefined names in js/)

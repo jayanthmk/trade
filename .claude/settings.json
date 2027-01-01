@@ -10,6 +10,10 @@
           {
             "type": "command",
             "command": "python3 ic-live/scripts/entry_nudge.py 2>/dev/null; true"
+          },
+          {
+            "type": "command",
+            "command": "python3 -c 'import talib' 2>/dev/null || pip install -q 'TA-Lib==0.8.4' >/dev/null 2>&1; true"
           }
         ]
       }
