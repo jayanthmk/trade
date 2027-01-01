@@ -1,14 +1,14 @@
 {
  "fired_ok_today": [],
- "fetched_at": "2027-01-01T15:10:14+05:30",
+ "fetched_at": "2027-01-01T15:20:28+05:30",
  "inputs": {
-  "positions": "2027-01-01T09:39:16.708957+00:00",
-  "gtts": "2027-01-01T15:10:03+05:30",
-  "orders": "2027-01-01T15:10:04+05:30",
-  "gtt_scan": "2027-01-01T15:10:03+05:30"
+  "positions": "2027-01-01T09:50:05.895205+00:00",
+  "gtts": "2027-01-01T15:20:05+05:30",
+  "orders": "2027-01-01T15:20:05+05:30",
+  "gtt_scan": "2027-01-01T15:20:05+05:30"
  },
  "stale_inputs": [],
- "open_legs": 193,
+ "open_legs": 190,
  "triggered_gtts": 0,
  "findings": [
   {
@@ -223,14 +223,6 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "CAMS",
-   "tradingsymbol": "CAMS27JAN800CE",
-   "concern": "Short 800CE (825 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "CAMS",
    "tradingsymbol": "CAMS27JAN810CE",
    "concern": "Short 810CE (825 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
@@ -281,14 +273,6 @@
    "symbol": "CUB",
    "tradingsymbol": "CUB27JAN240CE",
    "concern": "Short 240CE (2325 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "CUPID",
-   "tradingsymbol": "CUPID27JAN440CE",
-   "concern": "Short 440CE (1200 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {
@@ -737,14 +721,6 @@
    "symbol": "VEDL",
    "tradingsymbol": "VEDL27JAN255CE",
    "concern": "Short 255CE (3950 qty) is a naked call (by design; covered only by shares you hold)",
-   "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
-   "symbol": "VOLTAS",
-   "tradingsymbol": "VOLTAS27JAN1400CE",
-   "concern": "Short 1400CE (475 qty) is a naked call (by design; covered only by shares you hold)",
    "action": "No GTT by rule (2026-12-26): act on the Fix-tab Call near strike alert (CMP within 5%)"
   },
   {

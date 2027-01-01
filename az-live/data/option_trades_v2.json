@@ -2,7 +2,7 @@
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
  "as_of": "2027-01-01",
- "positions_fetched_at": "2027-01-01T09:39:16.708957+00:00",
+ "positions_fetched_at": "2027-01-01T09:50:05.895205+00:00",
  "open": {
   "CAMS27JAN700PE": {
    "symbol": "CAMS",
@@ -403,76 +403,6 @@
     "rule_age": 0
    },
    "last_alerts": []
-  },
-  "VOLTAS27JAN1400CE": {
-   "symbol": "VOLTAS",
-   "type": "CE",
-   "label": "CALL",
-   "strike": 1400.0,
-   "expiry": "2027-01-25",
-   "qty": 475,
-   "spread": false,
-   "sold_avg": 3.5,
-   "first_seen": "2026-12-21",
-   "legacy": true,
-   "level": 1262.4,
-   "level_src": "ha_res",
-   "level_override": null,
-   "atr": 38.2604,
-   "spot_at_first_seen": 1201.0,
-   "ha_colour": "red",
-   "ivp": 30,
-   "v2": {
-    "side": "CS",
-    "score": 41,
-    "parts": {
-     "flip": 10,
-     "loc": 8,
-     "stru": 15
-    },
-    "size": "none",
-    "rule_side": "CS",
-    "rule_size": "half",
-    "rule_age": 2
-   },
-   "last_alerts": [
-    "profit target"
-   ]
-  },
-  "CAMS27JAN800CE": {
-   "symbol": "CAMS",
-   "type": "CE",
-   "label": "CALL",
-   "strike": 800.0,
-   "expiry": "2027-01-25",
-   "qty": 825,
-   "spread": false,
-   "sold_avg": 8.5,
-   "first_seen": "2026-12-22",
-   "legacy": true,
-   "level": 783.0,
-   "level_src": "ha_res",
-   "level_override": null,
-   "atr": 22.5187,
-   "spot_at_first_seen": 720.3,
-   "ha_colour": "red",
-   "ivp": 67,
-   "v2": {
-    "side": "CS",
-    "score": 38,
-    "parts": {
-     "flip": 30,
-     "loc": 0,
-     "stru": 0
-    },
-    "size": "none",
-    "rule_side": "CS",
-    "rule_size": "full",
-    "rule_age": 0
-   },
-   "last_alerts": [
-    "profit target"
-   ]
   },
   "MAHABANK27JAN105CE": {
    "symbol": "MAHABANK",
@@ -1664,7 +1594,9 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": []
+   "last_alerts": [
+    "profit target"
+   ]
   },
   "SUPREMEIND27JAN3400CE": {
    "symbol": "SUPREMEIND",
@@ -2357,9 +2289,7 @@
     "rule_size": null,
     "rule_age": null
    },
-   "last_alerts": [
-    "profit target"
-   ]
+   "last_alerts": []
   },
   "FORCEMOT27JAN24000PE": {
    "symbol": "FORCEMOT",
@@ -3745,44 +3675,7 @@
     "rule_size": "half",
     "rule_age": 0
    },
-   "last_alerts": [
-    "profit target"
-   ]
-  },
-  "CUPID27JAN440CE": {
-   "symbol": "CUPID",
-   "type": "CE",
-   "label": "CALL",
-   "strike": 440.0,
-   "expiry": "2027-01-25",
-   "qty": 1200,
-   "spread": false,
-   "sold_avg": 4.45,
-   "first_seen": "2027-01-01",
-   "legacy": true,
-   "level": 475.0,
-   "level_src": "ha_res",
-   "level_override": null,
-   "atr": 33.2608,
-   "spot_at_first_seen": 292.05,
-   "ha_colour": "red",
-   "ivp": null,
-   "v2": {
-    "side": "CS",
-    "score": 25,
-    "parts": {
-     "flip": 20,
-     "loc": 0,
-     "stru": 0
-    },
-    "size": "none",
-    "rule_side": "CS",
-    "rule_size": "full",
-    "rule_age": 1
-   },
-   "last_alerts": [
-    "profit target"
-   ]
+   "last_alerts": []
   },
   "HAL27JAN5900CE": {
    "symbol": "HAL",
@@ -15250,6 +15143,126 @@
    "pnl_rs": null,
    "exit_reason": "closed, reason not recorded",
    "exit_source": "unknown"
+  },
+  {
+   "symbol": "VOLTAS",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 1400.0,
+   "expiry": "2027-01-25",
+   "qty": 475,
+   "spread": false,
+   "sold_avg": 3.5,
+   "first_seen": "2026-12-21",
+   "legacy": true,
+   "level": 1262.4,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 38.2604,
+   "spot_at_first_seen": 1201.0,
+   "ha_colour": "red",
+   "ivp": 30,
+   "v2": {
+    "side": "CS",
+    "score": 41,
+    "parts": {
+     "flip": 10,
+     "loc": 8,
+     "stru": 15
+    },
+    "size": "none",
+    "rule_side": "CS",
+    "rule_size": "half",
+    "rule_age": 2
+   },
+   "last_alerts": [
+    "profit target"
+   ],
+   "contract": "VOLTAS27JAN1400CE",
+   "closed_date": "2027-01-01",
+   "pnl_rs": null,
+   "exit_reason": "profit target",
+   "exit_source": "alert"
+  },
+  {
+   "symbol": "CAMS",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 800.0,
+   "expiry": "2027-01-25",
+   "qty": 825,
+   "spread": false,
+   "sold_avg": 8.5,
+   "first_seen": "2026-12-22",
+   "legacy": true,
+   "level": 783.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 22.5187,
+   "spot_at_first_seen": 720.3,
+   "ha_colour": "red",
+   "ivp": 67,
+   "v2": {
+    "side": "CS",
+    "score": 38,
+    "parts": {
+     "flip": 30,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": "CS",
+    "rule_size": "full",
+    "rule_age": 0
+   },
+   "last_alerts": [
+    "profit target"
+   ],
+   "contract": "CAMS27JAN800CE",
+   "closed_date": "2027-01-01",
+   "pnl_rs": null,
+   "exit_reason": "profit target",
+   "exit_source": "alert"
+  },
+  {
+   "symbol": "CUPID",
+   "type": "CE",
+   "label": "CALL",
+   "strike": 440.0,
+   "expiry": "2027-01-25",
+   "qty": 1200,
+   "spread": false,
+   "sold_avg": 4.45,
+   "first_seen": "2027-01-01",
+   "legacy": true,
+   "level": 475.0,
+   "level_src": "ha_res",
+   "level_override": null,
+   "atr": 33.2608,
+   "spot_at_first_seen": 292.05,
+   "ha_colour": "red",
+   "ivp": null,
+   "v2": {
+    "side": "CS",
+    "score": 25,
+    "parts": {
+     "flip": 20,
+     "loc": 0,
+     "stru": 0
+    },
+    "size": "none",
+    "rule_side": "CS",
+    "rule_size": "full",
+    "rule_age": 1
+   },
+   "last_alerts": [
+    "profit target"
+   ],
+   "contract": "CUPID27JAN440CE",
+   "closed_date": "2027-01-01",
+   "pnl_rs": null,
+   "exit_reason": "profit target",
+   "exit_source": "alert"
   }
  ]
 }

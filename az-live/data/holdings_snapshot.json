@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-31T09:20:46+05:30",
- "source": "AZ connector portfolio holdings",
+ "fetched_at": "2027-01-01T15:22:13+05:30",
+ "source": "AZ connector holdings (quantity + t1 + collateral)",
  "holdings": [
   {
    "symbol": "360ONE",
    "qty": 17,
    "avg_cost": 1170,
    "invested": 19890,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -15,7 +15,7 @@
    "qty": 2,
    "avg_cost": 7100,
    "invested": 14200,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -47,7 +47,7 @@
    "qty": 13,
    "avg_cost": 1657.407692,
    "invested": 21546.3,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -63,7 +63,7 @@
    "qty": 9,
    "avg_cost": 2222,
    "invested": 19998,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -71,7 +71,7 @@
    "qty": 96,
    "avg_cost": 315.3,
    "invested": 30268.8,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -111,7 +111,7 @@
    "qty": 3,
    "avg_cost": 6898.5,
    "invested": 20695.5,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -135,7 +135,7 @@
    "qty": 12,
    "avg_cost": 11607.65,
    "invested": 139291.8,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -180,9 +180,9 @@
   },
   {
    "symbol": "BEL",
-   "qty": 55,
+   "qty": 6909,
    "avg_cost": 116.80882,
-   "invested": 6424.49,
+   "invested": 807032.14,
    "exchange": "NSE",
    "product": "CNC"
   },
@@ -199,7 +199,7 @@
    "qty": 10,
    "avg_cost": 1967.2,
    "invested": 19672.0,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -223,7 +223,7 @@
    "qty": 62,
    "avg_cost": 325,
    "invested": 20150,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -236,9 +236,9 @@
   },
   {
    "symbol": "BSE",
-   "qty": 5,
+   "qty": 526,
    "avg_cost": 1933.603517,
-   "invested": 9668.02,
+   "invested": 1017075.45,
    "exchange": "NSE",
    "product": "CNC"
   },
@@ -247,7 +247,7 @@
    "qty": 31,
    "avg_cost": 796.4,
    "invested": 24688.4,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -263,7 +263,7 @@
    "qty": 36,
    "avg_cost": 1152.65,
    "invested": 41495.4,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -287,7 +287,7 @@
    "qty": 28,
    "avg_cost": 918.65,
    "invested": 25722.2,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -343,7 +343,7 @@
    "qty": 92,
    "avg_cost": 218,
    "invested": 20056,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -375,7 +375,7 @@
    "qty": 3,
    "avg_cost": 7791,
    "invested": 23373,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -407,7 +407,15 @@
    "qty": 70,
    "avg_cost": 439.818571,
    "invested": 30787.3,
-   "exchange": "BSE",
+   "exchange": "NSE",
+   "product": "CNC"
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "qty": 300,
+   "avg_cost": 339.47,
+   "invested": 101841.0,
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -439,14 +447,14 @@
    "qty": 17,
    "avg_cost": 2066.561764,
    "invested": 35131.55,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
    "symbol": "GRANULES",
-   "qty": 37,
-   "avg_cost": 880.398648,
-   "invested": 32574.75,
+   "qty": 41,
+   "avg_cost": 873.7256097560976,
+   "invested": 35822.75,
    "exchange": "NSE",
    "product": "CNC"
   },
@@ -455,7 +463,7 @@
    "qty": 7,
    "avg_cost": 3238.157142,
    "invested": 22667.1,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -463,7 +471,7 @@
    "qty": 33,
    "avg_cost": 632.2,
    "invested": 20862.6,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -511,7 +519,7 @@
    "qty": 37,
    "avg_cost": 728.936486,
    "invested": 26970.65,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -527,7 +535,7 @@
    "qty": 17,
    "avg_cost": 2203.605882,
    "invested": 37461.3,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -535,7 +543,7 @@
    "qty": 1412,
    "avg_cost": 87.957762,
    "invested": 124196.36,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -543,7 +551,7 @@
    "qty": 56,
    "avg_cost": 81,
    "invested": 4536,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -599,7 +607,7 @@
    "qty": 6,
    "avg_cost": 824,
    "invested": 4944,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -623,7 +631,7 @@
    "qty": 78,
    "avg_cost": 266.95,
    "invested": 20822.1,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -631,7 +639,7 @@
    "qty": 39,
    "avg_cost": 568.652564,
    "invested": 22177.45,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -639,7 +647,7 @@
    "qty": 16,
    "avg_cost": 1278.9,
    "invested": 20462.4,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -655,7 +663,7 @@
    "qty": 40,
    "avg_cost": 500.7275,
    "invested": 20029.1,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -663,7 +671,7 @@
    "qty": 36,
    "avg_cost": 610.241666,
    "invested": 21968.7,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -691,11 +699,19 @@
    "product": "CNC"
   },
   {
+   "symbol": "LIQUIDCASE",
+   "qty": 69563,
+   "avg_cost": 115.76296507971996,
+   "invested": 8052819.14,
+   "exchange": "NSE",
+   "product": "CNC"
+  },
+  {
    "symbol": "LLOYDSME",
    "qty": 13,
    "avg_cost": 1892.7,
    "invested": 24605.1,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -703,7 +719,7 @@
    "qty": 16,
    "avg_cost": 1241.65,
    "invested": 19866.4,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -711,6 +727,14 @@
    "qty": 5,
    "avg_cost": 4067,
    "invested": 20335,
+   "exchange": "NSE",
+   "product": "CNC"
+  },
+  {
+   "symbol": "LTGILTBEES",
+   "qty": 167057,
+   "avg_cost": 27.654564,
+   "invested": 4619888.5,
    "exchange": "NSE",
    "product": "CNC"
   },
@@ -735,7 +759,7 @@
    "qty": 9,
    "avg_cost": 2125,
    "invested": 19125,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -823,7 +847,7 @@
    "qty": 13,
    "avg_cost": 1511.8,
    "invested": 19653.4,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -847,7 +871,7 @@
    "qty": 230,
    "avg_cost": 86.94913,
    "invested": 19998.3,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -863,7 +887,7 @@
    "qty": 60,
    "avg_cost": 336.75,
    "invested": 20205.0,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -927,7 +951,7 @@
    "qty": 12,
    "avg_cost": 1637.8,
    "invested": 19653.6,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -943,7 +967,7 @@
    "qty": 20,
    "avg_cost": 1104.37,
    "invested": 22087.4,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -976,6 +1000,14 @@
    "avg_cost": 419.298611,
    "invested": 30189.5,
    "exchange": "NSE",
+   "product": "CNC"
+  },
+  {
+   "symbol": "RECLTD",
+   "qty": 3087,
+   "avg_cost": 201.164804,
+   "invested": 620995.75,
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1023,7 +1055,7 @@
    "qty": 11,
    "avg_cost": 1889.627272,
    "invested": 20785.9,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1063,7 +1095,7 @@
    "qty": 8,
    "avg_cost": 3914.75,
    "invested": 31318.0,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1111,7 +1143,7 @@
    "qty": 10,
    "avg_cost": 1967,
    "invested": 19670,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1143,7 +1175,7 @@
    "qty": 92,
    "avg_cost": 214.5,
    "invested": 19734.0,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -1207,7 +1239,7 @@
    "qty": 26,
    "avg_cost": 4418.26923,
    "invested": 114875.0,
-   "exchange": "NSE",
+   "exchange": "BSE",
    "product": "CNC"
   },
   {
@@ -1255,7 +1287,7 @@
    "qty": 8,
    "avg_cost": 1848,
    "invested": 14784,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -1271,7 +1303,7 @@
    "qty": 14,
    "avg_cost": 2680.707142,
    "invested": 37529.9,
-   "exchange": "BSE",
+   "exchange": "NSE",
    "product": "CNC"
   },
   {
@@ -1279,14 +1311,6 @@
    "qty": 9,
    "avg_cost": 3959.5,
    "invested": 35635.5,
-   "exchange": "NSE",
-   "product": "CNC"
-  },
-  {
-   "symbol": "ZIMLAB",
-   "qty": 317,
-   "avg_cost": 150.13735,
-   "invested": 47593.54,
    "exchange": "NSE",
    "product": "CNC"
   }

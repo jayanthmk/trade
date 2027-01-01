@@ -1,38 +1,9 @@
 {
- "generated_at": "2026-12-31T09:23:03+05:30",
- "market_data_date": "2026-12-30",
- "overlay_stocks": 4,
+ "generated_at": "2027-01-01T15:22:24+05:30",
+ "market_data_date": "2026-12-31",
+ "overlay_stocks": 2,
  "agreed": 2,
- "applied": [
-  {
-   "symbol": "BHARATFORG",
-   "date": "2026-12-30",
-   "broker_close": 1795.8,
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-30"
-   },
-   "now": {
-    "colour": "green",
-    "flip_date": "2026-12-08",
-    "flip_trading_days_ago": 15
-   }
-  },
-  {
-   "symbol": "HAL",
-   "date": "2026-12-30",
-   "broker_close": 5388.5,
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-30"
-   },
-   "now": {
-    "colour": "green",
-    "flip_date": "2026-11-30",
-    "flip_trading_days_ago": 21
-   }
-  }
- ],
+ "applied": [],
  "skipped_no_history": [],
  "dry_run": false
 }

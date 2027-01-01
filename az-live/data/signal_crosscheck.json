@@ -1,9 +1,74 @@
 {
- "generated_at": "2026-12-31T03:53:03.831327+00:00",
- "market_data_date": "2026-12-30",
- "feed_last_bars": [],
- "bars_after_signal_date_ignored": [],
- "checked": 0,
+ "generated_at": "2027-01-01T09:52:25.733124+00:00",
+ "market_data_date": "2026-12-31",
+ "feed_last_bars": [
+  "2026-12-31"
+ ],
+ "bars_after_signal_date_ignored": [
+  "2027-01-01"
+ ],
+ "checked": 2,
  "flagged": 0,
- "results": []
+ "results": [
+  {
+   "symbol": "BHARATFORG",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "az_bars_added": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-31",
+   "close": 1829.4,
+   "published_close": 1829.4,
+   "closing_high_252": 2265.2,
+   "intraday_high_252": 2295.0,
+   "flip_bars_ago": 16,
+   "pct_from_intraday_high": -20.29,
+   "flagged": false
+  },
+  {
+   "symbol": "HAL",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [],
+   "az_bars_added": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "published_colour": "red",
+   "recomputed_colour": "red",
+   "feed_last_bar": "2026-12-31",
+   "close": 5433.0,
+   "published_close": 5433.0,
+   "closing_high_252": 5762.5,
+   "intraday_high_252": 5965.0,
+   "flip_bars_ago": 22,
+   "pct_from_intraday_high": -8.92,
+   "flagged": false
+  }
+ ]
 }

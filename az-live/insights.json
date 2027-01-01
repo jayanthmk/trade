@@ -1,26 +1,26 @@
 {
- "as_of": "2026-12-30",
- "written_at": "2026-12-31T12:08:17+05:30",
+ "as_of": "2026-12-31",
+ "written_at": "2027-01-01T15:22:47+05:30",
  "confidence": "low",
- "maturity": "Wheel: 7 stocks, a fair read. Momentum: picked list only. Swing: 29 closed trades, early.",
- "headline": "Mixed: the wheel stocks beat the Nifty 500 over a year but lagged this month, and the momentum picks are strong on price with thin fundamentals in healthcare.",
+ "maturity": "Wheel: 7 stocks, a fair read. Momentum: first day held, not a track record. Swing: 29 closed trades, early.",
+ "headline": "Mixed: the wheel stocks beat the Nifty 500 over a year but lag over three months, and the 20 momentum stocks are held from today, so there is no live record yet.",
  "points": [
   {
    "label": "Wheel stocks",
-   "text": "Value-investor read, long term only: no concern on 6 of 7. BAJAJ-AUTO, TVSMOTOR, POWERINDIA, ABCAPITAL, PERSISTENT and FEDERALBNK are franchise leaders with a long record (median return on equity 22.9% across the list); the 9% monthly dip in FEDERALBNK is price, not business. IDFCFIRSTB is the exception to your bar: a retail-bank franchise still proving itself, return on equity 6.3%, so watch, not a break. None is more than 5% under the 50 EMA, so no wheel buy; 5 of 7 are under it and 5 sit above their 200-day average."
+   "text": "Value-investor read, long term only: no concern on any of the 7. All 7 pass 2 of 3 growth and return tests, none fails all three, and median return on equity is 22.9%. 3 are under the 50 EMA and none is more than 5% under, so no wheel buy this weekend; 6 of 7 sit above their 200-day average."
   },
   {
    "label": "Momentum book",
-   "text": "Nothing is held in the sleeve yet. All 20 sit above their 50 EMA, 5 are stretched (RSI over 70). Only 7 pass all three tests and 4 pass none (GLENMARK, SUNPHARMA, PHOENIXLTD, BIOCON). Healthcare 7 and Consumer Cyclical 6 are 13 of the 20."
+   "text": "All 20 are above their 50 EMA and 2 have an RSI over 70. 9 pass all three fundamental tests and 3 pass none (GLENMARK, PHOENIXLTD, SUNPHARMA). Pharmaceuticals and Biotechnology is 6 of the 20. The book was bought today, so this is a starting picture, not a result."
   },
   {
    "label": "Against the Nifty 500",
-   "text": "Wheel stocks averaged +18.6% over a year against -1.0% for the index, but -4.6% over a month against -2.2%. The momentum picks gained 25.7% over 3 months against 4.7% and 40.1% over 6 months against 2.9%, yet they were chosen after rising: trend, not edge."
+   "text": "Wheel stocks averaged +20.3% over a year against -0.8% for the index, but lagged it over three months. The momentum stocks gained 27.7% over 3 months against 6.4%, chosen after they rose: trend, not edge."
   },
   {
    "label": "Swing exits",
-   "text": "29 closed trades; live expectancy this month is -4.99% a trade against 8.26% in the backtest: too early to conclude."
+   "text": "2 swing exits are live on the 31 Dec close (BHARATFORG, HAL), both confirmed against the broker's own candles. 29 closed trades so far; too few to read."
   }
  ],
- "action": "Nothing to place for the wheel; BHEL still needs its 3x stop GTT and BEL and ABCAPITAL their hedge puts."
+ "action": "Place the 2 swing exits in the next session; BHEL still needs its 3x stop GTT, and the pending VOLTAS 1400CE buy should be cancelled."
 }

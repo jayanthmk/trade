@@ -99,7 +99,8 @@
 "824bc8c9b8a1e2b2f5bc79f5c8aa07ef58e7886a": "2026-12-29",
 "772878e64e13c1c2a94d6ebdcbd5c74b724e0640": "2026-12-30",
 "5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a": "2026-12-30",
-"16d5ba7e0938f3ae140dc9054b36935631cacd7e": "2026-12-24"
+"16d5ba7e0938f3ae140dc9054b36935631cacd7e": "2026-12-24",
+"d4834dc7b369e6d2bbbd0781b2acfaada7600b5f": "2026-12-30"
 },
 "days": {
 "2026-11-26": {
@@ -492,20 +493,9 @@
 "addons": []
 },
 "2026-12-30": {
-"hash": "5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a",
+"hash": "d4834dc7b369e6d2bbbd0781b2acfaada7600b5f",
 "entries": [],
-"exits": [
-{
-"symbol": "JAYNECOIND",
-"cmp": 85.11,
-"qty": 254
-},
-{
-"symbol": "JINDALSTEL",
-"cmp": 1075.6,
-"qty": 18
-}
-],
+"exits": [],
 "addons": []
 }
 }

@@ -958,5 +958,29 @@
 "debtToEquity": 0.033,
 "trailingPE": 99.21327
 }
+},
+"MCX": {
+"t": 1798797110.95991,
+"d": {
+"marketCap": 1024928251904,
+"returnOnEquity": 0.44389,
+"profitMargins": 0.55929,
+"earningsGrowth": 1.302,
+"revenueGrowth": 1.124,
+"debtToEquity": 0.182,
+"trailingPE": 69.466965
+}
+},
+"APOLLOHOSP": {
+"t": 1798797110.95991,
+"d": {
+"marketCap": 1383639810048,
+"returnOnEquity": 0.22528,
+"profitMargins": 0.08051,
+"earningsGrowth": 0.319,
+"revenueGrowth": 0.208,
+"debtToEquity": 73.041,
+"trailingPE": 61.379
+}
 }
 }
