@@ -1,11 +1,9 @@
 {
  "ok": true,
- "fetched_at": "2026-12-05T13:50:51+05:30",
- "trade_date": "07-DEC-2026",
+ "fetched_at": "2027-01-01T15:44:36+05:30",
+ "trade_date": "01-JAN-2027",
  "symbols": [
-  "AMBUJACEM",
-  "APLAPOLLO",
-  "KAYNES"
+  "SAIL"
  ],
  "source": "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 }

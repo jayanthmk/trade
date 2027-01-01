@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T08:19:22.000173+00:00",
- "as_of": "2026-12-05",
+ "generated_at": "2027-01-01T10:14:36.804860+00:00",
+ "as_of": "2027-01-01",
  "source": "yfinance (the price feed)",
  "stocks": {
   "BANKBARODA": {
@@ -18,15 +18,15 @@
    "last_ex_div": "2026-02-02"
   },
   "CAMS": {
-   "earnings": "2027-01-21",
+   "earnings": "2027-01-25",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-01-30",
    "ex_div_estimated": true,
    "last_ex_div": "2026-11-13"
   },
   "CDSL": {
-   "earnings": null,
-   "earnings_source": null,
+   "earnings": "2027-01-30",
+   "earnings_source": "estimated: last year + 364 days",
    "ex_div": "2027-07-17",
    "ex_div_estimated": true,
    "last_ex_div": "2026-07-17"
@@ -43,7 +43,7 @@
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-02-05",
    "ex_div_estimated": true,
-   "last_ex_div": "2026-09-02"
+   "last_ex_div": "2026-12-22"
   },
   "HAL": {
    "earnings": "2027-02-11",
@@ -67,7 +67,7 @@
    "last_ex_div": "2026-04-30"
   },
   "ICICIBANK": {
-   "earnings": "2027-01-14",
+   "earnings": "2027-01-16",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-08-03",
    "ex_div_estimated": true,
@@ -83,9 +83,9 @@
   "IOC": {
    "earnings": "2027-02-04",
    "earnings_source": "the price feed calendar",
-   "ex_div": "2026-12-18",
+   "ex_div": "2027-03-12",
    "ex_div_estimated": true,
-   "last_ex_div": "2026-08-14"
+   "last_ex_div": "2026-12-30"
   },
   "ITC": {
    "earnings": "2027-01-28",
@@ -165,7 +165,7 @@
    "last_ex_div": "2026-05-15"
   },
   "TCS": {
-   "earnings": "2027-01-11",
+   "earnings": "2027-01-12",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-01-16",
    "ex_div_estimated": true,

@@ -1,5 +1,5 @@
 {
- "finished_at": "2027-01-01T14:48:09+05:30",
+ "finished_at": "2027-01-01T15:46:04+05:30",
  "ok": true,
  "steps": [
   {
@@ -11,61 +11,61 @@
   {
    "name": "Rank AZ",
    "ok": true,
-   "secs": 3.4,
+   "secs": 4.1,
    "note": "Data: 0 without a price file, 5 excluded (short history or stale), 3 with blanked bad prints"
   },
   {
    "name": "Rank ND",
    "ok": true,
-   "secs": 3.3,
+   "secs": 4.4,
    "note": "Data: 10 without a price file, 66 excluded (short history or stale), 4 with blanked bad prints"
   },
   {
    "name": "Rank MC",
    "ok": true,
-   "secs": 5.0,
-   "note": "MOM portfolio Rs 200,347, slot Rs 10,017; the 20 suggested deploy Rs 194,202; one share dearer than the slot (bought as one share): none"
+   "secs": 5.5,
+   "note": "MOM portfolio Rs 203,689, slot Rs 10,184; the 20 suggested deploy Rs 198,468; one share dearer than the slot (bought as one share): none"
   },
   {
    "name": "Live prices (broker-free: Yahoo)",
    "ok": true,
-   "secs": 3.7,
+   "secs": 4.3,
    "note": "MC: 20 of 20 priced (broker 0, yahoo 20)"
   },
   {
    "name": "Value log AZ",
    "ok": true,
    "secs": 0.3,
-   "note": "AZ value log: 2027-01-01 value 207,191, profit +7,191, index 100.0"
+   "note": "AZ value log: 2027-01-01 value 206,879, profit +6,879, index 100.0"
   },
   {
    "name": "Value log ND",
    "ok": true,
-   "secs": 0.3,
-   "note": "ND value log: 2027-01-01 value 206,310, profit +6,310, index 100.0"
+   "secs": 0.4,
+   "note": "ND value log: 2027-01-01 value 206,097, profit +6,097, index 100.0"
   },
   {
    "name": "Value log MC",
    "ok": true,
-   "secs": 0.3,
-   "note": "MC value log: 2027-01-01 value 203,876, profit +3,876, index 101.76"
+   "secs": 0.4,
+   "note": "MC value log: 2027-01-01 value 203,715, profit +3,715, index 101.68"
   },
   {
    "name": "Nifty 500",
    "ok": true,
-   "secs": 1.0,
+   "secs": 0.9,
    "note": "N500 above its 200 EMA since 2026-11-04 (38 sessions), +2.20% vs EMA, as of 2026-12-31"
   },
   {
    "name": "NF market data",
    "ok": true,
    "secs": 0.7,
-   "note": "NF market data refreshed at 14:47 IST; all parts ok"
+   "note": "NF market data refreshed at 15:44 IST; all parts ok"
   },
   {
    "name": "IV history and IVP (AZ, ND, IC)",
    "ok": true,
-   "secs": 0.7,
+   "secs": 1.0,
    "note": "IVP as of 2026-12-31 for 204 stocks (written: nothing, unchanged)"
   },
   {
@@ -95,13 +95,19 @@
   {
    "name": "IC 50-day EMA",
    "ok": true,
-   "secs": 0.5,
+   "secs": 0.6,
    "note": "ic_ema.json: as of 2026-12-31; ETFs below EMA 1 of 2; wheel buys 2, full lot 7, no lot 4; missing ['MAHACOAL']"
+  },
+  {
+   "name": "IC data and option signals",
+   "ok": true,
+   "secs": 16.8,
+   "note": "*** REMINDER: this was a WEEKDAY refresh. The weekly IC signal comes from the weekend run (Friday close). ***"
   },
   {
    "name": "MF NAVs",
    "ok": true,
-   "secs": 14.9,
+   "secs": 84.9,
    "note": "Invesco Mid Cap      2026-12-31   262.7500   250.5826   +4.86%    0     1000        0"
   }
  ]
