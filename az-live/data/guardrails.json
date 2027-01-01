@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T15:22:29+05:30",
+ "generated_at": "2027-01-01T19:33:23+05:30",
  "broker": "az",
- "market_data_date": "2026-12-31",
- "signals_generated_at": "2027-01-01T09:52:25.122700+00:00",
+ "market_data_date": "2027-01-01",
+ "signals_generated_at": "2027-01-01T14:02:29.917960+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -16,7 +16,7 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR; 7 differ from an independent recompute and were left as published: BANKINDIA, DRREDDY, FEDERALBNK, INDIANB, OBEROIRLTY, PRESTIGE, TIINDIA (data/signal_audit.json)"
+   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR; 10 differ from an independent recompute and were left as published: CGCL, CLEANMAX, COLPAL, CUPID, DABUR, ICICILIFE, PARACABLES, PNBHOUSING, SBICARD, SCI (data/signal_audit.json)"
   },
   {
    "id": "O3",
@@ -30,5 +30,7 @@
    "symbol": null,
    "msg": "4 open option exit / strike-breach alerts on 4 stocks (BAJAJ-AUTO, CAMS, HAL, LAURUSLABS) - see the Options alerts"
   }
- ]
+ ],
+ "run_by": "momentum_refresh job",
+ "inputs_note": "run on the last committed holdings, orders and option files; a refresh skill re-runs it on fresh broker inputs"
 }

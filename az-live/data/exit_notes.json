@@ -1,15 +1,15 @@
 {
  "label": "AZ",
- "as_of": "2026-12-31",
- "generated_at": "2027-01-01T15:22:27+05:30",
+ "as_of": "2027-01-01",
+ "generated_at": "2027-01-01T19:32:34+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
  "rows": {
   "BHARATFORG": {
-   "reason": "Supertrend turned red on 2026-12-30; the close 1829.4 is under its 1961 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2026-12-30; the close 1833.3 is under its 1961 line. Rule: sell the whole position.",
    "concerns": [
     "profit is falling (-7.8%)",
     "low return on equity (6.7%)",
-    "rich P/E (129) for that growth"
+    "rich P/E (128) for that growth"
    ],
    "tests_passed": 1,
    "figures": {
@@ -17,18 +17,18 @@
     "sales_growth_pct": 20.8,
     "roe_pct": 6.7,
     "debt_to_equity_pct": 68.2,
-    "pe": 128.9
+    "pe": 128.4
    },
    "qty": 10,
-   "cmp": 1829.4,
-   "pl_pct": -7.0049,
-   "est_value": 18294,
+   "cmp": 1833.3,
+   "pl_pct": -6.8066,
+   "est_value": 18333,
    "exchange": "BSE",
    "shorts_open": [],
    "sell_ordered": false
   },
   "HAL": {
-   "reason": "Supertrend turned red on 2026-12-30; the close 5433 is under its 5766 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2026-12-30; the close 5380.5 is under its 5766 line. Rule: sell the whole position.",
    "concerns": [],
    "tests_passed": 1,
    "figures": {
@@ -39,9 +39,9 @@
     "pe": 38.0
    },
    "qty": 3,
-   "cmp": 5433.0,
-   "pl_pct": 3.093,
-   "est_value": 16299,
+   "cmp": 5380.5,
+   "pl_pct": 2.0968,
+   "est_value": 16142,
    "exchange": "BSE",
    "shorts_open": [
     "5900CE 2027-01-25 x150"

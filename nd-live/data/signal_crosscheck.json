@@ -1,32 +1,33 @@
 {
- "generated_at": "2026-12-31T04:05:07.372583+00:00",
- "market_data_date": "2026-12-30",
- "feed_last_bars": [
-  "2026-12-30"
- ],
- "bars_after_signal_date_ignored": [
-  "2026-12-31"
- ],
- "checked": 2,
- "flagged": 0,
+ "generated_at": "2027-01-01T14:03:14.436774+00:00",
+ "market_data_date": "2027-01-01",
+ "mode": "bars",
+ "official_closes_through": "2027-01-01",
+ "sessions_compared": 15,
+ "checked": 3,
+ "flagged": 1,
  "results": [
+  {
+   "symbol": "BLISSGVS",
+   "kind": "exit",
+   "ok": true,
+   "reasons": [
+    "no official NSE close for 2027-01-01 in the store (file not published yet, or the stock is not an EQ-series stock)"
+   ],
+   "mode": "bars",
+   "history_sessions_checked": 0,
+   "flagged": true
+  },
   {
    "symbol": "HMAAGRO",
    "kind": "exit",
    "ok": true,
    "reasons": [],
-   "nd_bars_added": [
-    "2026-12-30"
-   ],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 34.22,
-   "published_close": 34.22,
-   "closing_high_252": 46.13,
-   "intraday_high_252": 48.98,
-   "flip_bars_ago": 72,
-   "pct_from_intraday_high": -30.13,
+   "mode": "bars",
+   "close": 35.48,
+   "published_close": 35.48,
+   "nse_close": 35.48,
+   "history_sessions_checked": 15,
    "flagged": false
   },
   {
@@ -34,18 +35,11 @@
    "kind": "exit",
    "ok": true,
    "reasons": [],
-   "nd_bars_added": [
-    "2026-12-30"
-   ],
-   "published_colour": "red",
-   "recomputed_colour": "red",
-   "feed_last_bar": "2026-12-30",
-   "close": 228.2,
-   "published_close": 228.2,
-   "closing_high_252": 514.55,
-   "intraday_high_252": 534.5,
-   "flip_bars_ago": 178,
-   "pct_from_intraday_high": -57.31,
+   "mode": "bars",
+   "close": 205.96,
+   "published_close": 205.96,
+   "nse_close": 205.96,
+   "history_sessions_checked": 15,
    "flagged": false
   }
  ]

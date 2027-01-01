@@ -1,0 +1,17 @@
+{
+ "generated_at": "2027-01-01T14:03:15.411090+00:00",
+ "window": [
+  "2026-12-11",
+  "2027-01-01"
+ ],
+ "candidates": [
+  {
+   "symbol": "SBCL",
+   "ratio": 3,
+   "first_date": "2026-12-15",
+   "last_date": "2026-12-23",
+   "sessions": 7,
+   "note": "history is about 1/3 of NSE's official close with no split on the feed's record: record it in corporate_actions.json only on the user's ratio"
+  }
+ ]
+}

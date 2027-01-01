@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T15:44:23+05:30",
+ "generated_at": "2027-01-01T19:33:47+05:30",
  "market_data_date": "2027-01-01",
  "source": "the price feed daily bars (unadjusted) and dividend history",
  "rules": {
@@ -687,13 +687,13 @@
    "symbol": "NSDL",
    "feed_symbol": "NSDL.BO",
    "last_bar": "2027-01-01",
-   "price": 750.0,
-   "change_pct": 1.26,
+   "price": 749.65,
+   "change_pct": 1.21,
    "low_52w_close": 699.8,
    "high_52w_close": 1081.4,
    "low_52w_intraday": 688.0,
-   "pct_above_low": 7.17,
-   "pct_below_high": -30.65,
+   "pct_above_low": 7.12,
+   "pct_below_high": -30.68,
    "new_low_today": false,
    "touched_low_today": false,
    "div_ttm": 4.0,
@@ -705,7 +705,7 @@
    "colour": "red",
    "flip_date": "2026-12-24",
    "flip_trading_days": 6,
-   "rsi": 45.6,
+   "rsi": 45.4,
    "has_options": false,
    "lot": null,
    "last_buy": null,
@@ -713,7 +713,7 @@
    "qty_to_buy": 133,
    "stale": false,
    "signal": "",
-   "cost_at_signal": 99750.0
+   "cost_at_signal": 99703.45
   },
   {
    "symbol": "ONGC",
