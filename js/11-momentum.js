@@ -61,7 +61,7 @@ function momPx(c, sym, row) { const L = c.live, p = L && L.prices && L.prices[sy
 // Under 900px the Name column is hidden and the name sits under the symbol instead (user 2026-12-31 UI review: the 10-column table overflowed on a tablet)
 const momSub = n => n ? '<small class="mom-sub">' + ndEsc(n) + '</small>' : '';
 const momWatch = r => r && r.watch ? ' <span class="mom-tag mom-watch" title="' + ndEsc('Watch: ' + r.watch) + '">WATCH</span>' : '';
-const momPxNote = c => c.live && c.live.fetched_at ? 'live prices from the refresh of ' + ndFmtDate(c.live.fetched_at.slice(0, 10)) + ' ' + c.live.fetched_at.slice(11, 16) + ' IST' : 'closes of ' + ndFmtDate((c.rank || {}).as_of) + ', no refresh price yet';
+const momPxNote = c => c.live && c.live.fetched_at ? 'live prices of ' + ndFmtDate(c.live.fetched_at.slice(0, 10)) + ' ' + c.live.fetched_at.slice(11, 16) + ' IST' : 'closes of ' + ndFmtDate((c.rank || {}).as_of) + ', no refresh price yet';
 // MC reads its own weekly ROC ranking (mom_rank_roc.json) and gets it in the same shape as the RSI file, so the tabs below share their code; R.mode === 'roc' switches the labels
 function momNormRoc(j) {
   if (!j) return null;

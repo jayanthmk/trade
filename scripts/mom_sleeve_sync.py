@@ -232,7 +232,7 @@ def snapshot_nav(broker, when=None):
     prev = [r for r in nav if r["date"] < date]
     if prev:
         p = prev[-1]
-        flow = sum(x["amount"] for x in L["deposits"] if p["date"] < x["date"] <= date)
+        flow = dep - p["deposits"] if "deposits" in p else sum(x["amount"] for x in L["deposits"] if p["date"] < x["date"] <= date)   # money added since the previous row's own deposit total (a deposit dated after a row that already counted it is no new flow)
         idx = p["index"] * (value - flow) / p["value"] if p["value"] else p["index"]
     else:
         idx = 100.0

@@ -67,6 +67,11 @@ def main(argv):
             (R / FILES[t]).write_text(json.dumps(L[t], separators=(",", ":")))
         (R / "market-data" / "sector_map.json").write_text(json.dumps(dict(sorted(smap.items())), separators=(",", ":")))
         print(f"\nWrote {len(plan)} stock(s). Run /mom-rank to rank them; the lists change only on your word.")
+        try:   # queue the new stocks in the backtester's price universe so the next daily OHLC run fetches their history (user 2026-12-31)
+            import sync_megaverse_universe as SU
+            SU.main()
+        except Exception as e:
+            print(f"note: price universe not synced ({str(e)[:80]}): run python scripts/sync_megaverse_universe.py")
     elif plan:
         print("\nPlan only, nothing written. Add --apply to write it.")
 

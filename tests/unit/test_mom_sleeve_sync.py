@@ -101,6 +101,9 @@ def main():
         log, amb, sl = S.sync("az", fl, is_loose=True)
         assert len(log) == 1 and "BBB" in log[0] and not sl, (log, sl)                                                                   # AAA a3 already booked; ZZZ outside the universe
         assert len(MR.ledger_load("az")["closed"]) == 2
+        # a deposit dated after a row that already counted it is no new flow (MC-MOM: deposit dated 2027-01-01, first row 2026-12-31)
+        r0 = S.snapshot_nav("az", "2026-12-30"); r1 = S.snapshot_nav("az", "2027-01-01")
+        assert r0["deposits"] == r1["deposits"] and r1["index"] == round(100 * r1["value"] / r0["value"], 2) == 100.0, (r0, r1)
     print("mom_sleeve_sync: all checks passed")
 
 

@@ -59,6 +59,9 @@ jobs:
       - name: Separation
         run: python scripts/check_separation.py
 
+      - name: Megaverse stocks are in the price universe
+        run: python scripts/sync_megaverse_universe.py --check
+
       - name: Parity against the frozen baseline
         run: python tests/parity/parity.py check
 
