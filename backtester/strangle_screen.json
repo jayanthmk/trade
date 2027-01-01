@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:53:30.941160+00:00",
+  "generated_at": "2027-01-01T09:16:53.940381+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -10203,6 +10203,13 @@
       "return_pct": 20.1,
       "status": "Loose",
       "rsi_at_start": 24.1
+    },
+    {
+      "symbol": "ICICIPRULI.NS",
+      "month": "2026-12",
+      "return_pct": -12.83,
+      "status": "Loose",
+      "rsi_at_start": 68.8
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -163969,13 +163976,6 @@
       "win_pct": 60.3
     },
     {
-      "symbol": "ICICIPRULI.NS",
-      "win": 3,
-      "loose": 2,
-      "total": 5,
-      "win_pct": 60.0
-    },
-    {
       "symbol": "TMPV.NS",
       "win": 72,
       "loose": 48,
@@ -164142,6 +164142,13 @@
       "loose": 60,
       "total": 121,
       "win_pct": 50.4
+    },
+    {
+      "symbol": "ICICIPRULI.NS",
+      "win": 3,
+      "loose": 3,
+      "total": 6,
+      "win_pct": 50.0
     },
     {
       "symbol": "ANGELONE.NS",
@@ -164923,8 +164930,8 @@
     {
       "month": "2026-12",
       "win_count": 168,
-      "loose_count": 44,
-      "final_impression": 124
+      "loose_count": 45,
+      "final_impression": 123
     }
   ]
 }

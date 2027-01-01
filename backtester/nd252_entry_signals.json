@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T07:53:39.113305+00:00",
+  "generated_at": "2027-01-01T09:17:01.953158+00:00",
   "source_generated_at": {
-    "market_screens": "2027-01-01T07:53:28.401039+00:00",
-    "supertrend": "2027-01-01T07:53:38.984499+00:00"
+    "market_screens": "2027-01-01T09:16:51.424507+00:00",
+    "supertrend": "2027-01-01T09:17:01.810779+00:00"
   },
   "latest_market_date": "2026-12-31",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
   "base_position_rs": 1000,
   "universe_size": 2442,
-  "entry_count": 34,
+  "entry_count": 35,
   "entries": [
     {
       "symbol": "AEGISLOG",
@@ -23,10 +23,10 @@
     },
     {
       "symbol": "AIMTRON",
-      "close": 2037.8,
-      "high_52w": 2037.8,
+      "close": 2094.05,
+      "high_52w": 2094.05,
       "pct_from_high": 0.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
@@ -319,11 +319,22 @@
       "qty_at_base_tier": 13
     },
     {
+      "symbol": "SAAKSHI",
+      "close": 408.75,
+      "high_52w": 408.75,
+      "pct_from_high": 0.0,
+      "date": "2026-12-31",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 2
+    },
+    {
       "symbol": "SANCODE",
       "close": 1707.0,
       "high_52w": 1707.0,
       "pct_from_high": 0.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
