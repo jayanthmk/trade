@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:23:16+05:30",
+ "generated_at": "2027-01-01T15:10:14+05:30",
  "broker": "az",
  "market_data_date": "2026-12-30",
  "signals_generated_at": "2026-12-31T03:53:03.319512+00:00",
@@ -7,11 +7,17 @@
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 2,
+  "warn": 3,
   "info": 0
  },
  "per_symbol_blocks": {},
  "findings": [
+  {
+   "id": "F1",
+   "level": "WARN",
+   "symbol": null,
+   "msg": "market data 2026-12-30 is 1 session behind the last published session (2026-12-31)"
+  },
   {
    "id": "F7",
    "level": "WARN",
@@ -22,7 +28,7 @@
    "id": "P3",
    "level": "WARN",
    "symbol": null,
-   "msg": "9 open option exit / strike-breach alerts on 8 stocks (ACUTAAS, ASHOKLEY, CAMS, HAL, KEI, LAURUSLABS, POWERINDIA, RVNL) - see the Options alerts"
+   "msg": "4 open option exit / strike-breach alerts on 4 stocks (BAJAJ-AUTO, CAMS, HAL, LAURUSLABS) - see the Options alerts"
   }
  ]
 }
