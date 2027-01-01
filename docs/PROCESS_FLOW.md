@@ -118,7 +118,7 @@ flowchart TB
   end
   subgraph M3["Next morning · after the open"]
     direction LR
-    D1["/refresh-* again<br/>books fills, tradebooks are today-only"] --> D2["/az-option-check<br/>/nd-option-check"]
+    D1["/refresh-* again<br/>books fills, tradebooks are today-only"] --> D2["/zor<br/>/dor"]
   end
   M0 --> M1 --> M2 --> M3
 ```
@@ -168,9 +168,7 @@ Eighteen skills; only those marked "places orders" can touch money, and each is 
 | `/nd-superorder` | ND | Scan and fix option stops (your yes per cancel); new option as a super order | Yes |
 | `/az-gtt-order` | AZ | Scan GTTs, delete stale ones, place protective two-leg GTTs | Yes (GTTs) |
 | `/ic-gtt-order` | IC | Lists stop and target levels to place by hand | No |
-| `/nd-option-v2-signal`, `/az-option-v2-signal` | ND, AZ | Five-tier option entry list by flip age, with the Supertrend table for stocks with open legs | No |
-| `/nd-option-check`, `/az-option-check` | ND, AZ | Exit list by rule type, most urgent first | No |
-| `/nd-option-check`, `/az-option-check` | ND, AZ | Health scan of every open option leg | No |
+| `/dor`, `/zor` | ND, AZ | Prices, stop / GTT health, Exit and Fix lists and v3 entry, hedge and release signals in one run (replaces the retired option check and signal skills) | No |
 | `/az-option-order` | AZ | New AZ option trades, hedge first. **ON HOLD**: never suggested | Yes (on hold) |
 
 **Output standards (user rules, apply to every skill):** tables only, small and attention-first; next steps are always a table `# | Type | Do | Command or app | When` followed by one `Next step:` line; skill steps and manual broker-app steps are never mixed; reports stay on one screen. The shared block lives in `.claude/skills/_shared/output-format.md` and is written into 7 skills by `scripts/sync_skill_blocks.py`.

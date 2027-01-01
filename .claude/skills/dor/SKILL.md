@@ -1,11 +1,13 @@
 ---
 name: dor
-description: ND options in one run (user, 2026-12-28) - /dor = prices + stop (super-order) health + Exit list + v3 entry / hedge / release signals for ND, pushed as data. Skips every broker call and costs almost nothing when ND was refreshed within 2 hours (or the market is closed with nothing new). Use for "dor", "/dor", "/opr nd", "ND option refresh", "ND option entries and exits".
+description: ND options in one run (user, 2026-12-28) - /dor = prices + stop (super-order) health + Exit list + v3 entry / hedge / release signals for ND, pushed as data. Skips every broker call and costs almost nothing when ND was refreshed within 2 hours (or the market is closed with nothing new). Use for "dor", "/dor", "/opr nd", "nd option check", "nd option signal", "/nd-option-check", "/nd-option-v2-signal", "ND option refresh", "ND option entries and exits".
 ---
 
 # /dor - ND options, everything in one run
 
-Replaces running `/opr nd`, `/nd-option-check` and `/nd-option-v2-signal` separately. Read-only apart from the data push. Single-broker answer (ND only; never read `az-live/`). Places nothing; orders stay `/nd-superorder` and the ND app. Run from the repo root on `main`.
+Replaces `/nd-option-check` and `/nd-option-v2-signal` (retired 2026-12-31; say "ND option check" or "ND option signal" and this skill runs). Read-only apart from the data push. Single-broker answer (ND only; never read `az-live/`). Places nothing; orders stay `/nd-superorder` and the ND app. Run from the repo root on `main`.
+
+**When to run (user 2026-12-31).** Between refreshes only: a morning look, an intraday stop or exit check. On a day you ran `/nd-refresh` after the close, skip it: the refresh already pulled the same positions, prices and super orders and produced the same Exit and Fix tables. The NF market data and every other broker-free feed belong to the `momentum_refresh` job, not to this skill.
 
 ## Step 0: cost gate (always first)
 `python scripts/recent_refresh.py --broker nd`.
@@ -24,7 +26,6 @@ Replaces running `/opr nd`, `/nd-option-check` and `/nd-option-v2-signal` separa
 Run `python nd-live/scripts/option_exit_signals.py` and `python nd-live/scripts/option_v2_signal.py`. Say `market_data_date` and the live-prices time. The engine reads the last COMPLETED daily bar, so entry / hedge / release signals do not move intraday; a forming bar is `/option-scan` (separate, optional, heavier).
 
 ## Step 5: push (only after a real pull)
-**NF market data (user 2026-12-31, every refresh):** run `python scripts/nf_market_refresh.py` (NF candles, Nifty direction, Gold and silver, one stamp; ~15 s, a failure never blocks) and stage `nf-live/data/nf_chart.json`, `nifty_trend.json`, `metals_trend.json`, `market_refresh.json` with the refresh, so the NF page shows the refresh time. 
 Standing permission (data refresh): stage ONLY `nd-live/data/cc_raw/positions.txt`, `cc_raw/super_orders.txt`, `nd-live/data/cc_live_prices.json`, `cc_live_ohlc.json`, `super_scan.json`, `option_scan.json`, `nd-live/covered_call_signals.json`, `nd-live/data/guardrails.json`, `option_trades_v2.json`. Never code, skills, `.playwright-mcp/`, or other engine files (`ha_*`, `cc_tags`, `st_distance`, `fno_ban`, `option_events`: `git checkout --` them). Message `ND option prices <HH:MM IST>`. Never push while a guardrail BLOCK is open.
 
 ## Report (one screen, ND only)

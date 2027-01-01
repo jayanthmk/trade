@@ -82,7 +82,7 @@ def main():
                       ("IV history and IVP (AZ, ND, IC)", [PY, "scripts/ivp_update.py"]), ("Nifty direction (ND, AZ)", [PY, "scripts/nifty_trend.py"]),
                       ("Gold and silver (ND, AZ)", [PY, "scripts/metals_trend.py"]), ("F&O ban list AZ", [PY, "az-live/scripts/fetch_fno_ban.py"]),
                       ("F&O ban list ND", [PY, "nd-live/scripts/fetch_fno_ban.py"]),
-                      ("IC 50-day EMA", [PY, "ic-live/scripts/refresh_ic_ema.py"]), ("MF NAVs", [PY, "mf-live/scripts/refresh_mf.py"])):
+                      ("IC 50-day EMA", [PY, "ic-live/scripts/refresh_ic_ema.py"]), ("IC data and option signals", [PY, "ic-live/scripts/refresh_ic.py"]), ("MF NAVs", [PY, "mf-live/scripts/refresh_mf.py"])):
         steps.append(run(name, cmd, 600))
     doc = {"finished_at": datetime.now(IST).isoformat(timespec="seconds"), "ok": all(s["ok"] for s in steps), "steps": steps}
     STATUS.write_text(json.dumps(doc, indent=1) + "\n")

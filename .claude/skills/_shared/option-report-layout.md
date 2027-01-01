@@ -1,4 +1,4 @@
-# Option report layout (user, 2026-12-28) - one layout for /zor, /dor, /opr, /az-option-check, /nd-option-check, /action-items
+# Option report layout (user, 2026-12-28) - one layout for /zor, /dor, /opr and /action-items
 
 Overrides the long report formats and the `Your actions` / `Done today` blocks of `CLAUDE.md` > "Output rules" for these six skills. The four tables ARE the to-do list. No prose paragraphs, no new-alerts table, no `Check | Result` table.
 

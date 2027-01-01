@@ -8,7 +8,7 @@ description: Read-only IC options v3 signal list - clean daily-candle entries an
 Rules: `OPTIONS_STRATEGY_V2.md` section 'User option strategy v3' (built 2026-12-05; replaces the V2 score list). This skill only READS and REPORTS: no order, GTT or file edit. Placing is the user's, in IC (no order skill). IC shares no code or data with the other brokers. The file name keeps `v2` for compatibility.
 
 ## Steps
-1. Read `ic-live/covered_call_signals.json` `market_data_date` and say it. If it is not the latest session, offer the refresh.
+1. Read `ic-live/covered_call_signals.json` `market_data_date` and say it. It is rebuilt automatically after every price run (`momentum_refresh` job); if it is not the latest session, say the job has not run yet. Positions are as last pasted by the user (`/ic-refresh`).
 2. Run `python ic-live/scripts/option_v2_signal.py` (`--side CS|BPS`, `--all`, `--json`). It prints three lists from `stocks[].v3`:
    - **Entry / add rows:** a CLEAN candle (red: no upper wick, green: no lower wick, wick <= 5% of the HA range, not a doji) that closed below the 50 EMA on a cross down or a green-to-red flip = call sale (CS); the mirror = bull put spread (BPS). 'add' when that side is already open. Listed for 3 bars (a missed day is not lost); today's forming bar shows as provisional. Rows blocked by the F&O ban or the results window are hidden (`--all` shows them).
    - **Hedge signals:** a short call with no long call below it (or a short put with no long put above it) and a clean green candle above the EMA (put: clean red below) = buy the call one strike below / the put one strike above and open the opposite side.

@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--ignore-legs", action="store_true")
     a = ap.parse_args()
     if not a.legacy:   # retired 2026-12-07 (user: options follow the new v3 rule, not the Supertrend colour)
-        print("RETIRED: Supertrend-flip option entry tiers are no longer used. Options follow the v3 Heikin-Ashi rule: run /nd-option-v2-signal (clean-candle entries, Hedge and Release signals). Use --legacy to print the old tiers for information.")
+        print("RETIRED: Supertrend-flip option entry tiers are no longer used. Options follow the v3 Heikin-Ashi rule: run /dor (clean-candle entries, Hedge and Release signals). Use --legacy to print the old tiers for information.")
         return
     want = {int(x) for x in a.tier.split(",")}
     cc = load("covered_call_signals.json")

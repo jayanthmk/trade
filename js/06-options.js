@@ -1004,7 +1004,7 @@ const ccSigFilters = rsi => [['all', 'All stocks', () => true], ['act', 'Act now
 
 // ── AZ ENTRY SIGNALS IN TIERS (user, 2026-11-16): Supertrend only (no RSI), by when the CURRENT colour began; stocks with open option legs are left out ──
 // Tier 1 = flipped on the latest session; Tier 2 = 1-5 trading days ago; Tier 3 = within 30 days; Tier 4 = within 90 days (each stock in its freshest tier).
-// Mirrors az-live/scripts/option_entry_tiers.py (the read-only skill az-option-v2-signal); change both together.
+// Mirrors az-live/scripts/option_entry_tiers.py (the read-only /zor list); change both together.
 function ccTierRows(d) {
   const R = d.rules || {}, close = R.event_close_days ?? 15, minDays = R.expiry_min_days ?? 15;
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
