@@ -21,7 +21,15 @@ def fetch():
     u = "https://query1.finance.yahoo.com/v8/finance/chart/%5ECRSLDX?period1=1212278400&period2=1798588800&interval=1d"
     d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40))["chart"]["result"][0]
     s = pd.Series(d["indicators"]["quote"][0]["close"], index=pd.to_datetime(d["timestamp"], unit="s").normalize()).dropna()
-    return s[~s.index.duplicated()]
+    s = s[~s.index.duplicated()]
+    try:      # the chart endpoint can stop a few sessions short (2026-12-31: last bar 29 Dec); the library route is the extension for any newer sessions (user 2026-12-31)
+        import yfinance as yf
+        x = yf.Ticker("^CRSLDX").history(period="1mo", interval="1d", auto_adjust=False)["Close"].dropna()
+        x.index = x.index.tz_localize(None).normalize()
+        s = pd.concat([s, x[x.index > s.index[-1]]])
+    except Exception:
+        pass
+    return s
 
 
 def main():

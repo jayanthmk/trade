@@ -206,6 +206,12 @@ def snapshot_nav(broker, when=None):
     L = lget(broker)
     if not L["deposits"]:
         return None
+    if when is None:   # every live snapshot brings the Nifty 500 along, so the Dashboard curve always has its benchmark (user 2026-12-31; a failure never blocks; tests pass a date and stay offline)
+        try:
+            import n500_regime
+            n500_regime.main()
+        except Exception as e:
+            print(f"note: Nifty 500 not refreshed ({str(e)[:80]})")
     rank = jload(d / rf(broker, d), {})
     close = {r["symbol"]: r["close"] for r in rank.get("table", []) if r.get("close") is not None}
     live = jload(d / "mom_live_prices.json", {})
