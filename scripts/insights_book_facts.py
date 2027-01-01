@@ -4,7 +4,7 @@ stocks and the momentum book are doing technically and fundamentally and how bot
   python scripts/insights_book_facts.py --broker nd|az      # writes <broker>-live/data/insights_book.json (read by verify_insights.py and the narrator)
 
 Numbers only come from this file's computations: wheel stocks from <b>_wheel.json (1 year of closes + 50 EMA), the momentum book from mom_rank.json
-(suggested top 20, or the sleeve when it holds shares) and mom_chart.json (6 months of closes), fundamentals from the broker's own
+(suggested top 20, or the MOM portfolio when it holds shares) and mom_chart.json (6 months of closes), fundamentals from the broker's own
 fundamentals_cache.json (price-feed trailing figures, best-effort refresh), benchmark from market-data/nifty500_daily.csv.
 Returns are price returns over N sessions of each stock's own closes against the Nifty 500 over the same two dates (last close on or before)."""
 import argparse
@@ -157,7 +157,7 @@ def main():
         if sc:
             sect[sc] = sect.get(sc, 0) + 1
     if mrows:
-        m = {"note": "past returns of the stocks the rule picks (selected BECAUSE they rose), not the performance of a book that was bought; judge a live sleeve only from sleeve_live", "basis": "sleeve holdings" if sleeve else "suggested top 20 (nothing held in the sleeve yet)", "n": len(book), "charted": len(mrows),
+        m = {"note": "past returns of the stocks the rule picks (selected BECAUSE they rose), not the performance of a book that was bought; judge a live MOM only from sleeve_live", "basis": "MOM holdings" if sleeve else "suggested top 20 (nothing held in the MOM portfolio yet)", "n": len(book), "charted": len(mrows),
              "avg_score": avg([(tab.get(s) or {}).get("score") for s in book]), "above_50ema": sum(1 for x in mrows if x["above_50ema"]),
              "rsi_over_70": sum(1 for x in mrows if x["rsi14"] is not None and x["rsi14"] > 70),
              "avg_ret": {k: avg([x[f"ret_{k}"] for x in mrows]) for k in ("1m", "3m", "6m")},

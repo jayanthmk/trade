@@ -67,7 +67,7 @@ async function todayMom() {
   else {
     n = sells.length + buys.length;
     m.innerHTML = (sells.map(x => todayChip('sell', `${x.symbol}${(SP[x.symbol] || {}).qty ? ' ×' + SP[x.symbol].qty : ''}`, x.reason || 'Ranked below the sell line', go)).join('')
-      + buys.slice(0, cap).map(b => todayChip('', `${b.symbol}${b.qty ? ' ×' + b.qty : ''} #${b.rank}`, `Rank ${b.rank}, score ${b.score}, close ${b.close}`, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more buys</span>` : '')) || todayNone('No sells or buys: the sleeve matches the ranking');
+      + buys.slice(0, cap).map(b => todayChip('', `${b.symbol}${b.qty ? ' ×' + b.qty : ''} #${b.rank}`, `Rank ${b.rank}, score ${b.score}, close ${b.close}`, go)).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more buys</span>` : '')) || todayNone('No sells or buys: the MOM portfolio matches the ranking');
   }
   if (st) st.textContent = n ? `${sells.length} to sell · ${buys.length} to buy · ranked ${ndFmtDate(j.as_of)}` : '';
   if (window._d2Sum) { window._d2Sum.mom = n; try { d2ActSummary(); } catch (e) {} }
@@ -126,8 +126,8 @@ async function mcToday() {
   const sells = (j.sell || []).map(s => ({ symbol: s.symbol, qty: (SP[s.symbol] || {}).qty, reason: s.reason })), buys = j.buy || [], cap = 12;
   const when = rb.placing ? `Weekend: place the orders for ${momDay(rb.order)} open` : rb.days === 0 ? 'Rebalance day: rank after the close' : `Next weekly rebalance ${momDay(rb.last)} (${rb.days} day${rb.days === 1 ? '' : 's'})`;
   const stale = rb.placing && j.as_of < momIso(rb.last) ? ' · ranking is from ' + ndFmtDate(j.as_of) + ', re-run it first' : ' · ranked ' + ndFmtDate(j.as_of) + (j.week_end ? ' (week-end)' : ' (interim look)');
-  const sellChips = sells.length ? sells.map(s => todayChip('sell', `${s.symbol}${s.qty ? ' ×' + s.qty : ''}`, s.reason, goMom)).join('') : todayNone(Object.keys(SP).length ? 'No sells: every holding is inside the top ' + (j.rule || {}).sell_below_rank : 'No sleeve holdings yet');
-  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('Sleeve is full');
+  const sellChips = sells.length ? sells.map(s => todayChip('sell', `${s.symbol}${s.qty ? ' ×' + s.qty : ''}`, s.reason, goMom)).join('') : todayNone(Object.keys(SP).length ? 'No sells: every holding is inside the top ' + (j.rule || {}).sell_below_rank : 'No MOM holdings yet');
+  const buyChips = buys.length ? buys.slice(0, cap).map(b => { const q = b.qty != null ? b.qty : (sl.slot_rs ? Math.floor(sl.slot_rs / b.close) : 0); return todayChip('', `${b.symbol}${q ? ' ×' + q : ''} #${b.rank}`, `Rank ${b.rank}, ROC ${b.roc12_pct}%, close ${b.close}`, goMom); }).join('') + (buys.length > cap ? `<span class="d2-none-chip">+${buys.length - cap} more</span>` : '') : todayNone('MOM is full');
   const due = rb.placing && j.week_end ? sells.length + buys.length : 0;
   todayPanel('mc-today', [
     todayRow(todayCode('MI') + 'Weekly ROC rebalance', 'Rank Thursday close, orders for Friday\'s open', todayNone(when), stale.replace(/^ · /, '')),

@@ -68,7 +68,7 @@ def main():
     args = ap.parse_args()
 
     sig = json.loads(Path(args.signals).read_text(encoding="utf-8"))
-    import mom_tag   # noqa: E402  (user 2026-12-28: an exit sells the swing shares only, never the momentum sleeve's)
+    import mom_tag   # noqa: E402  (user 2026-12-28: an exit sells the swing shares only, never the momentum MOM portfolio's)
     held = {h["symbol"]: h for h in mom_tag.swing_view(json.loads(Path(args.holdings).read_text(encoding="utf-8"))["holdings"], mom_tag.load_sleeve(ROOT / "data"))}
     ex_p = Path(args.excluded)
     excluded = set(json.loads(ex_p.read_text(encoding="utf-8")).get("symbols", [])) if ex_p.exists() else set()

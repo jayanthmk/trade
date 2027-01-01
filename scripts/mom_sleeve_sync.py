@@ -1,25 +1,25 @@
-"""Momentum sleeve auto-recording and ledger (user 2026-12-29: 'pull holdings once I place the buy ... refresh CMP whenever I run refresh';
+"""MOM portfolio auto-recording and ledger (user 2026-12-29: 'pull holdings once I place the buy ... refresh CMP whenever I run refresh';
 'build the ledger with compounding slots ... call the MCP at refresh or I can upload my tradebook').
 
-Called by the az / nd / mc refresh skills right after the day's fills are known. Information only: it writes the sleeve record
-(<broker>-live/data/mom_portfolio.json, the same file `mom_rank.py --sleeve-set` writes), the sleeve ledger (mom_ledger.json: deposits, fills,
+Called by the az / nd / mc refresh skills right after the day's fills are known. Information only: it writes the MOM record
+(<broker>-live/data/mom_portfolio.json, the same file `mom_rank.py --sleeve-set` writes), the MOM ledger (mom_ledger.json: deposits, fills,
 closed trades with realised profit, the daily value log) and the live prices file; no order, no signal, no guardrail reads any of it.
 
   python scripts/mom_sleeve_sync.py --broker nd --fills fills.json [--dry-run]
       fills.json = [{"symbol","date","action","qty","price","order_id"}] (the refresh's own scratch list, equity only).
-      BUY on or after 2026-12-28 of a stock in this sleeve's ranked universe -> sleeve qty up, average cost weighted, entry date = first fill date.
-      SELL of a sleeve stock -> sleeve qty down (cleared at 0) and a closed trade with its realised profit; only when the stock is held ONLY by the
-      sleeve (the broker holding equals the sleeve quantity before or after the sale). A stock also held as a swing position is AMBIGUOUS: nothing is
-      changed, the run says so (exit code 3) and the user names the sleeve quantity (`mom_rank.py --sleeve-set`). Applied fills are remembered, so a
+      BUY on or after 2026-12-28 of a stock in this MOM portfolio's ranked universe -> MOM portfolio qty up, average cost weighted, entry date = first fill date.
+      SELL of a MOM stock -> MOM portfolio qty down (cleared at 0) and a closed trade with its realised profit; only when the stock is held ONLY by the
+      MOM portfolio (the broker holding equals the MOM quantity before or after the sale). A stock also held as a swing position is AMBIGUOUS: nothing is
+      changed, the run says so (exit code 3) and the user names the MOM quantity (`mom_rank.py --sleeve-set`). Applied fills are remembered, so a
       re-run the same day never doubles.
   python scripts/mom_sleeve_sync.py --broker nd --tradebook trades.csv [--dry-run]
       The same, from a tradebook CSV the user uploads (any broker's export: columns are matched by name; rows of one order are merged; a trade already
       booked from the connector, same day / stock / side / quantity, is skipped). Unmatched rows are listed.
   python scripts/mom_sleeve_sync.py --broker mc --mirror [--dry-run]
-      MC has no swing book and no trade pull: every holding of a ranked-universe stock IS the sleeve, so the sleeve is set to the holdings snapshot
-      (quantity and average cost from it, entry date = the first refresh that saw it; a stock that left the holdings leaves the sleeve, its exit priced at the
+      MC has no swing book and no trade pull: every holding of a ranked-universe stock IS the MOM portfolio, so the MOM portfolio is set to the holdings snapshot
+      (quantity and average cost from it, entry date = the first refresh that saw it; a stock that left the holdings leaves the MOM portfolio, its exit priced at the
       last close and marked estimated). Idempotent.
-  python scripts/mom_sleeve_sync.py --broker nd --list            print the sleeve symbols (for the one price call)
+  python scripts/mom_sleeve_sync.py --broker nd --list            print the MOM portfolio symbols (for the one price call)
   python scripts/mom_sleeve_sync.py --broker nd --prices-json p.json   p.json = {"SYM": ltp}; writes <broker>-live/data/mom_live_prices.json and the day's value log row
   python scripts/mom_sleeve_sync.py --broker nd --nav             write the day's value log row from the saved prices (or the ranking's closes)
 
@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mom_rank as MR  # noqa: E402
 
 ROOT = MR.ROOT
-CUTOFF = "2026-12-28"          # swing entries are off from here: a BUY is a sleeve buy (CLAUDE.md, overlap tag)
+CUTOFF = "2026-12-28"          # swing entries are off from here: a BUY is a MOM buy (CLAUDE.md, overlap tag)
 
 
 def data(broker):
@@ -46,7 +46,7 @@ def data(broker):
 
 
 def rf(broker, d):
-    """The ranking file this sleeve follows: MC reads its weekly ROC ranking (mom_rank_roc.json, user 2026-12-29) once it exists, every other sleeve and an MC without that file use mom_rank.json."""
+    """The ranking file this MOM portfolio follows: MC reads its weekly ROC ranking (mom_rank_roc.json, user 2026-12-29) once it exists, every other MOM portfolio and an MC without that file use mom_rank.json."""
     return "mom_rank_roc.json" if broker == "mc" and (d / "mom_rank_roc.json").exists() else "mom_rank.json"
 
 
@@ -85,7 +85,7 @@ def sync(broker, fills, dry=False, is_loose=False):
     universe = {r["symbol"] for r in rank.get("table", [])}
     skip = set()
     if broker == "nd":
-        skip = set((jload(d / "cc_config.json", {}).get("universe") or {}).keys())   # investment shares, never the sleeve
+        skip = set((jload(d / "cc_config.json", {}).get("universe") or {}).keys())   # investment shares, never the MOM portfolio
     pf = jload(d / "mom_portfolio.json", {})
     sleeve = {s: dict(v) for s, v in (pf.get("sleeve") or {}).items() if (v or {}).get("qty")}
     applied = list(pf.get("applied") or [])
@@ -109,7 +109,7 @@ def sync(broker, fills, dry=False, is_loose=False):
                 sleeve[s] = {"qty": oq + q, "avg_cost": na, "date": o.get("date") or dt, **{k: o[k] for k in EK if k in o}}
             else:
                 sleeve[s] = {"qty": q, "avg_cost": round(px, 4) if px else None, "date": dt, **MR.entry_rank(broker, s, dt)}
-            log.append(f"{dt} BUY  {s} +{q} @ {px:g} -> sleeve {sleeve[s]['qty']}")
+            log.append(f"{dt} BUY  {s} +{q} @ {px:g} -> MOM portfolio {sleeve[s]['qty']}")
         elif act == "SELL" and s in sleeve:
             o = sleeve[s]; oq = int(o["qty"]); hn = hold.get(s, 0)   # a fully sold stock is gone from the holdings
             if hn is not None and hn in (oq, oq - q):
@@ -122,9 +122,9 @@ def sync(broker, fills, dry=False, is_loose=False):
                     sleeve.pop(s)
                 else:
                     sleeve[s]["qty"] = nq
-                log.append(f"{dt} SELL {s} -{q} @ {px:g} -> sleeve {max(nq, 0)}" + (f", realised {pnl:+,.0f}" if pnl is not None else ""))
+                log.append(f"{dt} SELL {s} -{q} @ {px:g} -> MOM portfolio {max(nq, 0)}" + (f", realised {pnl:+,.0f}" if pnl is not None else ""))
             else:
-                ambiguous.append(f"{s}: sold {q}, sleeve holds {oq}, broker holds {hn}: also held outside the sleeve, say how many sleeve shares remain")
+                ambiguous.append(f"{s}: sold {q}, MOM portfolio holds {oq}, broker holds {hn}: also held outside the MOM portfolio, say how many MOM shares remain")
                 continue
         else:
             continue
@@ -148,7 +148,7 @@ def sync(broker, fills, dry=False, is_loose=False):
 
 
 def mirror(broker, dry=False):
-    """MC only: sleeve = holdings of the ranked universe, from the holdings snapshot (state sync, safe to repeat)."""
+    """MC only: MOM portfolio = holdings of the ranked universe, from the holdings snapshot (state sync, safe to repeat)."""
     d = data(broker)
     rank = jload(d / rf(broker, d), {})
     universe = {r["symbol"] for r in rank.get("table", [])}
@@ -167,7 +167,7 @@ def mirror(broker, dry=False):
         new[s] = {"qty": q, "avg_cost": h.get("avg_cost"), "date": o.get("date") or today, **({k: o[k] for k in EK if k in o} if o else MR.entry_rank(broker, s, today))}
         oq = o.get("qty", 0)
         if oq != q:
-            log.append(f"{s}: sleeve {oq} -> {q}")
+            log.append(f"{s}: MOM portfolio {oq} -> {q}")
             if q > oq:
                 MR.ledger_init(broker, L, today)
                 L["fills"].append({"date": today, "symbol": s, "action": "BUY", "qty": q - oq, "price": h.get("avg_cost"), "est": True})
@@ -175,7 +175,7 @@ def mirror(broker, dry=False):
                 _close(L, s, o, oq - q, close.get(s), today)
     for s, o in old.items():
         if s not in new:
-            log.append(f"{s}: sleeve {o['qty']} -> 0 (left the holdings)")
+            log.append(f"{s}: MOM portfolio {o['qty']} -> 0 (left the holdings)")
             _close(L, s, o, int(o["qty"]), close.get(s), today)
     if dry or not log:
         return log, [], new
@@ -293,7 +293,7 @@ def main():
     ap.add_argument("--tradebook")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--nav", action="store_true")
-    ap.add_argument("--mirror", action="store_true", help="MC only: sleeve = holdings of the ranked universe")
+    ap.add_argument("--mirror", action="store_true", help="MC only: MOM portfolio = holdings of the ranked universe")
     ap.add_argument("--prices-json")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -305,7 +305,7 @@ def main():
     if a.prices_json:
         px = {k: float(v) for k, v in jload(a.prices_json, {}).items() if v}
         (d / "mom_live_prices.json").write_text(json.dumps({"fetched_at": datetime.now(MR.IST).isoformat(timespec="seconds"), "prices": px}, indent=1) + "\n")
-        print(f"{a.broker.upper()} sleeve prices: {len(px)} saved")
+        print(f"{a.broker.upper()} MOM portfolio prices: {len(px)} saved")
         r = snapshot_nav(a.broker)
         if r:
             print(f"  value log {r['date']}: value {r['value']:,}, profit {r['profit']:+,}, index {r['index']}")
@@ -318,7 +318,7 @@ def main():
         if a.broker != "mc":
             sys.exit("REFUSED: --mirror is for MC only (AZ and ND share holdings with the swing book: use --fills or --tradebook)")
         log, amb, sl = mirror(a.broker, a.dry_run)
-        print(f"MC sleeve mirror{' (dry run)' if a.dry_run else ''}: {len(log)} change(s), {len(sl)} position(s)")
+        print(f"MC-MOM mirror{' (dry run)' if a.dry_run else ''}: {len(log)} change(s), {len(sl)} position(s)")
         for l in log:
             print("  " + l)
         if not a.dry_run:
@@ -331,7 +331,7 @@ def main():
         print(f"{a.broker.upper()} tradebook: {len(fills)} order(s) read, {len(log)} change(s), {len(sl)} position(s)" + (f"; {len(bad)} row(s) unreadable" if bad else ""))
     elif a.fills:
         log, amb, sl = sync(a.broker, jload(a.fills, []), a.dry_run)
-        print(f"{a.broker.upper()} sleeve sync{' (dry run)' if a.dry_run else ''}: {len(log)} change(s), {len(sl)} position(s)")
+        print(f"{a.broker.upper()} MOM sync{' (dry run)' if a.dry_run else ''}: {len(log)} change(s), {len(sl)} position(s)")
     else:
         sys.exit("REFUSED: give --fills, --tradebook, --mirror, --nav, --list or --prices-json")
     for l in log:

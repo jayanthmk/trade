@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T08:25:37+05:30",
+ "generated_at": "2027-01-01T09:28:19+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2026-12-31",
@@ -18,7 +18,7 @@
   "sell_below_rank": 40,
   "min_closes": 1,
   "bad_move_blank_pct": 60,
-  "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
+  "weights": "equal, 5% of the MOM portfolio's value at each buy, whole shares",
   "min_mcap_cr": 1000.0,
   "min_traded_cr": 1.0,
   "min_median_volume": 20000,

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Momentum sleeves: backtest performance statistics for the Momentum Investing > Performance tab (user, 2026-12-28). INFORMATION ONLY.
+"""MOM portfolios: backtest performance statistics for the Momentum Investing > Performance tab (user, 2026-12-28). INFORMATION ONLY.
 
 Same rule as scripts/mom_rank.py (average Wilder RSI over 63, 126, 252 sessions; monthly; top 20 equal weight; sell below rank 40; orders at the
-next session's close) run twice per sleeve, at the sleeve's own capital (mom_rank.SLEEVE_CAPITAL), whole shares, costs 0.1% STT + slippage per side:
-  list  today's universe of the sleeve (the lists the user trades from). Flattering: the stocks are index members today (survivorship).
+next session's close) run twice per MOM portfolio, at the MOM portfolio's own capital (mom_rank.SLEEVE_CAPITAL), whole shares, costs 0.1% STT + slippage per side:
+  list  today's universe of the MOM portfolio (the lists the user trades from). Flattering: the stocks are index members today (survivorship).
   pit   point-in-time: the universe is chosen by RULE at each month-end from every listed stock by trailing 6-month traded value (no curated list):
         AZ top 200, ND ranks 201-500, MC ranks 501-900. The honest planning figure.
 Output: <broker>-live/data/mom_perf.json, read by the page. No order, no broker call.
@@ -256,7 +256,7 @@ def scenario(key, title, desc, df, C, fee, reb, score, sel, cap, names, draws, b
         d2 = df.index[f2:]
         sv.append({"label": lab, "cagr_pct": round(cagr(e2[f2:], d2), 1), "max_dd_pct": round(100 * float(dd_series(e2[f2:]).min()), 1)})
     m["score_variants"] = sv
-    # chart series (month-end, rebased to the sleeve capital)
+    # chart series (month-end, rebased to the MOM capital)
     bs = pd.Series(be, index=dates).groupby(dates.to_period("M")).last()
     dds = pd.Series(100 * dd_series(e), index=dates).groupby(dates.to_period("M")).min()
     m["series"] = {"months": [str(p) for p in ms.index], "equity": [round(float(v)) for v in ms.values], "benchmark": [round(float(v)) for v in bs.values],

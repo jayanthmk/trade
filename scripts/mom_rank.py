@@ -10,14 +10,14 @@ Rule (backtested in mc-live/scripts/backtest_mom_robust.py and the 2026-12-29 un
   rank on the last trading day of each month; orders (by hand) at the next session's close;
   hold the top 20 at equal weight, whole shares; sell a holding whose rank is below 40; fill each empty slot with the
   best-ranked stock not held. No stops, no market filter, no 200 EMA filter.
-  Liquidity (user 2026-12-29, all three sleeves): rank everyone, then skip any stock under Rs 1 Cr a day (median of the last 60 sessions' close x volume);
+  Liquidity (user 2026-12-29, all three MOM portfolios): rank everyone, then skip any stock under Rs 1 Cr a day (median of the last 60 sessions' close x volume);
   the buy list and the sell-below-40 test use the rank among the liquid stocks only, so a holding that turns illiquid is sold.
 Data hygiene as in the backtest: a single-day close move beyond +-60% is treated as a bad print (circuits are 20%) and blanked.
 
   python scripts/mom_rank.py --refresh-lists        # download the Nifty 500 and Microcap 250 lists, snapshot F&O -> market-data/mom_lists.json
   python scripts/mom_rank.py --broker az|nd|mc|all  # rank, write <broker>-live/data/mom_rank.json, print the tables
   options: --as-of YYYY-MM-DD (rank as of an earlier date), --checkpoints DIR (parquet folder; default: git cache in tmp/)
-Your holdings of a sleeve: <broker>-live/data/mom_portfolio.json {"holdings": ["SYM", ...]} (optional; empty = nothing held yet).
+Your holdings of a MOM portfolio: <broker>-live/data/mom_portfolio.json {"holdings": ["SYM", ...]} (optional; empty = nothing held yet).
 Prices: the backtester's one-parquet-file-per-stock bars on the `backfill-checkpoints` branch (same source as MC's other scripts).
 """
 import argparse
@@ -47,7 +47,7 @@ LIQ_MIN_CR = RULE["min_traded_cr"]
 NON_STOCKS = {"GOLDBEES", "LIQUIDCASE", "MIDCAPETF", "NIFTYIETF", "SMALLCAP"}   # ETFs that sit in the backtester's price files; any symbol ending BEES / ETF is skipped too
 PERIODS = (63, 126, 252)
 BROKERS = ("az", "nd", "mc")
-SLEEVE_CAPITAL = {"az": 200_000, "nd": 200_000, "mc": 200_000}   # user 2026-12-30: all three sleeves start at Rs2 lakh (was AZ and ND Rs20 lakh, 2026-12-28) and grow by deposits (--deposit); 20 positions at 5% each, a Rs10,000 slot
+SLEEVE_CAPITAL = {"az": 200_000, "nd": 200_000, "mc": 200_000}   # user 2026-12-30: all three MOM portfolios start at Rs2 lakh (was AZ and ND Rs20 lakh, 2026-12-28) and grow by deposits (--deposit); 20 positions at 5% each, a Rs10,000 slot
 
 
 def fetch_rows(name):
@@ -106,7 +106,7 @@ def nd_static():
 
 
 def universe(broker, raw=None):
-    """Symbols of one sleeve plus a short description."""
+    """Symbols of one MOM portfolio plus a short description."""
     if broker == "az":
         d = fno_live()
         return sorted(set(d["symbols"])), f"Nifty F&O ({d.get('month')})"
@@ -239,7 +239,7 @@ def write_chart(broker, raw, as_of, syms):
         json.dumps({"as_of": str(as_of.date()), "bars": CHART_BARS, "chart": out}, separators=(",", ":")) + "\n")
 
 
-# ---- sleeve ledger (user 2026-12-29): deposits, closed trades, fills, daily value log and the rebalance plans, one file per workspace ----
+# ---- MOM ledger (user 2026-12-29): deposits, closed trades, fills, daily value log and the rebalance plans, one file per workspace ----
 def ledger_path(broker):
     return ROOT / f"{broker}-live" / "data" / "mom_ledger.json"
 
@@ -256,14 +256,14 @@ def ledger_load(broker):
 
 
 def pending_deposit(L):
-    """Fresh money not yet deployed: positive deposits other than the initial sleeve capital that are not marked deployed."""
-    return sum(d["amount"] for d in L["deposits"] if d["amount"] > 0 and d.get("note") != "initial sleeve capital" and not d.get("deployed"))
+    """Fresh money not yet deployed: positive deposits other than the initial MOM capital that are not marked deployed."""
+    return sum(d["amount"] for d in L["deposits"] if d["amount"] > 0 and d.get("note") != "initial MOM capital" and not d.get("deployed"))
 
 
 def deploy_list(broker, keeps, buys, rows, sleeve_pos):
     """Deploy fresh money (user 2026-12-29): after the normal sells and buys, split the undeployed deposit equally in rupees across every stock in the book
     (kept holdings and new buys), whole shares, never into a stock being sold. Winners stay bigger: this scales the book, it does not average down.
-    Empty when there is no pending deposit or the sleeve holds nothing yet (the first deployment is sized by the slot)."""
+    Empty when there is no pending deposit or the MOM portfolio holds nothing yet (the first deployment is sized by the slot)."""
     L = ledger_load(broker)
     pend = pending_deposit(L)
     book = [k["symbol"] for k in keeps if k["symbol"] in sleeve_pos] + list(buys)
@@ -281,15 +281,15 @@ def mark_deposits_deployed(broker):
     L = ledger_load(broker)
     n = 0
     for d in L["deposits"]:
-        if d["amount"] > 0 and d.get("note") != "initial sleeve capital" and not d.get("deployed"):
+        if d["amount"] > 0 and d.get("note") != "initial MOM capital" and not d.get("deployed"):
             d["deployed"] = True; n += 1
     ledger_save(broker, L)
     print(f"{broker.upper()}: {n} deposit(s) marked as deployed")
 
 
 def size_buys(buys, rows, sleeve_pos, sells, slot):
-    """Buy sizing (user 2026-12-29): the rebalance's sale proceeds (the sleeve's own shares of each sell, at the ranking close) divided equally across the new buys;
-    with no sale (first deployment, empty slots) each buy gets the slot (sleeve value / 20). Whole shares. Returns ({symbol: qty}, info)."""
+    """Buy sizing (user 2026-12-29): the rebalance's sale proceeds (the MOM portfolio's own shares of each sell, at the ranking close) divided equally across the new buys;
+    with no sale (first deployment, empty slots) each buy gets the slot (MOM value / 20). Whole shares. Returns ({symbol: qty}, info)."""
     proceeds = sum(int(sleeve_pos[x["symbol"]]["qty"]) * rows[x["symbol"]]["close"] for x in sells if x["symbol"] in sleeve_pos and x["symbol"] in rows)
     basis = "sale proceeds" if proceeds > 0 else "slot"
     each = (proceeds / len(buys) if proceeds > 0 else slot) if buys else 0.0
@@ -340,9 +340,9 @@ def ledger_save(broker, L):
 
 
 def ledger_init(broker, L, when):
-    """The sleeve's starting capital is the first deposit, dated the first fill (or the date given)."""
+    """The MOM portfolio's starting capital is the first deposit, dated the first fill (or the date given)."""
     if not L["deposits"]:
-        L["deposits"].append({"date": when, "amount": SLEEVE_CAPITAL[broker], "note": "initial sleeve capital"})
+        L["deposits"].append({"date": when, "amount": SLEEVE_CAPITAL[broker], "note": "initial MOM capital"})
 
 
 def ledger_totals(L):
@@ -350,7 +350,7 @@ def ledger_totals(L):
 
 
 def sleeve_equity(broker, closes):
-    """Compounding slots (user 2026-12-29): the sleeve's value now = deposits + realised profit + open profit; next slot = this / 20.
+    """Compounding slots (user 2026-12-29): the MOM portfolio's value now = deposits + realised profit + open profit; next slot = this / 20.
     closes = {symbol: last close}. Before the first deposit is recorded the fixed starting capital applies."""
     L = ledger_load(broker)
     if not L["deposits"]:
@@ -367,14 +367,14 @@ def sleeve_equity(broker, closes):
 
 
 def add_deposit(broker, amount, when=None, note=""):
-    """Fresh money (or a withdrawal when negative): it raises the sleeve base and is NOT counted as profit."""
+    """Fresh money (or a withdrawal when negative): it raises the MOM portfolio base and is NOT counted as profit."""
     L = ledger_load(broker)
     when = when or datetime.now(IST).date().isoformat()
     ledger_init(broker, L, when)
     L["deposits"].append({"date": when, "amount": float(amount), "note": note or ("deposit" if amount >= 0 else "withdrawal")})
     ledger_save(broker, L)
     dep, real = ledger_totals(L)
-    print(f"{broker.upper()} sleeve capital: deposits {dep:,.0f}, realised {real:,.0f}")
+    print(f"{broker.upper()} MOM capital: deposits {dep:,.0f}, realised {real:,.0f}")
 
 
 def buy_limit(px):
@@ -383,7 +383,7 @@ def buy_limit(px):
 
 
 def common_flags(s, tv_cr, med_vol, min_cr, min_vol, series, surv, stale, closes, window_note):
-    """The flag texts that every sleeve shows in its Flags column (user 2026-12-31: one consistent check for AZ, ND and MC): liquidity, NSE series, official ASM / GSM stage,
+    """The flag texts that every MOM portfolio shows in its Flags column (user 2026-12-31: one consistent check for AZ, ND and MC): liquidity, NSE series, official ASM / GSM stage,
     and a one-day fall of 35% or more in the scoring window with no adjustment on file (a possible unadjusted split or bonus). Nothing here removes a stock."""
     fl = []
     if tv_cr < min_cr or (min_vol and med_vol < min_vol):
@@ -464,7 +464,7 @@ def run(broker, raw, as_of_arg):
     buys = [s for s in ranked if s not in kept and s not in held][:max(hold_n - len(keeps), 0)]
     top = [dict(symbol=s, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[s].items()}, held=s in held) for s in ranked[:hold_n + 20]]
     sector, name = sector_name_maps(broker)
-    cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n   # compounding slots: the sleeve's value now / 20
+    cap = sleeve_equity(broker, {x: rows[x]["close"] for x in rows}); slot = cap / hold_n   # compounding slots: the MOM portfolio's value now / 20
     table = [{"rank": rows[s]["rank"], "rank_all": rows[s]["rank_all"], "tv_cr": round(rows[s]["tv_cr"], 2), "liquid": rows[s]["rank"] is not None, "symbol": s, "name": name(s), "sector": sector(s), "close": round(rows[s]["close"], 2),
               "rsi63": round(rows[s]["rsi63"], 1), "rsi126": round(rows[s]["rsi126"], 1), "rsi252": round(rows[s]["rsi252"], 1),
               "score": round(rows[s]["score"], 2), "held": s in held, "watch": watch.get(s)} for s in ranked_all]
@@ -494,7 +494,7 @@ def run(broker, raw, as_of_arg):
 
 
 def tag_sleeve(broker, sets, clears, when=None):
-    """Record the sleeve's own shares of a stock (user 2026-12-28, overlap tag): the swing exit then sells only the rest.
+    """Record the MOM portfolio's own shares of a stock (user 2026-12-28, overlap tag): the swing exit then sells only the rest.
     sets: ["SYM=QTY@AVGCOST", "SYM=QTY"]; clears: ["SYM", ...]. Writes <broker>-live/data/mom_portfolio.json."""
     f = ROOT / f"{broker}-live" / "data" / "mom_portfolio.json"
     pf = json.loads(f.read_text()) if f.exists() else {}
@@ -505,7 +505,7 @@ def tag_sleeve(broker, sets, clears, when=None):
         if not sym or not qty.isdigit() or int(qty) < 1:
             sys.exit(f"REFUSED: '{item}' is not SYM=QTY or SYM=QTY@AVGCOST with a whole quantity")
         sym = sym.strip().upper()
-        # entry date (user 2026-12-29, live tracking): the date the sleeve bought it; a re-set of the same stock keeps its first date
+        # entry date (user 2026-12-29, live tracking): the date the MOM portfolio bought it; a re-set of the same stock keeps its first date
         prev = sl.get(sym) or {}
         sl[sym] = {"qty": int(qty), "avg_cost": float(cost) if cost else None,
                    "date": when or prev.get("date") or datetime.now(IST).date().isoformat()}
@@ -515,12 +515,12 @@ def tag_sleeve(broker, sets, clears, when=None):
     pf["holdings"] = sorted(sl)
     pf["updated"] = datetime.now(IST).isoformat(timespec="seconds")
     f.write_text(json.dumps(pf, indent=1) + "\n")
-    print(f"{broker.upper()} sleeve: " + (", ".join(f"{s} x{v['qty']}" + (f" @ {v['avg_cost']}" if v.get('avg_cost') else "") for s, v in sorted(sl.items())) or "empty"))
+    print(f"{broker.upper()} MOM portfolio: " + (", ".join(f"{s} x{v['qty']}" + (f" @ {v['avg_cost']}" if v.get('avg_cost') else "") for s, v in sorted(sl.items())) or "empty"))
 
 
 # ---- MC weekly 12-month ROC ranking (user 2026-12-29, step-by-step change of the MC strategy; ranking only, the page and the live RSI file are untouched) ----
 ROC_RULE = {"score": "12-month rate of change: latest close / close on the same calendar date one year earlier (previous trading day if that is a holiday) - 1", "rebalance": "last trading day up to Thursday of each week (Thursday close); sell and replacement-buy orders placed after the close or on Friday morning for Friday's open",
-            "hold": 20, "sell_below_rank": 40, "min_closes": 1, "bad_move_blank_pct": 60, "weights": "equal, 5% of the sleeve's value at each buy, whole shares",
+            "hold": 20, "sell_below_rank": 40, "min_closes": 1, "bad_move_blank_pct": 60, "weights": "equal, 5% of the MOM portfolio's value at each buy, whole shares",
             "min_mcap_cr": 1000.0, "min_traded_cr": 1.0, "min_median_volume": 20000, "base_tolerance_days": 7, "min_sessions_before_base": 60,
             "provenance": {"score / calendar one-year base": "user 2026-12-30", "weekly rebalance, hold 20, sell below 40, 5% slots": "user 2026-12-28/29", "market cap 1,000 Cr, turnover 1 Cr a day": "user 2026-12-29", "plain EQ series, red-flag and ASM exclusions, weekly re-check": "user 2026-12-30", "base at least 60 sessions after listing (option B)": "user 2026-12-30, number 60 is the assistant's", "last bar within 10 days": "user 2026-12-30", "base tolerance 7 days": "user 2026-12-30", "bad-print blanking at 60%": "user 2026-12-30", "turnover = median of the last 60 sessions": "user 2026-12-30", "median daily share volume at least 20,000 (60 sessions), on top of Rs 1 Cr": "user 2026-12-30", "move flag beyond 40% a day": "user 2026-12-30", "exclusion re-check every 8 days": "user 2026-12-30"},
             "universe": "NSE stocks with market cap of at least Rs 1,000 Cr (overlaps AZ and ND by design: user 2026-12-29), liquid ones only",
@@ -951,7 +951,7 @@ def show_roc(o):
         print(f"| {m['symbol']} | {m['date']} | {m['move_pct']} | {m['label']} | {m['detail']} |")
     if not mf:
         print("| None | | | | |")
-    s = o["sleeve"]; print(f"\nSleeve Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; one share dearer than the slot (bought as one share): {', '.join(s['over_slot']) or 'none'}")
+    s = o["sleeve"]; print(f"\nMOM portfolio Rs {s['capital']:,}, slot Rs {s['slot_rs']:,}; the 20 suggested deploy Rs {s['deployed_rs']:,}; one share dearer than the slot (bought as one share): {', '.join(s['over_slot']) or 'none'}")
 
 
 def show(o):
@@ -979,9 +979,9 @@ def main():
     ap.add_argument("--rule", choices=["rsi", "roc"], default="rsi", help="roc = the weekly 12-month ROC ranking for MC (writes mc-live/data/mom_rank_roc.json); default rsi = the live monthly rule")
     ap.add_argument("--checkpoints")
     ap.add_argument("--sleeve-date", metavar="YYYY-MM-DD", help="entry date for the stocks named by --sleeve-set (default today IST)")
-    ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the sleeve's own shares of these stocks (needs --broker az|nd|mc)")
-    ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the sleeve record (needs --broker az|nd|mc)")
-    ap.add_argument("--deposit", type=float, metavar="AMOUNT", help="fresh money into the sleeve (negative = withdrawal); raises the base, never counted as profit (needs --broker az|nd|mc)")
+    ap.add_argument("--sleeve-set", nargs="+", metavar="SYM=QTY[@COST]", help="record the MOM portfolio's own shares of these stocks (needs --broker az|nd|mc)")
+    ap.add_argument("--sleeve-clear", nargs="+", metavar="SYM", help="remove stocks from the MOM record (needs --broker az|nd|mc)")
+    ap.add_argument("--deposit", type=float, metavar="AMOUNT", help="fresh money into the MOM portfolio (negative = withdrawal); raises the base, never counted as profit (needs --broker az|nd|mc)")
     ap.add_argument("--deposit-done", action="store_true", help="mark every pending deposit as deployed (after you placed the top-up orders from the Open positions page)")
     ap.add_argument("--deposit-date", metavar="YYYY-MM-DD")
     ap.add_argument("--deposit-note")

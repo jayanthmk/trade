@@ -217,7 +217,7 @@ Hard separation: never import across `nd-live`, `az-live` and `ic-live` (guardra
 | ND + volume or +4% filters | 27.2 to 27.3% | -13.8 to -14.4% | 2.02 to 2.08 | 41 to 42 | Neutral |
 | Nifty-red entry gate | ND 23.6%, AZ 13.3% | ND -12.6%, AZ -26.3% | n/a | n/a | Hurts AZ |
 | Gold hedge overlay | ND 31.5%, AZ 22.8% | ND -16.0%, AZ -23.6% | n/a | n/a | Return came from gold rising, no drawdown cut |
-| Bonde EP and Momentum Burst sleeves | n/a | n/a | 0.8 to 1.0 at 3 to 5 days | 40 to 43 | Flat or negative at Bonde's hold window; positive only at 10 to 20 days |
+| Bonde EP and Momentum Burst MOM portfolios | n/a | n/a | 0.8 to 1.0 at 3 to 5 days | 40 to 43 | Flat or negative at Bonde's hold window; positive only at 10 to 20 days |
 
 A win rate near 41% is normal for these systems. Tables of record: `swing-backtest/RESULTS.md`; research: `reports/Bonde episodic pivot Minervini entries 2.md` (Bonde's own posts verified, Minervini numbers still unverified). Caveats: survivorship bias, dividend-adjusted prices, no circuit or liquidity limits, no tax. Plan on about 20% CAGR and -15% drawdown for ND going forward.
 

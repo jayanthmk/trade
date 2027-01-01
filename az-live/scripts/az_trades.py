@@ -54,7 +54,7 @@ def main():
     if a.cmd == "buy":
         off = json.loads((Path(__file__).resolve().parent.parent / "data" / "rules.json").read_text()).get("entry_off_from")
         if off and a.date >= off:   # user 2026-12-28: swing entries and add-ons are off, so a BUY on or after this date is a momentum-sleeve buy
-            print(f"not recorded: {sym} {a.date} is a sleeve buy (swing entries and add-ons are off from {off}); record it in mom_portfolio.json instead")
+            print(f"not recorded: {sym} {a.date} is a MOM buy (swing entries and add-ons are off from {off}); record it in mom_portfolio.json instead")
             return
         d["last_buy"][sym] = max(a.date, d["last_buy"].get(sym, ""))
         if a.entry:

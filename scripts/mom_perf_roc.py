@@ -2,7 +2,7 @@
 
 Same page schema as scripts/mom_perf.py (the MC Performance tab reads it); the rule, universe and costs are those of scripts/mom_rank.py --rule roc:
 NSE stocks of Rs 1,000 Cr and above, Rs 1 Cr and 20,000 shares a day, calendar one-year ROC (user 2026-12-30; base more than 60 sessions after listing, the RSI comparison row keeps 504 closes), rank each week's last session up to Thursday (user 2026-12-30), buy the top 20 at the next close,
-sell below rank 40 and refill, 0.1% STT + 0.25% slippage a side, Rs 2 lakh sleeve. Prices: tmp/yh (scripts/fetch_roc_data.py), today's listed stocks only.
+sell below rank 40 and refill, 0.1% STT + 0.25% slippage a side, Rs 2 lakh MOM portfolio. Prices: tmp/yh (scripts/fetch_roc_data.py), today's listed stocks only.
 Two views: 'pit' (market cap at each date = today's cap x close then / close now) and 'list' (stocks above Rs 1,000 Cr TODAY: hindsight, flatters it).
 The Nifty 500 200 EMA is an alert only; the cash-switch result is stored as a reference figure.
 Usage: python scripts/mom_perf_roc.py [--draws 40]
@@ -28,7 +28,7 @@ def main():
     df, TV, mcap_t = B.load(); dates = df.index; C = df.values; T, S = C.shape; names = list(df.columns)
     bars = df.notna().cumsum().values
     # Live rule (user 2026-12-30): score = close / close on the same calendar date one year earlier; the base must be a real close within 7 days of that date
-    # and more than 60 sessions after the stock's first bar; no 504-close rule (that is the AZ and ND RSI sleeves').
+    # and more than 60 sessions after the stock's first bar; no 504-close rule (that is the AZ and ND RSI MOM portfolios').
     lastrow = np.maximum.accumulate(np.where(~np.isnan(C), np.arange(T)[:, None], -1), axis=0)     # last row with a close, at or before each row
     roc = np.full((T, S), np.nan); tol = MR.ROC_RULE["base_tolerance_days"]; min_pre = MR.ROC_RULE["min_sessions_before_base"]
     for t in range(T):

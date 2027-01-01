@@ -332,7 +332,7 @@ def evaluate(ctx, now):
                 out.append(f("WARN", "C2", f"sector {sc} is {v / deployed * 100:.0f}% of deployed capital (limit {cfg['sector_warn_pct']}%)"))
 
     # O orders
-    held_all = {h["symbol"]: h for h in ctx.get("holdings_all", hold)}   # every share, sleeve included: a hand-placed sleeve sell is not an oversell
+    held_all = {h["symbol"]: h for h in ctx.get("holdings_all", hold)}   # every share, MOM portfolio included: a hand-placed MOM sell is not an oversell
     pend = [o for o in orders if o.get("status") == "PENDING"]
     by = {}
     for o in pend:

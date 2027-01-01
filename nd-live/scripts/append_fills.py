@@ -59,9 +59,9 @@ def main():
         if key(f) in seen:
             skipped.append((f["symbol"], "duplicate")); continue
         if act == "BUY" and off and f["date"] >= off:
-            skipped.append((f["symbol"], "sleeve buy: swing entries and add-ons are off, so no BUY after " + off + " belongs to the swing ledger")); continue
+            skipped.append((f["symbol"], "MOM buy: swing entries and add-ons are off, so no BUY after " + off + " belongs to the swing ledger")); continue
         if act == "SELL" and f["symbol"] in sleeve and f["qty"] != open_qty(f["symbol"]):
-            skipped.append((f["symbol"], f"sleeve sell: {f['qty']} is not the whole swing position ({open_qty(f['symbol'])})")); continue
+            skipped.append((f["symbol"], f"MOM sell: {f['qty']} is not the whole swing position ({open_qty(f['symbol'])})")); continue
         seen.add(key(f)); fills.append(f); added.append(f)
     fills.sort(key=lambda f: f["date"])
     log_path.write_text(json.dumps(log, indent=2, ensure_ascii=False))

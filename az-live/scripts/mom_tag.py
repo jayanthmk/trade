@@ -1,10 +1,10 @@
-"""Momentum sleeve tag (user, 2026-12-28): a stock held both as a swing position and in the momentum sleeve is split by quantity.
+"""Momentum MOM tag (user, 2026-12-28): a stock held both as a swing position and in the momentum MOM portfolio is split by quantity.
 
-The sleeve's own shares are listed in this workspace's data/mom_portfolio.json:
+The MOM portfolio's own shares are listed in this workspace's data/mom_portfolio.json:
     {"holdings": ["SYM", ...], "sleeve": {"SYM": {"qty": 12, "avg_cost": 105.5}, ...}}
-The swing view of the broker holdings is the holdings minus the sleeve quantity, so the Supertrend exit, the exit ticket and the
-holdings checks only ever see (and sell) the swing shares, and the monthly rank rules only act on the sleeve shares.
-No sleeve file, or an empty one, changes nothing. Each workspace keeps its own copy of this file (no shared code between workspaces).
+The swing view of the broker holdings is the holdings minus the MOM quantity, so the Supertrend exit, the exit ticket and the
+holdings checks only ever see (and sell) the swing shares, and the monthly rank rules only act on the MOM shares.
+No MOM portfolio file, or an empty one, changes nothing. Each workspace keeps its own copy of this file (no shared code between workspaces).
 """
 import json
 from pathlib import Path
@@ -27,7 +27,7 @@ def load_sleeve(data_dir):
 
 
 def swing_view(holdings, sleeve):
-    """Holdings with the sleeve quantity taken out. Avg cost of the swing remainder is backed out of the blended cost when the sleeve cost is known."""
+    """Holdings with the MOM quantity taken out. Avg cost of the swing remainder is backed out of the blended cost when the MOM portfolio cost is known."""
     if not sleeve:
         return holdings
     out = []

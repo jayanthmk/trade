@@ -87,7 +87,7 @@ def main():
     args = ap.parse_args()
 
     sig = json.loads(Path(args.signals).read_text())
-    import mom_tag   # noqa: E402  (user 2026-12-28: an exit sells the swing shares only, never the momentum sleeve's)
+    import mom_tag   # noqa: E402  (user 2026-12-28: an exit sells the swing shares only, never the momentum MOM portfolio's)
     held = {h["symbol"]: h for h in mom_tag.swing_view(json.loads(Path(args.holdings).read_text())["holdings"], mom_tag.load_sleeve(ROOT / "data"))}
     hedge = set(sig.get("option_hedge_portfolio", []))
     md = sig.get("market_data_date")
