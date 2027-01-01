@@ -1,0 +1,179 @@
+{
+ "sleeve": {
+  "DIVISLAB": {
+   "qty": 1,
+   "avg_cost": 13121.0,
+   "date": "2027-01-01",
+   "entry_rank": 1,
+   "entry_score": 65.17,
+   "entry_rank_date": "2026-12-31"
+  },
+  "GLENMARK": {
+   "qty": 2,
+   "avg_cost": 3363.2,
+   "date": "2027-01-01",
+   "entry_rank": 2,
+   "entry_score": 61.67,
+   "entry_rank_date": "2026-12-31"
+  },
+  "LAURUSLABS": {
+   "qty": 3,
+   "avg_cost": 2706.9,
+   "date": "2027-01-01",
+   "entry_rank": 4,
+   "entry_score": 60.79,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SONACOMS": {
+   "qty": 9,
+   "avg_cost": 1023.8,
+   "date": "2027-01-01",
+   "entry_rank": 5,
+   "entry_score": 60.52,
+   "entry_rank_date": "2026-12-31"
+  },
+  "FORCEMOT": {
+   "qty": 1,
+   "avg_cost": 28140.0,
+   "date": "2027-01-01",
+   "entry_rank": 6,
+   "entry_score": 60.3,
+   "entry_rank_date": "2026-12-31"
+  },
+  "NAVINFLUOR": {
+   "qty": 1,
+   "avg_cost": 11251.0,
+   "date": "2027-01-01",
+   "entry_rank": 7,
+   "entry_score": 59.12,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ETERNAL": {
+   "qty": 23,
+   "avg_cost": 417.35,
+   "date": "2027-01-01",
+   "entry_rank": 8,
+   "entry_score": 59.03,
+   "entry_rank_date": "2026-12-31"
+  },
+  "MOTILALOFS": {
+   "qty": 7,
+   "avg_cost": 1391.6,
+   "date": "2027-01-01",
+   "entry_rank": 9,
+   "entry_score": 58.39,
+   "entry_rank_date": "2026-12-31"
+  },
+  "KOTAKBANK": {
+   "qty": 19,
+   "avg_cost": 518.0,
+   "date": "2027-01-01",
+   "entry_rank": 10,
+   "entry_score": 57.61,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ACUTAAS": {
+   "qty": 2,
+   "avg_cost": 4321.4,
+   "date": "2027-01-01",
+   "entry_rank": 11,
+   "entry_score": 57.56,
+   "entry_rank_date": "2026-12-31"
+  },
+  "AUROPHARMA": {
+   "qty": 5,
+   "avg_cost": 1908.0,
+   "date": "2027-01-01",
+   "entry_rank": 12,
+   "entry_score": 57.22,
+   "entry_rank_date": "2026-12-31"
+  },
+  "INDHOTEL": {
+   "qty": 10,
+   "avg_cost": 910.0,
+   "date": "2027-01-01",
+   "entry_rank": 13,
+   "entry_score": 57.11,
+   "entry_rank_date": "2026-12-31"
+  },
+  "COFORGE": {
+   "qty": 4,
+   "avg_cost": 2267.8,
+   "date": "2027-01-01",
+   "entry_rank": 14,
+   "entry_score": 57.03,
+   "entry_rank_date": "2026-12-31"
+  },
+  "PHOENIXLTD": {
+   "qty": 4,
+   "avg_cost": 2403.9,
+   "date": "2027-01-01",
+   "entry_rank": 15,
+   "entry_score": 56.99,
+   "entry_rank_date": "2026-12-31"
+  },
+  "BOSCHLTD": {
+   "qty": 3,
+   "avg_cost": 2858.4,
+   "date": "2027-01-01",
+   "entry_rank": 16,
+   "entry_score": 56.84,
+   "entry_rank_date": "2026-12-31"
+  },
+  "APOLLOHOSP": {
+   "qty": 1,
+   "avg_cost": 9597.5,
+   "date": "2027-01-01",
+   "entry_rank": 19,
+   "entry_score": 56.23,
+   "entry_rank_date": "2026-12-31"
+  },
+  "MCX": {
+   "qty": 2,
+   "avg_cost": 4044.9,
+   "date": "2027-01-01",
+   "entry_rank": 20,
+   "entry_score": 56.21,
+   "entry_rank_date": "2026-12-31"
+  }
+ },
+ "holdings": [
+  "ACUTAAS",
+  "APOLLOHOSP",
+  "AUROPHARMA",
+  "BOSCHLTD",
+  "COFORGE",
+  "DIVISLAB",
+  "ETERNAL",
+  "FORCEMOT",
+  "GLENMARK",
+  "INDHOTEL",
+  "KOTAKBANK",
+  "LAURUSLABS",
+  "MCX",
+  "MOTILALOFS",
+  "NAVINFLUOR",
+  "PHOENIXLTD",
+  "SONACOMS"
+ ],
+ "applied": [
+  "2027-01-01|DIVISLAB|BUY|1|13121|270101150665934",
+  "2027-01-01|GLENMARK|BUY|2|3363.2|270101150666839",
+  "2027-01-01|LAURUSLABS|BUY|3|2706.9|270101150667828",
+  "2027-01-01|SONACOMS|BUY|9|1023.8|270101150668427",
+  "2027-01-01|FORCEMOT|BUY|1|28140|270101150668881",
+  "2027-01-01|NAVINFLUOR|BUY|1|11251|270101150669182",
+  "2027-01-01|ETERNAL|BUY|23|417.35|270101150669723",
+  "2027-01-01|MOTILALOFS|BUY|7|1391.6|270101150670265",
+  "2027-01-01|KOTAKBANK|BUY|19|518|270101150670722",
+  "2027-01-01|ACUTAAS|BUY|2|4321.4|270101150671143",
+  "2027-01-01|AUROPHARMA|BUY|5|1908|270101150671933",
+  "2027-01-01|INDHOTEL|BUY|10|910|270101150672256",
+  "2027-01-01|COFORGE|BUY|4|2267.8|270101150672496",
+  "2027-01-01|PHOENIXLTD|BUY|4|2403.9|270101150672888",
+  "2027-01-01|BOSCHLTD|BUY|3|2858.4|270101150673175",
+  "2027-01-01|APOLLOHOSP|BUY|1|9597.5|270101150673565",
+  "2027-01-01|MCX|BUY|2|4044.9|270101150673851"
+ ],
+ "updated": "2027-01-01T14:21:28+05:30"
+}
