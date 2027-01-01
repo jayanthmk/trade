@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:13:09.087489+00:00",
+  "generated_at": "2027-01-01T14:01:17.367275+00:00",
   "latest_market_date": "2027-01-01",
   "expected_last_session": "2026-12-31",
   "feed_lag_vs_clock_weekdays": 0,
@@ -15,7 +15,7 @@
   "entries": [
     {
       "symbol": "JSWSTEEL.NS",
-      "close": 1296.2,
+      "close": 1296.7,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -35,7 +35,7 @@
     },
     {
       "symbol": "TATASTEEL.NS",
-      "close": 155.57,
+      "close": 155.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -55,7 +55,7 @@
     },
     {
       "symbol": "NMDC.NS",
-      "close": 63.0,
+      "close": 63.23,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -75,7 +75,7 @@
     },
     {
       "symbol": "HINDALCO.NS",
-      "close": 906.05,
+      "close": 906.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -95,7 +95,7 @@
     },
     {
       "symbol": "VEDL.NS",
-      "close": 225.1,
+      "close": 225.06,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -115,7 +115,7 @@
     },
     {
       "symbol": "SUNPHARMA.NS",
-      "close": 2142.9,
+      "close": 2139.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -135,7 +135,7 @@
     },
     {
       "symbol": "CIPLA.NS",
-      "close": 1486.0,
+      "close": 1482.1,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -155,7 +155,7 @@
     },
     {
       "symbol": "DIVISLAB.NS",
-      "close": 13085.0,
+      "close": 13097.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -175,7 +175,7 @@
     },
     {
       "symbol": "DRREDDY.NS",
-      "close": 1315.0,
+      "close": 1313.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -195,7 +195,7 @@
     },
     {
       "symbol": "AUROPHARMA.NS",
-      "close": 1905.9,
+      "close": 1913.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -215,7 +215,7 @@
     },
     {
       "symbol": "BAJAJFINSV.NS",
-      "close": 1814.0,
+      "close": 1804.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -235,7 +235,7 @@
     },
     {
       "symbol": "BAJFINANCE.NS",
-      "close": 1104.1,
+      "close": 1102.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -275,7 +275,7 @@
     },
     {
       "symbol": "HDFCAMC.NS",
-      "close": 2677.9,
+      "close": 2677.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -295,7 +295,7 @@
     },
     {
       "symbol": "MUTHOOTFIN.NS",
-      "close": 2503.7,
+      "close": 2499.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -315,7 +315,7 @@
     },
     {
       "symbol": "APOLLOHOSP.NS",
-      "close": 9619.5,
+      "close": 9628.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -335,7 +335,7 @@
     },
     {
       "symbol": "MAXHEALTH.NS",
-      "close": 1105.4,
+      "close": 1100.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -375,7 +375,7 @@
     },
     {
       "symbol": "BAJAJ-AUTO.NS",
-      "close": 10833.0,
+      "close": 10845.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -415,7 +415,7 @@
     },
     {
       "symbol": "MARUTI.NS",
-      "close": 13025.0,
+      "close": 13000.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -435,7 +435,7 @@
     },
     {
       "symbol": "HEROMOTOCO.NS",
-      "close": 5280.0,
+      "close": 5260.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -455,7 +455,7 @@
     },
     {
       "symbol": "ITC.NS",
-      "close": 297.65,
+      "close": 297.25,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -475,7 +475,7 @@
     },
     {
       "symbol": "SBIN.NS",
-      "close": 1069.5,
+      "close": 1070.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -495,7 +495,7 @@
     },
     {
       "symbol": "INFY.NS",
-      "close": 1076.5,
+      "close": 1074.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -515,7 +515,7 @@
     },
     {
       "symbol": "HINDUNILVR.NS",
-      "close": 2134.9,
+      "close": 2134.8,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -535,7 +535,7 @@
     },
     {
       "symbol": "ETERNAL.NS",
-      "close": 417.0,
+      "close": 417.95,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -555,7 +555,7 @@
     },
     {
       "symbol": "NYKAA.NS",
-      "close": 387.4,
+      "close": 388.25,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -575,7 +575,7 @@
     },
     {
       "symbol": "ONGC.NS",
-      "close": 217.45,
+      "close": 216.65,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -595,7 +595,7 @@
     },
     {
       "symbol": "IOC.NS",
-      "close": 144.76,
+      "close": 144.71,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -615,7 +615,7 @@
     },
     {
       "symbol": "YESBANK.NS",
-      "close": 21.07,
+      "close": 21.1,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -635,7 +635,7 @@
     },
     {
       "symbol": "RELIANCE.NS",
-      "close": 1227.4,
+      "close": 1230.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -655,7 +655,7 @@
     },
     {
       "symbol": "ADANIENT.NS",
-      "close": 2242.7,
+      "close": 2237.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -675,7 +675,7 @@
     },
     {
       "symbol": "ADANIPORTS.NS",
-      "close": 1821.4,
+      "close": 1817.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -695,7 +695,7 @@
     },
     {
       "symbol": "ASIANPAINT.NS",
-      "close": 2452.2,
+      "close": 2451.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -715,7 +715,7 @@
     },
     {
       "symbol": "AXISBANK.NS",
-      "close": 1424.2,
+      "close": 1423.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -735,7 +735,7 @@
     },
     {
       "symbol": "BEL.NS",
-      "close": 404.45,
+      "close": 404.75,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -775,7 +775,7 @@
     },
     {
       "symbol": "BRITANNIA.NS",
-      "close": 4592.0,
+      "close": 4599.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -795,7 +795,7 @@
     },
     {
       "symbol": "COALINDIA.NS",
-      "close": 388.85,
+      "close": 390.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -815,7 +815,7 @@
     },
     {
       "symbol": "EICHERMOT.NS",
-      "close": 8885.0,
+      "close": 8846.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -835,7 +835,7 @@
     },
     {
       "symbol": "GRASIM.NS",
-      "close": 3123.9,
+      "close": 3132.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -855,7 +855,7 @@
     },
     {
       "symbol": "HCLTECH.NS",
-      "close": 1421.0,
+      "close": 1418.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -875,7 +875,7 @@
     },
     {
       "symbol": "HDFCBANK.NS",
-      "close": 842.45,
+      "close": 842.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -895,7 +895,7 @@
     },
     {
       "symbol": "HDFCLIFE.NS",
-      "close": 576.0,
+      "close": 575.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -915,7 +915,7 @@
     },
     {
       "symbol": "ICICIBANK.NS",
-      "close": 1628.9,
+      "close": 1627.4,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -935,7 +935,7 @@
     },
     {
       "symbol": "JIOFIN.NS",
-      "close": 201.52,
+      "close": 201.34,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -955,7 +955,7 @@
     },
     {
       "symbol": "KOTAKBANK.NS",
-      "close": 518.05,
+      "close": 519.1,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -975,7 +975,7 @@
     },
     {
       "symbol": "LT.NS",
-      "close": 4205.6,
+      "close": 4193.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -995,7 +995,7 @@
     },
     {
       "symbol": "NESTLEIND.NS",
-      "close": 1309.9,
+      "close": 1310.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1015,7 +1015,7 @@
     },
     {
       "symbol": "NTPC.NS",
-      "close": 316.0,
+      "close": 315.9,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -1035,7 +1035,7 @@
     },
     {
       "symbol": "POWERGRID.NS",
-      "close": 272.65,
+      "close": 272.25,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1055,7 +1055,7 @@
     },
     {
       "symbol": "SBILIFE.NS",
-      "close": 1671.2,
+      "close": 1677.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1075,7 +1075,7 @@
     },
     {
       "symbol": "SHRIRAMFIN.NS",
-      "close": 847.4,
+      "close": 845.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1095,7 +1095,7 @@
     },
     {
       "symbol": "TCS.NS",
-      "close": 2503.1,
+      "close": 2506.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -1115,7 +1115,7 @@
     },
     {
       "symbol": "TATACONSUM.NS",
-      "close": 1094.0,
+      "close": 1088.1,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1155,7 +1155,7 @@
     },
     {
       "symbol": "TITAN.NS",
-      "close": 4745.4,
+      "close": 4750.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -1175,7 +1175,7 @@
     },
     {
       "symbol": "TRENT.NS",
-      "close": 3428.0,
+      "close": 3423.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1195,7 +1195,7 @@
     },
     {
       "symbol": "ULTRACEMCO.NS",
-      "close": 11526.0,
+      "close": 11529.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1215,7 +1215,7 @@
     },
     {
       "symbol": "WIPRO.NS",
-      "close": 184.25,
+      "close": 184.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1235,7 +1235,7 @@
     },
     {
       "symbol": "360ONE.NS",
-      "close": 1291.0,
+      "close": 1292.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1255,7 +1255,7 @@
     },
     {
       "symbol": "ABB.NS",
-      "close": 7495.0,
+      "close": 7505.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1275,7 +1275,7 @@
     },
     {
       "symbol": "ABCAPITAL.NS",
-      "close": 412.2,
+      "close": 411.85,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1295,7 +1295,7 @@
     },
     {
       "symbol": "ADANIENSOL.NS",
-      "close": 1240.5,
+      "close": 1236.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1315,7 +1315,7 @@
     },
     {
       "symbol": "ADANIGREEN.NS",
-      "close": 1065.0,
+      "close": 1063.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1335,7 +1335,7 @@
     },
     {
       "symbol": "ADANIPOWER.NS",
-      "close": 187.11,
+      "close": 187.09,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1355,7 +1355,7 @@
     },
     {
       "symbol": "ALKEM.NS",
-      "close": 5300.0,
+      "close": 5275.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1375,7 +1375,7 @@
     },
     {
       "symbol": "AMBER.NS",
-      "close": 6066.0,
+      "close": 6058.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1415,7 +1415,7 @@
     },
     {
       "symbol": "ANANDRATHI.NS",
-      "close": 2464.2,
+      "close": 2475.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1455,7 +1455,7 @@
     },
     {
       "symbol": "APLAPOLLO.NS",
-      "close": 1541.0,
+      "close": 1538.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1475,7 +1475,7 @@
     },
     {
       "symbol": "ASHOKLEY.NS",
-      "close": 134.48,
+      "close": 134.47,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1495,7 +1495,7 @@
     },
     {
       "symbol": "ASTRAL.NS",
-      "close": 1087.5,
+      "close": 1087.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1515,7 +1515,7 @@
     },
     {
       "symbol": "ATHERENERG.NS",
-      "close": 2108.0,
+      "close": 2104.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1535,7 +1535,7 @@
     },
     {
       "symbol": "AUBANK.NS",
-      "close": 969.65,
+      "close": 968.8,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1555,7 +1555,7 @@
     },
     {
       "symbol": "BAJAJHLDNG.NS",
-      "close": 11650.0,
+      "close": 11738.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -1595,7 +1595,7 @@
     },
     {
       "symbol": "BANKBARODA.NS",
-      "close": 288.55,
+      "close": 286.8,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1635,7 +1635,7 @@
     },
     {
       "symbol": "BDL.NS",
-      "close": 1063.1,
+      "close": 1067.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -1655,7 +1655,7 @@
     },
     {
       "symbol": "BHARATFORG.NS",
-      "close": 1830.8,
+      "close": 1833.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1695,7 +1695,7 @@
     },
     {
       "symbol": "BIOCON.NS",
-      "close": 429.0,
+      "close": 427.45,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1715,7 +1715,7 @@
     },
     {
       "symbol": "BLUESTARCO.NS",
-      "close": 1550.0,
+      "close": 1549.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1775,7 +1775,7 @@
     },
     {
       "symbol": "BSE.NS",
-      "close": 4173.9,
+      "close": 4170.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1795,7 +1795,7 @@
     },
     {
       "symbol": "CAMS.NS",
-      "close": 701.0,
+      "close": 701.45,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1815,7 +1815,7 @@
     },
     {
       "symbol": "CANBK.NS",
-      "close": 120.5,
+      "close": 120.53,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1835,7 +1835,7 @@
     },
     {
       "symbol": "CDSL.NS",
-      "close": 1341.2,
+      "close": 1341.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1855,7 +1855,7 @@
     },
     {
       "symbol": "CGPOWER.NS",
-      "close": 749.8,
+      "close": 749.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1875,10 +1875,10 @@
     },
     {
       "symbol": "CHOLAFIN.NS",
-      "close": 1746.2,
+      "close": 1742.7,
       "color": "red",
       "flipped_today": false,
-      "above_ema50": true,
+      "above_ema50": false,
       "date": "2027-01-01",
       "recent_bullish_flip_days_ago": null,
       "recent_bullish_flip_date": null,
@@ -1895,7 +1895,7 @@
     },
     {
       "symbol": "COCHINSHIP.NS",
-      "close": 1044.8,
+      "close": 1044.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1915,7 +1915,7 @@
     },
     {
       "symbol": "COFORGE.NS",
-      "close": 2277.0,
+      "close": 2271.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -1955,7 +1955,7 @@
     },
     {
       "symbol": "CONCOR.NS",
-      "close": 387.4,
+      "close": 387.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -1995,7 +1995,7 @@
     },
     {
       "symbol": "CUMMINSIND.NS",
-      "close": 4189.0,
+      "close": 4191.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2035,7 +2035,7 @@
     },
     {
       "symbol": "DELHIVERY.NS",
-      "close": 430.0,
+      "close": 430.15,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,
@@ -2055,7 +2055,7 @@
     },
     {
       "symbol": "DIXON.NS",
-      "close": 11710.0,
+      "close": 11670.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2075,7 +2075,7 @@
     },
     {
       "symbol": "DLF.NS",
-      "close": 782.45,
+      "close": 780.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2095,7 +2095,7 @@
     },
     {
       "symbol": "DMART.NS",
-      "close": 3486.0,
+      "close": 3486.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -2135,7 +2135,7 @@
     },
     {
       "symbol": "FEDERALBNK.NS",
-      "close": 340.4,
+      "close": 341.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2155,7 +2155,7 @@
     },
     {
       "symbol": "FORCEMOT.NS",
-      "close": 28085.0,
+      "close": 28100.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2175,7 +2175,7 @@
     },
     {
       "symbol": "FORTIS.NS",
-      "close": 911.5,
+      "close": 913.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2195,7 +2195,7 @@
     },
     {
       "symbol": "GAIL.NS",
-      "close": 178.77,
+      "close": 179.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2215,7 +2215,7 @@
     },
     {
       "symbol": "GLENMARK.NS",
-      "close": 3368.9,
+      "close": 3374.7,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2235,7 +2235,7 @@
     },
     {
       "symbol": "GMRAIRPORT.NS",
-      "close": 90.35,
+      "close": 90.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2255,7 +2255,7 @@
     },
     {
       "symbol": "GODFRYPHLP.NS",
-      "close": 1590.0,
+      "close": 1580.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2275,7 +2275,7 @@
     },
     {
       "symbol": "GODREJCP.NS",
-      "close": 846.45,
+      "close": 841.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2295,7 +2295,7 @@
     },
     {
       "symbol": "GODREJPROP.NS",
-      "close": 1773.0,
+      "close": 1765.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2315,7 +2315,7 @@
     },
     {
       "symbol": "GVT&D.NS",
-      "close": 3953.0,
+      "close": 3935.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2335,7 +2335,7 @@
     },
     {
       "symbol": "HAL.NS",
-      "close": 5378.0,
+      "close": 5380.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -2355,7 +2355,7 @@
     },
     {
       "symbol": "HAVELLS.NS",
-      "close": 1032.0,
+      "close": 1029.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2375,7 +2375,7 @@
     },
     {
       "symbol": "HINDPETRO.NS",
-      "close": 386.5,
+      "close": 387.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2395,7 +2395,7 @@
     },
     {
       "symbol": "HINDZINC.NS",
-      "close": 527.7,
+      "close": 527.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2415,7 +2415,7 @@
     },
     {
       "symbol": "HYUNDAI.NS",
-      "close": 1822.7,
+      "close": 1820.1,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2435,7 +2435,7 @@
     },
     {
       "symbol": "ICICIGI.NS",
-      "close": 1721.4,
+      "close": 1726.7,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2455,7 +2455,7 @@
     },
     {
       "symbol": "IDEA.NS",
-      "close": 10.06,
+      "close": 10.03,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2475,7 +2475,7 @@
     },
     {
       "symbol": "IDFCFIRSTB.NS",
-      "close": 82.08,
+      "close": 82.18,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -2495,7 +2495,7 @@
     },
     {
       "symbol": "IEX.NS",
-      "close": 105.13,
+      "close": 105.03,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2515,7 +2515,7 @@
     },
     {
       "symbol": "INDHOTEL.NS",
-      "close": 909.25,
+      "close": 911.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2555,7 +2555,7 @@
     },
     {
       "symbol": "INDIGO.NS",
-      "close": 5318.5,
+      "close": 5300.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2575,7 +2575,7 @@
     },
     {
       "symbol": "INDUSINDBK.NS",
-      "close": 1009.6,
+      "close": 1004.5,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2595,7 +2595,7 @@
     },
     {
       "symbol": "INDUSTOWER.NS",
-      "close": 355.9,
+      "close": 355.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2615,7 +2615,7 @@
     },
     {
       "symbol": "INOXWIND.NS",
-      "close": 47.1,
+      "close": 47.08,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2635,7 +2635,7 @@
     },
     {
       "symbol": "IREDA.NS",
-      "close": 114.0,
+      "close": 113.87,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2655,7 +2655,7 @@
     },
     {
       "symbol": "IRFC.NS",
-      "close": 75.23,
+      "close": 75.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2675,7 +2675,7 @@
     },
     {
       "symbol": "JINDALSTEL.NS",
-      "close": 1083.0,
+      "close": 1084.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2695,7 +2695,7 @@
     },
     {
       "symbol": "JSWENERGY.NS",
-      "close": 485.0,
+      "close": 485.55,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2715,7 +2715,7 @@
     },
     {
       "symbol": "JUBLFOOD.NS",
-      "close": 394.2,
+      "close": 394.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2735,7 +2735,7 @@
     },
     {
       "symbol": "KALYANKJIL.NS",
-      "close": 697.0,
+      "close": 695.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2755,7 +2755,7 @@
     },
     {
       "symbol": "KAYNES.NS",
-      "close": 2360.4,
+      "close": 2363.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2775,7 +2775,7 @@
     },
     {
       "symbol": "KEI.NS",
-      "close": 3685.0,
+      "close": 3696.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2815,7 +2815,7 @@
     },
     {
       "symbol": "KPITTECH.NS",
-      "close": 530.8,
+      "close": 530.85,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -2835,7 +2835,7 @@
     },
     {
       "symbol": "LAURUSLABS.NS",
-      "close": 2708.0,
+      "close": 2701.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -2855,7 +2855,7 @@
     },
     {
       "symbol": "LICHSGFIN.NS",
-      "close": 553.2,
+      "close": 551.35,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2875,7 +2875,7 @@
     },
     {
       "symbol": "LICI.NS",
-      "close": 390.65,
+      "close": 390.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2895,7 +2895,7 @@
     },
     {
       "symbol": "LODHA.NS",
-      "close": 1250.2,
+      "close": 1245.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2915,7 +2915,7 @@
     },
     {
       "symbol": "LTF.NS",
-      "close": 265.2,
+      "close": 264.8,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2935,7 +2935,7 @@
     },
     {
       "symbol": "LTM.NS",
-      "close": 4090.0,
+      "close": 4078.1,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2955,7 +2955,7 @@
     },
     {
       "symbol": "LUPIN.NS",
-      "close": 2118.0,
+      "close": 2111.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -2975,7 +2975,7 @@
     },
     {
       "symbol": "MAHABANK.NS",
-      "close": 85.45,
+      "close": 85.4,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -2995,7 +2995,7 @@
     },
     {
       "symbol": "MANAPPURAM.NS",
-      "close": 242.04,
+      "close": 242.95,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3015,7 +3015,7 @@
     },
     {
       "symbol": "MANKIND.NS",
-      "close": 2839.4,
+      "close": 2835.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3055,7 +3055,7 @@
     },
     {
       "symbol": "MAZDOCK.NS",
-      "close": 1862.0,
+      "close": 1859.1,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3075,7 +3075,7 @@
     },
     {
       "symbol": "MCX.NS",
-      "close": 4025.0,
+      "close": 4023.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3095,7 +3095,7 @@
     },
     {
       "symbol": "MFSL.NS",
-      "close": 1393.7,
+      "close": 1393.3,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -3115,7 +3115,7 @@
     },
     {
       "symbol": "MOTHERSON.NS",
-      "close": 163.5,
+      "close": 163.3,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -3135,7 +3135,7 @@
     },
     {
       "symbol": "MOTILALOFS.NS",
-      "close": 1389.0,
+      "close": 1390.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3155,7 +3155,7 @@
     },
     {
       "symbol": "MPHASIS.NS",
-      "close": 2283.0,
+      "close": 2276.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3175,7 +3175,7 @@
     },
     {
       "symbol": "NAM-INDIA.NS",
-      "close": 985.8,
+      "close": 983.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3195,7 +3195,7 @@
     },
     {
       "symbol": "NATIONALUM.NS",
-      "close": 280.0,
+      "close": 280.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3215,7 +3215,7 @@
     },
     {
       "symbol": "NAUKRI.NS",
-      "close": 1148.0,
+      "close": 1150.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3235,7 +3235,7 @@
     },
     {
       "symbol": "NBCC.NS",
-      "close": 69.55,
+      "close": 69.66,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3275,7 +3275,7 @@
     },
     {
       "symbol": "OBEROIRLTY.NS",
-      "close": 1705.3,
+      "close": 1702.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3295,7 +3295,7 @@
     },
     {
       "symbol": "OFSS.NS",
-      "close": 9055.0,
+      "close": 9059.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3315,7 +3315,7 @@
     },
     {
       "symbol": "OIL.NS",
-      "close": 419.4,
+      "close": 417.6,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3335,7 +3335,7 @@
     },
     {
       "symbol": "PAGEIND.NS",
-      "close": 28800.0,
+      "close": 28745.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3355,7 +3355,7 @@
     },
     {
       "symbol": "PATANJALI.NS",
-      "close": 272.2,
+      "close": 271.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3375,7 +3375,7 @@
     },
     {
       "symbol": "PAYTM.NS",
-      "close": 1707.2,
+      "close": 1708.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -3395,7 +3395,7 @@
     },
     {
       "symbol": "PERSISTENT.NS",
-      "close": 6232.0,
+      "close": 6240.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3415,7 +3415,7 @@
     },
     {
       "symbol": "PETRONET.NS",
-      "close": 326.0,
+      "close": 327.7,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3435,7 +3435,7 @@
     },
     {
       "symbol": "PFC.NS",
-      "close": 310.85,
+      "close": 310.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3455,7 +3455,7 @@
     },
     {
       "symbol": "PGEL.NS",
-      "close": 513.5,
+      "close": 511.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3475,7 +3475,7 @@
     },
     {
       "symbol": "PHOENIXLTD.NS",
-      "close": 2396.9,
+      "close": 2392.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3495,7 +3495,7 @@
     },
     {
       "symbol": "PIDILITIND.NS",
-      "close": 1582.8,
+      "close": 1585.6,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3515,7 +3515,7 @@
     },
     {
       "symbol": "PIIND.NS",
-      "close": 1261.5,
+      "close": 1266.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3535,7 +3535,7 @@
     },
     {
       "symbol": "PNB.NS",
-      "close": 141.31,
+      "close": 141.2,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3555,7 +3555,7 @@
     },
     {
       "symbol": "PNBHOUSING.NS",
-      "close": 1117.5,
+      "close": 1113.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3575,7 +3575,7 @@
     },
     {
       "symbol": "POLICYBZR.NS",
-      "close": 1274.2,
+      "close": 1276.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3595,7 +3595,7 @@
     },
     {
       "symbol": "POLYCAB.NS",
-      "close": 7206.5,
+      "close": 7195.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3635,7 +3635,7 @@
     },
     {
       "symbol": "PREMIERENE.NS",
-      "close": 681.25,
+      "close": 682.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3655,7 +3655,7 @@
     },
     {
       "symbol": "PRESTIGE.NS",
-      "close": 1680.0,
+      "close": 1672.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": true,
@@ -3695,7 +3695,7 @@
     },
     {
       "symbol": "RBLBANK.NS",
-      "close": 411.5,
+      "close": 410.4,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3715,7 +3715,7 @@
     },
     {
       "symbol": "RECLTD.NS",
-      "close": 279.15,
+      "close": 279.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3735,7 +3735,7 @@
     },
     {
       "symbol": "RVNL.NS",
-      "close": 173.8,
+      "close": 173.5,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3755,7 +3755,7 @@
     },
     {
       "symbol": "SAGILITY.NS",
-      "close": 40.8,
+      "close": 40.75,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3775,7 +3775,7 @@
     },
     {
       "symbol": "SAIL.NS",
-      "close": 143.7,
+      "close": 143.9,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3795,7 +3795,7 @@
     },
     {
       "symbol": "SBICARD.NS",
-      "close": 519.2,
+      "close": 519.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3815,7 +3815,7 @@
     },
     {
       "symbol": "SHREECEM.NS",
-      "close": 22095.0,
+      "close": 22100.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3835,7 +3835,7 @@
     },
     {
       "symbol": "SIEMENS.NS",
-      "close": 3735.0,
+      "close": 3739.7,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3855,7 +3855,7 @@
     },
     {
       "symbol": "SOLARINDS.NS",
-      "close": 20350.0,
+      "close": 20400.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3875,7 +3875,7 @@
     },
     {
       "symbol": "SONACOMS.NS",
-      "close": 1024.5,
+      "close": 1025.3,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -3895,7 +3895,7 @@
     },
     {
       "symbol": "SRF.NS",
-      "close": 2490.3,
+      "close": 2493.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3915,7 +3915,7 @@
     },
     {
       "symbol": "SUPREMEIND.NS",
-      "close": 2898.0,
+      "close": 2875.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3935,7 +3935,7 @@
     },
     {
       "symbol": "SUZLON.NS",
-      "close": 31.1,
+      "close": 31.07,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -3975,7 +3975,7 @@
     },
     {
       "symbol": "TATAELXSI.NS",
-      "close": 3679.0,
+      "close": 3676.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": false,
@@ -3995,7 +3995,7 @@
     },
     {
       "symbol": "TATAPOWER.NS",
-      "close": 325.5,
+      "close": 324.75,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4015,7 +4015,7 @@
     },
     {
       "symbol": "TIINDIA.NS",
-      "close": 1955.0,
+      "close": 1969.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4035,7 +4035,7 @@
     },
     {
       "symbol": "TORNTPHARM.NS",
-      "close": 5108.0,
+      "close": 5130.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -4055,7 +4055,7 @@
     },
     {
       "symbol": "TVSMOTOR.NS",
-      "close": 4401.3,
+      "close": 4399.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -4095,7 +4095,7 @@
     },
     {
       "symbol": "UNIONBANK.NS",
-      "close": 195.8,
+      "close": 195.2,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4115,7 +4115,7 @@
     },
     {
       "symbol": "UNITDSPR.NS",
-      "close": 1338.4,
+      "close": 1346.7,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4135,7 +4135,7 @@
     },
     {
       "symbol": "UNOMINDA.NS",
-      "close": 1410.3,
+      "close": 1413.4,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -4155,7 +4155,7 @@
     },
     {
       "symbol": "UPL.NS",
-      "close": 473.0,
+      "close": 473.05,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4195,7 +4195,7 @@
     },
     {
       "symbol": "VMM.NS",
-      "close": 83.49,
+      "close": 83.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4215,7 +4215,7 @@
     },
     {
       "symbol": "VOLTAS.NS",
-      "close": 1082.1,
+      "close": 1076.3,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4235,7 +4235,7 @@
     },
     {
       "symbol": "WAAREEENER.NS",
-      "close": 1883.9,
+      "close": 1881.0,
       "color": "red",
       "flipped_today": false,
       "above_ema50": false,
@@ -4255,7 +4255,7 @@
     },
     {
       "symbol": "ZYDUSLIFE.NS",
-      "close": 1303.9,
+      "close": 1303.0,
       "color": "green",
       "flipped_today": false,
       "above_ema50": true,
@@ -4278,7 +4278,7 @@
   "bearish_flips": [
     {
       "symbol": "DELHIVERY.NS",
-      "close": 430.0,
+      "close": 430.15,
       "color": "red",
       "flipped_today": true,
       "above_ema50": false,

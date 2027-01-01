@@ -1,19 +1,19 @@
 {
-  "generated_at": "2027-01-01T10:13:18.110214+00:00",
+  "generated_at": "2027-01-01T14:01:24.456490+00:00",
   "source_generated_at": {
-    "market_screens": "2027-01-01T10:13:03.525039+00:00",
-    "supertrend": "2027-01-01T10:13:17.964641+00:00"
+    "market_screens": "2027-01-01T14:01:13.589426+00:00",
+    "supertrend": "2027-01-01T14:01:24.327916+00:00"
   },
   "latest_market_date": "2027-01-01",
   "rule": "close >= trailing 252-session high AND Supertrend(10,3) green, excludes EQ_LONGTERM_EXCLUDE. qty_at_base_tier assumes the flat Rs1000 base tier only \u2014 NOT the real effective tier, which depends on live closed-trade count and the 100-positions/positive-combined-P&L doubling milestone. Does NOT exclude symbols you already hold \u2014 join against your own positions for that.",
   "base_position_rs": 1000,
   "universe_size": 2442,
-  "entry_count": 39,
+  "entry_count": 41,
   "entries": [
     {
       "symbol": "AEGISLOG",
-      "close": 1666.0,
-      "high_52w": 1666.0,
+      "close": 1670.3,
+      "high_52w": 1670.3,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -22,15 +22,15 @@
       "qty_at_base_tier": 1
     },
     {
-      "symbol": "AERONEU",
-      "close": 107.99,
-      "high_52w": 107.99,
+      "symbol": "AETHER",
+      "close": 2150.5,
+      "high_52w": 2150.5,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 9
+      "qty_at_base_tier": 1
     },
     {
       "symbol": "AIMTRON",
@@ -45,8 +45,8 @@
     },
     {
       "symbol": "AJAXENGG",
-      "close": 771.1,
-      "high_52w": 771.1,
+      "close": 771.8,
+      "high_52w": 771.8,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -55,9 +55,9 @@
       "qty_at_base_tier": 1
     },
     {
-      "symbol": "ALICON",
-      "close": 1099.0,
-      "high_52w": 1099.0,
+      "symbol": "APOLLOHOSP",
+      "close": 9628.5,
+      "high_52w": 9628.5,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -67,8 +67,8 @@
     },
     {
       "symbol": "BEML",
-      "close": 2520.0,
-      "high_52w": 2520.0,
+      "close": 2528.5,
+      "high_52w": 2528.5,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -78,8 +78,8 @@
     },
     {
       "symbol": "BIRLAPREC",
-      "close": 66.49,
-      "high_52w": 66.49,
+      "close": 66.12,
+      "high_52w": 66.12,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -89,8 +89,8 @@
     },
     {
       "symbol": "EICHERMOT",
-      "close": 8885.0,
-      "high_52w": 8885.0,
+      "close": 8846.0,
+      "high_52w": 8846.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -100,8 +100,8 @@
     },
     {
       "symbol": "EIMCOELECO",
-      "close": 3077.0,
-      "high_52w": 3077.0,
+      "close": 3079.0,
+      "high_52w": 3079.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -122,8 +122,8 @@
     },
     {
       "symbol": "ETERNAL",
-      "close": 417.0,
-      "high_52w": 417.0,
+      "close": 417.95,
+      "high_52w": 417.95,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -133,8 +133,8 @@
     },
     {
       "symbol": "FORCEMOT",
-      "close": 28085.0,
-      "high_52w": 28085.0,
+      "close": 28100.0,
+      "high_52w": 28100.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -144,19 +144,19 @@
     },
     {
       "symbol": "GLOBAL",
-      "close": 201.04,
-      "high_52w": 201.04,
+      "close": 199.49,
+      "high_52w": 199.49,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 4
+      "qty_at_base_tier": 5
     },
     {
       "symbol": "HALDYNGL",
-      "close": 175.6,
-      "high_52w": 175.6,
+      "close": 175.58,
+      "high_52w": 175.58,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -166,8 +166,8 @@
     },
     {
       "symbol": "HARSHA",
-      "close": 539.8,
-      "high_52w": 539.8,
+      "close": 542.9,
+      "high_52w": 542.9,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -177,8 +177,8 @@
     },
     {
       "symbol": "HONASA",
-      "close": 607.5,
-      "high_52w": 607.5,
+      "close": 604.8,
+      "high_52w": 604.8,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -188,8 +188,8 @@
     },
     {
       "symbol": "ICIL",
-      "close": 725.0,
-      "high_52w": 725.0,
+      "close": 724.7,
+      "high_52w": 724.7,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -199,8 +199,8 @@
     },
     {
       "symbol": "IVALUE",
-      "close": 354.0,
-      "high_52w": 354.0,
+      "close": 352.2,
+      "high_52w": 352.2,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -209,20 +209,20 @@
       "qty_at_base_tier": 2
     },
     {
-      "symbol": "KIRANVYPAR",
-      "close": 219.0,
-      "high_52w": 219.0,
+      "symbol": "MANOMAY",
+      "close": 297.0,
+      "high_52w": 297.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 4
+      "qty_at_base_tier": 3
     },
     {
       "symbol": "MBAPL",
-      "close": 209.66,
-      "high_52w": 209.66,
+      "close": 209.02,
+      "high_52w": 209.02,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -232,8 +232,8 @@
     },
     {
       "symbol": "MEESHO",
-      "close": 288.4,
-      "high_52w": 288.4,
+      "close": 289.15,
+      "high_52w": 289.15,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -242,9 +242,20 @@
       "qty_at_base_tier": 3
     },
     {
+      "symbol": "MKJEWELS",
+      "close": 207.24,
+      "high_52w": 207.24,
+      "pct_from_high": 0.0,
+      "date": "2027-01-01",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": 5,
+      "qty_at_base_tier": 4
+    },
+    {
       "symbol": "MOTILALOFS",
-      "close": 1389.0,
-      "high_52w": 1389.0,
+      "close": 1390.0,
+      "high_52w": 1390.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -254,8 +265,8 @@
     },
     {
       "symbol": "NELCAST",
-      "close": 216.51,
-      "high_52w": 216.51,
+      "close": 218.04,
+      "high_52w": 218.04,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -265,8 +276,8 @@
     },
     {
       "symbol": "NYKAA",
-      "close": 387.4,
-      "high_52w": 387.4,
+      "close": 388.25,
+      "high_52w": 388.25,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -275,20 +286,9 @@
       "qty_at_base_tier": 2
     },
     {
-      "symbol": "POLYMED",
-      "close": 2006.0,
-      "high_52w": 2006.0,
-      "pct_from_high": 0.0,
-      "date": "2027-01-01",
-      "supertrend_color": "green",
-      "flipped_today": false,
-      "recent_bullish_flip_days_ago": null,
-      "qty_at_base_tier": 1
-    },
-    {
       "symbol": "PPLPHARMA",
-      "close": 275.55,
-      "high_52w": 275.55,
+      "close": 277.05,
+      "high_52w": 277.05,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -298,8 +298,8 @@
     },
     {
       "symbol": "PRABHATAM",
-      "close": 46.2,
-      "high_52w": 46.2,
+      "close": 46.04,
+      "high_52w": 46.04,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -309,8 +309,8 @@
     },
     {
       "symbol": "RAJSEC",
-      "close": 75.75,
-      "high_52w": 75.75,
+      "close": 75.72,
+      "high_52w": 75.72,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -320,8 +320,8 @@
     },
     {
       "symbol": "RKFORGE",
-      "close": 939.2,
-      "high_52w": 939.2,
+      "close": 939.15,
+      "high_52w": 939.15,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -342,8 +342,8 @@
     },
     {
       "symbol": "SANATHAN",
-      "close": 645.0,
-      "high_52w": 645.0,
+      "close": 649.05,
+      "high_52w": 649.05,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -363,9 +363,20 @@
       "qty_at_base_tier": 1
     },
     {
+      "symbol": "SCPL",
+      "close": 1031.2,
+      "high_52w": 1031.2,
+      "pct_from_high": 0.0,
+      "date": "2027-01-01",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
+    },
+    {
       "symbol": "SHOPERSTOP",
-      "close": 434.1,
-      "high_52w": 434.1,
+      "close": 439.65,
+      "high_52w": 439.65,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -375,14 +386,25 @@
     },
     {
       "symbol": "SOBME",
-      "close": 284.85,
-      "high_52w": 284.85,
+      "close": 284.15,
+      "high_52w": 284.15,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
       "flipped_today": false,
       "recent_bullish_flip_days_ago": null,
       "qty_at_base_tier": 3
+    },
+    {
+      "symbol": "STARHEALTH",
+      "close": 650.45,
+      "high_52w": 650.45,
+      "pct_from_high": 0.0,
+      "date": "2027-01-01",
+      "supertrend_color": "green",
+      "flipped_today": false,
+      "recent_bullish_flip_days_ago": null,
+      "qty_at_base_tier": 1
     },
     {
       "symbol": "SYMBIOTEC",
@@ -419,8 +441,8 @@
     },
     {
       "symbol": "VADILALIND",
-      "close": 8266.0,
-      "high_52w": 8266.0,
+      "close": 8190.0,
+      "high_52w": 8190.0,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
@@ -430,8 +452,8 @@
     },
     {
       "symbol": "VALIANT",
-      "close": 1837.95,
-      "high_52w": 1837.95,
+      "close": 1833.55,
+      "high_52w": 1833.55,
       "pct_from_high": 0.0,
       "date": "2027-01-01",
       "supertrend_color": "green",
