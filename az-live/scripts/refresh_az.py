@@ -4,7 +4,7 @@ Steps (run from anywhere; paths are resolved relative to this repo):
   1. refresh the Nifty F&O stock list when the stored one is from a previous month (NSE's official lot file)
   2. download the backtester's latest market_screens_full / supertrend_full (Supertrend, closes, RSI for ~1,500 stocks)
   3. rebuild az_live_signals.json from the holdings snapshot + frozen sheet baseline + trades since the cut-off
-  4. cross-check every signal against complete the price feed history (data/signal_crosscheck.json)
+  4. bar check: the bars under the signals against NSE's official closes (data/signal_crosscheck.json; bar_check.py, replaces the colour recompute)
 
 The MCP-fed inputs must already be current before this runs (the az-refresh skill does that):
   data/holdings_snapshot.json   <- AZ MCP get_holdings (quantity + t1_quantity, average_price)
@@ -35,6 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--branch", default="main", help="backtester branch to read screens from")
     ap.add_argument("--options-only", action="store_true", help="/opr (user, 2026-12-11): only rebuild covered_call_signals.json and the guardrails from the option files already pulled; no screens download, no signals rebuild")
+    ap.add_argument("--signals-only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): F&O list, screens, provisional roll, signal audit, official-bar heal, signal engine, bar check, swing chart, exit notes; no option files, no guardrails, no broker input beyond the last committed holdings")
     args = ap.parse_args()
     py = sys.executable
     if args.options_only:
@@ -58,6 +59,10 @@ def main():
         run([py, SCRIPTS / "signal_audit.py"])
     except subprocess.CalledProcessError:
         print("WARNING: signal_audit.py failed - Supertrend rows left as published")
+    try:   # NSE's official bar for the market date replaces a Supertrend row's bar that disagrees with it (user 2027-01-01), through the same overlay the broker's bars use; never stops the refresh
+        run([py, SCRIPTS / "bar_check.py", "heal"])
+    except subprocess.CalledProcessError:
+        print("WARNING: bar_check.py heal failed - Supertrend rows left as they are")
     try:   # the broker's own bar is final for the signal day (user 2026-12-30): rows whose colour changes on it are rewritten, listed in data/broker_bar_applied.json
         run([py, SCRIPTS / "apply_broker_bars.py"])
     except subprocess.CalledProcessError:
@@ -67,9 +72,12 @@ def main():
          "--market-screens", cache / "market_screens_full.json",
          "--supertrend", cache / "supertrend_full.json",
          "--out", ROOT / "az_live_signals.json"])
-    # recompute every signal on complete the price feed data (flip mode); flagged signals are blocked from orders
-    run([py, SCRIPTS / "crosscheck_signals.py", "--mode", "flip",
-         "--signals", ROOT / "az_live_signals.json", "--out", DATA / "signal_crosscheck.json"])
+    # bar check (user 2027-01-01, replaces the colour recompute): the last 15 sessions of bars under the signals must equal NSE's official closes (splits and dividends explained)
+    # and the signal day's close must equal the official one; a difference is flagged in data/signal_crosscheck.json (advisory, guardrail F5 reads it)
+    try:
+        run([py, SCRIPTS / "bar_check.py", "check"])
+    except subprocess.CalledProcessError:
+        print("WARNING: bar_check.py failed - the previous data/signal_crosscheck.json stays")
     try:   # Swing Trading hover chart: plain candles + Supertrend + 252-session closing high (user, 2026-12-07); information only, never stops the refresh
         run([py, SCRIPTS / "swing_chart.py"])
     except subprocess.CalledProcessError:
@@ -78,6 +86,8 @@ def main():
         run([py, SCRIPTS / "exit_notes.py", "--html", DATA / "cache" / "exit_ticket.html"])
     except subprocess.CalledProcessError:
         print("WARNING: exit_notes.py failed - keeping the previous data/exit_notes.json")
+    if args.signals_only:
+        return
     # covered call (signals only): lot sizes / expiries from AZ's public instrument list, then the rule per stock
     run([py, SCRIPTS / "update_options_master.py"])
     try:   # NSE F&O ban list (informational; a failure keeps the old file and never stops the refresh)

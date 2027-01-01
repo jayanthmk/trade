@@ -75,6 +75,7 @@ def main():
     for b in ("az", "nd"):
         steps.append(run(f"Rank {b.upper()}", [PY, "scripts/mom_rank.py", "--broker", b, *ck], after=lambda p=RANK_FILES[b]: guard_rank(p)))
     steps.append(run("Rank MC", [PY, "scripts/mom_rank.py", "--broker", "mc", "--rule", "roc", *ck], after=lambda p=RANK_FILES["mc"]: guard_rank(p)))
+    steps.append(run("AZ swing signals and bar check (broker-free)", [PY, "az-live/scripts/refresh_az.py", "--signals-only"], 900, env={"BAR_CHECK_CHECKPOINTS": a.checkpoints} if a.checkpoints else None))   # user 2027-01-01: exits from the last committed holdings, bars checked against NSE's official closes
     steps.append(run("Live prices (broker-free: Yahoo)", [PY, "scripts/mom_live_prices.py"], 300))
     for b in ("az", "nd", "mc"):
         steps.append(run(f"Value log {b.upper()}", [PY, "scripts/mom_sleeve_sync.py", "--broker", b, "--nav"], 300, env={"MOM_NO_BENCH": "1"}))

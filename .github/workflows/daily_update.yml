@@ -181,7 +181,7 @@ jobs:
         run: |
           git config user.name "daily-update-bot"
           git config user.email "actions@github.com"
-          git add -A -- az-live/data nd-live/data mc-live/data ic-live/data ic-live/covered_call_signals.json ic-live/ic_live_signals.json mf-live/data nf-live/data market-data
+          git add -A -- az-live/az_live_signals.json az-live/data nd-live/data mc-live/data ic-live/data ic-live/covered_call_signals.json ic-live/ic_live_signals.json mf-live/data nf-live/data market-data
           if git diff --cached --quiet; then
             echo "No data changes to commit"
           else
