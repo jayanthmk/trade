@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T10:38:16+05:30",
+ "generated_at": "2027-01-01T13:24:22+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2026-12-31",
@@ -41,9 +41,9 @@
   "universe": "your static MC list (704 stocks, loaded 2027-01-01); every stock with a 12-month ROC is ranked, liquidity, cap, series, ASM / GSM and split checks are flags",
   "index_filter": "Nifty 500 above its 200 EMA is an ALERT on the dashboards only; the ranking never reads it"
  },
- "universe_size": 692,
- "ranked": 559,
- "tradable": 559,
+ "universe_size": 698,
+ "ranked": 561,
+ "tradable": 561,
  "held": [
   "AEROFLEX",
   "BLISSGVS",
@@ -350,7 +350,7 @@
    "symbol": "AERPACE",
    "rank": 20,
    "held": false,
-   "reason": "BSE only: no NSE series, ASM or GSM check",
+   "reason": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "checked": null
   },
   {
@@ -455,7 +455,7 @@
    "symbol": "REGENCY",
    "rank": 39,
    "held": false,
-   "reason": "BSE only: no NSE series, ASM or GSM check; CAP Rs 578 Cr",
+   "reason": "no NSE trade on 2026-12-31; CAP Rs 578 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "checked": null
   },
   {
@@ -504,14 +504,14 @@
    "symbol": "VIKRAMTH",
    "rank": 31,
    "held": false,
-   "reason": "LIQ Rs 0.57 Cr a day, 17,160 shares a day; BSE only: no NSE series, ASM or GSM check; CAP Rs 967 Cr",
+   "reason": "LIQ Rs 0.57 Cr a day, 17,160 shares a day; no NSE trade on 2026-12-31; CAP Rs 967 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "checked": null
   },
   {
    "symbol": "YASHHV",
    "rank": 9,
    "held": false,
-   "reason": "BSE only: no NSE series, ASM or GSM check",
+   "reason": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "checked": null
   },
   {
@@ -693,7 +693,7 @@
    "tv_cr": 8.85,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check",
+   "watch": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "limit": 1139.35,
    "qty": 8,
    "value": 9024,
@@ -891,7 +891,7 @@
    "tv_cr": 4.03,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check",
+   "watch": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
    "limit": 68.9,
    "qty": 146,
    "value": 9962,
@@ -911,7 +911,8 @@
    "tv_cr": 9.38,
    "liquid": true,
    "held": true,
-   "watch": "series BE; LT-ASM stage 4"
+   "watch": "series BE; LT-ASM stage 4",
+   "prev_rank": null
   },
   {
    "rank": 2,
@@ -925,7 +926,8 @@
    "tv_cr": 0.37,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.37 Cr a day, 6,800 shares a day; series BE"
+   "watch": "LIQ Rs 0.37 Cr a day, 6,800 shares a day; series BE",
+   "prev_rank": null
   },
   {
    "rank": 3,
@@ -939,7 +941,8 @@
    "tv_cr": 1.42,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 4,
@@ -953,7 +956,8 @@
    "tv_cr": 7.18,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 5,
@@ -967,7 +971,8 @@
    "tv_cr": 12.21,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale"
+   "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale",
+   "prev_rank": null
   },
   {
    "rank": 6,
@@ -981,7 +986,8 @@
    "tv_cr": 7.21,
    "liquid": true,
    "held": true,
-   "watch": "series BE; LT-ASM stage 4"
+   "watch": "series BE; LT-ASM stage 4",
+   "prev_rank": null
   },
   {
    "rank": 7,
@@ -995,7 +1001,8 @@
    "tv_cr": 0.94,
    "liquid": true,
    "held": true,
-   "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr"
+   "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr",
+   "prev_rank": null
   },
   {
    "rank": 8,
@@ -1009,7 +1016,8 @@
    "tv_cr": 2.37,
    "liquid": true,
    "held": true,
-   "watch": "series BE; LT-ASM stage 4"
+   "watch": "series BE; LT-ASM stage 4",
+   "prev_rank": null
   },
   {
    "rank": 9,
@@ -1023,7 +1031,8 @@
    "tv_cr": 8.85,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check"
+   "watch": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 10,
@@ -1037,7 +1046,8 @@
    "tv_cr": 21.02,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 11,
@@ -1051,7 +1061,8 @@
    "tv_cr": 66.37,
    "liquid": true,
    "held": true,
-   "watch": "series BE; LT-ASM stage 4"
+   "watch": "series BE; LT-ASM stage 4",
+   "prev_rank": null
   },
   {
    "rank": 12,
@@ -1065,7 +1076,8 @@
    "tv_cr": 8.28,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 13,
@@ -1079,7 +1091,8 @@
    "tv_cr": 75.35,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 14,
@@ -1093,7 +1106,8 @@
    "tv_cr": 3.54,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 3"
+   "watch": "LT-ASM stage 3",
+   "prev_rank": null
   },
   {
    "rank": 15,
@@ -1107,7 +1121,8 @@
    "tv_cr": 29.38,
    "liquid": true,
    "held": true,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 16,
@@ -1121,7 +1136,8 @@
    "tv_cr": 16.18,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 17,
@@ -1135,7 +1151,8 @@
    "tv_cr": 14.02,
    "liquid": true,
    "held": true,
-   "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found"
+   "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found",
+   "prev_rank": null
   },
   {
    "rank": 18,
@@ -1149,7 +1166,8 @@
    "tv_cr": 21.66,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 19,
@@ -1163,7 +1181,8 @@
    "tv_cr": 13.92,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 20,
@@ -1177,7 +1196,8 @@
    "tv_cr": 4.03,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check"
+   "watch": "no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 21,
@@ -1191,7 +1211,8 @@
    "tv_cr": 1.5,
    "liquid": true,
    "held": true,
-   "watch": "CAP Rs 927 Cr"
+   "watch": "CAP Rs 927 Cr",
+   "prev_rank": null
   },
   {
    "rank": 22,
@@ -1205,7 +1226,8 @@
    "tv_cr": 6.53,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 23,
@@ -1219,7 +1241,8 @@
    "tv_cr": 1.5,
    "liquid": true,
    "held": true,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 24,
@@ -1233,7 +1256,8 @@
    "tv_cr": 68.72,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 25,
@@ -1247,7 +1271,8 @@
    "tv_cr": 26.95,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 26,
@@ -1261,7 +1286,8 @@
    "tv_cr": 18.89,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 27,
@@ -1275,7 +1301,8 @@
    "tv_cr": 92.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 28,
@@ -1289,7 +1316,8 @@
    "tv_cr": 0.79,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.79 Cr a day, 64,024 shares a day; LT-ASM stage 1"
+   "watch": "LIQ Rs 0.79 Cr a day, 64,024 shares a day; LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 29,
@@ -1303,7 +1331,8 @@
    "tv_cr": 2.72,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 785 Cr"
+   "watch": "CAP Rs 785 Cr",
+   "prev_rank": null
   },
   {
    "rank": 30,
@@ -1317,7 +1346,8 @@
    "tv_cr": 7.91,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 31,
@@ -1331,7 +1361,8 @@
    "tv_cr": 0.57,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.57 Cr a day, 17,160 shares a day; BSE only: no NSE series, ASM or GSM check; CAP Rs 967 Cr"
+   "watch": "LIQ Rs 0.57 Cr a day, 17,160 shares a day; no NSE trade on 2026-12-31; CAP Rs 967 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 32,
@@ -1345,7 +1376,8 @@
    "tv_cr": 40.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 33,
@@ -1359,7 +1391,8 @@
    "tv_cr": 4.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 34,
@@ -1373,7 +1406,8 @@
    "tv_cr": 13.93,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 35,
@@ -1387,7 +1421,8 @@
    "tv_cr": 0.63,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.63 Cr a day, 222,308 shares a day; series BE; CAP Rs 566 Cr"
+   "watch": "LIQ Rs 0.63 Cr a day, 222,308 shares a day; series BE; CAP Rs 566 Cr",
+   "prev_rank": null
   },
   {
    "rank": 36,
@@ -1401,7 +1436,8 @@
    "tv_cr": 2.89,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 37,
@@ -1415,7 +1451,8 @@
    "tv_cr": 7.56,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 38,
@@ -1429,7 +1466,8 @@
    "tv_cr": 48.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 39,
@@ -1443,7 +1481,8 @@
    "tv_cr": 1.0,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check; CAP Rs 578 Cr"
+   "watch": "no NSE trade on 2026-12-31; CAP Rs 578 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 40,
@@ -1457,7 +1496,8 @@
    "tv_cr": 30.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 41,
@@ -1471,7 +1511,8 @@
    "tv_cr": 39.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 42,
@@ -1485,7 +1526,8 @@
    "tv_cr": 26.28,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 43,
@@ -1499,7 +1541,8 @@
    "tv_cr": 4.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 44,
@@ -1513,7 +1556,8 @@
    "tv_cr": 64.77,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 45,
@@ -1527,7 +1571,8 @@
    "tv_cr": 4.26,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 879 Cr"
+   "watch": "CAP Rs 879 Cr",
+   "prev_rank": null
   },
   {
    "rank": 46,
@@ -1541,7 +1586,8 @@
    "tv_cr": 30.87,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 47,
@@ -1555,7 +1601,8 @@
    "tv_cr": 31.9,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 48,
@@ -1569,7 +1616,8 @@
    "tv_cr": 0.52,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.52 Cr a day, 123,811 shares a day; BSE only: no NSE series, ASM or GSM check; CAP Rs 612 Cr"
+   "watch": "LIQ Rs 0.52 Cr a day, 123,811 shares a day; no NSE trade on 2026-12-31; CAP Rs 612 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 49,
@@ -1583,7 +1631,8 @@
    "tv_cr": 1.25,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check; CAP Rs 922 Cr"
+   "watch": "no NSE trade on 2026-12-31; CAP Rs 922 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 50,
@@ -1597,7 +1646,8 @@
    "tv_cr": 4.12,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 51,
@@ -1611,7 +1661,8 @@
    "tv_cr": 0.31,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.31 Cr a day, 135,830 shares a day; BSE only: no NSE series, ASM or GSM check"
+   "watch": "LIQ Rs 0.31 Cr a day, 135,830 shares a day; no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
    "rank": 52,
@@ -1625,7 +1676,8 @@
    "tv_cr": 1.77,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 799 Cr"
+   "watch": "CAP Rs 799 Cr",
+   "prev_rank": null
   },
   {
    "rank": 53,
@@ -1639,7 +1691,8 @@
    "tv_cr": 6.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 54,
@@ -1653,7 +1706,8 @@
    "tv_cr": 6.13,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 55,
@@ -1667,7 +1721,8 @@
    "tv_cr": 5.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 56,
@@ -1681,7 +1736,8 @@
    "tv_cr": 2.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 57,
@@ -1695,7 +1751,8 @@
    "tv_cr": 26.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 58,
@@ -1709,7 +1766,8 @@
    "tv_cr": 7.44,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 59,
@@ -1723,7 +1781,8 @@
    "tv_cr": 3.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 60,
@@ -1737,7 +1796,8 @@
    "tv_cr": 16.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 61,
@@ -1751,7 +1811,8 @@
    "tv_cr": 11.56,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 62,
@@ -1765,7 +1826,8 @@
    "tv_cr": 2.37,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 726 Cr"
+   "watch": "CAP Rs 726 Cr",
+   "prev_rank": null
   },
   {
    "rank": 63,
@@ -1779,7 +1841,8 @@
    "tv_cr": 28.21,
    "liquid": true,
    "held": false,
-   "watch": "series BE; LT-ASM stage 4"
+   "watch": "series BE; LT-ASM stage 4",
+   "prev_rank": null
   },
   {
    "rank": 64,
@@ -1793,7 +1856,8 @@
    "tv_cr": 77.35,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 65,
@@ -1807,7 +1871,8 @@
    "tv_cr": 10.34,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 66,
@@ -1821,7 +1886,8 @@
    "tv_cr": 5.19,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 67,
@@ -1835,7 +1901,8 @@
    "tv_cr": 15.22,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 68,
@@ -1849,7 +1916,8 @@
    "tv_cr": 20.82,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 69,
@@ -1863,7 +1931,8 @@
    "tv_cr": 6.22,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 70,
@@ -1877,7 +1946,8 @@
    "tv_cr": 5.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 71,
@@ -1891,7 +1961,8 @@
    "tv_cr": 9.1,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 72,
@@ -1905,7 +1976,8 @@
    "tv_cr": 29.27,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 73,
@@ -1919,7 +1991,8 @@
    "tv_cr": 12.57,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 74,
@@ -1933,7 +2006,8 @@
    "tv_cr": 58.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 75,
@@ -1947,7 +2021,8 @@
    "tv_cr": 10.82,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 76,
@@ -1961,7 +2036,8 @@
    "tv_cr": 22.99,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 77,
@@ -1975,7 +2051,8 @@
    "tv_cr": 2.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 78,
@@ -1989,7 +2066,8 @@
    "tv_cr": 2.28,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 79,
@@ -2003,7 +2081,8 @@
    "tv_cr": 5.16,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 80,
@@ -2017,7 +2096,8 @@
    "tv_cr": 168.66,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 81,
@@ -2031,7 +2111,8 @@
    "tv_cr": 1.63,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 713 Cr"
+   "watch": "CAP Rs 713 Cr",
+   "prev_rank": null
   },
   {
    "rank": 82,
@@ -2045,7 +2126,8 @@
    "tv_cr": 1.15,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 1.15 Cr a day, 17,432 shares a day"
+   "watch": "LIQ Rs 1.15 Cr a day, 17,432 shares a day",
+   "prev_rank": null
   },
   {
    "rank": 83,
@@ -2059,7 +2141,8 @@
    "tv_cr": 9.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 84,
@@ -2073,7 +2156,8 @@
    "tv_cr": 13.15,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 85,
@@ -2087,7 +2171,8 @@
    "tv_cr": 3.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 86,
@@ -2101,7 +2186,8 @@
    "tv_cr": 2.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 87,
@@ -2115,7 +2201,8 @@
    "tv_cr": 13.18,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 88,
@@ -2129,7 +2216,8 @@
    "tv_cr": 31.18,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 89,
@@ -2143,7 +2231,8 @@
    "tv_cr": 30.61,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 90,
@@ -2157,7 +2246,8 @@
    "tv_cr": 32.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 91,
@@ -2171,7 +2261,8 @@
    "tv_cr": 6.93,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 92,
@@ -2185,7 +2276,8 @@
    "tv_cr": 6.67,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 528 Cr"
+   "watch": "CAP Rs 528 Cr",
+   "prev_rank": null
   },
   {
    "rank": 93,
@@ -2199,7 +2291,8 @@
    "tv_cr": 9.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 94,
@@ -2213,7 +2306,8 @@
    "tv_cr": 3.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 95,
@@ -2227,7 +2321,8 @@
    "tv_cr": 2.67,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 96,
@@ -2241,7 +2336,8 @@
    "tv_cr": 0.6,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.60 Cr a day, 336,679 shares a day; CAP Rs 673 Cr"
+   "watch": "LIQ Rs 0.60 Cr a day, 336,679 shares a day; CAP Rs 673 Cr",
+   "prev_rank": null
   },
   {
    "rank": 97,
@@ -2255,7 +2351,8 @@
    "tv_cr": 21.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 98,
@@ -2269,7 +2366,8 @@
    "tv_cr": 20.72,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 99,
@@ -2283,7 +2381,8 @@
    "tv_cr": 105.59,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 100,
@@ -2297,7 +2396,8 @@
    "tv_cr": 7.05,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 101,
@@ -2311,7 +2411,8 @@
    "tv_cr": 1.6,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 102,
@@ -2325,7 +2426,8 @@
    "tv_cr": 20.6,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
    "rank": 103,
@@ -2339,7 +2441,8 @@
    "tv_cr": 3.05,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 104,
@@ -2353,7 +2456,8 @@
    "tv_cr": 9.26,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 105,
@@ -2367,7 +2471,8 @@
    "tv_cr": 32.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 106,
@@ -2381,7 +2486,8 @@
    "tv_cr": 25.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 107,
@@ -2395,7 +2501,8 @@
    "tv_cr": 21.33,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 108,
@@ -2409,7 +2516,8 @@
    "tv_cr": 26.25,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 109,
@@ -2423,7 +2531,8 @@
    "tv_cr": 20.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 110,
@@ -2437,7 +2546,8 @@
    "tv_cr": 24.99,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 111,
@@ -2451,7 +2561,8 @@
    "tv_cr": 7.06,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 112,
@@ -2465,7 +2576,8 @@
    "tv_cr": 10.98,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 113,
@@ -2479,7 +2591,8 @@
    "tv_cr": 8.26,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 114,
@@ -2493,7 +2606,8 @@
    "tv_cr": 2.74,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 115,
@@ -2507,7 +2621,8 @@
    "tv_cr": 1.8,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 116,
@@ -2521,7 +2636,8 @@
    "tv_cr": 6.52,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 117,
@@ -2535,7 +2651,8 @@
    "tv_cr": 0.99,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.99 Cr a day, 173,676 shares a day"
+   "watch": "LIQ Rs 0.99 Cr a day, 173,676 shares a day",
+   "prev_rank": null
   },
   {
    "rank": 118,
@@ -2549,7 +2666,8 @@
    "tv_cr": 6.33,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 119,
@@ -2563,7 +2681,8 @@
    "tv_cr": 9.73,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 120,
@@ -2577,7 +2696,8 @@
    "tv_cr": 9.34,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 121,
@@ -2591,7 +2711,8 @@
    "tv_cr": 8.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 122,
@@ -2605,7 +2726,8 @@
    "tv_cr": 1.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 123,
@@ -2619,7 +2741,8 @@
    "tv_cr": 10.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 124,
@@ -2633,7 +2756,8 @@
    "tv_cr": 23.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
    "rank": 125,
@@ -2647,25 +2771,42 @@
    "tv_cr": 0.9,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.90 Cr a day, 484,072 shares a day; BASE STALE: no volume on the base date 2025-12-31 (close Rs 11.53 is a stale quote), ROC unreliable; CAP Rs 704 Cr"
+   "watch": "LIQ Rs 0.90 Cr a day, 484,072 shares a day; BASE STALE: no volume on the base date 2025-12-31 (close Rs 11.53 is a stale quote), ROC unreliable; CAP Rs 704 Cr",
+   "prev_rank": null
   },
   {
    "rank": 126,
    "rank_all": 126,
+   "symbol": "KARNIKA",
+   "name": "",
+   "sector": "Textiles & Apparels",
+   "roc12_pct": 31.0,
+   "close": 155.25,
+   "mcap_cr": 977.4,
+   "tv_cr": 0.68,
+   "liquid": true,
+   "held": false,
+   "watch": "LIQ Rs 0.68 Cr a day, 45,000 shares a day; series SM; CAP Rs 977 Cr",
+   "prev_rank": null
+  },
+  {
+   "rank": 127,
+   "rank_all": 127,
    "symbol": "GMMPFAUDLR",
    "name": "GMM Pfaudler Limited",
    "sector": "Industrial Manufacturing",
    "roc12_pct": 30.6,
    "close": 1441.2,
    "mcap_cr": 6479.2,
-   "tv_cr": 25.11,
+   "tv_cr": 25.12,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 127,
-   "rank_all": 127,
+   "rank": 128,
+   "rank_all": 128,
    "symbol": "SOLARA",
    "name": "Solara Active Pharma Sciences Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -2675,11 +2816,12 @@
    "tv_cr": 12.35,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 128,
-   "rank_all": 128,
+   "rank": 129,
+   "rank_all": 129,
    "symbol": "HINDOILEXP",
    "name": "Hindustan Oil Exploration Company Limited",
    "sector": "Oil",
@@ -2689,11 +2831,12 @@
    "tv_cr": 8.1,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 129,
-   "rank_all": 129,
+   "rank": 130,
+   "rank_all": 130,
    "symbol": "GOODLUCK",
    "name": "Goodluck India Limited",
    "sector": "Industrial Products",
@@ -2703,11 +2846,12 @@
    "tv_cr": 18.22,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 130,
-   "rank_all": 130,
+   "rank": 131,
+   "rank_all": 131,
    "symbol": "OAL",
    "name": "Oriental Aromatics",
    "sector": "Chemicals & Petrochemicals",
@@ -2717,11 +2861,12 @@
    "tv_cr": 1.47,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 131,
-   "rank_all": 131,
+   "rank": 132,
+   "rank_all": 132,
    "symbol": "DIFFNKG",
    "name": "Diffusion Engineers Limited",
    "sector": "Industrial Products",
@@ -2731,11 +2876,12 @@
    "tv_cr": 3.4,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 132,
-   "rank_all": 132,
+   "rank": 133,
+   "rank_all": 133,
    "symbol": "HILINFRA",
    "name": "Highway Infrastructure Limited",
    "sector": "Transport Infrastructure",
@@ -2745,11 +2891,12 @@
    "tv_cr": 1.48,
    "liquid": true,
    "held": false,
-   "watch": "series BE; CAP Rs 561 Cr"
+   "watch": "series BE; CAP Rs 561 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 133,
-   "rank_all": 133,
+   "rank": 134,
+   "rank_all": 134,
    "symbol": "GCSL",
    "name": "Gretex Corporate Services Limited",
    "sector": "Capital Markets",
@@ -2759,11 +2906,12 @@
    "tv_cr": 26.26,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 134,
-   "rank_all": 134,
+   "rank": 135,
+   "rank_all": 135,
    "symbol": "JAYBARMARU",
    "name": "Jay Bharat Maruti",
    "sector": "Auto Components",
@@ -2773,11 +2921,12 @@
    "tv_cr": 9.16,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 135,
-   "rank_all": 135,
+   "rank": 136,
+   "rank_all": 136,
    "symbol": "AJAXENGG",
    "name": "Ajax Engineering Limited",
    "sector": "Agricultural, Commercial & Construction Vehicles",
@@ -2787,11 +2936,12 @@
    "tv_cr": 2.59,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 136,
-   "rank_all": 136,
+   "rank": 137,
+   "rank_all": 137,
    "symbol": "GOKEX",
    "name": "Gokaldas Exports Ltd.",
    "sector": "Textiles & Apparels",
@@ -2801,11 +2951,12 @@
    "tv_cr": 35.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 137,
-   "rank_all": 137,
+   "rank": 138,
+   "rank_all": 138,
    "symbol": "EMIL",
    "name": "Electronics Mart India Ltd.",
    "sector": "Retailing",
@@ -2815,11 +2966,12 @@
    "tv_cr": 17.68,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 138,
-   "rank_all": 138,
+   "rank": 139,
+   "rank_all": 139,
    "symbol": "PARAGMILK",
    "name": "Parag Milk Foods",
    "sector": "Food Products",
@@ -2829,11 +2981,12 @@
    "tv_cr": 50.14,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 139,
-   "rank_all": 139,
+   "rank": 140,
+   "rank_all": 140,
    "symbol": "TPLPLASTEH",
    "name": "TPL Plastech",
    "sector": "Industrial Products",
@@ -2843,11 +2996,12 @@
    "tv_cr": 1.12,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 653 Cr"
+   "watch": "CAP Rs 653 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 140,
-   "rank_all": 140,
+   "rank": 141,
+   "rank_all": 141,
    "symbol": "AARTIDRUGS",
    "name": "Aarti Drugs Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -2857,11 +3011,12 @@
    "tv_cr": 12.97,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 141,
-   "rank_all": 141,
+   "rank": 142,
+   "rank_all": 142,
    "symbol": "KRONOX",
    "name": "Kronox Lab Sciences",
    "sector": "Chemicals & Petrochemicals",
@@ -2871,11 +3026,12 @@
    "tv_cr": 0.56,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.56 Cr a day, 29,073 shares a day; CAP Rs 653 Cr"
+   "watch": "LIQ Rs 0.56 Cr a day, 29,073 shares a day; CAP Rs 653 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 142,
-   "rank_all": 142,
+   "rank": 143,
+   "rank_all": 143,
    "symbol": "BAJAJCON",
    "name": "Bajaj Consumer Care Ltd.",
    "sector": "Personal Products",
@@ -2885,11 +3041,12 @@
    "tv_cr": 15.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 143,
-   "rank_all": 143,
+   "rank": 144,
+   "rank_all": 144,
    "symbol": "TEXINFRA",
    "name": "Texmaco Infrastructure & Holdings",
    "sector": "Commercial Services & Supplies",
@@ -2899,11 +3056,12 @@
    "tv_cr": 2.57,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 144,
-   "rank_all": 144,
+   "rank": 145,
+   "rank_all": 145,
    "symbol": "WELENT",
    "name": "Welspun Enterprises Ltd.",
    "sector": "Construction",
@@ -2913,11 +3071,12 @@
    "tv_cr": 9.93,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 145,
-   "rank_all": 145,
+   "rank": 146,
+   "rank_all": 146,
    "symbol": "SHARDAMOTR",
    "name": "Sharda Motor",
    "sector": "Auto Components",
@@ -2927,11 +3086,12 @@
    "tv_cr": 6.63,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 146,
-   "rank_all": 146,
+   "rank": 147,
+   "rank_all": 147,
    "symbol": "SUDARSCHEM",
    "name": "Sudarshan Chemical Industries Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -2941,11 +3101,12 @@
    "tv_cr": 15.2,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 147,
-   "rank_all": 147,
+   "rank": 148,
+   "rank_all": 148,
    "symbol": "IVALUE",
    "name": "Ivalue Infosolutions",
    "sector": "IT - Services",
@@ -2955,11 +3116,12 @@
    "tv_cr": 4.86,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 148,
-   "rank_all": 148,
+   "rank": 149,
+   "rank_all": 149,
    "symbol": "PDSL",
    "name": "PDS Ltd.",
    "sector": "Textiles & Apparels",
@@ -2969,11 +3131,12 @@
    "tv_cr": 8.37,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 149,
-   "rank_all": 149,
+   "rank": 150,
+   "rank_all": 150,
    "symbol": "CARRARO",
    "name": "Carraro India Limited",
    "sector": "Auto Components",
@@ -2983,11 +3146,12 @@
    "tv_cr": 5.06,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 150,
-   "rank_all": 150,
+   "rank": 151,
+   "rank_all": 151,
    "symbol": "BAJAJHCARE",
    "name": "Bajaj Healthcare Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -2997,11 +3161,12 @@
    "tv_cr": 3.63,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 151,
-   "rank_all": 151,
+   "rank": 152,
+   "rank_all": 152,
    "symbol": "BMWVENTLTD",
    "name": "BMW Ventures Limited",
    "sector": "Metals & Minerals Trading",
@@ -3011,11 +3176,12 @@
    "tv_cr": 0.59,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.59 Cr a day, 94,067 shares a day; CAP Rs 553 Cr"
+   "watch": "LIQ Rs 0.59 Cr a day, 94,067 shares a day; CAP Rs 553 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 152,
-   "rank_all": 152,
+   "rank": 153,
+   "rank_all": 153,
    "symbol": "PGINVIT",
    "name": "Powergrid Infrastructure Investment Trust",
    "sector": "Power",
@@ -3025,11 +3191,12 @@
    "tv_cr": 14.19,
    "liquid": true,
    "held": false,
-   "watch": "series IV"
+   "watch": "series IV",
+   "prev_rank": null
   },
   {
-   "rank": 153,
-   "rank_all": 153,
+   "rank": 154,
+   "rank_all": 154,
    "symbol": "JAGSNPHARM",
    "name": "Jagsonpal Pharmaceuticals",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3039,11 +3206,12 @@
    "tv_cr": 1.04,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 154,
-   "rank_all": 154,
+   "rank": 155,
+   "rank_all": 155,
    "symbol": "VRLLOG",
    "name": "VRL Logistics",
    "sector": "Transport Services",
@@ -3053,11 +3221,12 @@
    "tv_cr": 9.11,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 155,
-   "rank_all": 155,
+   "rank": 156,
+   "rank_all": 156,
    "symbol": "UDS",
    "name": "Updater Services",
    "sector": "Commercial Services & Supplies",
@@ -3067,11 +3236,12 @@
    "tv_cr": 3.2,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 156,
-   "rank_all": 156,
+   "rank": 157,
+   "rank_all": 157,
    "symbol": "UNIVCABLES",
    "name": "Universal Cables",
    "sector": "Industrial Products",
@@ -3081,11 +3251,12 @@
    "tv_cr": 9.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 157,
-   "rank_all": 157,
+   "rank": 158,
+   "rank_all": 158,
    "symbol": "RBZJEWEL",
    "name": "RBZ Jewellers",
    "sector": "Consumer Durables",
@@ -3095,11 +3266,12 @@
    "tv_cr": 1.28,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 583 Cr"
+   "watch": "CAP Rs 583 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 158,
-   "rank_all": 158,
+   "rank": 159,
+   "rank_all": 159,
    "symbol": "BEPL",
    "name": "Bhansali Engineering Polymers Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -3109,11 +3281,12 @@
    "tv_cr": 4.68,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 159,
-   "rank_all": 159,
+   "rank": 160,
+   "rank_all": 160,
    "symbol": "MSTCLTD",
    "name": "MSTC Ltd.",
    "sector": "Commercial Services & Supplies",
@@ -3123,11 +3296,12 @@
    "tv_cr": 12.26,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 160,
-   "rank_all": 160,
+   "rank": 161,
+   "rank_all": 161,
    "symbol": "HLEGLAS",
    "name": "HLE Glascoat Limited",
    "sector": "Industrial Manufacturing",
@@ -3137,11 +3311,12 @@
    "tv_cr": 4.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 161,
-   "rank_all": 161,
+   "rank": 162,
+   "rank_all": 162,
    "symbol": "SURAKSHA",
    "name": "Suraksha Diagnostic",
    "sector": "Healthcare Services",
@@ -3151,11 +3326,12 @@
    "tv_cr": 2.29,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 162,
-   "rank_all": 162,
+   "rank": 163,
+   "rank_all": 163,
    "symbol": "APEX",
    "name": "Apex Frozen Foods Limited",
    "sector": "Food Products",
@@ -3165,11 +3341,12 @@
    "tv_cr": 3.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 163,
-   "rank_all": 163,
+   "rank": 164,
+   "rank_all": 164,
    "symbol": "SPARC",
    "name": "Sun Pharma Advanced Research Company Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3179,11 +3356,12 @@
    "tv_cr": 11.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 164,
-   "rank_all": 164,
+   "rank": 165,
+   "rank_all": 165,
    "symbol": "MANGLMCEM",
    "name": "Mangalam Cement",
    "sector": "Cement & Cement Products",
@@ -3193,11 +3371,12 @@
    "tv_cr": 5.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 165,
-   "rank_all": 165,
+   "rank": 166,
+   "rank_all": 166,
    "symbol": "EXICOM",
    "name": "Exicom Tele-Systems Limited",
    "sector": "Electrical Equipment",
@@ -3207,11 +3386,12 @@
    "tv_cr": 6.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 166,
-   "rank_all": 166,
+   "rank": 167,
+   "rank_all": 167,
    "symbol": "DOLPHIN",
    "name": "Dolphin Offshore Enterprises (India) Limited",
    "sector": "Oil",
@@ -3221,11 +3401,12 @@
    "tv_cr": 0.96,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.96 Cr a day, 15,646 shares a day"
+   "watch": "LIQ Rs 0.96 Cr a day, 15,646 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 167,
-   "rank_all": 167,
+   "rank": 168,
+   "rank_all": 168,
    "symbol": "63MOONS",
    "name": "63 moons technologies limited",
    "sector": "IT - Software",
@@ -3235,11 +3416,12 @@
    "tv_cr": 22.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 168,
-   "rank_all": 168,
+   "rank": 169,
+   "rank_all": 169,
    "symbol": "HMAAGRO",
    "name": "HMA Agro Industries Limited",
    "sector": "Food Products",
@@ -3249,11 +3431,12 @@
    "tv_cr": 7.65,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 169,
-   "rank_all": 169,
+   "rank": 170,
+   "rank_all": 170,
    "symbol": "DWARKESH",
    "name": "Dwarikesh Sugar Industries Limited",
    "sector": "Agricultural Food & other Products",
@@ -3263,11 +3446,12 @@
    "tv_cr": 6.14,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 796 Cr"
+   "watch": "CAP Rs 796 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 170,
-   "rank_all": 170,
+   "rank": 171,
+   "rank_all": 171,
    "symbol": "IIRM",
    "name": "IIRM",
    "sector": "Commercial Services & Supplies",
@@ -3277,11 +3461,12 @@
    "tv_cr": 0.05,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.05 Cr a day, 4,831 shares a day; BSE only: no NSE series, ASM or GSM check; CAP Rs 811 Cr"
+   "watch": "LIQ Rs 0.05 Cr a day, 4,831 shares a day; CAP Rs 811 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 171,
-   "rank_all": 171,
+   "rank": 172,
+   "rank_all": 172,
    "symbol": "DCBBANK",
    "name": "DCB Bank Ltd.",
    "sector": "Banks",
@@ -3291,11 +3476,12 @@
    "tv_cr": 27.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 172,
-   "rank_all": 172,
+   "rank": 173,
+   "rank_all": 173,
    "symbol": "LOTUSDEV",
    "name": "SRI LOTUS DEVELOPERS AND REALTY Ltd.",
    "sector": "Realty",
@@ -3305,11 +3491,27 @@
    "tv_cr": 26.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 173,
-   "rank_all": 173,
+   "rank": 174,
+   "rank_all": 174,
+   "symbol": "CELLECOR",
+   "name": "",
+   "sector": "Consumer Durables",
+   "roc12_pct": 13.1,
+   "close": 32.75,
+   "mcap_cr": 758.8,
+   "tv_cr": 0.46,
+   "liquid": true,
+   "held": false,
+   "watch": "LIQ Rs 0.46 Cr a day, 160,500 shares a day; series SM; CAP Rs 759 Cr",
+   "prev_rank": null
+  },
+  {
+   "rank": 175,
+   "rank_all": 175,
    "symbol": "MIDHANI",
    "name": "Mishra Dhatu Nigam Ltd.",
    "sector": "Aerospace & Defense",
@@ -3319,11 +3521,12 @@
    "tv_cr": 22.77,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 174,
-   "rank_all": 174,
+   "rank": 176,
+   "rank_all": 176,
    "symbol": "SHOPERSTOP",
    "name": "Shoppers Stop",
    "sector": "Retailing",
@@ -3333,11 +3536,12 @@
    "tv_cr": 1.95,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 175,
-   "rank_all": 175,
+   "rank": 177,
+   "rank_all": 177,
    "symbol": "THYROCARE",
    "name": "Thyrocare Technologies Ltd.",
    "sector": "Healthcare Services",
@@ -3347,11 +3551,12 @@
    "tv_cr": 13.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 176,
-   "rank_all": 176,
+   "rank": 178,
+   "rank_all": 178,
    "symbol": "INDOCO",
    "name": "Indoco Remedies",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3361,11 +3566,12 @@
    "tv_cr": 3.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 177,
-   "rank_all": 177,
+   "rank": 179,
+   "rank_all": 179,
    "symbol": "STAR",
    "name": "Strides Pharma Science Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3375,11 +3581,12 @@
    "tv_cr": 22.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 178,
-   "rank_all": 178,
+   "rank": 180,
+   "rank_all": 180,
    "symbol": "PATELRMART",
    "name": "Patel Retail",
    "sector": "Retailing",
@@ -3389,11 +3596,12 @@
    "tv_cr": 2.16,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 791 Cr"
+   "watch": "CAP Rs 791 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 179,
-   "rank_all": 179,
+   "rank": 181,
+   "rank_all": 181,
    "symbol": "BOROLTD",
    "name": "Borosil Limited",
    "sector": "Consumer Durables",
@@ -3403,11 +3611,12 @@
    "tv_cr": 4.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 180,
-   "rank_all": 180,
+   "rank": 182,
+   "rank_all": 182,
    "symbol": "SKIPPER",
    "name": "Skipper Ltd.",
    "sector": "Electrical Equipment",
@@ -3417,11 +3626,12 @@
    "tv_cr": 18.06,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 181,
-   "rank_all": 181,
+   "rank": 183,
+   "rank_all": 183,
    "symbol": "EMUDHRA",
    "name": "eMudhra Limited",
    "sector": "IT - Services",
@@ -3431,11 +3641,12 @@
    "tv_cr": 16.23,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 182,
-   "rank_all": 182,
+   "rank": 184,
+   "rank_all": 184,
    "symbol": "TIMETECHNO",
    "name": "Time Technoplast Ltd.",
    "sector": "Industrial Products",
@@ -3445,11 +3656,12 @@
    "tv_cr": 47.67,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 183,
-   "rank_all": 183,
+   "rank": 185,
+   "rank_all": 185,
    "symbol": "ROTO",
    "name": "Roto Pumps",
    "sector": "Industrial Products",
@@ -3459,11 +3671,12 @@
    "tv_cr": 3.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 184,
-   "rank_all": 184,
+   "rank": 186,
+   "rank_all": 186,
    "symbol": "MANALIPETC",
    "name": "Manali Petrochemicals",
    "sector": "Chemicals & Petrochemicals",
@@ -3473,11 +3686,12 @@
    "tv_cr": 4.47,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 185,
-   "rank_all": 185,
+   "rank": 187,
+   "rank_all": 187,
    "symbol": "GFLLIMITED",
    "name": "GFL Limited",
    "sector": "Finance",
@@ -3487,11 +3701,12 @@
    "tv_cr": 0.57,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.57 Cr a day, 97,484 shares a day; CAP Rs 696 Cr"
+   "watch": "LIQ Rs 0.57 Cr a day, 97,484 shares a day; CAP Rs 696 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 186,
-   "rank_all": 186,
+   "rank": 188,
+   "rank_all": 188,
    "symbol": "PROZONER",
    "name": "Prozone Realty",
    "sector": "Realty",
@@ -3501,11 +3716,12 @@
    "tv_cr": 0.88,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.88 Cr a day, 156,504 shares a day; series BE; CAP Rs 901 Cr"
+   "watch": "LIQ Rs 0.88 Cr a day, 156,504 shares a day; series BE; CAP Rs 901 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 187,
-   "rank_all": 187,
+   "rank": 189,
+   "rank_all": 189,
    "symbol": "VIYASH",
    "name": "Viyash Scientific Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3515,11 +3731,12 @@
    "tv_cr": 33.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 188,
-   "rank_all": 188,
+   "rank": 190,
+   "rank_all": 190,
    "symbol": "WESTLIFE",
    "name": "Westlife Foodworld Ltd.",
    "sector": "Leisure Services",
@@ -3529,11 +3746,12 @@
    "tv_cr": 8.5,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 189,
-   "rank_all": 189,
+   "rank": 191,
+   "rank_all": 191,
    "symbol": "PREMEXPLN",
    "name": "Premier Explosives",
    "sector": "Chemicals & Petrochemicals",
@@ -3543,11 +3761,12 @@
    "tv_cr": 7.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 190,
-   "rank_all": 190,
+   "rank": 192,
+   "rank_all": 192,
    "symbol": "VMART",
    "name": "V-Mart Retail Ltd.",
    "sector": "Retailing",
@@ -3557,11 +3776,12 @@
    "tv_cr": 4.98,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 191,
-   "rank_all": 191,
+   "rank": 193,
+   "rank_all": 193,
    "symbol": "DELTACORP",
    "name": "Delta Corp Limited",
    "sector": "Leisure Services",
@@ -3571,11 +3791,12 @@
    "tv_cr": 25.87,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 192,
-   "rank_all": 192,
+   "rank": 194,
+   "rank_all": 194,
    "symbol": "JTLIND",
    "name": "JTL Industries",
    "sector": "Industrial Products",
@@ -3585,11 +3806,12 @@
    "tv_cr": 11.17,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 193,
-   "rank_all": 193,
+   "rank": 195,
+   "rank_all": 195,
    "symbol": "JINDWORLD",
    "name": "Jindal Worldwide",
    "sector": "Textiles & Apparels",
@@ -3599,11 +3821,12 @@
    "tv_cr": 3.48,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 194,
-   "rank_all": 194,
+   "rank": 196,
+   "rank_all": 196,
    "symbol": "SKMEGGPROD",
    "name": "SKM Egg Products Export",
    "sector": "Food Products",
@@ -3613,11 +3836,12 @@
    "tv_cr": 3.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 195,
-   "rank_all": 195,
+   "rank": 197,
+   "rank_all": 197,
    "symbol": "EPL",
    "name": "EPL Ltd.",
    "sector": "Industrial Products",
@@ -3627,11 +3851,12 @@
    "tv_cr": 17.5,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 196,
-   "rank_all": 196,
+   "rank": 198,
+   "rank_all": 198,
    "symbol": "MUFIN",
    "name": "Mufin Green Finance",
    "sector": "Finance",
@@ -3641,11 +3866,12 @@
    "tv_cr": 15.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 197,
-   "rank_all": 197,
+   "rank": 199,
+   "rank_all": 199,
    "symbol": "ANDHRSUGAR",
    "name": "The Andhra Sugars Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -3655,11 +3881,12 @@
    "tv_cr": 2.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 198,
-   "rank_all": 198,
+   "rank": 200,
+   "rank_all": 200,
    "symbol": "GAEL",
    "name": "Gujarat Ambuja Exports Ltd.",
    "sector": "Agricultural Food & other Products",
@@ -3669,11 +3896,12 @@
    "tv_cr": 7.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 199,
-   "rank_all": 199,
+   "rank": 201,
+   "rank_all": 201,
    "symbol": "FMGOETZE",
    "name": "Federal-Mogul Goetze (India) Limited.",
    "sector": "Auto Components",
@@ -3683,11 +3911,12 @@
    "tv_cr": 3.15,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 200,
-   "rank_all": 200,
+   "rank": 202,
+   "rank_all": 202,
    "symbol": "PNBGILTS",
    "name": "PNB Gilts",
    "sector": "Finance",
@@ -3697,11 +3926,12 @@
    "tv_cr": 5.13,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 201,
-   "rank_all": 201,
+   "rank": 203,
+   "rank_all": 203,
    "symbol": "RGL",
    "name": "Renaissance Jewellery",
    "sector": "Consumer Durables",
@@ -3711,11 +3941,12 @@
    "tv_cr": 4.98,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 202,
-   "rank_all": 202,
+   "rank": 204,
+   "rank_all": 204,
    "symbol": "ALEMBICLTD",
    "name": "Alembic Limited",
    "sector": "Realty",
@@ -3725,11 +3956,12 @@
    "tv_cr": 5.56,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 203,
-   "rank_all": 203,
+   "rank": 205,
+   "rank_all": 205,
    "symbol": "ORIENTELEC",
    "name": "Orient Electric",
    "sector": "Consumer Durables",
@@ -3739,11 +3971,12 @@
    "tv_cr": 4.13,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 204,
-   "rank_all": 204,
+   "rank": 206,
+   "rank_all": 206,
    "symbol": "MOLDTKPAC",
    "name": "Mold-Tek Packaging",
    "sector": "Industrial Products",
@@ -3753,11 +3986,12 @@
    "tv_cr": 3.29,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 205,
-   "rank_all": 205,
+   "rank": 207,
+   "rank_all": 207,
    "symbol": "RAYMONDREL",
    "name": "Raymond Realty",
    "sector": "Realty",
@@ -3767,11 +4001,12 @@
    "tv_cr": 24.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 206,
-   "rank_all": 206,
+   "rank": 208,
+   "rank_all": 208,
    "symbol": "JKPAPER",
    "name": "JK Paper Ltd.",
    "sector": "Paper, Forest & Jute Products",
@@ -3781,11 +4016,12 @@
    "tv_cr": 8.5,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 207,
-   "rank_all": 207,
+   "rank": 209,
+   "rank_all": 209,
    "symbol": "BANCOINDIA",
    "name": "Banco Products (India) Ltd.",
    "sector": "Auto Components",
@@ -3795,11 +4031,12 @@
    "tv_cr": 9.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 208,
-   "rank_all": 208,
+   "rank": 210,
+   "rank_all": 210,
    "symbol": "JAGRAN",
    "name": "Jagran Prakashan",
    "sector": "Media",
@@ -3809,11 +4046,12 @@
    "tv_cr": 1.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 209,
-   "rank_all": 209,
+   "rank": 211,
+   "rank_all": 211,
    "symbol": "HIKAL",
    "name": "Hikal Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3823,11 +4061,12 @@
    "tv_cr": 6.19,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 210,
-   "rank_all": 210,
+   "rank": 212,
+   "rank_all": 212,
    "symbol": "SANGHVIMOV",
    "name": "Sanghvi Movers",
    "sector": "Commercial Services & Supplies",
@@ -3837,11 +4076,12 @@
    "tv_cr": 9.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 211,
-   "rank_all": 211,
+   "rank": 213,
+   "rank_all": 213,
    "symbol": "TANLA",
    "name": "Tanla Platforms Ltd.",
    "sector": "IT - Software",
@@ -3851,25 +4091,27 @@
    "tv_cr": 36.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 212,
-   "rank_all": 212,
+   "rank": 214,
+   "rank_all": 214,
    "symbol": "GOLDIAM",
    "name": "Goldiam International Ltd.",
    "sector": "Consumer Durables",
    "roc12_pct": -0.6,
    "close": 266.75,
    "mcap_cr": 4016.1,
-   "tv_cr": 8.81,
+   "tv_cr": 8.97,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 213,
-   "rank_all": 213,
+   "rank": 215,
+   "rank_all": 215,
    "symbol": "GEOJITFSL",
    "name": "Geojit Financial Services Limited",
    "sector": "Capital Markets",
@@ -3879,11 +4121,12 @@
    "tv_cr": 1.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 214,
-   "rank_all": 214,
+   "rank": 216,
+   "rank_all": 216,
    "symbol": "PVP",
    "name": "PVP Ventures",
    "sector": "Realty",
@@ -3893,11 +4136,12 @@
    "tv_cr": 1.6,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 988 Cr"
+   "watch": "CAP Rs 988 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 215,
-   "rank_all": 215,
+   "rank": 217,
+   "rank_all": 217,
    "symbol": "ACI",
    "name": "Archean Chemical Industries Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -3907,11 +4151,12 @@
    "tv_cr": 11.6,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 216,
-   "rank_all": 216,
+   "rank": 218,
+   "rank_all": 218,
    "symbol": "SFL",
    "name": "Sheela Foam Ltd.",
    "sector": "Consumer Durables",
@@ -3921,11 +4166,12 @@
    "tv_cr": 5.46,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 217,
-   "rank_all": 217,
+   "rank": 219,
+   "rank_all": 219,
    "symbol": "GOKULAGRO",
    "name": "Gokul Agro Resources Ltd.",
    "sector": "Agricultural Food & other Products",
@@ -3935,11 +4181,12 @@
    "tv_cr": 3.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 218,
-   "rank_all": 218,
+   "rank": 220,
+   "rank_all": 220,
    "symbol": "SIMPLEXINF",
    "name": "Simplex Infrastructures",
    "sector": "Construction",
@@ -3949,11 +4196,12 @@
    "tv_cr": 3.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 219,
-   "rank_all": 219,
+   "rank": 221,
+   "rank_all": 221,
    "symbol": "MANAKCOAT",
    "name": "Manaksia Coated Metals & Ind",
    "sector": "Industrial Products",
@@ -3963,11 +4211,12 @@
    "tv_cr": 10.69,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 220,
-   "rank_all": 220,
+   "rank": 222,
+   "rank_all": 222,
    "symbol": "JAYNECOIND",
    "name": "Jayaswal Neco Industries Ltd.",
    "sector": "Industrial Products",
@@ -3977,11 +4226,12 @@
    "tv_cr": 24.3,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 221,
-   "rank_all": 221,
+   "rank": 223,
+   "rank_all": 223,
    "symbol": "SHAREINDIA",
    "name": "Share India Securities Ltd.",
    "sector": "Capital Markets",
@@ -3991,11 +4241,12 @@
    "tv_cr": 8.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 222,
-   "rank_all": 222,
+   "rank": 224,
+   "rank_all": 224,
    "symbol": "ADVENZYMES",
    "name": "Advanced Enzyme Tech Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -4005,11 +4256,12 @@
    "tv_cr": 4.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 223,
-   "rank_all": 223,
+   "rank": 225,
+   "rank_all": 225,
    "symbol": "DYCL",
    "name": "Dynamic Cables Limited",
    "sector": "Industrial Products",
@@ -4019,11 +4271,12 @@
    "tv_cr": 5.52,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 224,
-   "rank_all": 224,
+   "rank": 226,
+   "rank_all": 226,
    "symbol": "MUKANDLTD",
    "name": "Mukand",
    "sector": "Industrial Products",
@@ -4033,11 +4286,12 @@
    "tv_cr": 2.12,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 225,
-   "rank_all": 225,
+   "rank": 227,
+   "rank_all": 227,
    "symbol": "RAIN",
    "name": "Rain Industries Ltd",
    "sector": "Chemicals & Petrochemicals",
@@ -4047,11 +4301,12 @@
    "tv_cr": 52.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 226,
-   "rank_all": 226,
+   "rank": 228,
+   "rank_all": 228,
    "symbol": "KITEX",
    "name": "Kitex Garments Ltd.",
    "sector": "Textiles & Apparels",
@@ -4061,11 +4316,12 @@
    "tv_cr": 9.88,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 227,
-   "rank_all": 227,
+   "rank": 229,
+   "rank_all": 229,
    "symbol": "BECTORFOOD",
    "name": "Mrs. Bectors Food Specialities Ltd.",
    "sector": "Food Products",
@@ -4075,11 +4331,12 @@
    "tv_cr": 14.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 228,
-   "rank_all": 228,
+   "rank": 230,
+   "rank_all": 230,
    "symbol": "MUKKA",
    "name": "Mukka Proteins",
    "sector": "Food Products",
@@ -4089,11 +4346,12 @@
    "tv_cr": 0.37,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.37 Cr a day, 146,552 shares a day; CAP Rs 775 Cr"
+   "watch": "LIQ Rs 0.37 Cr a day, 146,552 shares a day; CAP Rs 775 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 229,
-   "rank_all": 229,
+   "rank": 231,
+   "rank_all": 231,
    "symbol": "KOLTEPATIL",
    "name": "Kolte Patil Developers",
    "sector": "Realty",
@@ -4103,11 +4361,12 @@
    "tv_cr": 2.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 230,
-   "rank_all": 230,
+   "rank": 232,
+   "rank_all": 232,
    "symbol": "ORICONENT",
    "name": "Oricon Enterprises",
    "sector": "Industrial Products",
@@ -4117,11 +4376,12 @@
    "tv_cr": 1.81,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 906 Cr"
+   "watch": "CAP Rs 906 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 231,
-   "rank_all": 231,
+   "rank": 233,
+   "rank_all": 233,
    "symbol": "PTC",
    "name": "PTC India Ltd.",
    "sector": "Power",
@@ -4131,11 +4391,12 @@
    "tv_cr": 11.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 232,
-   "rank_all": 232,
+   "rank": 234,
+   "rank_all": 234,
    "symbol": "IKIO",
    "name": "IKIO Technologies",
    "sector": "Consumer Durables",
@@ -4145,11 +4406,12 @@
    "tv_cr": 1.57,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 233,
-   "rank_all": 233,
+   "rank": 235,
+   "rank_all": 235,
    "symbol": "ASIANHOTNR",
    "name": "Asian Hotels (North) Limited",
    "sector": "Leisure Services",
@@ -4159,11 +4421,12 @@
    "tv_cr": 0.79,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.79 Cr a day, 24,484 shares a day"
+   "watch": "LIQ Rs 0.79 Cr a day, 24,484 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 234,
-   "rank_all": 234,
+   "rank": 236,
+   "rank_all": 236,
    "symbol": "SANSTAR",
    "name": "Sanstar",
    "sector": "Agricultural Food & other Products",
@@ -4173,11 +4436,12 @@
    "tv_cr": 1.11,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 235,
-   "rank_all": 235,
+   "rank": 237,
+   "rank_all": 237,
    "symbol": "OMAXE",
    "name": "Omaxe",
    "sector": "Realty",
@@ -4187,11 +4451,12 @@
    "tv_cr": 2.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 236,
-   "rank_all": 236,
+   "rank": 238,
+   "rank_all": 238,
    "symbol": "HCG",
    "name": "Healthcare Global Enterprises Ltd.",
    "sector": "Healthcare Services",
@@ -4201,11 +4466,12 @@
    "tv_cr": 5.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 237,
-   "rank_all": 237,
+   "rank": 239,
+   "rank_all": 239,
    "symbol": "SCI",
    "name": "Shipping Corporation of India Ltd.",
    "sector": "Transport Services",
@@ -4215,11 +4481,12 @@
    "tv_cr": 47.91,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 238,
-   "rank_all": 238,
+   "rank": 240,
+   "rank_all": 240,
    "symbol": "TNPL",
    "name": "Tamil Nadu Newsprint & Papers",
    "sector": "Paper, Forest & Jute Products",
@@ -4229,11 +4496,12 @@
    "tv_cr": 1.15,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 943 Cr"
+   "watch": "CAP Rs 943 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 239,
-   "rank_all": 239,
+   "rank": 241,
+   "rank_all": 241,
    "symbol": "JAMNAAUTO",
    "name": "Jamna Auto Industries Ltd.",
    "sector": "Auto Components",
@@ -4243,11 +4511,12 @@
    "tv_cr": 19.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 240,
-   "rank_all": 240,
+   "rank": 242,
+   "rank_all": 242,
    "symbol": "RELIGARE",
    "name": "Religare Enterprises Ltd.",
    "sector": "Finance",
@@ -4257,11 +4526,12 @@
    "tv_cr": 20.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 241,
-   "rank_all": 241,
+   "rank": 243,
+   "rank_all": 243,
    "symbol": "PROTEAN",
    "name": "Protean e-Gov Technologies",
    "sector": "IT - Services",
@@ -4271,11 +4541,12 @@
    "tv_cr": 19.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 242,
-   "rank_all": 242,
+   "rank": 244,
+   "rank_all": 244,
    "symbol": "PNGJL",
    "name": "P N Gadgil Jewellers Ltd.",
    "sector": "Consumer Durables",
@@ -4285,11 +4556,12 @@
    "tv_cr": 16.23,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 243,
-   "rank_all": 243,
+   "rank": 245,
+   "rank_all": 245,
    "symbol": "IZMO",
    "name": "IZMO",
    "sector": "IT - Services",
@@ -4299,11 +4571,12 @@
    "tv_cr": 5.85,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 244,
-   "rank_all": 244,
+   "rank": 246,
+   "rank_all": 246,
    "symbol": "LANDMARK",
    "name": "Landmark Cars",
    "sector": "Automobiles",
@@ -4313,11 +4586,12 @@
    "tv_cr": 3.52,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 245,
-   "rank_all": 245,
+   "rank": 247,
+   "rank_all": 247,
    "symbol": "GREENPLY",
    "name": "Greenply Industries Limited",
    "sector": "Consumer Durables",
@@ -4327,11 +4601,12 @@
    "tv_cr": 3.15,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 246,
-   "rank_all": 246,
+   "rank": 248,
+   "rank_all": 248,
    "symbol": "GPPL",
    "name": "Gujarat Pipavav Port Ltd.",
    "sector": "Transport Infrastructure",
@@ -4341,11 +4616,12 @@
    "tv_cr": 13.19,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 247,
-   "rank_all": 247,
+   "rank": 249,
+   "rank_all": 249,
    "symbol": "SHANTIGOLD",
    "name": "Shanti Gold International",
    "sector": "Consumer Durables",
@@ -4355,11 +4631,12 @@
    "tv_cr": 25.53,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 248,
-   "rank_all": 248,
+   "rank": 250,
+   "rank_all": 250,
    "symbol": "TARIL",
    "name": "Transformers And Rectifiers (India) Ltd.",
    "sector": "Electrical Equipment",
@@ -4369,11 +4646,12 @@
    "tv_cr": 34.33,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 249,
-   "rank_all": 249,
+   "rank": 251,
+   "rank_all": 251,
    "symbol": "ONEPOINT",
    "name": "One Point One Solutions",
    "sector": "Commercial Services & Supplies",
@@ -4383,11 +4661,12 @@
    "tv_cr": 23.71,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 250,
-   "rank_all": 250,
+   "rank": 252,
+   "rank_all": 252,
    "symbol": "KRBL",
    "name": "KRBL Ltd.",
    "sector": "Agricultural Food & other Products",
@@ -4397,11 +4676,12 @@
    "tv_cr": 12.48,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 251,
-   "rank_all": 251,
+   "rank": 253,
+   "rank_all": 253,
    "symbol": "ASIANENE",
    "name": "Asian Energy Services Limited",
    "sector": "Oil",
@@ -4411,11 +4691,12 @@
    "tv_cr": 6.11,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 252,
-   "rank_all": 252,
+   "rank": 254,
+   "rank_all": 254,
    "symbol": "TNPETRO",
    "name": "Tamilnadu Petroproducts",
    "sector": "Chemicals & Petrochemicals",
@@ -4425,11 +4706,12 @@
    "tv_cr": 3.86,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 895 Cr"
+   "watch": "CAP Rs 895 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 253,
-   "rank_all": 253,
+   "rank": 255,
+   "rank_all": 255,
    "symbol": "NORTHARC",
    "name": "Northern Arc Capital Ltd.",
    "sector": "Finance",
@@ -4439,11 +4721,12 @@
    "tv_cr": 13.51,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 254,
-   "rank_all": 254,
+   "rank": 256,
+   "rank_all": 256,
    "symbol": "TVSSCS",
    "name": "TVS Supply Chain Solutions Ltd.",
    "sector": "Transport Services",
@@ -4453,11 +4736,12 @@
    "tv_cr": 6.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 255,
-   "rank_all": 255,
+   "rank": 257,
+   "rank_all": 257,
    "symbol": "GIPCL",
    "name": "Gujarat Industries Power Company Limited",
    "sector": "Power",
@@ -4467,11 +4751,12 @@
    "tv_cr": 3.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 256,
-   "rank_all": 256,
+   "rank": 258,
+   "rank_all": 258,
    "symbol": "SUNTECK",
    "name": "Sunteck Realty Ltd.",
    "sector": "Realty",
@@ -4481,11 +4766,12 @@
    "tv_cr": 5.6,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 257,
-   "rank_all": 257,
+   "rank": 259,
+   "rank_all": 259,
    "symbol": "BLUEJET",
    "name": "Blue Jet Healthcare Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -4495,11 +4781,12 @@
    "tv_cr": 13.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 258,
-   "rank_all": 258,
+   "rank": 260,
+   "rank_all": 260,
    "symbol": "JYOTISTRUC",
    "name": "Jyoti Structures",
    "sector": "Electrical Equipment",
@@ -4509,11 +4796,12 @@
    "tv_cr": 6.95,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 259,
-   "rank_all": 259,
+   "rank": 261,
+   "rank_all": 261,
    "symbol": "NAVNETEDUL",
    "name": "Navneet Education",
    "sector": "Household Products",
@@ -4523,11 +4811,12 @@
    "tv_cr": 1.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 260,
-   "rank_all": 260,
+   "rank": 262,
+   "rank_all": 262,
    "symbol": "VINCOFE",
    "name": "Vintage Coffee & Beverages",
    "sector": "Agricultural Food & other Products",
@@ -4537,11 +4826,12 @@
    "tv_cr": 13.07,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 261,
-   "rank_all": 261,
+   "rank": 263,
+   "rank_all": 263,
    "symbol": "GATEWAY",
    "name": "Gateway Distriparks Limited",
    "sector": "Transport Services",
@@ -4551,11 +4841,12 @@
    "tv_cr": 5.63,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 262,
-   "rank_all": 262,
+   "rank": 264,
+   "rank_all": 264,
    "symbol": "JUBLINGREA",
    "name": "Jubilant Ingrevia Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -4565,11 +4856,12 @@
    "tv_cr": 13.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 263,
-   "rank_all": 263,
+   "rank": 265,
+   "rank_all": 265,
    "symbol": "PRINCEPIPE",
    "name": "Prince Pipes & Fittings",
    "sector": "Industrial Products",
@@ -4579,11 +4871,12 @@
    "tv_cr": 4.59,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 264,
-   "rank_all": 264,
+   "rank": 266,
+   "rank_all": 266,
    "symbol": "TEJASNET",
    "name": "Tejas Networks Ltd.",
    "sector": "Telecom - Equipment & Accessories",
@@ -4593,11 +4886,12 @@
    "tv_cr": 38.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 265,
-   "rank_all": 265,
+   "rank": 267,
+   "rank_all": 267,
    "symbol": "STEELXIND",
    "name": "Steel Exchange India",
    "sector": "Industrial Products",
@@ -4607,11 +4901,12 @@
    "tv_cr": 2.17,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 266,
-   "rank_all": 266,
+   "rank": 268,
+   "rank_all": 268,
    "symbol": "SURYODAY",
    "name": "Suryoday Small Finance Bank",
    "sector": "Banks",
@@ -4621,11 +4916,12 @@
    "tv_cr": 2.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 267,
-   "rank_all": 267,
+   "rank": 269,
+   "rank_all": 269,
    "symbol": "AVANTIFEED",
    "name": "Avanti Feeds Ltd.",
    "sector": "Food Products",
@@ -4635,11 +4931,12 @@
    "tv_cr": 16.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 268,
-   "rank_all": 268,
+   "rank": 270,
+   "rank_all": 270,
    "symbol": "SINDHUTRAD",
    "name": "Sindhu Trade Links",
    "sector": "Consumable Fuels",
@@ -4649,11 +4946,12 @@
    "tv_cr": 0.35,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.35 Cr a day, 195,242 shares a day"
+   "watch": "LIQ Rs 0.35 Cr a day, 195,242 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 269,
-   "rank_all": 269,
+   "rank": 271,
+   "rank_all": 271,
    "symbol": "GNFC",
    "name": "Gujarat Narmada Valley Fertilizers and Chemicals Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -4663,11 +4961,12 @@
    "tv_cr": 14.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 270,
-   "rank_all": 270,
+   "rank": 272,
+   "rank_all": 272,
    "symbol": "IMAGICAA",
    "name": "Imagicaaworld Entertainment",
    "sector": "Leisure Services",
@@ -4677,11 +4976,12 @@
    "tv_cr": 1.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 271,
-   "rank_all": 271,
+   "rank": 273,
+   "rank_all": 273,
    "symbol": "JAIBALAJI",
    "name": "JAI BALAJI INDUSTRIES Ltd.",
    "sector": "Ferrous Metals",
@@ -4691,11 +4991,12 @@
    "tv_cr": 3.67,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 272,
-   "rank_all": 272,
+   "rank": 274,
+   "rank_all": 274,
    "symbol": "GOPAL",
    "name": "Gopal Snacks Limited",
    "sector": "Food Products",
@@ -4705,11 +5006,12 @@
    "tv_cr": 3.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 273,
-   "rank_all": 273,
+   "rank": 275,
+   "rank_all": 275,
    "symbol": "FUSION",
    "name": "Fusion Finance Limited",
    "sector": "Finance",
@@ -4719,11 +5021,12 @@
    "tv_cr": 5.84,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 274,
-   "rank_all": 274,
+   "rank": 276,
+   "rank_all": 276,
    "symbol": "CAMPUS",
    "name": "Campus Activewear Ltd.",
    "sector": "Consumer Durables",
@@ -4733,11 +5036,12 @@
    "tv_cr": 7.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 275,
-   "rank_all": 275,
+   "rank": 277,
+   "rank_all": 277,
    "symbol": "JINDRILL",
    "name": "Jindal Drilling & Industries",
    "sector": "Oil",
@@ -4747,11 +5051,12 @@
    "tv_cr": 5.33,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 276,
-   "rank_all": 276,
+   "rank": 278,
+   "rank_all": 278,
    "symbol": "PRICOLLTD",
    "name": "Pricol Ltd.",
    "sector": "Auto Components",
@@ -4761,11 +5066,12 @@
    "tv_cr": 22.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 277,
-   "rank_all": 277,
+   "rank": 279,
+   "rank_all": 279,
    "symbol": "RUSHIL",
    "name": "Rushil Decor",
    "sector": "Consumer Durables",
@@ -4775,11 +5081,12 @@
    "tv_cr": 0.51,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.51 Cr a day, 272,558 shares a day; series BE; CAP Rs 546 Cr"
+   "watch": "LIQ Rs 0.51 Cr a day, 272,558 shares a day; series BE; CAP Rs 546 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 278,
-   "rank_all": 278,
+   "rank": 280,
+   "rank_all": 280,
    "symbol": "SIGACHI",
    "name": "Sigachi Industries",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -4789,11 +5096,12 @@
    "tv_cr": 3.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 279,
-   "rank_all": 279,
+   "rank": 281,
+   "rank_all": 281,
    "symbol": "WALCHANNAG",
    "name": "Walchandnagar Industries",
    "sector": "Industrial Manufacturing",
@@ -4803,11 +5111,12 @@
    "tv_cr": 10.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 280,
-   "rank_all": 280,
+   "rank": 282,
+   "rank_all": 282,
    "symbol": "SUPRIYA",
    "name": "Supriya Lifescience Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -4817,11 +5126,12 @@
    "tv_cr": 13.51,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 281,
-   "rank_all": 281,
+   "rank": 283,
+   "rank_all": 283,
    "symbol": "SMCGLOBAL",
    "name": "SMC Global Securities",
    "sector": "Capital Markets",
@@ -4831,11 +5141,12 @@
    "tv_cr": 14.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 282,
-   "rank_all": 282,
+   "rank": 284,
+   "rank_all": 284,
    "symbol": "BALAJITELE",
    "name": "Balaji Telefilms Limited",
    "sector": "Entertainment",
@@ -4845,11 +5156,12 @@
    "tv_cr": 0.71,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.71 Cr a day, 77,114 shares a day"
+   "watch": "LIQ Rs 0.71 Cr a day, 77,114 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 283,
-   "rank_all": 283,
+   "rank": 285,
+   "rank_all": 285,
    "symbol": "TEMBO",
    "name": "Tembo Global Industries",
    "sector": "Industrial Products",
@@ -4859,11 +5171,12 @@
    "tv_cr": 5.64,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 998 Cr"
+   "watch": "CAP Rs 998 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 284,
-   "rank_all": 284,
+   "rank": 286,
+   "rank_all": 286,
    "symbol": "BLKASHYAP",
    "name": "B. L. Kashyap and Sons Limited",
    "sector": "Construction",
@@ -4873,11 +5186,12 @@
    "tv_cr": 2.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 285,
-   "rank_all": 285,
+   "rank": 287,
+   "rank_all": 287,
    "symbol": "ATULAUTO",
    "name": "Atul Auto Limited",
    "sector": "Agricultural, Commercial & Construction Vehicles",
@@ -4887,11 +5201,12 @@
    "tv_cr": 2.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 286,
-   "rank_all": 286,
+   "rank": 288,
+   "rank_all": 288,
    "symbol": "TEXRAIL",
    "name": "Texmaco Rail & Eng. Ltd.",
    "sector": "Industrial Manufacturing",
@@ -4901,11 +5216,12 @@
    "tv_cr": 19.08,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 287,
-   "rank_all": 287,
+   "rank": 289,
+   "rank_all": 289,
    "symbol": "MOBIKWIK",
    "name": "One Mobikwik Systems",
    "sector": "Financial Technology (Fintech)",
@@ -4915,11 +5231,12 @@
    "tv_cr": 22.18,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 288,
-   "rank_all": 288,
+   "rank": 290,
+   "rank_all": 290,
    "symbol": "BAJAJHIND",
    "name": "Bajaj Hindusthan Sugar Limited",
    "sector": "Agricultural Food & other Products",
@@ -4929,11 +5246,12 @@
    "tv_cr": 14.96,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 289,
-   "rank_all": 289,
+   "rank": 291,
+   "rank_all": 291,
    "symbol": "REDTAPE",
    "name": "Redtape",
    "sector": "Consumer Durables",
@@ -4943,11 +5261,12 @@
    "tv_cr": 1.87,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 290,
-   "rank_all": 290,
+   "rank": 292,
+   "rank_all": 292,
    "symbol": "SHRINGARMS",
    "name": "Shringar House of Mangalsutra",
    "sector": "Consumer Durables",
@@ -4957,11 +5276,12 @@
    "tv_cr": 25.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 291,
-   "rank_all": 291,
+   "rank": 293,
+   "rank_all": 293,
    "symbol": "HOMEFIRST",
    "name": "Home First Finance Company India Ltd.",
    "sector": "Finance",
@@ -4971,11 +5291,12 @@
    "tv_cr": 18.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 292,
-   "rank_all": 292,
+   "rank": 294,
+   "rank_all": 294,
    "symbol": "SENCO",
    "name": "Senco Gold Ltd.",
    "sector": "Consumer Durables",
@@ -4985,11 +5306,12 @@
    "tv_cr": 22.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 293,
-   "rank_all": 293,
+   "rank": 295,
+   "rank_all": 295,
    "symbol": "CANTABIL",
    "name": "Cantabil Retail India Limited",
    "sector": "Textiles & Apparels",
@@ -4999,11 +5321,12 @@
    "tv_cr": 3.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 294,
-   "rank_all": 294,
+   "rank": 296,
+   "rank_all": 296,
    "symbol": "JSFB",
    "name": "Jana Small Finance Bank Ltd.",
    "sector": "Banks",
@@ -5013,11 +5336,12 @@
    "tv_cr": 13.06,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 295,
-   "rank_all": 295,
+   "rank": 297,
+   "rank_all": 297,
    "symbol": "WHIRLPOOL",
    "name": "Whirlpool of India Ltd.",
    "sector": "Consumer Durables",
@@ -5027,11 +5351,12 @@
    "tv_cr": 16.52,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 296,
-   "rank_all": 296,
+   "rank": 298,
+   "rank_all": 298,
    "symbol": "AVANTEL",
    "name": "Avantel Limited",
    "sector": "Aerospace & Defense",
@@ -5041,11 +5366,12 @@
    "tv_cr": 12.51,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 297,
-   "rank_all": 297,
+   "rank": 299,
+   "rank_all": 299,
    "symbol": "ELECON",
    "name": "Elecon Engineering Co. Ltd.",
    "sector": "Electrical Equipment",
@@ -5055,11 +5381,12 @@
    "tv_cr": 19.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 298,
-   "rank_all": 298,
+   "rank": 300,
+   "rank_all": 300,
    "symbol": "FEDFINA",
    "name": "Fedbank Financial Services Ltd.",
    "sector": "Finance",
@@ -5069,11 +5396,12 @@
    "tv_cr": 12.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 299,
-   "rank_all": 299,
+   "rank": 301,
+   "rank_all": 301,
    "symbol": "PATELENG",
    "name": "Patel Engineering",
    "sector": "Construction",
@@ -5083,11 +5411,12 @@
    "tv_cr": 5.63,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 300,
-   "rank_all": 300,
+   "rank": 302,
+   "rank_all": 302,
    "symbol": "LLOYDSENT",
    "name": "Lloyds Enterprises Ltd.",
    "sector": "Metals & Minerals Trading",
@@ -5097,11 +5426,12 @@
    "tv_cr": 12.79,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 301,
-   "rank_all": 301,
+   "rank": 303,
+   "rank_all": 303,
    "symbol": "SAMHI",
    "name": "Samhi Hotels Ltd.",
    "sector": "Leisure Services",
@@ -5111,11 +5441,12 @@
    "tv_cr": 9.79,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 302,
-   "rank_all": 302,
+   "rank": 304,
+   "rank_all": 304,
    "symbol": "ARKADE",
    "name": "Arkade Developers Limited",
    "sector": "Realty",
@@ -5125,11 +5456,12 @@
    "tv_cr": 2.01,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 303,
-   "rank_all": 303,
+   "rank": 305,
+   "rank_all": 305,
    "symbol": "DBL",
    "name": "Dilip Buildcon Ltd.",
    "sector": "Construction",
@@ -5139,11 +5471,12 @@
    "tv_cr": 3.01,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 304,
-   "rank_all": 304,
+   "rank": 306,
+   "rank_all": 306,
    "symbol": "BCLIND",
    "name": "Bcl Industries Limited",
    "sector": "Beverages",
@@ -5153,11 +5486,12 @@
    "tv_cr": 0.85,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.85 Cr a day, 291,022 shares a day; CAP Rs 785 Cr"
+   "watch": "LIQ Rs 0.85 Cr a day, 291,022 shares a day; CAP Rs 785 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 305,
-   "rank_all": 305,
+   "rank": 307,
+   "rank_all": 307,
    "symbol": "SIRCA",
    "name": "Sirca Paints",
    "sector": "Consumer Durables",
@@ -5167,11 +5501,12 @@
    "tv_cr": 7.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 306,
-   "rank_all": 306,
+   "rank": 308,
+   "rank_all": 308,
    "symbol": "JUNIPER",
    "name": "Juniper Hotels",
    "sector": "Leisure Services",
@@ -5181,11 +5516,12 @@
    "tv_cr": 1.74,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 307,
-   "rank_all": 307,
+   "rank": 309,
+   "rank_all": 309,
    "symbol": "QUICKHEAL",
    "name": "Quick Heal Technologies",
    "sector": "IT - Software",
@@ -5195,11 +5531,12 @@
    "tv_cr": 2.63,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 308,
-   "rank_all": 308,
+   "rank": 310,
+   "rank_all": 310,
    "symbol": "THOMASCOOK",
    "name": "Thomas Cook (India) Ltd.",
    "sector": "Leisure Services",
@@ -5209,11 +5546,12 @@
    "tv_cr": 14.04,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 309,
-   "rank_all": 309,
+   "rank": 311,
+   "rank_all": 311,
    "symbol": "IEX",
    "name": "Indian Energy Exchange Ltd.",
    "sector": "Capital Markets",
@@ -5223,11 +5561,12 @@
    "tv_cr": 33.56,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 310,
-   "rank_all": 310,
+   "rank": 312,
+   "rank_all": 312,
    "symbol": "TITAGARH",
    "name": "Titagarh Rail Systems Ltd.",
    "sector": "Industrial Manufacturing",
@@ -5237,11 +5576,12 @@
    "tv_cr": 32.73,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 311,
-   "rank_all": 311,
+   "rank": 313,
+   "rank_all": 313,
    "symbol": "GTLINFRA",
    "name": "GTL Infrastructure Limited",
    "sector": "Telecom - Services",
@@ -5251,11 +5591,12 @@
    "tv_cr": 2.62,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 312,
-   "rank_all": 312,
+   "rank": 314,
+   "rank_all": 314,
    "symbol": "ATL",
    "name": "Allcargo Terminals Limited",
    "sector": "Transport Infrastructure",
@@ -5265,11 +5606,12 @@
    "tv_cr": 0.43,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.43 Cr a day, 174,784 shares a day; CAP Rs 691 Cr"
+   "watch": "LIQ Rs 0.43 Cr a day, 174,784 shares a day; CAP Rs 691 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 313,
-   "rank_all": 313,
+   "rank": 315,
+   "rank_all": 315,
    "symbol": "NOCIL",
    "name": "NOCIL",
    "sector": "Chemicals & Petrochemicals",
@@ -5279,11 +5621,12 @@
    "tv_cr": 5.96,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 314,
-   "rank_all": 314,
+   "rank": 316,
+   "rank_all": 316,
    "symbol": "GHCL",
    "name": "GHCL Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -5293,11 +5636,12 @@
    "tv_cr": 6.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 315,
-   "rank_all": 315,
+   "rank": 317,
+   "rank_all": 317,
    "symbol": "ALLCARGO",
    "name": "Allcargo Logistics Limited",
    "sector": "Transport Services",
@@ -5307,11 +5651,12 @@
    "tv_cr": 2.45,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 316,
-   "rank_all": 316,
+   "rank": 318,
+   "rank_all": 318,
    "symbol": "SNOWMAN",
    "name": "Snowman Logistics",
    "sector": "Transport Services",
@@ -5321,11 +5666,12 @@
    "tv_cr": 0.34,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.34 Cr a day, 101,072 shares a day; CAP Rs 529 Cr"
+   "watch": "LIQ Rs 0.34 Cr a day, 101,072 shares a day; CAP Rs 529 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 317,
-   "rank_all": 317,
+   "rank": 319,
+   "rank_all": 319,
    "symbol": "CANFINHOME",
    "name": "Can Fin Homes Ltd.",
    "sector": "Finance",
@@ -5335,11 +5681,12 @@
    "tv_cr": 10.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 318,
-   "rank_all": 318,
+   "rank": 320,
+   "rank_all": 320,
    "symbol": "OLECTRA",
    "name": "Olectra Greentech Ltd.",
    "sector": "Automobiles",
@@ -5349,11 +5696,12 @@
    "tv_cr": 27.62,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 319,
-   "rank_all": 319,
+   "rank": 321,
+   "rank_all": 321,
    "symbol": "KSCL",
    "name": "Kaveri Seed Company Ltd.",
    "sector": "Agricultural Food & other Products",
@@ -5363,11 +5711,12 @@
    "tv_cr": 6.26,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 320,
-   "rank_all": 320,
+   "rank": 322,
+   "rank_all": 322,
    "symbol": "EMBDL",
    "name": "Embassy Developments Ltd.",
    "sector": "Realty",
@@ -5377,11 +5726,12 @@
    "tv_cr": 10.68,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 321,
-   "rank_all": 321,
+   "rank": 323,
+   "rank_all": 323,
    "symbol": "PENIND",
    "name": "Pennar Industries",
    "sector": "Industrial Manufacturing",
@@ -5391,11 +5741,12 @@
    "tv_cr": 5.06,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 322,
-   "rank_all": 322,
+   "rank": 324,
+   "rank_all": 324,
    "symbol": "EKC",
    "name": "Everest Kanto Cylinder Limited",
    "sector": "Industrial Manufacturing",
@@ -5405,11 +5756,12 @@
    "tv_cr": 1.01,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 323,
-   "rank_all": 323,
+   "rank": 325,
+   "rank_all": 325,
    "symbol": "KCP",
    "name": "KCP",
    "sector": "Cement & Cement Products",
@@ -5419,11 +5771,12 @@
    "tv_cr": 1.37,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 324,
-   "rank_all": 324,
+   "rank": 326,
+   "rank_all": 326,
    "symbol": "LXCHEM",
    "name": "Laxmi Organic Industries Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -5433,11 +5786,12 @@
    "tv_cr": 9.74,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 325,
-   "rank_all": 325,
+   "rank": 327,
+   "rank_all": 327,
    "symbol": "MUTHOOTMF",
    "name": "Muthoot Microfin",
    "sector": "Finance",
@@ -5447,11 +5801,12 @@
    "tv_cr": 2.75,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 326,
-   "rank_all": 326,
+   "rank": 328,
+   "rank_all": 328,
    "symbol": "SPMLINFRA",
    "name": "SPML Infra",
    "sector": "Construction",
@@ -5461,11 +5816,12 @@
    "tv_cr": 2.14,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 327,
-   "rank_all": 327,
+   "rank": 329,
+   "rank_all": 329,
    "symbol": "NITCO",
    "name": "Nitco",
    "sector": "Consumer Durables",
@@ -5475,11 +5831,12 @@
    "tv_cr": 2.89,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 328,
-   "rank_all": 328,
+   "rank": 330,
+   "rank_all": 330,
    "symbol": "PICCADIL",
    "name": "Piccadily Agro Industries Ltd.",
    "sector": "Beverages",
@@ -5489,11 +5846,12 @@
    "tv_cr": 7.72,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 329,
-   "rank_all": 329,
+   "rank": 331,
+   "rank_all": 331,
    "symbol": "RAJOOENG",
    "name": "Rajoo Engineers",
    "sector": "Industrial Manufacturing",
@@ -5503,11 +5861,12 @@
    "tv_cr": 1.31,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 934 Cr"
+   "watch": "CAP Rs 934 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 330,
-   "rank_all": 330,
+   "rank": 332,
+   "rank_all": 332,
    "symbol": "NAVKARCORP",
    "name": "Navkar Corporation",
    "sector": "Transport Services",
@@ -5517,11 +5876,12 @@
    "tv_cr": 1.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 331,
-   "rank_all": 331,
+   "rank": 333,
+   "rank_all": 333,
    "symbol": "SAPPHIRE",
    "name": "Sapphire Foods India Ltd.",
    "sector": "Leisure Services",
@@ -5531,11 +5891,12 @@
    "tv_cr": 5.11,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 332,
-   "rank_all": 332,
+   "rank": 334,
+   "rank_all": 334,
    "symbol": "GMRP&UI",
    "name": "GMR Power and Urban Infra Ltd.",
    "sector": "Power",
@@ -5545,11 +5906,12 @@
    "tv_cr": 8.34,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 333,
-   "rank_all": 333,
+   "rank": 335,
+   "rank_all": 335,
    "symbol": "BHARATWIRE",
    "name": "Bharat Wire Ropes Limited",
    "sector": "Industrial Products",
@@ -5559,11 +5921,12 @@
    "tv_cr": 1.33,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 954 Cr"
+   "watch": "CAP Rs 954 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 334,
-   "rank_all": 334,
+   "rank": 336,
+   "rank_all": 336,
    "symbol": "DCW",
    "name": "DCW Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -5573,11 +5936,12 @@
    "tv_cr": 4.11,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 335,
-   "rank_all": 335,
+   "rank": 337,
+   "rank_all": 337,
    "symbol": "HITECH",
    "name": "Hi-Tech Pipes Limited",
    "sector": "Industrial Products",
@@ -5587,11 +5951,12 @@
    "tv_cr": 4.26,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 336,
-   "rank_all": 336,
+   "rank": 338,
+   "rank_all": 338,
    "symbol": "INDOSTAR",
    "name": "IndoStar Capital Finance",
    "sector": "Finance",
@@ -5601,11 +5966,12 @@
    "tv_cr": 2.45,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 337,
-   "rank_all": 337,
+   "rank": 339,
+   "rank_all": 339,
    "symbol": "NSLNISP",
    "name": "NMDC Steel Ltd.",
    "sector": "Ferrous Metals",
@@ -5615,11 +5981,12 @@
    "tv_cr": 9.31,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 338,
-   "rank_all": 338,
+   "rank": 340,
+   "rank_all": 340,
    "symbol": "SBFC",
    "name": "SBFC Finance Ltd.",
    "sector": "Finance",
@@ -5629,11 +5996,12 @@
    "tv_cr": 7.37,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 339,
-   "rank_all": 339,
+   "rank": 341,
+   "rank_all": 341,
    "symbol": "BHAGCHEM",
    "name": "Bhagiradha Chemicals & Industries Limited",
    "sector": "Fertilizers & Agrochemicals",
@@ -5643,11 +6011,12 @@
    "tv_cr": 0.95,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.95 Cr a day, 55,371 shares a day"
+   "watch": "LIQ Rs 0.95 Cr a day, 55,371 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 340,
-   "rank_all": 340,
+   "rank": 342,
+   "rank_all": 342,
    "symbol": "PCBL",
    "name": "PCBL Chemical Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -5657,11 +6026,12 @@
    "tv_cr": 15.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 341,
-   "rank_all": 341,
+   "rank": 343,
+   "rank_all": 343,
    "symbol": "EQUITASBNK",
    "name": "Equitas Small Finance Bank Ltd.",
    "sector": "Banks",
@@ -5671,11 +6041,12 @@
    "tv_cr": 33.16,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 342,
-   "rank_all": 342,
+   "rank": 344,
+   "rank_all": 344,
    "symbol": "RITES",
    "name": "RITES Ltd.",
    "sector": "Construction",
@@ -5685,11 +6056,12 @@
    "tv_cr": 8.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 343,
-   "rank_all": 343,
+   "rank": 345,
+   "rank_all": 345,
    "symbol": "STALLION",
    "name": "Stallion India Fluorochemicals",
    "sector": "Chemicals & Petrochemicals",
@@ -5699,11 +6071,12 @@
    "tv_cr": 5.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 344,
-   "rank_all": 344,
+   "rank": 346,
+   "rank_all": 346,
    "symbol": "BRIGHOTEL",
    "name": "Brigade Hotel Ventures Limited",
    "sector": "Leisure Services",
@@ -5713,11 +6086,12 @@
    "tv_cr": 0.57,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.57 Cr a day, 108,246 shares a day"
+   "watch": "LIQ Rs 0.57 Cr a day, 108,246 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 345,
-   "rank_all": 345,
+   "rank": 347,
+   "rank_all": 347,
    "symbol": "MBEL",
    "name": "M & B Engineering",
    "sector": "Construction",
@@ -5727,11 +6101,12 @@
    "tv_cr": 3.56,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 346,
-   "rank_all": 346,
+   "rank": 348,
+   "rank_all": 348,
    "symbol": "WANBURY",
    "name": "Wanbury",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -5741,11 +6116,12 @@
    "tv_cr": 2.62,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 588 Cr"
+   "watch": "CAP Rs 588 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 347,
-   "rank_all": 347,
+   "rank": 349,
+   "rank_all": 349,
    "symbol": "PARKHOTELS",
    "name": "Apeejay Surrendra Park Hotels",
    "sector": "Leisure Services",
@@ -5755,11 +6131,12 @@
    "tv_cr": 1.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 348,
-   "rank_all": 348,
+   "rank": 350,
+   "rank_all": 350,
    "symbol": "HEMIPROP",
    "name": "Hemisphere Properties India Limited",
    "sector": "Commercial Services & Supplies",
@@ -5769,11 +6146,12 @@
    "tv_cr": 2.14,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 349,
-   "rank_all": 349,
+   "rank": 351,
+   "rank_all": 351,
    "symbol": "DEN",
    "name": "Den Networks Limited",
    "sector": "Entertainment",
@@ -5783,11 +6161,12 @@
    "tv_cr": 0.49,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.49 Cr a day, 197,990 shares a day"
+   "watch": "LIQ Rs 0.49 Cr a day, 197,990 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 350,
-   "rank_all": 350,
+   "rank": 352,
+   "rank_all": 352,
    "symbol": "IFGLEXPOR",
    "name": "IFGL Refractories Limited",
    "sector": "Industrial Products",
@@ -5797,11 +6176,12 @@
    "tv_cr": 0.26,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.26 Cr a day, 14,522 shares a day"
+   "watch": "LIQ Rs 0.26 Cr a day, 14,522 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 351,
-   "rank_all": 351,
+   "rank": 353,
+   "rank_all": 353,
    "symbol": "LAOPALA",
    "name": "La Opala RG",
    "sector": "Consumer Durables",
@@ -5811,11 +6191,12 @@
    "tv_cr": 1.3,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 352,
-   "rank_all": 352,
+   "rank": 354,
+   "rank_all": 354,
    "symbol": "MANINFRA",
    "name": "Man Infraconstruction",
    "sector": "Realty",
@@ -5825,11 +6206,12 @@
    "tv_cr": 6.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 353,
-   "rank_all": 353,
+   "rank": 355,
+   "rank_all": 355,
    "symbol": "GSFC",
    "name": "Gujarat State Fertilizers & Chemicals Ltd.",
    "sector": "Fertilizers & Agrochemicals",
@@ -5839,11 +6221,12 @@
    "tv_cr": 7.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 354,
-   "rank_all": 354,
+   "rank": 356,
+   "rank_all": 356,
    "symbol": "RHIM",
    "name": "RHI MAGNESITA INDIA LTD.",
    "sector": "Industrial Products",
@@ -5853,11 +6236,12 @@
    "tv_cr": 7.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 355,
-   "rank_all": 355,
+   "rank": 357,
+   "rank_all": 357,
    "symbol": "FINPIPE",
    "name": "Finolex Industries Ltd.",
    "sector": "Industrial Products",
@@ -5867,11 +6251,12 @@
    "tv_cr": 5.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 356,
-   "rank_all": 356,
+   "rank": 358,
+   "rank_all": 358,
    "symbol": "MMTC",
    "name": "MMTC Ltd.",
    "sector": "Commercial Services & Supplies",
@@ -5881,11 +6266,12 @@
    "tv_cr": 5.37,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 357,
-   "rank_all": 357,
+   "rank": 359,
+   "rank_all": 359,
    "symbol": "GENUSPOWER",
    "name": "Genus Power Infrastructures Ltd.",
    "sector": "Electrical Equipment",
@@ -5895,11 +6281,12 @@
    "tv_cr": 19.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 358,
-   "rank_all": 358,
+   "rank": 360,
+   "rank_all": 360,
    "symbol": "MOL",
    "name": "Meghmani Organics",
    "sector": "Fertilizers & Agrochemicals",
@@ -5909,11 +6296,12 @@
    "tv_cr": 1.85,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 359,
-   "rank_all": 359,
+   "rank": 361,
+   "rank_all": 361,
    "symbol": "SHRIRAMPPS",
    "name": "Shriram Properties",
    "sector": "Realty",
@@ -5923,11 +6311,12 @@
    "tv_cr": 1.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 360,
-   "rank_all": 360,
+   "rank": 362,
+   "rank_all": 362,
    "symbol": "BAJEL",
    "name": "Bajel Projects Limited",
    "sector": "Electrical Equipment",
@@ -5937,11 +6326,12 @@
    "tv_cr": 1.82,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 361,
-   "rank_all": 361,
+   "rank": 363,
+   "rank_all": 363,
    "symbol": "JARO",
    "name": "Jaro Inst of Tech Mgmt & Research",
    "sector": "Other Consumer Services",
@@ -5951,11 +6341,12 @@
    "tv_cr": 2.2,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 788 Cr"
+   "watch": "CAP Rs 788 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 362,
-   "rank_all": 362,
+   "rank": 364,
+   "rank_all": 364,
    "symbol": "BCG",
    "name": "Brightcom Group Limited",
    "sector": "IT - Services",
@@ -5965,11 +6356,12 @@
    "tv_cr": 3.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 363,
-   "rank_all": 363,
+   "rank": 365,
+   "rank_all": 365,
    "symbol": "MSPL",
    "name": "MSP Steel & Power",
    "sector": "Industrial Products",
@@ -5979,11 +6371,12 @@
    "tv_cr": 1.64,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 364,
-   "rank_all": 364,
+   "rank": 366,
+   "rank_all": 366,
    "symbol": "GRAVITA",
    "name": "Gravita India Ltd.",
    "sector": "Minerals & Mining",
@@ -5993,11 +6386,12 @@
    "tv_cr": 20.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 365,
-   "rank_all": 365,
+   "rank": 367,
+   "rank_all": 367,
    "symbol": "HIRECT",
    "name": "Hirect Limited",
    "sector": "Industrial Manufacturing",
@@ -6007,11 +6401,12 @@
    "tv_cr": 4.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 366,
-   "rank_all": 366,
+   "rank": 368,
+   "rank_all": 368,
    "symbol": "EASEMYTRIP",
    "name": "Easy Trip Planners Limited",
    "sector": "Leisure Services",
@@ -6021,11 +6416,12 @@
    "tv_cr": 6.69,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 367,
-   "rank_all": 367,
+   "rank": 369,
+   "rank_all": 369,
    "symbol": "VESUVIUS",
    "name": "Vesuvius India Ltd.",
    "sector": "Industrial Products",
@@ -6035,11 +6431,12 @@
    "tv_cr": 4.12,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 368,
-   "rank_all": 368,
+   "rank": 370,
+   "rank_all": 370,
    "symbol": "HCC",
    "name": "Hindustan Construction Co. Ltd.",
    "sector": "Construction",
@@ -6049,11 +6446,12 @@
    "tv_cr": 26.24,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 369,
-   "rank_all": 369,
+   "rank": 371,
+   "rank_all": 371,
    "symbol": "DCXINDIA",
    "name": "DCX Systems Limited",
    "sector": "Aerospace & Defense",
@@ -6063,11 +6461,12 @@
    "tv_cr": 5.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 370,
-   "rank_all": 370,
+   "rank": 372,
+   "rank_all": 372,
    "symbol": "DDEVPLSTIK",
    "name": "Ddev Plastiks Industries Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -6077,11 +6476,12 @@
    "tv_cr": 1.35,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 371,
-   "rank_all": 371,
+   "rank": 373,
+   "rank_all": 373,
    "symbol": "MASFIN",
    "name": "MAS Financial Services Limited",
    "sector": "Finance",
@@ -6091,11 +6491,12 @@
    "tv_cr": 2.01,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 372,
-   "rank_all": 372,
+   "rank": 374,
+   "rank_all": 374,
    "symbol": "EIEL",
    "name": "Enviro Infra Engineers Ltd.",
    "sector": "Other Utilities",
@@ -6105,11 +6506,12 @@
    "tv_cr": 7.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 373,
-   "rank_all": 373,
+   "rank": 375,
+   "rank_all": 375,
    "symbol": "GUJTHEM",
    "name": "Gujarat Themis Biosyn Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -6119,11 +6521,12 @@
    "tv_cr": 4.33,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 374,
-   "rank_all": 374,
+   "rank": 376,
+   "rank_all": 376,
    "symbol": "MOSCHIP",
    "name": "Moschip Technologies",
    "sector": "IT - Hardware",
@@ -6133,11 +6536,12 @@
    "tv_cr": 11.68,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 375,
-   "rank_all": 375,
+   "rank": 377,
+   "rank_all": 377,
    "symbol": "SCILAL",
    "name": "SCI Land & Assets",
    "sector": "Finance",
@@ -6147,11 +6551,12 @@
    "tv_cr": 0.56,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.56 Cr a day, 152,345 shares a day"
+   "watch": "LIQ Rs 0.56 Cr a day, 152,345 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 376,
-   "rank_all": 376,
+   "rank": 378,
+   "rank_all": 378,
    "symbol": "BALUFORGE",
    "name": "Balu Forge Industries Ltd.",
    "sector": "Industrial Products",
@@ -6161,11 +6566,12 @@
    "tv_cr": 30.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 377,
-   "rank_all": 377,
+   "rank": 379,
+   "rank_all": 379,
    "symbol": "HARDWYN",
    "name": "Hardwyn India Limited",
    "sector": "Consumer Durables",
@@ -6175,11 +6581,12 @@
    "tv_cr": 0.41,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.41 Cr a day, 457,944 shares a day; series BE; CAP Rs 587 Cr"
+   "watch": "LIQ Rs 0.41 Cr a day, 457,944 shares a day; series BE; CAP Rs 587 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 378,
-   "rank_all": 378,
+   "rank": 380,
+   "rank_all": 380,
    "symbol": "SURYAROSNI",
    "name": "Surya Roshni Ltd.",
    "sector": "Industrial Products",
@@ -6189,11 +6596,12 @@
    "tv_cr": 5.69,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 379,
-   "rank_all": 379,
+   "rank": 381,
+   "rank_all": 381,
    "symbol": "MAHLIFE",
    "name": "Mahindra Lifespaces Developers",
    "sector": "Realty",
@@ -6203,11 +6611,12 @@
    "tv_cr": 5.37,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 380,
-   "rank_all": 380,
+   "rank": 382,
+   "rank_all": 382,
    "symbol": "LEMONTREE",
    "name": "Lemon Tree Hotels Ltd.",
    "sector": "Leisure Services",
@@ -6217,11 +6626,12 @@
    "tv_cr": 31.82,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 381,
-   "rank_all": 381,
+   "rank": 383,
+   "rank_all": 383,
    "symbol": "ASGARD",
    "name": "Asgard Alcobev",
    "sector": "Beverages",
@@ -6231,11 +6641,12 @@
    "tv_cr": 0.54,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.54 Cr a day, 165,356 shares a day; BSE only: no NSE series, ASM or GSM check"
+   "watch": "LIQ Rs 0.54 Cr a day, 165,356 shares a day; no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
-   "rank": 382,
-   "rank_all": 382,
+   "rank": 384,
+   "rank_all": 384,
    "symbol": "PRAJIND",
    "name": "Praj Industries Ltd.",
    "sector": "Industrial Manufacturing",
@@ -6245,11 +6656,12 @@
    "tv_cr": 19.04,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 383,
-   "rank_all": 383,
+   "rank": 385,
+   "rank_all": 385,
    "symbol": "ELECTCAST",
    "name": "Electrosteel Castings Ltd.",
    "sector": "Industrial Products",
@@ -6259,11 +6671,12 @@
    "tv_cr": 7.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 384,
-   "rank_all": 384,
+   "rank": 386,
+   "rank_all": 386,
    "symbol": "NIITLTD",
    "name": "NIIT",
    "sector": "Other Consumer Services",
@@ -6273,11 +6686,12 @@
    "tv_cr": 1.28,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 928 Cr"
+   "watch": "CAP Rs 928 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 385,
-   "rank_all": 385,
+   "rank": 387,
+   "rank_all": 387,
    "symbol": "CLEAN",
    "name": "Clean Science and Technology Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -6287,11 +6701,12 @@
    "tv_cr": 11.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 386,
-   "rank_all": 386,
+   "rank": 388,
+   "rank_all": 388,
    "symbol": "WEBELSOLAR",
    "name": "Websol Energy System Ltd.",
    "sector": "Electrical Equipment",
@@ -6301,11 +6716,12 @@
    "tv_cr": 9.46,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 387,
-   "rank_all": 387,
+   "rank": 389,
+   "rank_all": 389,
    "symbol": "NACLIND",
    "name": "NACL Industries",
    "sector": "Fertilizers & Agrochemicals",
@@ -6315,11 +6731,12 @@
    "tv_cr": 3.38,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 388,
-   "rank_all": 388,
+   "rank": 390,
+   "rank_all": 390,
    "symbol": "REFEX",
    "name": "Refex Industries Ltd.",
    "sector": "Other Utilities",
@@ -6329,11 +6746,12 @@
    "tv_cr": 4.89,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 389,
-   "rank_all": 389,
+   "rank": 391,
+   "rank_all": 391,
    "symbol": "DREDGECORP",
    "name": "Dredging Corporation of India Limited",
    "sector": "Engineering Services",
@@ -6343,11 +6761,12 @@
    "tv_cr": 6.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 390,
-   "rank_all": 390,
+   "rank": 392,
+   "rank_all": 392,
    "symbol": "RATEGAIN",
    "name": "Rategain Travel Technologies Ltd.",
    "sector": "IT - Software",
@@ -6357,11 +6776,12 @@
    "tv_cr": 20.4,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 391,
-   "rank_all": 391,
+   "rank": 393,
+   "rank_all": 393,
    "symbol": "MASTERTR",
    "name": "Master Trust",
    "sector": "Capital Markets",
@@ -6371,11 +6791,12 @@
    "tv_cr": 2.22,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 392,
-   "rank_all": 392,
+   "rank": 394,
+   "rank_all": 394,
    "symbol": "MARATHON",
    "name": "Marathon NextGen Realty",
    "sector": "Realty",
@@ -6385,11 +6806,12 @@
    "tv_cr": 2.28,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 393,
-   "rank_all": 393,
+   "rank": 395,
+   "rank_all": 395,
    "symbol": "TRANSRAILL",
    "name": "Transrail Lighting Ltd.",
    "sector": "Electrical Equipment",
@@ -6399,11 +6821,12 @@
    "tv_cr": 12.51,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 394,
-   "rank_all": 394,
+   "rank": 396,
+   "rank_all": 396,
    "symbol": "AJMERA",
    "name": "Ajmera Realty & Infra India Limited",
    "sector": "Realty",
@@ -6413,11 +6836,12 @@
    "tv_cr": 4.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 395,
-   "rank_all": 395,
+   "rank": 397,
+   "rank_all": 397,
    "symbol": "RUPA",
    "name": "Rupa & Company",
    "sector": "Textiles & Apparels",
@@ -6427,11 +6851,12 @@
    "tv_cr": 1.53,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 872 Cr"
+   "watch": "CAP Rs 872 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 396,
-   "rank_all": 396,
+   "rank": 398,
+   "rank_all": 398,
    "symbol": "HATHWAY",
    "name": "Hathway Cable & Datacom Limited",
    "sector": "Entertainment",
@@ -6441,11 +6866,12 @@
    "tv_cr": 1.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 397,
-   "rank_all": 397,
+   "rank": 399,
+   "rank_all": 399,
    "symbol": "SHK",
    "name": "SH Kelkar & Company",
    "sector": "Chemicals & Petrochemicals",
@@ -6455,11 +6881,12 @@
    "tv_cr": 2.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 398,
-   "rank_all": 398,
+   "rank": 400,
+   "rank_all": 400,
    "symbol": "COFFEEDAY",
    "name": "Coffee Day Enterprises Limited",
    "sector": "Leisure Services",
@@ -6469,11 +6896,12 @@
    "tv_cr": 1.35,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 519 Cr"
+   "watch": "CAP Rs 519 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 399,
-   "rank_all": 399,
+   "rank": 401,
+   "rank_all": 401,
    "symbol": "WCIL",
    "name": "Western Carriers",
    "sector": "Transport Services",
@@ -6483,25 +6911,27 @@
    "tv_cr": 1.47,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 857 Cr"
+   "watch": "CAP Rs 857 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 400,
-   "rank_all": 400,
+   "rank": 402,
+   "rank_all": 402,
    "symbol": "JYOTHYLAB",
    "name": "Jyothy Labs Ltd.",
    "sector": "Household Products",
    "roc12_pct": -32.2,
    "close": 188.3,
    "mcap_cr": 7469.14,
-   "tv_cr": 5.47,
+   "tv_cr": 5.48,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 401,
-   "rank_all": 401,
+   "rank": 403,
+   "rank_all": 403,
    "symbol": "SAKSOFT",
    "name": "Saksoft",
    "sector": "IT - Software",
@@ -6511,11 +6941,12 @@
    "tv_cr": 4.76,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 402,
-   "rank_all": 402,
+   "rank": 404,
+   "rank_all": 404,
    "symbol": "UNITECH",
    "name": "Unitech Group",
    "sector": "Realty",
@@ -6525,11 +6956,12 @@
    "tv_cr": 1.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 403,
-   "rank_all": 403,
+   "rank": 405,
+   "rank_all": 405,
    "symbol": "VASCONEQ",
    "name": "Vascon Engineers",
    "sector": "Realty",
@@ -6539,11 +6971,12 @@
    "tv_cr": 1.2,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 753 Cr"
+   "watch": "CAP Rs 753 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 404,
-   "rank_all": 404,
+   "rank": 406,
+   "rank_all": 406,
    "symbol": "NCC",
    "name": "NCC Ltd.",
    "sector": "Construction",
@@ -6553,11 +6986,12 @@
    "tv_cr": 18.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 405,
-   "rank_all": 405,
+   "rank": 407,
+   "rank_all": 407,
    "symbol": "JKTYRE",
    "name": "JK Tyre & Industries Ltd.",
    "sector": "Auto Components",
@@ -6567,11 +7001,12 @@
    "tv_cr": 13.17,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 406,
-   "rank_all": 406,
+   "rank": 408,
+   "rank_all": 408,
    "symbol": "SERVOTECH",
    "name": "Servotech Renewable Power",
    "sector": "Electrical Equipment",
@@ -6581,11 +7016,12 @@
    "tv_cr": 1.86,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 407,
-   "rank_all": 407,
+   "rank": 409,
+   "rank_all": 409,
    "symbol": "BOMDYEING",
    "name": "Bombay Dyeing & Mfg Company Limited",
    "sector": "Textiles & Apparels",
@@ -6595,11 +7031,12 @@
    "tv_cr": 5.4,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 408,
-   "rank_all": 408,
+   "rank": 410,
+   "rank_all": 410,
    "symbol": "IPL",
    "name": "India Pesticides",
    "sector": "Fertilizers & Agrochemicals",
@@ -6609,11 +7046,12 @@
    "tv_cr": 1.08,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 409,
-   "rank_all": 409,
+   "rank": 411,
+   "rank_all": 411,
    "symbol": "SWSOLAR",
    "name": "Sterling and Wilson Renewable Energy Ltd.",
    "sector": "Construction",
@@ -6623,11 +7061,12 @@
    "tv_cr": 14.85,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 410,
-   "rank_all": 410,
+   "rank": 412,
+   "rank_all": 412,
    "symbol": "NFL",
    "name": "National Fertilizers Ltd.",
    "sector": "Fertilizers & Agrochemicals",
@@ -6637,11 +7076,12 @@
    "tv_cr": 2.83,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 411,
-   "rank_all": 411,
+   "rank": 413,
+   "rank_all": 413,
    "symbol": "PFS",
    "name": "PTC India Financial Services",
    "sector": "Finance",
@@ -6651,11 +7091,12 @@
    "tv_cr": 0.92,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.92 Cr a day, 363,276 shares a day"
+   "watch": "LIQ Rs 0.92 Cr a day, 363,276 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 412,
-   "rank_all": 412,
+   "rank": 414,
+   "rank_all": 414,
    "symbol": "ELLEN",
    "name": "Ellenbarrie Industrial Gases Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -6665,11 +7106,12 @@
    "tv_cr": 8.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 413,
-   "rank_all": 413,
+   "rank": 415,
+   "rank_all": 415,
    "symbol": "RESPONIND",
    "name": "Responsive Industries Ltd.",
    "sector": "Consumer Durables",
@@ -6679,11 +7121,12 @@
    "tv_cr": 3.82,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 414,
-   "rank_all": 414,
+   "rank": 416,
+   "rank_all": 416,
    "symbol": "INDIAMART",
    "name": "Indiamart Intermesh Ltd.",
    "sector": "Retailing",
@@ -6693,11 +7136,12 @@
    "tv_cr": 9.3,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 415,
-   "rank_all": 415,
+   "rank": 417,
+   "rank_all": 417,
    "symbol": "INFOBEAN",
    "name": "InfoBeans Technologies",
    "sector": "IT - Software",
@@ -6707,11 +7151,12 @@
    "tv_cr": 2.38,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 416,
-   "rank_all": 416,
+   "rank": 418,
+   "rank_all": 418,
    "symbol": "ARVINDFASN",
    "name": "Arvind Fashions Ltd.",
    "sector": "Retailing",
@@ -6721,11 +7166,12 @@
    "tv_cr": 9.8,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 417,
-   "rank_all": 417,
+   "rank": 419,
+   "rank_all": 419,
    "symbol": "HPL",
    "name": "HPL Electric & Power Limited",
    "sector": "Industrial Manufacturing",
@@ -6735,11 +7181,12 @@
    "tv_cr": 2.25,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 418,
-   "rank_all": 418,
+   "rank": 420,
+   "rank_all": 420,
    "symbol": "ESTER",
    "name": "Ester Industries Limited",
    "sector": "Industrial Products",
@@ -6749,11 +7196,12 @@
    "tv_cr": 0.38,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.38 Cr a day, 43,738 shares a day; CAP Rs 699 Cr"
+   "watch": "LIQ Rs 0.38 Cr a day, 43,738 shares a day; CAP Rs 699 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 419,
-   "rank_all": 419,
+   "rank": 421,
+   "rank_all": 421,
    "symbol": "TARC",
    "name": "TARC Ltd.",
    "sector": "Realty",
@@ -6763,11 +7211,12 @@
    "tv_cr": 5.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 420,
-   "rank_all": 420,
+   "rank": 422,
+   "rank_all": 422,
    "symbol": "IONEXCHANG",
    "name": "Ion Exchange (India) Ltd.",
    "sector": "Other Utilities",
@@ -6777,11 +7226,12 @@
    "tv_cr": 8.16,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 421,
-   "rank_all": 421,
+   "rank": 423,
+   "rank_all": 423,
    "symbol": "RENUKA",
    "name": "Shree Renuka Sugars Ltd.",
    "sector": "Agricultural Food & other Products",
@@ -6791,11 +7241,12 @@
    "tv_cr": 16.18,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 422,
-   "rank_all": 422,
+   "rank": 424,
+   "rank_all": 424,
    "symbol": "CCAVENUE",
    "name": "AvenuesAI Limited",
    "sector": "Financial Technology (Fintech)",
@@ -6805,11 +7256,12 @@
    "tv_cr": 14.6,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 423,
-   "rank_all": 423,
+   "rank": 425,
+   "rank_all": 425,
    "symbol": "DOLLAR",
    "name": "Dollar Industries Limited",
    "sector": "Textiles & Apparels",
@@ -6819,11 +7271,12 @@
    "tv_cr": 1.1,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 424,
-   "rank_all": 424,
+   "rank": 426,
+   "rank_all": 426,
    "symbol": "RTNPOWER",
    "name": "RattanIndia Power Ltd.",
    "sector": "Power",
@@ -6833,11 +7286,12 @@
    "tv_cr": 6.07,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 425,
-   "rank_all": 425,
+   "rank": 427,
+   "rank_all": 427,
    "symbol": "RCF",
    "name": "Rashtriya Chemicals & Fertilizers Ltd.",
    "sector": "Fertilizers & Agrochemicals",
@@ -6847,11 +7301,12 @@
    "tv_cr": 6.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 426,
-   "rank_all": 426,
+   "rank": 428,
+   "rank_all": 428,
    "symbol": "SPIC",
    "name": "Southern Petrochemical Industries",
    "sector": "Fertilizers & Agrochemicals",
@@ -6861,11 +7316,12 @@
    "tv_cr": 0.97,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.97 Cr a day, 167,166 shares a day"
+   "watch": "LIQ Rs 0.97 Cr a day, 167,166 shares a day",
+   "prev_rank": null
   },
   {
-   "rank": 427,
-   "rank_all": 427,
+   "rank": 429,
+   "rank_all": 429,
    "symbol": "MOIL",
    "name": "MOIL Ltd.",
    "sector": "Minerals & Mining",
@@ -6875,11 +7331,12 @@
    "tv_cr": 9.08,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 428,
-   "rank_all": 428,
+   "rank": 430,
+   "rank_all": 430,
    "symbol": "KIRIINDUS",
    "name": "Kiri Industries",
    "sector": "Chemicals & Petrochemicals",
@@ -6889,11 +7346,12 @@
    "tv_cr": 13.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 429,
-   "rank_all": 429,
+   "rank": 431,
+   "rank_all": 431,
    "symbol": "GREENPOWER",
    "name": "Orient Green Power Company Limited",
    "sector": "Power",
@@ -6903,11 +7361,12 @@
    "tv_cr": 1.55,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 873 Cr"
+   "watch": "CAP Rs 873 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 430,
-   "rank_all": 430,
+   "rank": 432,
+   "rank_all": 432,
    "symbol": "CELLO",
    "name": "Cello World Ltd.",
    "sector": "Consumer Durables",
@@ -6917,11 +7376,12 @@
    "tv_cr": 7.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 431,
-   "rank_all": 431,
+   "rank": 433,
+   "rank_all": 433,
    "symbol": "RALLIS",
    "name": "Rallis India Ltd.",
    "sector": "Fertilizers & Agrochemicals",
@@ -6931,11 +7391,12 @@
    "tv_cr": 6.95,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 432,
-   "rank_all": 432,
+   "rank": 434,
+   "rank_all": 434,
    "symbol": "RICOAUTO",
    "name": "Rico Auto Industries",
    "sector": "Auto Components",
@@ -6945,11 +7406,12 @@
    "tv_cr": 6.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 433,
-   "rank_all": 433,
+   "rank": 435,
+   "rank_all": 435,
    "symbol": "TRIVENI",
    "name": "Triveni Engineering & Industries",
    "sector": "Agricultural Food & other Products",
@@ -6959,11 +7421,12 @@
    "tv_cr": 12.76,
    "liquid": true,
    "held": false,
-   "watch": "SPLIT? -42% on 2026-07-22, history may be unadjusted (last 12 months)"
+   "watch": "SPLIT? -42% on 2026-07-22, history may be unadjusted (last 12 months)",
+   "prev_rank": null
   },
   {
-   "rank": 434,
-   "rank_all": 434,
+   "rank": 436,
+   "rank_all": 436,
    "symbol": "VAIBHAVGBL",
    "name": "Vaibhav Global Ltd.",
    "sector": "Consumer Durables",
@@ -6973,11 +7436,12 @@
    "tv_cr": 4.87,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 435,
-   "rank_all": 435,
+   "rank": 437,
+   "rank_all": 437,
    "symbol": "BATAINDIA",
    "name": "Bata India Ltd.",
    "sector": "Consumer Durables",
@@ -6987,11 +7451,12 @@
    "tv_cr": 7.52,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 436,
-   "rank_all": 436,
+   "rank": 438,
+   "rank_all": 438,
    "symbol": "UNIECOM",
    "name": "Unicommerce eSolutions",
    "sector": "IT - Software",
@@ -7001,11 +7466,12 @@
    "tv_cr": 1.45,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 897 Cr"
+   "watch": "CAP Rs 897 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 437,
-   "rank_all": 437,
+   "rank": 439,
+   "rank_all": 439,
    "symbol": "JKLAKSHMI",
    "name": "JK Lakshmi Cement",
    "sector": "Cement & Cement Products",
@@ -7015,11 +7481,12 @@
    "tv_cr": 5.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 438,
-   "rank_all": 438,
+   "rank": 440,
+   "rank_all": 440,
    "symbol": "PRAKASH",
    "name": "Prakash Industries",
    "sector": "Ferrous Metals",
@@ -7029,11 +7496,12 @@
    "tv_cr": 4.55,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 439,
-   "rank_all": 439,
+   "rank": 441,
+   "rank_all": 441,
    "symbol": "RSYSTEMS",
    "name": "R Systems International",
    "sector": "IT - Services",
@@ -7043,11 +7511,12 @@
    "tv_cr": 7.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 440,
-   "rank_all": 440,
+   "rank": 442,
+   "rank_all": 442,
    "symbol": "HAPPSTMNDS",
    "name": "Happiest Minds Technologies Ltd.",
    "sector": "IT - Software",
@@ -7057,11 +7526,12 @@
    "tv_cr": 14.25,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 441,
-   "rank_all": 441,
+   "rank": 443,
+   "rank_all": 443,
    "symbol": "UTKARSHBNK",
    "name": "Utkarsh Small Finance Bank",
    "sector": "Banks",
@@ -7071,11 +7541,12 @@
    "tv_cr": 5.08,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 442,
-   "rank_all": 442,
+   "rank": 444,
+   "rank_all": 444,
    "symbol": "CMSINFO",
    "name": "CMS Info Systems Ltd.",
    "sector": "Commercial Services & Supplies",
@@ -7085,11 +7556,12 @@
    "tv_cr": 13.19,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 443,
-   "rank_all": 443,
+   "rank": 445,
+   "rank_all": 445,
    "symbol": "DBREALTY",
    "name": "VALOR ESTATE Ltd.",
    "sector": "Realty",
@@ -7099,11 +7571,12 @@
    "tv_cr": 6.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 444,
-   "rank_all": 444,
+   "rank": 446,
+   "rank_all": 446,
    "symbol": "MTNL",
    "name": "Mahanagar Telephone Nigam",
    "sector": "Telecom - Services",
@@ -7113,11 +7586,12 @@
    "tv_cr": 2.71,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 445,
-   "rank_all": 445,
+   "rank": 447,
+   "rank_all": 447,
    "symbol": "ARIHANTCAP",
    "name": "Arihant Capital Markets Limited",
    "sector": "Capital Markets",
@@ -7127,11 +7601,12 @@
    "tv_cr": 2.46,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1; CAP Rs 609 Cr"
+   "watch": "ST-ASM stage 1; CAP Rs 609 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 446,
-   "rank_all": 446,
+   "rank": 448,
+   "rank_all": 448,
    "symbol": "PRECAM",
    "name": "Precision Camshafts",
    "sector": "Auto Components",
@@ -7141,11 +7616,12 @@
    "tv_cr": 1.02,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 992 Cr"
+   "watch": "CAP Rs 992 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 447,
-   "rank_all": 447,
+   "rank": 449,
+   "rank_all": 449,
    "symbol": "ASHOKA",
    "name": "Ashoka Buildcon Ltd.",
    "sector": "Construction",
@@ -7155,11 +7631,12 @@
    "tv_cr": 6.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 448,
-   "rank_all": 448,
+   "rank": 450,
+   "rank_all": 450,
    "symbol": "BSOFT",
    "name": "Birlasoft Ltd.",
    "sector": "IT - Software",
@@ -7169,11 +7646,12 @@
    "tv_cr": 47.41,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 449,
-   "rank_all": 449,
+   "rank": 451,
+   "rank_all": 451,
    "symbol": "AGIIL",
    "name": "Agi Infra Limited",
    "sector": "Realty",
@@ -7183,11 +7661,12 @@
    "tv_cr": 23.39,
    "liquid": true,
    "held": false,
-   "watch": "ST-ASM stage 1"
+   "watch": "ST-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 450,
-   "rank_all": 450,
+   "rank": 452,
+   "rank_all": 452,
    "symbol": "WEL",
    "name": "Wonder Electricals",
    "sector": "Consumer Durables",
@@ -7197,11 +7676,12 @@
    "tv_cr": 1.08,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 451,
-   "rank_all": 451,
+   "rank": 453,
+   "rank_all": 453,
    "symbol": "ABINFRA",
    "name": "A B Infrabuild Limited",
    "sector": "Construction",
@@ -7211,11 +7691,12 @@
    "tv_cr": 0.32,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.32 Cr a day, 239,944 shares a day; ST-ASM stage 1; CAP Rs 695 Cr"
+   "watch": "LIQ Rs 0.32 Cr a day, 239,944 shares a day; ST-ASM stage 1; CAP Rs 695 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 452,
-   "rank_all": 452,
+   "rank": 454,
+   "rank_all": 454,
    "symbol": "ZEEL",
    "name": "Zee Entertainment Enterprises Ltd.",
    "sector": "Entertainment",
@@ -7225,11 +7706,12 @@
    "tv_cr": 70.2,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 453,
-   "rank_all": 453,
+   "rank": 455,
+   "rank_all": 455,
    "symbol": "BORORENEW",
    "name": "Borosil Renewables Ltd.",
    "sector": "Industrial Products",
@@ -7239,11 +7721,12 @@
    "tv_cr": 16.16,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 454,
-   "rank_all": 454,
+   "rank": 456,
+   "rank_all": 456,
    "symbol": "ORIENTCEM",
    "name": "Orient Cement",
    "sector": "Cement & Cement Products",
@@ -7253,11 +7736,12 @@
    "tv_cr": 2.46,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 455,
-   "rank_all": 455,
+   "rank": 457,
+   "rank_all": 457,
    "symbol": "RELAXO",
    "name": "Relaxo Footwears Ltd.",
    "sector": "Consumer Durables",
@@ -7267,11 +7751,12 @@
    "tv_cr": 3.09,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 456,
-   "rank_all": 456,
+   "rank": 458,
+   "rank_all": 458,
    "symbol": "ONIDA",
    "name": "Onida Electronics",
    "sector": "Consumer Durables",
@@ -7281,11 +7766,12 @@
    "tv_cr": 0.96,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.96 Cr a day, 399,286 shares a day; CAP Rs 719 Cr"
+   "watch": "LIQ Rs 0.96 Cr a day, 399,286 shares a day; CAP Rs 719 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 457,
-   "rank_all": 457,
+   "rank": 459,
+   "rank_all": 459,
    "symbol": "GARUDA",
    "name": "Garuda Construction and Engineering Limited",
    "sector": "Construction",
@@ -7295,11 +7781,12 @@
    "tv_cr": 3.23,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 458,
-   "rank_all": 458,
+   "rank": 460,
+   "rank_all": 460,
    "symbol": "JPPOWER",
    "name": "Jaiprakash Power Ventures Ltd.",
    "sector": "Power",
@@ -7309,11 +7796,12 @@
    "tv_cr": 46.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 459,
-   "rank_all": 459,
+   "rank": 461,
+   "rank_all": 461,
    "symbol": "SANDUMA",
    "name": "Sandur Manganese & Iron Ores Ltd.",
    "sector": "Ferrous Metals",
@@ -7323,11 +7811,12 @@
    "tv_cr": 8.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 460,
-   "rank_all": 460,
+   "rank": 462,
+   "rank_all": 462,
    "symbol": "MCLOUD",
    "name": "Magellanic Cloud",
    "sector": "IT - Software",
@@ -7337,11 +7826,12 @@
    "tv_cr": 4.43,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 461,
-   "rank_all": 461,
+   "rank": 463,
+   "rank_all": 463,
    "symbol": "DAMCAPITAL",
    "name": "Dam Capital Advisors Limited",
    "sector": "Capital Markets",
@@ -7351,11 +7841,12 @@
    "tv_cr": 2.73,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 885 Cr"
+   "watch": "CAP Rs 885 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 462,
-   "rank_all": 462,
+   "rank": 464,
+   "rank_all": 464,
    "symbol": "ABLBL",
    "name": "Aditya Birla Lifestyle Brands Ltd.",
    "sector": "Retailing",
@@ -7365,11 +7856,12 @@
    "tv_cr": 8.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 463,
-   "rank_all": 463,
+   "rank": 465,
+   "rank_all": 465,
    "symbol": "POCL",
    "name": "Pondy Oxides & Chemical",
    "sector": "Diversified Metals",
@@ -7379,25 +7871,27 @@
    "tv_cr": 11.21,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 464,
-   "rank_all": 464,
+   "rank": 466,
+   "rank_all": 466,
    "symbol": "IXIGO",
    "name": "Le Travenues Technology Ltd.",
    "sector": "Leisure Services",
    "roc12_pct": -40.1,
    "close": 152.59,
    "mcap_cr": 6791.7,
-   "tv_cr": 13.8,
+   "tv_cr": 13.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 465,
-   "rank_all": 465,
+   "rank": 467,
+   "rank_all": 467,
    "symbol": "ADSL",
    "name": "Allied Digital Services Limited",
    "sector": "IT - Services",
@@ -7407,11 +7901,12 @@
    "tv_cr": 0.86,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.86 Cr a day, 85,120 shares a day; CAP Rs 507 Cr"
+   "watch": "LIQ Rs 0.86 Cr a day, 85,120 shares a day; CAP Rs 507 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 466,
-   "rank_all": 466,
+   "rank": 468,
+   "rank_all": 468,
    "symbol": "KELLTONTEC",
    "name": "Kellton Tech Solutions",
    "sector": "IT - Services",
@@ -7421,11 +7916,12 @@
    "tv_cr": 1.38,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 643 Cr"
+   "watch": "CAP Rs 643 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 467,
-   "rank_all": 467,
+   "rank": 469,
+   "rank_all": 469,
    "symbol": "APTUS",
    "name": "Aptus Value Housing Finance India Ltd.",
    "sector": "Finance",
@@ -7435,11 +7931,12 @@
    "tv_cr": 37.83,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 468,
-   "rank_all": 468,
+   "rank": 470,
+   "rank_all": 470,
    "symbol": "MICEL",
    "name": "MIC Electronics",
    "sector": "Industrial Products",
@@ -7449,11 +7946,27 @@
    "tv_cr": 1.38,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 851 Cr"
+   "watch": "CAP Rs 851 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 469,
-   "rank_all": 469,
+   "rank": 471,
+   "rank_all": 471,
+   "symbol": "IRCON",
+   "name": "IRCON International Ltd.",
+   "sector": "Construction",
+   "roc12_pct": -40.9,
+   "close": 101.46,
+   "mcap_cr": 9984.5,
+   "tv_cr": 21.54,
+   "liquid": true,
+   "held": false,
+   "watch": null,
+   "prev_rank": null
+  },
+  {
+   "rank": 472,
+   "rank_all": 472,
    "symbol": "CSBBANK",
    "name": "CSB Bank Ltd.",
    "sector": "Banks",
@@ -7463,11 +7976,12 @@
    "tv_cr": 10.58,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 470,
-   "rank_all": 470,
+   "rank": 473,
+   "rank_all": 473,
    "symbol": "CENTRUM",
    "name": "Centrum Capital Limited",
    "sector": "Finance",
@@ -7477,11 +7991,12 @@
    "tv_cr": 1.12,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 830 Cr"
+   "watch": "CAP Rs 830 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 471,
-   "rank_all": 471,
+   "rank": 474,
+   "rank_all": 474,
    "symbol": "YATRA",
    "name": "Yatra Online",
    "sector": "Leisure Services",
@@ -7491,11 +8006,12 @@
    "tv_cr": 10.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 472,
-   "rank_all": 472,
+   "rank": 475,
+   "rank_all": 475,
    "symbol": "MHRIL",
    "name": "Mahindra Holidays",
    "sector": "Leisure Services",
@@ -7505,11 +8021,12 @@
    "tv_cr": 1.53,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 473,
-   "rank_all": 473,
+   "rank": 476,
+   "rank_all": 476,
    "symbol": "EUREKAFORB",
    "name": "Eureka Forbes Limited",
    "sector": "Consumer Durables",
@@ -7519,11 +8036,12 @@
    "tv_cr": 5.94,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 474,
-   "rank_all": 474,
+   "rank": 477,
+   "rank_all": 477,
    "symbol": "JAICORPLTD",
    "name": "Jai Corp",
    "sector": "Industrial Products",
@@ -7533,25 +8051,12 @@
    "tv_cr": 2.89,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 475,
-   "rank_all": 475,
-   "symbol": "IRCON",
-   "name": "IRCON International Ltd.",
-   "sector": "Construction",
-   "roc12_pct": -42.1,
-   "close": 101.46,
-   "mcap_cr": 9984.5,
-   "tv_cr": 21.98,
-   "liquid": true,
-   "held": false,
-   "watch": null
-  },
-  {
-   "rank": 476,
-   "rank_all": 476,
+   "rank": 478,
+   "rank_all": 478,
    "symbol": "ROUTE",
    "name": "Route Mobile Ltd.",
    "sector": "Telecom - Services",
@@ -7561,11 +8066,12 @@
    "tv_cr": 5.89,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 477,
-   "rank_all": 477,
+   "rank": 479,
+   "rank_all": 479,
    "symbol": "VIKRAMSOLR",
    "name": "Vikram Solar Ltd.",
    "sector": "Electrical Equipment",
@@ -7575,11 +8081,12 @@
    "tv_cr": 34.61,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 478,
-   "rank_all": 478,
+   "rank": 480,
+   "rank_all": 480,
    "symbol": "RAILTEL",
    "name": "Railtel Corporation Of India Ltd.",
    "sector": "Telecom - Services",
@@ -7589,11 +8096,12 @@
    "tv_cr": 15.27,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 479,
-   "rank_all": 479,
+   "rank": 481,
+   "rank_all": 481,
    "symbol": "KNRCON",
    "name": "KNR Constructions Ltd.",
    "sector": "Construction",
@@ -7603,11 +8111,12 @@
    "tv_cr": 5.25,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 480,
-   "rank_all": 480,
+   "rank": 482,
+   "rank_all": 482,
    "symbol": "SULA",
    "name": "Sula Vineyards",
    "sector": "Beverages",
@@ -7617,11 +8126,12 @@
    "tv_cr": 2.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 481,
-   "rank_all": 481,
+   "rank": 483,
+   "rank_all": 483,
    "symbol": "INTERARCH",
    "name": "Interarch Building Solutions",
    "sector": "Construction",
@@ -7631,11 +8141,12 @@
    "tv_cr": 6.81,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 482,
-   "rank_all": 482,
+   "rank": 484,
+   "rank_all": 484,
    "symbol": "FIRSTCRY",
    "name": "Brainbees Solutions Ltd.",
    "sector": "Retailing",
@@ -7645,11 +8156,12 @@
    "tv_cr": 27.2,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 483,
-   "rank_all": 483,
+   "rank": 485,
+   "rank_all": 485,
    "symbol": "WAAREERTL",
    "name": "Waaree Renewable Technologies Ltd.",
    "sector": "Electrical Equipment",
@@ -7659,11 +8171,12 @@
    "tv_cr": 10.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 484,
-   "rank_all": 484,
+   "rank": 486,
+   "rank_all": 486,
    "symbol": "VIPIND",
    "name": "V.I.P. Industries Ltd.",
    "sector": "Consumer Durables",
@@ -7673,11 +8186,12 @@
    "tv_cr": 5.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 485,
-   "rank_all": 485,
+   "rank": 487,
+   "rank_all": 487,
    "symbol": "KALAMANDIR",
    "name": "Sai Silks (Kalamandir)",
    "sector": "Retailing",
@@ -7687,11 +8201,12 @@
    "tv_cr": 5.09,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 486,
-   "rank_all": 486,
+   "rank": 488,
+   "rank_all": 488,
    "symbol": "SDBL",
    "name": "Som Distilleries & Breweries",
    "sector": "Beverages",
@@ -7701,11 +8216,12 @@
    "tv_cr": 3.36,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 487,
-   "rank_all": 487,
+   "rank": 489,
+   "rank_all": 489,
    "symbol": "CAPACITE",
    "name": "Capacit'e Infraprojects Limited",
    "sector": "Construction",
@@ -7715,11 +8231,12 @@
    "tv_cr": 4.4,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 488,
-   "rank_all": 488,
+   "rank": 490,
+   "rank_all": 490,
    "symbol": "INOXGREEN",
    "name": "Inox Green Energy Services",
    "sector": "Commercial Services & Supplies",
@@ -7729,11 +8246,12 @@
    "tv_cr": 20.15,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 489,
-   "rank_all": 489,
+   "rank": 491,
+   "rank_all": 491,
    "symbol": "INDIACEM",
    "name": "India Cements Ltd.",
    "sector": "Cement & Cement Products",
@@ -7743,11 +8261,12 @@
    "tv_cr": 9.85,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 490,
-   "rank_all": 490,
+   "rank": 492,
+   "rank_all": 492,
    "symbol": "SONATSOFTW",
    "name": "Sonata Software Ltd.",
    "sector": "IT - Software",
@@ -7757,11 +8276,12 @@
    "tv_cr": 19.59,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 491,
-   "rank_all": 491,
+   "rank": 493,
+   "rank_all": 493,
    "symbol": "TTML",
    "name": "Tata Teleservices (Maharashtra) Ltd.",
    "sector": "Telecom - Services",
@@ -7771,11 +8291,12 @@
    "tv_cr": 13.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 492,
-   "rank_all": 492,
+   "rank": 494,
+   "rank_all": 494,
    "symbol": "JWL",
    "name": "Jupiter Wagons Ltd.",
    "sector": "Industrial Manufacturing",
@@ -7785,11 +8306,12 @@
    "tv_cr": 24.1,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 493,
-   "rank_all": 493,
+   "rank": 495,
+   "rank_all": 495,
    "symbol": "EFCIL",
    "name": "EFC (I) Limited",
    "sector": "Commercial Services & Supplies",
@@ -7799,11 +8321,12 @@
    "tv_cr": 2.98,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 494,
-   "rank_all": 494,
+   "rank": 496,
+   "rank_all": 496,
    "symbol": "EMSLIMITED",
    "name": "EMS Limited",
    "sector": "Other Utilities",
@@ -7813,11 +8336,12 @@
    "tv_cr": 3.0,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 495,
-   "rank_all": 495,
+   "rank": 497,
+   "rank_all": 497,
    "symbol": "MEDIASSIST",
    "name": "Medi Assist Healthcare",
    "sector": "Insurance",
@@ -7827,11 +8351,12 @@
    "tv_cr": 5.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 496,
-   "rank_all": 496,
+   "rank": 498,
+   "rank_all": 498,
    "symbol": "RAMKY",
    "name": "Ramky Infrastructure",
    "sector": "Construction",
@@ -7841,11 +8366,12 @@
    "tv_cr": 1.4,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 497,
-   "rank_all": 497,
+   "rank": 499,
+   "rank_all": 499,
    "symbol": "RHETAN",
    "name": "Rhetan TMT",
    "sector": "Industrial Products",
@@ -7855,11 +8381,12 @@
    "tv_cr": 3.63,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1; CAP Rs 863 Cr"
+   "watch": "LT-ASM stage 1; CAP Rs 863 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 498,
-   "rank_all": 498,
+   "rank": 500,
+   "rank_all": 500,
    "symbol": "RTNINDIA",
    "name": "Rattan India Enterprises",
    "sector": "Retailing",
@@ -7869,11 +8396,12 @@
    "tv_cr": 2.03,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 499,
-   "rank_all": 499,
+   "rank": 501,
+   "rank_all": 501,
    "symbol": "SWANCORP",
    "name": "Swan Corp Ltd.",
    "sector": "Chemicals & Petrochemicals",
@@ -7883,11 +8411,12 @@
    "tv_cr": 17.68,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 500,
-   "rank_all": 500,
+   "rank": 502,
+   "rank_all": 502,
    "symbol": "SPANDANA",
    "name": "Spandana Sphoorty Financial",
    "sector": "Finance",
@@ -7897,11 +8426,12 @@
    "tv_cr": 3.25,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 501,
-   "rank_all": 501,
+   "rank": 503,
+   "rank_all": 503,
    "symbol": "JISLJALEQS",
    "name": "Jain Irrigation Systems",
    "sector": "Industrial Products",
@@ -7911,11 +8441,12 @@
    "tv_cr": 7.35,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 502,
-   "rank_all": 502,
+   "rank": 504,
+   "rank_all": 504,
    "symbol": "RAYMONDLSL",
    "name": "Raymond Lifestyle Ltd.",
    "sector": "Textiles & Apparels",
@@ -7925,11 +8456,12 @@
    "tv_cr": 9.32,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 503,
-   "rank_all": 503,
+   "rank": 505,
+   "rank_all": 505,
    "symbol": "GKENERGY",
    "name": "GK Energy Limited",
    "sector": "Construction",
@@ -7939,11 +8471,12 @@
    "tv_cr": 3.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 504,
-   "rank_all": 504,
+   "rank": 506,
+   "rank_all": 506,
    "symbol": "NETWORK18",
    "name": "Network18 Media & Investments Ltd.",
    "sector": "Entertainment",
@@ -7953,11 +8486,12 @@
    "tv_cr": 6.88,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 505,
-   "rank_all": 505,
+   "rank": 507,
+   "rank_all": 507,
    "symbol": "KPIGREEN",
    "name": "KPI Green Energy Ltd.",
    "sector": "Power",
@@ -7967,11 +8501,12 @@
    "tv_cr": 21.92,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 506,
-   "rank_all": 506,
+   "rank": 508,
+   "rank_all": 508,
    "symbol": "HIMATSEIDE",
    "name": "Himatsingka Seide Limited",
    "sector": "Textiles & Apparels",
@@ -7981,11 +8516,12 @@
    "tv_cr": 4.45,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 788 Cr"
+   "watch": "CAP Rs 788 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 507,
-   "rank_all": 507,
+   "rank": 509,
+   "rank_all": 509,
    "symbol": "MOTISONS",
    "name": "Motisons Jewellers",
    "sector": "Consumer Durables",
@@ -7995,11 +8531,12 @@
    "tv_cr": 23.95,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1; CAP Rs 804 Cr"
+   "watch": "LT-ASM stage 1; CAP Rs 804 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 508,
-   "rank_all": 508,
+   "rank": 510,
+   "rank_all": 510,
    "symbol": "CAMLINFINE",
    "name": "Camlin Fine Sciences Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -8009,11 +8546,12 @@
    "tv_cr": 4.42,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 509,
-   "rank_all": 509,
+   "rank": 511,
+   "rank_all": 511,
    "symbol": "INTELLECT",
    "name": "Intellect Design Arena Ltd.",
    "sector": "IT - Software",
@@ -8023,11 +8561,12 @@
    "tv_cr": 28.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 510,
-   "rank_all": 510,
+   "rank": 512,
+   "rank_all": 512,
    "symbol": "HUBTOWN",
    "name": "Hubtown Limited",
    "sector": "Realty",
@@ -8037,11 +8576,12 @@
    "tv_cr": 20.46,
    "liquid": true,
    "held": false,
-   "watch": "LT-ASM stage 1"
+   "watch": "LT-ASM stage 1",
+   "prev_rank": null
   },
   {
-   "rank": 511,
-   "rank_all": 511,
+   "rank": 513,
+   "rank_all": 513,
    "symbol": "ASALCBR",
    "name": "Associated Alcohols & Breweries Ltd.",
    "sector": "Beverages",
@@ -8051,11 +8591,12 @@
    "tv_cr": 1.65,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 925 Cr"
+   "watch": "CAP Rs 925 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 512,
-   "rank_all": 512,
+   "rank": 514,
+   "rank_all": 514,
    "symbol": "GOCOLORS",
    "name": "Go Fashion (India) Limited",
    "sector": "Retailing",
@@ -8065,11 +8606,12 @@
    "tv_cr": 1.93,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 513,
-   "rank_all": 513,
+   "rank": 515,
+   "rank_all": 515,
    "symbol": "GRMOVER",
    "name": "GRM Overseas Limited",
    "sector": "Agricultural Food & other Products",
@@ -8079,11 +8621,12 @@
    "tv_cr": 11.44,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 514,
-   "rank_all": 514,
+   "rank": 516,
+   "rank_all": 516,
    "symbol": "AWFIS",
    "name": "Awfis Space Solutions Limited",
    "sector": "Commercial Services & Supplies",
@@ -8093,11 +8636,12 @@
    "tv_cr": 7.15,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 515,
-   "rank_all": 515,
+   "rank": 517,
+   "rank_all": 517,
    "symbol": "AURIONPRO",
    "name": "Aurionpro Solution Ltd.",
    "sector": "IT - Software",
@@ -8107,11 +8651,12 @@
    "tv_cr": 9.93,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 516,
-   "rank_all": 516,
+   "rank": 518,
+   "rank_all": 518,
    "symbol": "ASHAPURMIN",
    "name": "Ashapura Minechem Ltd.",
    "sector": "Minerals & Mining",
@@ -8121,11 +8666,12 @@
    "tv_cr": 13.67,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 517,
-   "rank_all": 517,
+   "rank": 519,
+   "rank_all": 519,
    "symbol": "SHAKTIPUMP",
    "name": "Shakti Pumps (India) Ltd.",
    "sector": "Industrial Products",
@@ -8135,11 +8681,12 @@
    "tv_cr": 17.49,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 518,
-   "rank_all": 518,
+   "rank": 520,
+   "rank_all": 520,
    "symbol": "V2RETAIL",
    "name": "V2 Retail Ltd.",
    "sector": "Retailing",
@@ -8149,11 +8696,12 @@
    "tv_cr": 49.18,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 519,
-   "rank_all": 519,
+   "rank": 521,
+   "rank_all": 521,
    "symbol": "FISCHER",
    "name": "Fischer Medical Ventures Limited",
    "sector": "Healthcare Equipment & Supplies",
@@ -8163,11 +8711,12 @@
    "tv_cr": 2.09,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 520,
-   "rank_all": 520,
+   "rank": 522,
+   "rank_all": 522,
    "symbol": "VIKRAN",
    "name": "Vikran Engineering",
    "sector": "Construction",
@@ -8177,11 +8726,12 @@
    "tv_cr": 4.29,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 521,
-   "rank_all": 521,
+   "rank": 523,
+   "rank_all": 523,
    "symbol": "SALASAR",
    "name": "Salasar Techno Engineering",
    "sector": "Industrial Manufacturing",
@@ -8191,11 +8741,12 @@
    "tv_cr": 1.42,
    "liquid": true,
    "held": false,
-   "watch": "series BE; CAP Rs 764 Cr"
+   "watch": "series BE; CAP Rs 764 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 522,
-   "rank_all": 522,
+   "rank": 524,
+   "rank_all": 524,
    "symbol": "AFCONS",
    "name": "Afcons Infrastructure Ltd.",
    "sector": "Construction",
@@ -8205,11 +8756,12 @@
    "tv_cr": 11.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 523,
-   "rank_all": 523,
+   "rank": 525,
+   "rank_all": 525,
    "symbol": "PNCINFRA",
    "name": "PNC Infratech Ltd.",
    "sector": "Construction",
@@ -8219,11 +8771,12 @@
    "tv_cr": 11.79,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 524,
-   "rank_all": 524,
+   "rank": 526,
+   "rank_all": 526,
    "symbol": "SPICELOUNG",
    "name": "Spice Lounge Food Works",
    "sector": "Leisure Services",
@@ -8233,11 +8786,12 @@
    "tv_cr": 0.39,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.39 Cr a day, 195,502 shares a day; BSE only: no NSE series, ASM or GSM check"
+   "watch": "LIQ Rs 0.39 Cr a day, 195,502 shares a day; no NSE trade on 2026-12-31; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
-   "rank": 525,
-   "rank_all": 525,
+   "rank": 527,
+   "rank_all": 527,
    "symbol": "ALOKINDS",
    "name": "Alok Industries Limited",
    "sector": "Textiles & Apparels",
@@ -8247,11 +8801,12 @@
    "tv_cr": 5.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 526,
-   "rank_all": 526,
+   "rank": 528,
+   "rank_all": 528,
    "symbol": "TIRUMALCHM",
    "name": "Thirumalai Chemicals",
    "sector": "Chemicals & Petrochemicals",
@@ -8261,11 +8816,12 @@
    "tv_cr": 3.63,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 527,
-   "rank_all": 527,
+   "rank": 529,
+   "rank_all": 529,
    "symbol": "ZAGGLE",
    "name": "Zaggle Prepaid Ocean Services Ltd.",
    "sector": "IT - Services",
@@ -8275,11 +8831,12 @@
    "tv_cr": 11.54,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 528,
-   "rank_all": 528,
+   "rank": 530,
+   "rank_all": 530,
    "symbol": "EPACK",
    "name": "EPACK Durable Limited",
    "sector": "Consumer Durables",
@@ -8289,11 +8846,12 @@
    "tv_cr": 4.74,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 529,
-   "rank_all": 529,
+   "rank": 531,
+   "rank_all": 531,
    "symbol": "MAPMYINDIA",
    "name": "C.E. Info Systems Ltd.",
    "sector": "IT - Software",
@@ -8303,11 +8861,12 @@
    "tv_cr": 7.78,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 530,
-   "rank_all": 530,
+   "rank": 532,
+   "rank_all": 532,
    "symbol": "ABFRL",
    "name": "Aditya Birla Fashion and Retail Ltd.",
    "sector": "Retailing",
@@ -8317,11 +8876,12 @@
    "tv_cr": 14.57,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 531,
-   "rank_all": 531,
+   "rank": 533,
+   "rank_all": 533,
    "symbol": "DIGITIDE",
    "name": "Digitide Solutions Limited",
    "sector": "IT - Services",
@@ -8331,11 +8891,12 @@
    "tv_cr": 1.69,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 845 Cr"
+   "watch": "CAP Rs 845 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 532,
-   "rank_all": 532,
+   "rank": 534,
+   "rank_all": 534,
    "symbol": "ASIANTILES",
    "name": "Asian Granito India Limited",
    "sector": "Consumer Durables",
@@ -8345,11 +8906,12 @@
    "tv_cr": 4.14,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 929 Cr"
+   "watch": "CAP Rs 929 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 533,
-   "rank_all": 533,
+   "rank": 535,
+   "rank_all": 535,
    "symbol": "RPOWER",
    "name": "Reliance Power Ltd.",
    "sector": "Power",
@@ -8359,11 +8921,12 @@
    "tv_cr": 28.69,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 534,
-   "rank_all": 534,
+   "rank": 536,
+   "rank_all": 536,
    "symbol": "UGROCAP",
    "name": "UGRO Capital",
    "sector": "Finance",
@@ -8373,11 +8936,12 @@
    "tv_cr": 4.35,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 535,
-   "rank_all": 535,
+   "rank": 537,
+   "rank_all": 537,
    "symbol": "KEC",
    "name": "Kec International Ltd.",
    "sector": "Construction",
@@ -8387,11 +8951,12 @@
    "tv_cr": 42.66,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 536,
-   "rank_all": 536,
+   "rank": 538,
+   "rank_all": 538,
    "symbol": "NEWGEN",
    "name": "Newgen Software Technologies Ltd.",
    "sector": "IT - Software",
@@ -8401,11 +8966,12 @@
    "tv_cr": 21.39,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 537,
-   "rank_all": 537,
+   "rank": 539,
+   "rank_all": 539,
    "symbol": "TAC",
    "name": "TAC Infosec Limited",
    "sector": "IT - Software",
@@ -8415,11 +8981,12 @@
    "tv_cr": 1.92,
    "liquid": true,
    "held": false,
-   "watch": "series SM; CAP Rs 675 Cr"
+   "watch": "series SM; CAP Rs 675 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 538,
-   "rank_all": 538,
+   "rank": 540,
+   "rank_all": 540,
    "symbol": "DCAL",
    "name": "Dishman Carbogen Amcis Limited",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -8429,11 +8996,12 @@
    "tv_cr": 2.78,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 539,
-   "rank_all": 539,
+   "rank": 541,
+   "rank_all": 541,
    "symbol": "RMDRIP",
    "name": "RM Drip & Sprinklers System",
    "sector": "Industrial Products",
@@ -8443,11 +9011,12 @@
    "tv_cr": 0.69,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.69 Cr a day, 377,102 shares a day; CAP Rs 888 Cr"
+   "watch": "LIQ Rs 0.69 Cr a day, 377,102 shares a day; CAP Rs 888 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 540,
-   "rank_all": 540,
+   "rank": 542,
+   "rank_all": 542,
    "symbol": "META",
    "name": "String Metaverse",
    "sector": "IT - Services",
@@ -8457,11 +9026,12 @@
    "tv_cr": 1.76,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check; CAP Rs 786 Cr"
+   "watch": "no NSE trade on 2026-12-31; CAP Rs 786 Cr; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   },
   {
-   "rank": 541,
-   "rank_all": 541,
+   "rank": 543,
+   "rank_all": 543,
    "symbol": "KPEL",
    "name": "KP Energy",
    "sector": "Power",
@@ -8471,11 +9041,12 @@
    "tv_cr": 4.57,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 542,
-   "rank_all": 542,
+   "rank": 544,
+   "rank_all": 544,
    "symbol": "JSLL",
    "name": "Jeena Sikho Lifecare Ltd.",
    "sector": "Leisure Services",
@@ -8485,11 +9056,12 @@
    "tv_cr": 24.95,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 543,
-   "rank_all": 543,
+   "rank": 545,
+   "rank_all": 545,
    "symbol": "FINOPB",
    "name": "Fino Payments Bank Limited",
    "sector": "Banks",
@@ -8499,11 +9071,12 @@
    "tv_cr": 1.73,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 839 Cr"
+   "watch": "CAP Rs 839 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 544,
-   "rank_all": 544,
+   "rank": 546,
+   "rank_all": 546,
    "symbol": "RAMASTEEL",
    "name": "Rama Steel Tubes",
    "sector": "Industrial Products",
@@ -8513,11 +9086,12 @@
    "tv_cr": 0.66,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.66 Cr a day, 1,695,896 shares a day; CAP Rs 605 Cr"
+   "watch": "LIQ Rs 0.66 Cr a day, 1,695,896 shares a day; CAP Rs 605 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 545,
-   "rank_all": 545,
+   "rank": 547,
+   "rank_all": 547,
    "symbol": "INOXWIND",
    "name": "Inox Wind Ltd.",
    "sector": "Electrical Equipment",
@@ -8527,11 +9101,12 @@
    "tv_cr": 71.78,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 546,
-   "rank_all": 546,
+   "rank": 548,
+   "rank_all": 548,
    "symbol": "OSWALPUMPS",
    "name": "Oswal Pumps Ltd.",
    "sector": "Industrial Products",
@@ -8541,11 +9116,12 @@
    "tv_cr": 6.88,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 547,
-   "rank_all": 547,
+   "rank": 549,
+   "rank_all": 549,
    "symbol": "LATENTVIEW",
    "name": "Latent View Analytics Ltd.",
    "sector": "IT - Software",
@@ -8555,11 +9131,12 @@
    "tv_cr": 8.22,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 548,
-   "rank_all": 548,
+   "rank": 550,
+   "rank_all": 550,
    "symbol": "SOLARWORLD",
    "name": "Solarworld Energy Solutions",
    "sector": "Construction",
@@ -8569,11 +9146,12 @@
    "tv_cr": 2.84,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 911 Cr"
+   "watch": "CAP Rs 911 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 549,
-   "rank_all": 549,
+   "rank": 551,
+   "rank_all": 551,
    "symbol": "GENESYS",
    "name": "Genesys International Corporation Limited",
    "sector": "IT - Services",
@@ -8583,11 +9161,12 @@
    "tv_cr": 7.38,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 550,
-   "rank_all": 550,
+   "rank": 552,
+   "rank_all": 552,
    "symbol": "VMARCIND",
    "name": "V-MARC India Limited",
    "sector": "Industrial Products",
@@ -8597,11 +9176,12 @@
    "tv_cr": 5.02,
    "liquid": true,
    "held": false,
-   "watch": "series SM; SPLIT? -84% on 2026-06-29, history may be unadjusted (last 12 months)"
+   "watch": "series SM; SPLIT? -84% on 2026-06-29, history may be unadjusted (last 12 months)",
+   "prev_rank": null
   },
   {
-   "rank": 551,
-   "rank_all": 551,
+   "rank": 553,
+   "rank_all": 553,
    "symbol": "SEPC",
    "name": "SEPC",
    "sector": "Construction",
@@ -8611,11 +9191,12 @@
    "tv_cr": 2.75,
    "liquid": true,
    "held": false,
-   "watch": "CAP Rs 634 Cr"
+   "watch": "CAP Rs 634 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 552,
-   "rank_all": 552,
+   "rank": 554,
+   "rank_all": 554,
    "symbol": "SUMEETINDS",
    "name": "Sumeet Industries",
    "sector": "Textiles & Apparels",
@@ -8625,11 +9206,12 @@
    "tv_cr": 0.36,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.36 Cr a day, 371,770 shares a day; series BE; CAP Rs 473 Cr"
+   "watch": "LIQ Rs 0.36 Cr a day, 371,770 shares a day; series BE; CAP Rs 473 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 553,
-   "rank_all": 553,
+   "rank": 555,
+   "rank_all": 555,
    "symbol": "SADHNANIQ",
    "name": "Sadhana Nitrochem",
    "sector": "Chemicals & Petrochemicals",
@@ -8639,11 +9221,12 @@
    "tv_cr": 0.77,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.77 Cr a day, 3,031,467 shares a day; SPLIT? -72% on 2026-02-09, history may be unadjusted (last 12 months); CAP Rs 597 Cr"
+   "watch": "LIQ Rs 0.77 Cr a day, 3,031,467 shares a day; SPLIT? -72% on 2026-02-09, history may be unadjusted (last 12 months); CAP Rs 597 Cr",
+   "prev_rank": null
   },
   {
-   "rank": 554,
-   "rank_all": 554,
+   "rank": 556,
+   "rank_all": 556,
    "symbol": "INDIAGLYCO",
    "name": "India Glycols",
    "sector": "Beverages",
@@ -8653,11 +9236,12 @@
    "tv_cr": 11.6,
    "liquid": true,
    "held": false,
-   "watch": "SPLIT? -79% on 2026-09-02, history may be unadjusted (last 12 months)"
+   "watch": "SPLIT? -79% on 2026-09-02, history may be unadjusted (last 12 months)",
+   "prev_rank": null
   },
   {
-   "rank": 555,
-   "rank_all": 555,
+   "rank": 557,
+   "rank_all": 557,
    "symbol": "RAJESHEXPO",
    "name": "Rajesh Exports",
    "sector": "Consumer Durables",
@@ -8667,11 +9251,12 @@
    "tv_cr": 0.99,
    "liquid": true,
    "held": false,
-   "watch": "LIQ Rs 0.99 Cr a day, 188,266 shares a day; series BZ"
+   "watch": "LIQ Rs 0.99 Cr a day, 188,266 shares a day; series BZ",
+   "prev_rank": null
   },
   {
-   "rank": 556,
-   "rank_all": 556,
+   "rank": 558,
+   "rank_all": 558,
    "symbol": "BANSALWIRE",
    "name": "Bansal Wire Industries Limited",
    "sector": "Industrial Products",
@@ -8681,11 +9266,12 @@
    "tv_cr": 2.01,
    "liquid": true,
    "held": false,
-   "watch": "SPLIT? -80% on 2026-10-06, history may be unadjusted (last 12 months)"
+   "watch": "SPLIT? -80% on 2026-10-06, history may be unadjusted (last 12 months)",
+   "prev_rank": null
   },
   {
-   "rank": 557,
-   "rank_all": 557,
+   "rank": 559,
+   "rank_all": 559,
    "symbol": "SILVERTUC",
    "name": "Silver Touch Technologies",
    "sector": "IT - Software",
@@ -8695,11 +9281,12 @@
    "tv_cr": 3.09,
    "liquid": true,
    "held": false,
-   "watch": null
+   "watch": null,
+   "prev_rank": null
   },
   {
-   "rank": 558,
-   "rank_all": 558,
+   "rank": 560,
+   "rank_all": 560,
    "symbol": "ORIANA",
    "name": "Oriana Power Limited",
    "sector": "Electrical Equipment",
@@ -8709,11 +9296,12 @@
    "tv_cr": 3.9,
    "liquid": true,
    "held": false,
-   "watch": "series SM; SPLIT? -80% on 2026-09-08, history may be unadjusted (last 12 months)"
+   "watch": "series SM; SPLIT? -80% on 2026-09-08, history may be unadjusted (last 12 months)",
+   "prev_rank": null
   },
   {
-   "rank": 559,
-   "rank_all": 559,
+   "rank": 561,
+   "rank_all": 561,
    "symbol": "LORDSMARK",
    "name": "Lords Mark Industries",
    "sector": "Commercial Services & Supplies",
@@ -8723,7 +9311,8 @@
    "tv_cr": 1.77,
    "liquid": true,
    "held": false,
-   "watch": "BSE only: no NSE series, ASM or GSM check; BASE STALE: no volume on the base date 2025-12-31 (close Rs 12,757.00 is a stale quote), ROC unreliable"
+   "watch": "no NSE trade on 2026-12-31; SPLIT? -100% on 2026-07-10, history may be unadjusted (last 12 months); BASE STALE: no volume on the base date 2025-12-31 (close Rs 12,757.00 is a stale quote), ROC unreliable; no NSE trade on 2026-12-31 (the close is the last traded one)",
+   "prev_rank": null
   }
  ],
  "warnings": {
@@ -8749,6 +9338,7 @@
    "CMLL": "listed under a year ago (first bar 2026-07-24), no base-date close",
    "CRAMC": "no close within 7 days of the same date a year earlier (price file has a gap)",
    "CEINSYS": "listed under a year ago (first bar 2026-02-19), no base-date close",
+   "CITIUSINVT": "listed under a year ago (first bar 2026-04-29), no base-date close",
    "CMRGREEN": "listed under a year ago (first bar 2026-06-10), no base-date close",
    "CRYSTALCP": "no bars",
    "DECNGOLD": "listed under a year ago (first bar 2026-08-18), no base-date close",
@@ -8795,6 +9385,7 @@
    "LCL": "listed under a year ago (first bar 2026-07-30), no base-date close",
    "LUMINO": "listed under a year ago (first bar 2026-09-03), no base-date close",
    "MKJEWELS": "listed under a year ago (first bar 2026-11-04), no base-date close",
+   "MANIKA": "listed under a year ago (first bar 2026-09-21), no base-date close",
    "MPIMANIPAL": "listed under a year ago (first bar 2026-09-17), no base-date close",
    "MARSONS": "listed under a year ago (first bar 2026-03-13), no base-date close",
    "MIIL": "listed under a year ago (first bar 2026-08-18), no base-date close",
@@ -8814,6 +9405,7 @@
    "POWERICA": "listed under a year ago (first bar 2026-04-02), no base-date close",
    "PRANAV": "listed under a year ago (first bar 2026-09-15), no base-date close",
    "PERNIASPOP": "listed under a year ago (first bar 2026-09-07), no base-date close",
+   "RIIT": "listed under a year ago (first bar 2026-03-24), no base-date close",
    "RSL": "listed under a year ago (first bar 2026-03-19), no base-date close",
    "RENTOMOJO": "listed under a year ago (first bar 2026-09-17), no base-date close",
    "RIR": "listed under a year ago (first bar 2026-07-16), no base-date close",
@@ -8835,6 +9427,7 @@
    "SSRETAIL": "listed under a year ago (first bar 2026-09-23), no base-date close",
    "STEAMHOUSE": "listed under a year ago (first bar 2026-09-17), no base-date close",
    "SUDARSHAN": "listed under a year ago (first bar 2026-10-29), no base-date close",
+   "SVATANTRA": "listed under a year ago (first bar 2026-12-24), no base-date close",
    "SWARA": "no bars",
    "SWASTIKAIN": "listed under a year ago (first bar 2026-09-30), no base-date close",
    "SYSTMTXC": "no close within 7 days of the same date a year earlier (price file has a gap)",
@@ -8869,6 +9462,7 @@
    "CCAVENUE": "1 bad-move close(s) blanked",
    "BANSALWIRE": "1 bad-move close(s) blanked",
    "BCG": "1 bad-move close(s) blanked",
+   "CELLECOR": "1 bad-move close(s) blanked",
    "COFFEEDAY": "1 bad-move close(s) blanked",
    "DOLPHIN": "1 bad-move close(s) blanked",
    "FCL": "1 bad-move close(s) blanked",
@@ -8877,6 +9471,7 @@
    "INDIAGLYCO": "1 bad-move close(s) blanked",
    "INDIAMART": "2 bad-move close(s) blanked",
    "JSLL": "1 bad-move close(s) blanked",
+   "KARNIKA": "1 bad-move close(s) blanked",
    "MBAPL": "2 bad-move close(s) blanked",
    "MARINE": "1 bad-move close(s) blanked",
    "MICEL": "1 bad-move close(s) blanked",
@@ -8899,17 +9494,11 @@
   "recheck_flags": [],
   "no_price_file": [
    "CAPINVIT",
-   "CELLECOR",
-   "CITIUSINVT",
    "INDUSINVIT",
-   "KARNIKA",
    "KBUILD",
-   "MANIKA",
    "NDRINVIT",
-   "RIIT",
    "SPICEJET",
-   "SUPREET",
-   "SVATANTRA"
+   "SUPREET"
   ],
   "bse_only": [
    "Aerpace Indus",
@@ -8925,5 +9514,6 @@
    "String Metaverse",
    "Yash Highvoltage"
   ]
- }
+ },
+ "prev_as_of": null
 }
