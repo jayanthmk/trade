@@ -284,10 +284,10 @@ function ndStaleAlerts(d, ex) {
   if (md && md < exp) out.push({ sev: 'warn', title: 'Signals are out of date', text: `The data is from ${fmt(md)}, but the market has closed since (${fmt(exp)}).` });
   { const f = wsFresh(d.meta); if (f.stale) out.push({ sev: 'warn', title: 'Refresh overdue: the market is open', text: f.text + '. Prices, positions and strike alerts may be out of date.' }); }
   if (ex && ex.hasChartMeta) { const ca = ccChartAlert(ex.chartAsOf); if (ca) out.push(ca); }
-  // AZ: NSE's monthly F&O stock list (user, 2026-12-05: 'on every 1st of the month and highlight very boldly'): changes found on the month's first refresh stay in bold for 7 days; after the 1st with no check yet, a reminder
+  // AZ: NSE's monthly F&O stock list (user, 2026-12-05: 'on every 1st of the month and highlight very boldly'): changes found on the month's first refresh stay in bold for 1 day (user 2027-01-01, was 7); after the 1st with no check yet, a reminder
   if (ex && ex.fnoUni) { const u = ex.fnoUni, ch = u.changes, mon = now.iso.slice(0, 7);
     if (u.month && u.month < mon) out.push({ sev: 'warn', title: `F&O stock list not checked for ${mon} yet`, text: `NSE publishes the new list on the 1st. Run the refresh to check for added or removed stocks (stored list is from ${u.month}).` });
-    else if (ch && ((ch.added || []).length || (ch.removed || []).length) && ch.checked_at && (Date.parse(now.iso) - Date.parse(String(ch.checked_at).slice(0, 10))) / 86400000 <= 7)
+    else if (ch && ((ch.added || []).length || (ch.removed || []).length) && ch.checked_at && (Date.parse(now.iso) - Date.parse(String(ch.checked_at).slice(0, 10))) / 86400000 <= 1)
       out.push({ sev: 'high', title: '🔔 NSE CHANGED THE F&O STOCK LIST', text: `${(ch.added || []).length ? 'ADDED: ' + ch.added.join(', ') : ''}${(ch.added || []).length && (ch.removed || []).length ? '  ·  ' : ''}${(ch.removed || []).length ? 'REMOVED: ' + ch.removed.join(', ') : ''} (checked ${ndFmtDate(String(ch.checked_at).slice(0, 10))}). Removed stocks drop out of the AZ signals and option tabs; check any open positions in them.`, big: true }); }   // ex is null until the extra files have loaded
   const hf = d.meta.fetchedAt ? String(d.meta.fetchedAt).slice(0, 10) : null;
   if (hf && hf < exp) out.push({ sev: 'warn', title: 'Holdings not pulled since ' + fmt(hf), text: 'Quantities, average costs and P&L may be wrong.' });
