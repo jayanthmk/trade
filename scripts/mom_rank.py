@@ -201,8 +201,10 @@ def sector_name_maps(broker):
     if broker == "mc" and mcu.exists():
         for r in json.loads(mcu.read_text()).get("stocks", []):
             nm.setdefault(r["symbol"], r.get("name", ""))
+    smap = ROOT / "market-data" / "sector_map.json"   # one naming style for AZ, ND and MC: the user's Industry Group (scripts/load_sector_map.py)
+    csv_ind = json.loads(smap.read_text()) if smap.exists() else {}
     def sector(s):
-        for src in (own, ind, gen):
+        for src in (csv_ind, own, ind, gen):   # the shared Industry Group map first; the older sources only for a stock not in it
             v = src.get(s)
             v = v.get("sector") if isinstance(v, dict) else v
             if v:

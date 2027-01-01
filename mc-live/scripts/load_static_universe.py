@@ -13,7 +13,8 @@ d = pd.read_csv(sys.argv[1])
 n = d.dropna(subset=["NSE Code"])
 syms = list(dict.fromkeys(str(x).strip() for x in n["NSE Code"]))
 caps = {str(r["NSE Code"]).strip(): round(float(r["Market Capitalization"]), 1) for _, r in n.iterrows() if pd.notna(r.get("Market Capitalization"))}
+ind = {str(r["NSE Code"]).strip(): str(r["Industry Group"]).strip() for _, r in n.iterrows() if pd.notna(r.get("Industry Group"))}   # the user's own industry group, used as the sector where no other source has one
 bse = [str(x) for x in d[d["NSE Code"].isna()]["Name"]]
 ist = timezone(timedelta(hours=5, minutes=30))
-OUT.write_text(json.dumps({"loaded_at": datetime.now(ist).isoformat(timespec="seconds"), "source": "user's screener export", "count": len(syms), "symbols": syms, "caps": caps, "bse_only": bse}, separators=(",", ":")))
+OUT.write_text(json.dumps({"loaded_at": datetime.now(ist).isoformat(timespec="seconds"), "source": "user's screener export", "count": len(syms), "symbols": syms, "caps": caps, "industry": ind, "bse_only": bse}, separators=(",", ":")))
 print(f"{len(syms)} NSE symbols, {len(bse)} BSE-only rows not ranked -> {OUT.name}")

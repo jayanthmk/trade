@@ -14,8 +14,9 @@ d = pd.read_csv(sys.argv[1]); n = d.dropna(subset=["NSE Code"])
 fno = set(json.loads((ROOT / "az-live" / "data" / "fno_universe.json").read_text())["symbols"])
 allsyms = list(dict.fromkeys(str(x).strip() for x in n["NSE Code"]))
 syms = [s for s in allsyms if s not in fno]; overlap = [s for s in allsyms if s in fno]
+ind = {str(r["NSE Code"]).strip(): str(r["Industry Group"]).strip() for _, r in n.iterrows() if pd.notna(r.get("Industry Group"))}
 caps = {str(r["NSE Code"]).strip(): round(float(r["Market Capitalization"]), 1) for _, r in n.iterrows() if pd.notna(r.get("Market Capitalization"))}
 ist = timezone(timedelta(hours=5, minutes=30))
 OUT.write_text(json.dumps({"loaded_at": datetime.now(ist).isoformat(timespec="seconds"), "source": "user's screener export, F&O members removed", "count": len(syms), "symbols": syms,
-                           "removed_fno": overlap, "caps": {k: v for k, v in caps.items() if k in syms}, "bse_only": [str(x) for x in d[d["NSE Code"].isna()]["Name"]]}, separators=(",", ":")))
+                           "removed_fno": overlap, "caps": {k: v for k, v in caps.items() if k in syms}, "industry": {k: v for k, v in ind.items() if k in syms}, "bse_only": [str(x) for x in d[d["NSE Code"].isna()]["Name"]]}, separators=(",", ":")))
 print(f"{len(allsyms)} NSE symbols in the file, {len(overlap)} removed as F&O, {len(syms)} kept -> {OUT.name}")
