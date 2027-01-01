@@ -1,6 +1,8 @@
 # MOM portfolios: current rules (AZ, ND, MC; information only)
 
-Current rules only, rewritten 2026-12-31 from the old `CLAUDE.md` section. Superseded layers and old test results: `docs/history/claude-sections-2026-12-31.md`. Where they disagree, this file wins. The ranking tool is `scripts/mom_rank.py`; the run steps are in `.claude/skills/mom-rank/SKILL.md`. Nothing here places an order: the user trades by hand. **Names:** each momentum portfolio is AZ-MOM, ND-MOM or MC-MOM (the word "sleeve" is retired in text; the code keeps `sleeve` keys, `--sleeve-*` flags, `mom_sleeve_sync.py`).
+Current rules only, rewritten 2026-12-31 from the old `CLAUDE.md` section. Superseded layers and old test results: `docs/history/claude-sections-2026-12-31.md`. Where they disagree, this file wins. The ranking tool is `scripts/mom_rank.py`; the run steps are in `.claude/skills/mom-rank/SKILL.md`. Nothing here places an order: the user trades by hand. **Equity curve (user 2026-12-31):** each workspace Dashboard (ND, AZ, MC) shows the MOM portfolio's curve against the Nifty 500, built only from the refresh snapshots: one row per date in `<ws>-live/data/mom_ledger.json` `nav` (`mom_sleeve_sync.py --nav` / `--prices-json`, run by the refresh skills and `/mom-rank`), the last run of a day replaces that day's earlier row (`ts` = the run time); the Nifty 500 line is `market-data/n500_regime.json` `series`, both shown as % since the first snapshot (portfolio = the time-weighted index, so deposits are not profit). Page: `momEquity` in `js/11-momentum.js`. Workspace holdings other than MOM are not tracked.
+
+**Names:** each momentum portfolio is AZ-MOM, ND-MOM or MC-MOM (the word "sleeve" is retired in text; the code keeps `sleeve` keys, `--sleeve-*` flags, `mom_sleeve_sync.py`).
 
 ## Megaverse and the three core portfolios (user 2026-12-31)
 The **megaverse** is the user's whole momentum portfolio: three core portfolios, no stock in two.

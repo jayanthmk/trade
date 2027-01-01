@@ -79,6 +79,11 @@ def main():
         r = S.snapshot_nav("az", "2027-01-04")                                                                                           # prices: ranking closes (+2,500 open profit)
         assert r["deposits"] == MR.SLEEVE_CAPITAL["az"] + 500000 and r["profit"] == 2500, r
         assert abs(r["index"] - 100.0) < 0.01 and r["value"] == MR.SLEEVE_CAPITAL["az"] + 500000 + 2500, r                                  # the deposit is a flow, not a return
+        # equity curve (user 2026-12-31): one row per date, the last run of the day replaces the earlier one, each row carries its run time
+        nav_n = len(MR.ledger_load("az")["nav"]); S.snapshot_nav("az", "2027-01-04"); S.snapshot_nav("az", "2027-01-04")
+        nv = MR.ledger_load("az")["nav"]
+        assert len(nv) == nav_n and len([x for x in nv if x["date"] == "2027-01-04"]) == 1 and all(x.get("ts") for x in nv), nv
+        assert [x["date"] for x in nv] == sorted(x["date"] for x in nv)
         # a pure-sleeve sale books the realised profit
         (l / "holdings_snapshot.json").write_text(json.dumps({"holdings": [{"symbol": "BBB", "qty": 50}]}))
         S.sync("az", [{"symbol": "AAA", "date": "2027-01-29", "action": "SELL", "qty": 100, "price": 130, "order_id": "a3"}])

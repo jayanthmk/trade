@@ -1055,6 +1055,22 @@ tr.cc-det td { background:var(--surface2); white-space:normal !important; paddin
 .a2-t th:not(:first-child) { font-family: var(--font-ui); }
 .a2-t td:first-child { font-family: var(--font-ui); }
 .a2-t td.txt, .a2-t th.txt { text-align:left; font-family: var(--font-ui); }
+/* Dashboard equity curve (user 2026-12-31): MOM portfolio against the Nifty 500, one point per refresh day */
+.eq-panel { overflow:hidden; }
+.eq-panel .d2-panel-head { padding:14px 18px; gap:14px; }
+.eq-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:var(--fs-sm); color:var(--text-secondary); margin-right:auto; }
+.eq-legend i, .eq-tip i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:7px; vertical-align:middle; }
+.eq-body { padding:6px 18px 16px; }
+.eq-stats { display:flex; flex-wrap:wrap; gap:10px 34px; margin:6px 0 10px; }
+.eq-stats div { display:flex; flex-direction:column; gap:2px; }
+.eq-stats span { font-size:var(--fs-xs); color:var(--text-secondary); }
+.eq-stats b { font-size:var(--fs-lg, 17px); font-variant-numeric:tabular-nums; }
+.eq-chart { position:relative; border:1px solid var(--border); border-radius:10px; background:var(--surface); padding:6px 4px 2px; }
+.eq-chart svg { width:100%; height:auto; display:block; cursor:crosshair; }
+.eq-tip { position:absolute; z-index:3; pointer-events:none; min-width:210px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); padding:10px 13px; font-size:var(--fs-sm); line-height:1.7; color:var(--text-primary); }
+.eq-tip hr { border:0; border-top:1px solid var(--border); margin:6px 0; }
+.eq-tip-d { font-weight:600; } .eq-tip-s { color:var(--text-secondary); }
+.eq-note { padding:0 18px 14px; font-size:var(--fs-xs); color:var(--text-secondary); }
 /* MOM holdings table (user 2026-12-31): sortable, bordered, rows tinted by how the rank moved since the buy (green kept or improved, yellow slipped but inside 40, red outside 40) */
 .mh-panel { overflow:hidden; }
 .mh-panel .d2-panel-head { padding:14px 18px; background:var(--surface); }
@@ -1747,7 +1763,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     <div class="d2-kpi"><div class="d2-label">Position tier</div><div class="d2-value" id="d2-a-tier">—</div><div class="d2-note" id="d2-a-tier-n">—</div></div>
   </section>
 
-  <div id="d2-mom-wrap" style="display:none"><div class="d2-strip-title" id="d2-mom-title">Momentum portfolio</div><section class="d2-kpis d2-kpis8" id="d2-mom-kpis" aria-label="Momentum portfolio snapshot"></section></div>
+  <div id="d2-mom-wrap" style="display:none"><div class="d2-strip-title" id="d2-mom-title">Momentum portfolio</div><section class="d2-kpis d2-kpis8" id="d2-mom-kpis" aria-label="Momentum portfolio snapshot"></section><div id="d2-mom-curve" style="margin-top:12px"></div></div>
 
 
   <section class="d2-panel" id="d2-insights" style="display:none;margin-bottom:13px">
@@ -4479,13 +4495,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
 <script src="js/04-dashboard.js?v=d0c2acaa"></script>
-<script src="js/05-ic-mc-wheel.js?v=3ab05512"></script>
+<script src="js/05-ic-mc-wheel.js?v=77b4fbd4"></script>
 <script src="js/06-options.js?v=45ffbbcf"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=2629113c"></script>
-<script src="js/11-momentum.js?v=a8733120"></script>
+<script src="js/11-momentum.js?v=5910812f"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=19a5ad4d"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>

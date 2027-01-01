@@ -231,7 +231,8 @@ def snapshot_nav(broker, when=None):
     else:
         idx = 100.0
     nav.append({"date": date, "value": round(value), "open_value": round(open_v), "invested": round(cost), "cash": round(cash), "deposits": round(dep),
-                "realized": round(real), "profit": round(value - dep), "index": round(idx, 2)})
+                "realized": round(real), "profit": round(value - dep), "index": round(idx, 2),
+                "ts": datetime.now(MR.IST).isoformat(timespec="seconds")})       # one row per date: the last run of the day replaces the earlier ones (user 2026-12-31, Dashboard equity curve)
     L["nav"] = sorted(nav, key=lambda r: r["date"])[-800:]
     lsave(broker, L)
     return L["nav"][-1]

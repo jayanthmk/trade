@@ -450,4 +450,48 @@ async function momDashStrip() {
     + kpi('Return on invested', inv ? momPct(100 * open / inv, 2) : '—', inv ? 'Open profit on cost' : 'Nothing held yet', momCol(open)) + kpi('Realised P&amp;L', momSigned(real), (LG.closed || []).length + ' closed trades', momCol(real))
     + kpi('Unrealised MTM', momSigned(open), 'Open book', momCol(open)) + kpi('Total P&amp;L', momSigned(profit), 'Realised + unrealised', momCol(profit))
     + kpi('Invested', inv ? momCr(inv) : '₹0', n + ' open positions', '', 'Cost of the MOM shares held') + kpi('Next rebalance', momDay(rb.last), (sl.positions || 20) + ' positions at ' + (sl.slot_pct || 5) + '% each');
+  momEquity(ws, 'd2-mom-curve').catch(e => console.error('equity curve', e));
+}
+
+// ---- Equity curve on each Dashboard (user 2026-12-31): the MOM portfolio's value from the refresh snapshots (one row per date in mom_ledger.json nav, the last run of the day wins)
+// against the Nifty 500 (market-data/n500_regime.json series), both as % since the first snapshot. Hover shows the values like the reference chart.
+window._momEq = window._momEq || {};
+function momEqHover(ev, id) {
+  const D = window._momEq[id], tip = document.getElementById(id + '-tip'), svg = ev.currentTarget; if (!D || !tip) return;
+  const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * D.W;
+  let k = 0; D.xs.forEach((x, i) => { if (Math.abs(x - px) < Math.abs(D.xs[k] - px)) k = i; });
+  const p = D.pts[k], f = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  tip.innerHTML = '<div class="eq-tip-d">' + ndEsc(p.label) + '</div><div><i style="background:var(--accent)"></i>MOM value: <b>' + momInr(p.value) + '</b></div>' + (p.bench != null ? '<div><i style="background:#8b5cf6"></i>Nifty 500: <b>' + p.bench.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + '</b></div>' : '')
+    + '<hr><div class="eq-tip-s">Since ' + ndEsc(D.since) + '</div><div>MOM portfolio: <b style="color:' + (p.ret >= 0 ? 'var(--green)' : 'var(--red)') + '">' + f(p.ret) + '</b></div>' + (p.benchRet != null ? '<div>Nifty 500: <b style="color:' + (p.benchRet >= 0 ? 'var(--green)' : 'var(--red)') + '">' + f(p.benchRet) + '</b></div>' : '');
+  tip.style.display = 'block';
+  const wrap = tip.parentNode.getBoundingClientRect(), left = (D.xs[k] / D.W) * r.width + (r.left - wrap.left), right = left + 12 + tip.offsetWidth > wrap.width;
+  tip.style.left = (right ? left - tip.offsetWidth - 12 : left + 12) + 'px'; tip.style.top = '8px';
+  const cur = document.getElementById(id + '-cur'); if (cur) { cur.setAttribute('x1', D.xs[k]); cur.setAttribute('x2', D.xs[k]); cur.style.display = ''; }
+}
+function momEqLeave(id) { const t = document.getElementById(id + '-tip'), c = document.getElementById(id + '-cur'); if (t) t.style.display = 'none'; if (c) c.style.display = 'none'; }
+async function momEquity(ws, elId) {
+  const el = document.getElementById(elId); if (!el) return;
+  const c = await momLoad(ws); if (!document.getElementById(elId)) return;
+  const nav = ((c.ledger || {}).nav || []).filter(r => r.date && r.value != null), n5 = (await momJson('market-data/n500_regime.json')) || {}, ser = n5.series || [];
+  const title = WORKSPACES[ws].label + '-MOM equity curve', head = '<div class="d2-panel-head"><div class="d2-title">' + ndEsc(title) + '</div>';
+  if (!nav.length) { el.innerHTML = '<section class="d2-panel eq-panel">' + head + '</div><div class="a2-pending" style="margin:12px">The curve starts with the first refresh after the first MOM position is recorded, then adds one point per refresh day.</div></section>'; return; }
+  const benchAt = d => { let v = null; for (const s of ser) { if (s[0] <= d) v = s[1]; else break; } return v; };
+  const b0 = benchAt(nav[0].date), W = 900, H = nav.length < 2 ? 170 : 300, ml = 52, mr = 16, mt = 14, mb = 26;
+  const pts = nav.map(r => { const b = benchAt(r.date); return { date: r.date, label: ndFmtDate(r.date) + (r.ts ? ' ' + r.ts.slice(11, 16) + ' IST' : ''), value: r.value, ret: (r.index || 100) - 100, bench: b, benchRet: (b != null && b0) ? 100 * (b / b0 - 1) : null }; });
+  const vals = pts.flatMap(p => [p.ret, p.benchRet]).filter(v => v != null).concat(0), lo0 = Math.min(...vals), hi0 = Math.max(...vals), span = (hi0 - lo0) || 1, lo = lo0 - span * .12, hi = hi0 + span * .12;
+  const t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date), x = i => pts.length === 1 ? (ml + (W - ml - mr) / 2) : ml + (W - ml - mr) * ((Date.parse(pts[i].date) - t0) / ((t1 - t0) || 1)), y = v => mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo));
+  let g = ''; const step = Math.pow(10, Math.floor(Math.log10(span / 4))), nice = [1, 2, 2.5, 5, 10].map(m => m * step).find(s => span / s <= 5) || step * 10;
+  for (let v = Math.ceil(lo / nice) * nice; v <= hi; v += nice) g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="var(--border)" stroke-width="1"' + (Math.abs(v) < nice / 1e3 ? ' stroke-dasharray="4 3"' : '') + '/><text x="' + (ml - 7) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--text-muted)">' + (v > 0 ? '+' : '') + (Math.round(v * 100) / 100) + '%</text>';
+  const xl = Math.min(6, pts.length); for (let k = 0; k < xl; k++) { const i = xl === 1 ? 0 : Math.round(k * (pts.length - 1) / (xl - 1)); g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + (k === 0 && pts.length > 1 ? 'start' : k === xl - 1 && pts.length > 1 ? 'end' : 'middle') + '" font-size="11" fill="var(--text-muted)">' + ndEsc(ndFmtDate(pts[i].date)) + '</text>'; }
+  const line = (key, col, w, area) => { const P = pts.map((p, i) => p[key] == null ? null : [x(i), y(p[key])]).filter(Boolean); if (!P.length) return ''; const s = P.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    return (area && P.length > 1 ? '<polygon points="' + P[0][0].toFixed(1) + ',' + y(0).toFixed(1) + ' ' + s + ' ' + P[P.length - 1][0].toFixed(1) + ',' + y(0).toFixed(1) + '" fill="' + col + '" opacity=".13"/>' : '') + (P.length > 1 ? '<polyline points="' + s + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linejoin="round"/>' : '') + (P.length > 60 ? '' : P.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (P.length > 1 ? 3 : 5) + '" fill="' + col + '"/>').join('')); };
+  g += line('benchRet', '#8b5cf6', 2, false) + line('ret', 'var(--accent)', 2.6, true);
+  const id = 'eq-' + elId; window._momEq[id] = { W, xs: pts.map((p, i) => x(i)), pts, since: ndFmtDate(pts[0].date) };
+  const last = pts[pts.length - 1], lastTs = nav[nav.length - 1].ts, f = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  el.innerHTML = '<section class="d2-panel eq-panel">' + head + '<div class="eq-legend"><span><i style="background:var(--accent)"></i>' + ndEsc(WORKSPACES[ws].label) + '-MOM portfolio</span><span><i style="background:#8b5cf6"></i>Nifty 500</span></div>'
+    + '<div class="mh-ts">' + (lastTs ? 'Last snapshot ' + ndEsc(wsFmtT(lastTs, true) || '') + ' IST' : 'Last snapshot ' + ndEsc(ndFmtDate(last.date))) + '</div></div>'
+    + '<div class="eq-body"><div class="eq-stats"><div><span>MOM value</span><b>' + momInr(last.value) + '</b></div><div><span>Since ' + ndEsc(ndFmtDate(pts[0].date)) + '</span><b style="color:' + (last.ret >= 0 ? 'var(--green)' : 'var(--red)') + '">' + f(last.ret) + '</b></div><div><span>Nifty 500</span><b>' + f(last.benchRet) + '</b></div><div><span>Snapshots</span><b>' + pts.length + '</b></div></div>'
+    + '<div class="eq-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ndEsc(title + ': ' + f(last.ret) + ' since ' + ndFmtDate(pts[0].date) + ' against Nifty 500 ' + f(last.benchRet)) + '" onmousemove="momEqHover(event,\'' + id + '\')" onmouseleave="momEqLeave(\'' + id + '\')">' + g
+    + '<line id="' + id + '-cur" x1="0" x2="0" y1="' + mt + '" y2="' + (H - mb) + '" stroke="var(--text-muted)" stroke-dasharray="4 3" style="display:none"/></svg><div class="eq-tip" id="' + id + '-tip" style="display:none"></div></div></div>'
+    + (pts.length === 1 ? '<div class="eq-note">One snapshot so far: each refresh adds a point, and the last refresh of a day replaces that day\'s earlier one.</div>' : '') + '</section>';
 }

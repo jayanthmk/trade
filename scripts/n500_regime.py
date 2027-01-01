@@ -37,7 +37,8 @@ def main():
     doc = {"info_only": True, "source": "the price feed ^CRSLDX daily closes, EMA(200), completed sessions only", "as_of": str(s.index[-1].date()),
            "close": round(float(s.iloc[-1]), 2), "ema200": round(float(ema.iloc[-1]), 2), "vs_ema_pct": round(100 * (float(s.iloc[-1]) / float(ema.iloc[-1]) - 1), 2),
            "state": "above" if bool(above.iloc[-1]) else "below", "since": str(since.date()), "age_td": run - 1, "crossings_12m": int(len(last12)),
-           "recent": [{"date": str(d.date()), "to": "above" if bool(v) else "below"} for d, v in flips.tail(6).items()]}
+           "recent": [{"date": str(d.date()), "to": "above" if bool(v) else "below"} for d, v in flips.tail(6).items()],
+           "series": [[str(d.date()), round(float(v), 2)] for d, v in s.tail(400).items()]}       # daily closes: the equity curve on each Dashboard compares the MOM portfolio with the Nifty 500 (user 2026-12-31)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if {k: v for k, v in old.items() if k != "generated_at"} != doc:
         OUT.write_text(json.dumps({**doc, "generated_at": now.isoformat(timespec="seconds")}, indent=1) + "\n")
