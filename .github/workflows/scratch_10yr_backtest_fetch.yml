@@ -27,6 +27,9 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    env:
+      INPUT_LIMIT: ${{ github.event.inputs.limit }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     timeout-minutes: 350
     steps:
       - name: Checkout main
@@ -63,7 +66,7 @@ jobs:
           git init -b scratch-10yr-checkpoints
           git config user.name "scratch-10yr-bot"
           git config user.email "actions@github.com"
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           mkdir -p checkpoints_10yr
           echo "SCRATCH one-off 10yr backtest data — see scripts/scratch_fetch_10yr.py on main. Not part of the production pipeline, safe to delete this branch once the comparison is done." > checkpoints_10yr/README.md
           git add checkpoints_10yr
@@ -88,8 +91,8 @@ jobs:
       - name: Run 10yr fetch
         working-directory: main/backtester
         run: |
-          if [ -n "${{ github.event.inputs.limit }}" ]; then
-            python scripts/scratch_fetch_10yr.py --limit "${{ github.event.inputs.limit }}"
+          if [ -n "$INPUT_LIMIT" ]; then
+            python scripts/scratch_fetch_10yr.py --limit "$INPUT_LIMIT"
           else
             python scripts/scratch_fetch_10yr.py
           fi

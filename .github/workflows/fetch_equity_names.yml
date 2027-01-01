@@ -24,6 +24,8 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    env:
+      INPUT_LIMIT: ${{ github.event.inputs.limit }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -54,8 +56,8 @@ jobs:
       - name: Fetch names
         working-directory: main/backtester
         run: |
-          if [ -n "${{ github.event.inputs.limit }}" ]; then
-            python scripts/fetch_equity_names.py --limit "${{ github.event.inputs.limit }}"
+          if [ -n "$INPUT_LIMIT" ]; then
+            python scripts/fetch_equity_names.py --limit "$INPUT_LIMIT"
           else
             python scripts/fetch_equity_names.py
           fi

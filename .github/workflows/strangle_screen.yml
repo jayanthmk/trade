@@ -19,6 +19,8 @@ permissions:
 jobs:
   strangle_screen:
     runs-on: ubuntu-latest
+    env:
+      INPUT_THRESHOLD: ${{ github.event.inputs.threshold }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -47,7 +49,7 @@ jobs:
 
       - name: Build screen
         working-directory: main/backtester
-        run: python scripts/strangle_screen.py --out strangle_screen.json --threshold "${{ github.event.inputs.threshold }}"
+        run: python scripts/strangle_screen.py --out strangle_screen.json --threshold "$INPUT_THRESHOLD"
 
       - name: Commit screen
         working-directory: main/backtester
