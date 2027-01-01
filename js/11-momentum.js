@@ -3,7 +3,7 @@
 //   <ws>-live/data/mom_rank.json (scripts/mom_rank.py: the ranking, the suggested portfolio, MOM sizing),
 //   <ws>-live/data/mom_perf.json (scripts/mom_perf.py: the backtest statistics), <ws>-live/data/holdings_snapshot.json (the MCP pull of the last refresh).
 // Information only: nothing is placed and no other page, signal or guardrail reads these files.
-const momSt = { lt: 'overview', tab: 'universe', scen: 'pit', q: '', sector: 'all', sort: 'rank', dir: 1, show: 'all', hs: 'symbol', hd: 1 };
+const momSt = { lt: 'overview', tab: 'positions', scen: 'pit', q: '', sector: 'all', sort: 'rank', dir: 1, show: 'all', hs: 'symbol', hd: 1 };
 const momCache = {};
 const momInr = n => n == null ? '—' : '₹' + Math.round(n).toLocaleString('en-IN');
 const momSigned = n => n == null ? '—' : (n >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
@@ -89,7 +89,7 @@ async function momEnsure() {
 function momTab(t) { momSt.tab = t; momRender(); }
 function momRender() {
   const ws = momWs(), c = momCache[ws], root = document.getElementById('mom-root'); if (!root || !c) return;
-  const tabs = [['universe', 'Universe'], ['suggested', 'Suggested portfolio'], ['positions', 'Open positions'], ['performance', 'Performance']];
+  const tabs = [['positions', 'Open positions'], ['suggested', 'Suggested portfolio'], ['performance', 'Performance'], ['universe', 'Universe']];
   const hol = new Set(((c.hol || {}).holidays) || []), rb = momRb(hol);
   let body;
   if (!c.rank) body = '<div class="a2-pending"><b>No ranking file for ' + ndEsc(WORKSPACES[ws].label) + ' yet.</b><br>' + (ws === 'mc' ? 'Run python scripts/mom_rank.py --broker mc --rule roc to write ' + ndEsc(momUrl(ws, 'mom_rank_roc.json')) : 'Run /mom-rank to write ' + ndEsc(momUrl(ws, 'mom_rank.json'))) + '.</div>';
@@ -179,8 +179,8 @@ function momPositions(c, rb, hol) {
     + ((buys || sells) ? '<div style="overflow-x:auto"><table class="a2-t"><thead><tr><th class="txt">Action</th><th class="txt">Stock</th><th class="txt mom-nm">Name</th><th>Rank</th><th>' + (R.mode === 'roc' ? 'ROC 12m' : 'Avg RSI') + '</th><th>Last close</th><th>Qty</th><th title="Place buys as limit orders at CMP + 1% (0.05 tick)">Buy limit (CMP +1%)</th><th>Value</th><th class="txt">Already held</th></tr></thead><tbody>' + sells + buys + '</tbody></table></div>' : '<div class="a2-pending" style="margin:12px">No change: every holding is inside the top ' + rule.sell_below_rank + ' and the MOM portfolio is full.</div>') + '</section>';
   // same-universe holdings that are not MOM stock
   const inUni = H.map(h => SP[h.symbol] ? Object.assign({}, h, { qty: h.qty - SP[h.symbol].qty }) : h).filter(h => tb[h.symbol] && h.qty > 0 && (!held.includes(h.symbol) || SP[h.symbol]));
-  const oth = inUni.length ? '<section class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">Other holdings in this universe</div><div class="d2-hint">Not counted in the MOM portfolio (swing positions or other): shown with today\'s rank for reference. They keep their own rules; the momentum rank never sells them.</div></div></div><div style="overflow:auto;max-height:420px"><table class="a2-t mom-sticky"><thead><tr><th class="txt">Stock</th><th class="txt">Sector</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>P&amp;L %</th><th>Rank</th><th>' + (R.mode === 'roc' ? 'ROC 12m' : 'Avg RSI') + '</th></tr></thead><tbody>'
-    + inUni.map(h => { const t = tb[h.symbol], plp = h.avg_cost ? 100 * (t.close / h.avg_cost - 1) : null; return '<tr style="opacity:.85"><td class="txt"><b class="stk">' + ndEsc(h.symbol) + '</b>' + momWatch(t) + '</td><td class="txt">' + ndEsc(t.sector) + '</td><td>' + h.qty + '</td><td>' + (h.avg_cost || 0).toLocaleString('en-IN') + '</td><td>' + t.close.toLocaleString('en-IN') + '</td><td style="' + momCol(plp) + '">' + momPct(plp) + '</td><td>' + (t.rank == null ? '–' : t.rank) + '</td><td>' + t.score.toFixed(1) + (R.mode === 'roc' ? '%' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>' : '';
+  const oth = inUni.length ? '<section class="d2-panel"><div class="d2-panel-head"><div><div class="d2-title">Other holdings in this universe</div><div class="d2-hint">Not counted in the MOM portfolio (swing positions or other): shown with today\'s rank for reference. They keep their own rules; the momentum rank never sells them.</div></div></div><div style="overflow:auto;max-height:420px" tabindex="0" role="region" aria-label="Other holdings in this universe, scrollable"><table class="a2-t mom-sticky"><thead><tr><th class="txt">Stock</th><th class="txt">Sector</th><th>Qty</th><th>Avg cost</th><th>CMP</th><th>P&amp;L %</th><th>Rank</th><th>' + (R.mode === 'roc' ? 'ROC 12m' : 'Avg RSI') + '</th></tr></thead><tbody>'
+    + inUni.map(h => { const t = tb[h.symbol], plp = h.avg_cost ? 100 * (t.close / h.avg_cost - 1) : null; return '<tr><td class="txt"><b class="stk">' + ndEsc(h.symbol) + '</b>' + momWatch(t) + '</td><td class="txt">' + ndEsc(t.sector) + '</td><td>' + h.qty + '</td><td>' + (h.avg_cost || 0).toLocaleString('en-IN') + '</td><td>' + t.close.toLocaleString('en-IN') + '</td><td style="' + momCol(plp) + '">' + momPct(plp) + '</td><td>' + (t.rank == null ? '–' : t.rank) + '</td><td>' + t.score.toFixed(1) + (R.mode === 'roc' ? '%' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>' : '';
   // Deploy fresh money (user 2026-12-29): the undeployed deposit split equally in rupees over every stock in the book after the sells and buys
   const DP = R.deploy, dpl = DP && DP.pending_rs > 0 ? '<section class="d2-panel" style="margin-bottom:13px"><div class="d2-panel-head"><div><div class="d2-title">Deploy fresh money · ' + momInr(DP.pending_rs) + '</div><div class="d2-hint">'
     + (DP.rows.length ? 'Split equally across the ' + DP.rows.length + ' stocks in the book after the sells and buys above: ' + momInr(DP.each_rs) + ' each, whole shares. Winners stay bigger; stocks being sold get nothing. For a new buy, add this to its buy quantity above. After you place the orders run <code>python scripts/mom_rank.py --broker ' + momWs() + ' --deposit-done</code>. Left over: ' + momInr(DP.leftover_rs) + '.'
@@ -433,6 +433,19 @@ setTimeout(() => { try { momNavInit(); } catch (e) {} }, 800);
 
 // Momentum portfolio strip on the ND / AZ Dashboard (user 2026-12-31): the MOM portfolio\'s own value, return, realised and open profit, invested and the next rebalance,
 // from the same files as the Momentum tab's Live tracking (mom_rank.json MOM portfolio + positions, mom_ledger.json, mom_live_prices.json); an empty MOM portfolio shows its starting capital
+// The eight live-performance KPIs of one MOM portfolio (user 2026-12-31): used by the ND / AZ Dashboard strip and by the MC Dashboard
+function momStripKpis(c, ws) {
+  const R = c.rank, sl = R.sleeve || {}, SP = R.sleeve_positions || {}, tb = {}; (R.table || []).forEach(r => tb[r.symbol] = r);
+  const LG = c.ledger || { deposits: [], closed: [] }, base = sl.base || sl.capital || 0;
+  const dep = (LG.deposits || []).reduce((a, d) => a + d.amount, 0) || base, real = (LG.closed || []).reduce((a, x) => a + (x.pnl || 0), 0);
+  let inv = 0, val = 0; Object.keys(SP).forEach(s => { const p = SP[s], px = momPx(c, s, tb[s]); inv += (p.avg_cost || 0) * p.qty; val += (px != null ? px : p.avg_cost || 0) * p.qty; });
+  const open = val - inv, tot = val + dep + real - inv, profit = tot - dep, n = Object.keys(SP).length, rb = momRb(new Set(((c.hol || {}).holidays) || []));
+  const kpi = (l, v, sub, st, tip) => '<div class="d2-kpi"' + (tip ? ' title="' + tip + '"' : '') + '><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
+  return kpi('MOM value', momCr(tot), 'Start ' + momCr(dep) + ' + P&amp;L') + kpi('Return', momPct(dep ? 100 * profit / dep : null, 2), 'On money put in', momCol(profit))
+    + kpi('Return on invested', inv ? momPct(100 * open / inv, 2) : '—', inv ? 'Open profit on cost' : 'Nothing held yet', momCol(open)) + kpi('Realised P&amp;L', momSigned(real), (LG.closed || []).length + ' closed trades', momCol(real))
+    + kpi('Unrealised MTM', momSigned(open), 'Open book', momCol(open)) + kpi('Total P&amp;L', momSigned(profit), 'Realised + unrealised', momCol(profit))
+    + kpi('Invested', inv ? momCr(inv) : '₹0', n + ' open positions', '', 'Cost of the MOM shares held') + kpi('Next rebalance', momDay(rb.last), (sl.positions || 20) + ' positions at ' + (sl.slot_pct || 5) + '% each');
+}
 async function momDashStrip() {
   const wrap = document.getElementById('d2-mom-wrap'), el = document.getElementById('d2-mom-kpis'); if (!wrap || !el) return;
   const ws = WS.id, on = ws === 'nd' || ws === 'az';
@@ -440,16 +453,7 @@ async function momDashStrip() {
   wrap.style.display = on ? '' : 'none'; if (!on) return;
   const tt = document.getElementById('d2-mom-title'); if (tt) tt.innerHTML = 'Momentum portfolio <b>' + ws.toUpperCase() + 'MI</b>';
   const c = await momLoad(ws); if (WS.id !== ws || !c.rank) { if (!c.rank) wrap.style.display = 'none'; return; }
-  const R = c.rank, sl = R.sleeve || {}, SP = R.sleeve_positions || {}, tb = {}; (R.table || []).forEach(r => tb[r.symbol] = r);
-  const LG = c.ledger || { deposits: [], closed: [] }, base = sl.base || sl.capital || 0;
-  const dep = (LG.deposits || []).reduce((a, d) => a + d.amount, 0) || base, real = (LG.closed || []).reduce((a, x) => a + (x.pnl || 0), 0);
-  let inv = 0, val = 0; Object.keys(SP).forEach(s => { const p = SP[s], px = momPx(c, s, tb[s]); inv += (p.avg_cost || 0) * p.qty; val += (px != null ? px : p.avg_cost || 0) * p.qty; });
-  const open = val - inv, tot = val + dep + real - inv, profit = tot - dep, n = Object.keys(SP).length, rb = momRb(new Set(((c.hol || {}).holidays) || []));
-  const kpi = (l, v, sub, st, tip) => '<div class="d2-kpi"' + (tip ? ' title="' + tip + '"' : '') + '><div class="d2-label">' + l + '</div><div class="d2-value" style="' + (st || '') + '">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
-  el.innerHTML = kpi('MOM value', momCr(tot), 'Start ' + momCr(dep) + ' + P&amp;L') + kpi('Return', momPct(dep ? 100 * profit / dep : null, 2), 'On money put in', momCol(profit))
-    + kpi('Return on invested', inv ? momPct(100 * open / inv, 2) : '—', inv ? 'Open profit on cost' : 'Nothing held yet', momCol(open)) + kpi('Realised P&amp;L', momSigned(real), (LG.closed || []).length + ' closed trades', momCol(real))
-    + kpi('Unrealised MTM', momSigned(open), 'Open book', momCol(open)) + kpi('Total P&amp;L', momSigned(profit), 'Realised + unrealised', momCol(profit))
-    + kpi('Invested', inv ? momCr(inv) : '₹0', n + ' open positions', '', 'Cost of the MOM shares held') + kpi('Next rebalance', momDay(rb.last), (sl.positions || 20) + ' positions at ' + (sl.slot_pct || 5) + '% each');
+  el.innerHTML = momStripKpis(c);
   momEquity(ws, 'd2-mom-curve').catch(e => console.error('equity curve', e));
 }
 

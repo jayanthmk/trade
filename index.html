@@ -1086,8 +1086,12 @@ tr.cc-det td { background:var(--surface2); white-space:normal !important; paddin
 .mh-ar { display:inline-block; min-width:9px; font-size:9px; color:var(--accent); }
 .mh-t td { padding:11px 12px; border-bottom:1px solid var(--border); border-right:1px solid color-mix(in srgb, var(--border) 55%, transparent); background:var(--surface); font-size:var(--fs-md); }
 .mh-t tbody tr:last-child td { border-bottom:0; }
+.mh-t { --mh-red:#a3202f; --mh-green:#08694a; }
+[data-theme="dark"] .mh-t { --mh-red:#ff8d97; --mh-green:#3ecf9a; }
+.mh-t td[style*="var(--red)"], .mh-t td [style*="var(--red)"] { color:var(--mh-red) !important; }
+.mh-t td[style*="var(--green)"], .mh-t td [style*="var(--green)"] { color:var(--mh-green) !important; }
 .mh-t tbody tr.mh-up td { background:color-mix(in srgb, var(--green) 13%, var(--surface)); }
-.mh-t tbody tr.mh-slip td { background:color-mix(in srgb, #ffe14d 17%, var(--surface)); }
+.mh-t tbody tr.mh-slip td { background:color-mix(in srgb, #ffe14d 15%, var(--surface)); }
 .mh-t tbody tr.mh-out td { background:color-mix(in srgb, var(--red) 15%, var(--surface)); }
 .mh-t tbody tr:hover td { filter:brightness(.96); }
 .mh-t td .stk { font-size:var(--fs-md); }
@@ -4494,14 +4498,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=04b644ac"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=d0c2acaa"></script>
-<script src="js/05-ic-mc-wheel.js?v=77b4fbd4"></script>
+<script src="js/04-dashboard.js?v=08ed8e42"></script>
+<script src="js/05-ic-mc-wheel.js?v=3b98cb7f"></script>
 <script src="js/06-options.js?v=45ffbbcf"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
-<script src="js/10-today.js?v=2629113c"></script>
-<script src="js/11-momentum.js?v=5910812f"></script>
+<script src="js/10-today.js?v=82613a41"></script>
+<script src="js/11-momentum.js?v=1276160b"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=19a5ad4d"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>

@@ -41,12 +41,9 @@ async function mcRender() {
   if (!R) { root.innerHTML = ''; if (asof) asof.textContent = 'No ranking yet'; return; }
   const sl = R.sleeve || {}, rule = R.rule || {}, kpi = (l, v, sub) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value">' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';
   if (asof) asof.textContent = 'Ranked ' + ndFmtDate(R.as_of) + (R.week_end ? ' (week-end)' : ' (interim look)') + ' · ' + wsAgo(R.generated_at);
-  root.innerHTML = '<div class="d2-kpis">'
-    + kpi('Universe', (R.universe_size || 0).toLocaleString('en-IN'), 'NSE, market cap ₹' + (rule.min_mcap_cr || 1000).toLocaleString('en-IN') + ' Cr and above')
-    + kpi('Ranked', (R.ranked || 0).toLocaleString('en-IN'), (R.tradable || 0).toLocaleString('en-IN') + ' pass ₹' + (rule.min_traded_cr || 1) + ' Cr a day')
-    + kpi('MOM value', momCr(sl.capital || 0), 'slot ' + momInr(sl.slot_rs || 0) + ' (5%)')
-    + kpi('Holdings', (R.held || []).length + ' of ' + (sl.positions || 20), 'sell below rank ' + (rule.sell_below_rank || 40))
-    + '</div><div id="mc-curve" style="margin:12px 0"></div><div style="margin:12px 0;font-size:12.5px;opacity:.8">Weekly 12-month ROC: rank on Thursday\'s close, orders for Friday\'s open. The full ranking, positions and performance are on the Momentum Investing tab. Information only.</div>';
+  root.innerHTML = '<div class="d2-strip-title">Momentum portfolio <b>MCMI</b></div><section class="d2-kpis d2-kpis8" id="mc-mom-kpis" aria-label="Momentum portfolio snapshot"></section>'
+    + '<div id="mc-curve" style="margin:12px 0"></div><div style="margin:12px 0;font-size:12.5px;opacity:.8">Weekly 12-month ROC: rank on Thursday\'s close, orders for Friday\'s open. The full ranking, positions and performance are on the Momentum Investing tab. Information only.</div>';
+  if (typeof momStripKpis === 'function') momLoad('mc').then(c => { const e = document.getElementById('mc-mom-kpis'); if (e && c.rank) e.innerHTML = momStripKpis(c, 'mc'); }).catch(e => console.error('mc strip', e));
   if (typeof momEquity === 'function') momEquity('mc', 'mc-curve').catch(e => console.error('equity curve', e));
 }
 function mcChartSvg(sym, b) {

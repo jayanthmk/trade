@@ -416,6 +416,13 @@ function d2Go(page, tab) {
 function d2ToggleActions() {
   const b = document.getElementById('d2-act-body'), c = document.getElementById('d2-act-chev'); if (!b) return;
   const open = b.style.display === 'none'; b.style.display = open ? '' : 'none'; if (c) c.textContent = open ? '▾' : '▸';
+  window._d2ActUser = true;   // the user's own toggle wins over the automatic rule until the page is reloaded
+}
+// Today box (user 2026-12-31): closed when nothing is due, open as soon as any row has an action
+function d2ActAuto(s) {
+  const b = document.getElementById('d2-act-body'), c = document.getElementById('d2-act-chev'); if (!b || window._d2ActUser) return;
+  const any = [s.exit, s.mom, s.hasCC ? s.opt : 0, s.hasCC ? s.shx : 0, s.hasCC ? s.shr : 0].some(n => +n > 0);
+  b.style.display = any ? '' : 'none'; if (c) c.textContent = any ? '▾' : '▸';
 }
 // one-line header for the collapsed "At the next open" panel: counts per action so you can decide whether to expand
 function d2ActSummary() {
@@ -425,6 +432,7 @@ function d2ActSummary() {
   if (s.mom != null) parts.push(part('MI orders', s.mom));   // Entries and Add-ons dropped 2026-12-31 (user): both are off, their rows are gone from the panel
   if (s.hasCC) parts.push(part('OP / WH', s.opt, s.optNote), part('IS sell', s.shx), part('IS buy', s.shr));
   el.innerHTML = parts.join(' · ');
+  d2ActAuto(s);
 }
 function d2RenderActions(d) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };

@@ -48,7 +48,14 @@ const todayRow = (lab, sub, chips, st) => `<div class="d2-act-row"><div class="d
 function todayPanel(id, rows, total, extra) {
   const el = document.getElementById(id); if (!el) return;
   el.style.display = '';
-  el.innerHTML = `<div class="d2-panel-head"><div><div class="d2-title">Today</div><div class="d2-hint">${total ? total + ' to act on' : 'Nothing to act on'}${extra ? ' · ' + extra : ''}</div></div><span class="d2-pill">${total ? total + ' open' : 'clear'}</span></div>` + rows.join('');
+  const U = window._todayUser = window._todayUser || {}, open = id in U ? U[id] : total > 0;   // closed when nothing is due, open when any row has an action (user 2026-12-31); a manual toggle wins until reload
+  el.innerHTML = `<div class="d2-panel-head" style="cursor:pointer" onclick="todayToggle('${id}')" role="button" tabindex="0" aria-expanded="${open}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();todayToggle('${id}')}"><div><div class="d2-title"><span class="today-chev" style="display:inline-block;width:14px;color:var(--text-muted)">${open ? '▾' : '▸'}</span>Today</div><div class="d2-hint">${total ? total + ' to act on' : 'Nothing to act on'}${extra ? ' · ' + extra : ''}</div></div><span class="d2-pill">${total ? total + ' open' : 'clear'}</span></div><div class="today-body"${open ? '' : ' style="display:none"'}>` + rows.join('') + '</div>';
+}
+function todayToggle(id) {
+  const el = document.getElementById(id), b = el && el.querySelector('.today-body'), h = el && el.querySelector('.d2-panel-head'); if (!b) return;
+  const open = b.style.display === 'none'; b.style.display = open ? '' : 'none';
+  const ch = el.querySelector('.today-chev'); if (ch) ch.textContent = open ? '▾' : '▸'; if (h) h.setAttribute('aria-expanded', open);
+  (window._todayUser = window._todayUser || {})[id] = open;
 }
 // ND / AZ momentum row (user 2026-12-31): the monthly rank rule's sells (rank below 40) and buys from <ws>-live/data/mom_rank.json, shown inside the last 6 days before the month's last trading day
 async function todayMom() {
