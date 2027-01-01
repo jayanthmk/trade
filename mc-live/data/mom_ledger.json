@@ -10,6 +10,7 @@
    "sell": [],
    "buy": [
     "BLISSGVS",
+    "BAFNAPH",
     "NRL",
     "MENONBE",
     "INDSWFTLAB",
@@ -27,94 +28,93 @@
     "MBAPL",
     "KRISHANA",
     "DEEDEV",
-    "AERPACE",
-    "ZIMLAB"
+    "AERPACE"
    ],
    "ranks": {
     "BLISSGVS": {
      "rank": 1,
      "score": 340.0
     },
-    "NRL": {
+    "BAFNAPH": {
      "rank": 2,
+     "score": 337.6
+    },
+    "NRL": {
+     "rank": 3,
      "score": 272.5
     },
     "MENONBE": {
-     "rank": 3,
+     "rank": 4,
      "score": 240.2
     },
     "INDSWFTLAB": {
-     "rank": 4,
+     "rank": 5,
      "score": 234.9
     },
     "TBZ": {
-     "rank": 5,
+     "rank": 6,
      "score": 229.9
     },
     "SCPL": {
-     "rank": 6,
+     "rank": 7,
      "score": 222.9
     },
     "KAPSTON": {
-     "rank": 7,
+     "rank": 8,
      "score": 194.5
     },
     "YASHHV": {
-     "rank": 8,
+     "rank": 9,
      "score": 178.4
     },
     "SBCL": {
-     "rank": 9,
+     "rank": 10,
      "score": 165.0
     },
     "RAYMOND": {
-     "rank": 10,
+     "rank": 11,
      "score": 163.0
     },
     "SPORTKING": {
-     "rank": 11,
+     "rank": 12,
      "score": 159.3
     },
     "AEROFLEX": {
-     "rank": 12,
+     "rank": 13,
      "score": 158.9
     },
     "BODALCHEM": {
-     "rank": 13,
+     "rank": 14,
      "score": 148.9
     },
     "SSWL": {
-     "rank": 14,
+     "rank": 15,
      "score": 145.4
     },
     "ROSSTECH": {
-     "rank": 15,
+     "rank": 16,
      "score": 144.1
     },
     "MBAPL": {
-     "rank": 16,
+     "rank": 17,
      "score": 142.8
     },
     "KRISHANA": {
-     "rank": 17,
+     "rank": 18,
      "score": 140.7
     },
     "DEEDEV": {
-     "rank": 18,
+     "rank": 19,
      "score": 137.8
     },
     "AERPACE": {
-     "rank": 19,
-     "score": 133.3
-    },
-    "ZIMLAB": {
      "rank": 20,
-     "score": 132.2
+     "score": 133.3
     }
    },
    "slot_rs": 10000,
    "equity": 200000
   }
  ],
- "updated": "2027-01-01T10:18:20+05:30"
+ "updated": "2027-01-01T10:23:08+05:30"
 }

@@ -24,3 +24,18 @@ if reg:
 fl = M.common_flags("RELIANCE", 5.0, 1e6, 1.0, 20000, {"date": "2026-12-31", "series": {}}, {"asm": {}, "gsm": {}}, False, None, "")
 assert fl == ["no NSE trade on 2026-12-31"], "an NSE stock keeps the NSE checks"
 print("bse path: ok")
+
+# zero-volume base date (user 2026-12-31): the row carries base_vol, 0 means the base close is a stale quote
+import numpy as np
+idx = pd.bdate_range("2025-06-02", "2026-12-31")
+def mk(base_vol):
+    d = pd.DataFrame({"Close": 100.0 + np.arange(len(idx)) * 0.1, "Volume": 1000}, index=idx)
+    r, _ = None, None
+    f = tmp / "t.parquet"
+    base = pd.Timestamp("2026-12-31") - pd.DateOffset(years=1)
+    d.loc[d.index <= base, "Volume"] = base_vol
+    d.to_parquet(f)
+    return M.score_roc(f, pd.Timestamp("2026-12-31"))[0]
+assert mk(0)["base_vol"] == 0, "no volume on the base date is reported as 0"
+assert mk(1000)["base_vol"] == 1000, "a traded base date is not flagged"
+print("base-volume flag: ok")

@@ -639,7 +639,8 @@ def score_roc(f, as_of):
         return None, f"no close within {ROC_RULE['base_tolerance_days']} days of the same date a year earlier (price file has a gap)"
     return {"roc": float(c.iloc[-1] / b[1] - 1) * 100, "close": float(c.iloc[-1]), "last": str(c.index[-1].date()), "base_date": str(b[0].date()), "base_close": float(b[1]),
             "tv_cr": float(tv.median() / 1e7) if len(tv) else 0.0,
-            "med_vol": float(d["Volume"].dropna().tail(60).median()) if len(d) else 0.0}, (f"{blanked} bad-move close(s) blanked" if blanked else None)
+            "med_vol": float(d["Volume"].dropna().tail(60).median()) if len(d) else 0.0,
+            "base_vol": float(d["Volume"].get(b[0], np.nan))}, (f"{blanked} bad-move close(s) blanked" if blanked else None)
 
 
 MOVE_FLAG_PCT = 40.0            # a one-day move beyond this, inside the 12-month window, on a held or top-40 stock is flagged (report only, user 2026-12-30)
@@ -851,6 +852,8 @@ def run_roc(raw, as_of_arg):
             r = rows[s]
             cs = pd.read_parquet(price_file(raw, s), columns=["Close"])["Close"].dropna(); cs = cs[cs.index <= as_of]; cs = cs[cs.index > as_of - pd.DateOffset(years=1)]
             fl = common_flags(s, r["tv_cr"], r.get("med_vol", 0), ROC_RULE["min_traded_cr"], ROC_RULE["min_median_volume"], series, surv, stale, cs, "last 12 months")
+            if r.get("base_vol") == 0:       # the base-date close is a stale quote: nothing traded that day, so the 12-month ROC compares against a price nobody paid (user 2026-12-31: LORDSMARK)
+                fl.append(f"BASE STALE: no volume on the base date {r['base_date']} (close Rs {r['base_close']:,.2f} is a stale quote), ROC unreliable")
             c = caps.get(s)
             fl.append("CAP unknown" if c is None else f"CAP Rs {c:,.0f} Cr" if c < ROC_RULE["min_mcap_cr"] else "")
             if s in watch:
