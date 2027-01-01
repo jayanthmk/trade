@@ -153,8 +153,8 @@
    "entry_rank_date": "2026-12-31"
   },
   "SHAILY": {
-   "qty": 1,
-   "avg_cost": 3451.9,
+   "qty": 2,
+   "avg_cost": 3626.45,
    "date": "2027-01-01",
    "entry_rank": 20,
    "entry_score": 56.82,
@@ -183,5 +183,5 @@
   "SHAILY",
   "WELSPUNLIV"
  ],
- "updated": "2027-01-01T14:33:28+05:30"
+ "updated": "2027-01-01T14:35:57+05:30"
 }
