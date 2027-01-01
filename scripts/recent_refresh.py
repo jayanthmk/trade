@@ -4,7 +4,7 @@
 
 Prints one line and exits 10 when the latest refresh stamp is younger than --hours (the skill then asks the user), 0 when it is older or unknown.
 Exits 11 when NOTHING NEW CAN HAVE ARRIVED (user, 2026-12-07: 'if I ask refresh az and nd where there are no further updates, say end of day before market open, then you need to prompt me'): the market is closed now (outside Mon-Fri 09:15-15:30 IST) and the last refresh stamp is already after the close (15:45 IST) of the latest completed weekday session, so no new session and no trading has happened since. 11 wins over 10. Exchange holidays come from market-data/nse_holidays.json (a holiday missing from that file is treated as a session).
-The stamp is the newest of the broker's own holdings / positions pull, signals build and live-price pull (all in that broker's folder, nothing shared).
+The stamp is the newest of the broker's own holdings pull and live-price pull (ND, AZ: broker pulls only; IC has no broker and uses its signals build) (all in that broker's folder, nothing shared).
 Read-only.
 """
 import argparse
@@ -17,8 +17,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IST = timezone(timedelta(hours=5, minutes=30))
 FILES = {
-    "nd": [("nd-live/data/holdings_snapshot.json", "fetched_at"), ("nd-live/nd_live_signals.json", "generated_at"), ("nd-live/data/cc_live_prices.json", "fetched_at")],
-    "az": [("az-live/data/holdings_snapshot.json", "fetched_at"), ("az-live/az_live_signals.json", "generated_at"), ("az-live/data/cc_live_prices.json", "fetched_at")],
+    # ND and AZ: broker pulls only (user 2027-01-01). The signals files are rewritten by the momentum_refresh job with no broker login, so they no longer count as a refresh:
+    # with them in the list a job run after the close made the gate say "refreshed, nothing new" while holdings and option prices were still from before the close.
+    "nd": [("nd-live/data/holdings_snapshot.json", "fetched_at"), ("nd-live/data/cc_live_prices.json", "fetched_at")],
+    "az": [("az-live/data/holdings_snapshot.json", "fetched_at"), ("az-live/data/cc_live_prices.json", "fetched_at")],
     "ic": [("ic-live/ic_live_signals.json", "generated_at"), ("ic-live/covered_call_signals.json", "generated_at")],
 }
 
