@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T13:24:14+05:30",
+ "generated_at": "2027-01-01T14:47:37+05:30",
  "broker": "az",
  "universe": "Nifty F&O (2027-01)",
  "universe_size": 224,
@@ -25,9 +25,10 @@
   "min_traded_cr": 1.0,
   "liquidity": "after ranking, skip a stock under Rs 1 Cr a day (60-session median traded value); ranks and the sell-below-40 test count liquid stocks only"
  },
- "holdings_file_found": false,
+ "holdings_file_found": true,
  "held": [
   "ACUTAAS",
+  "ANANDRATHI",
   "APOLLOHOSP",
   "AUROPHARMA",
   "BOSCHLTD",
@@ -42,8 +43,10 @@
   "MCX",
   "MOTILALOFS",
   "NAVINFLUOR",
+  "NYKAA",
   "PHOENIXLTD",
-  "SONACOMS"
+  "SONACOMS",
+  "SUNPHARMA"
  ],
  "sleeve_positions": {
   "DIVISLAB": {
@@ -181,192 +184,136 @@
    "entry_rank": 20,
    "entry_score": 56.21,
    "entry_rank_date": "2026-12-31"
+  },
+  "ANANDRATHI": {
+   "qty": 9,
+   "avg_cost": 2222.0,
+   "date": "2027-01-01",
+   "entry_rank": 3,
+   "entry_score": 61.42,
+   "entry_rank_date": "2026-12-31"
+  },
+  "NYKAA": {
+   "qty": 60,
+   "avg_cost": 336.75,
+   "date": "2027-01-01",
+   "entry_rank": 17,
+   "entry_score": 56.75,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SUNPHARMA": {
+   "qty": 10,
+   "avg_cost": 1967.0,
+   "date": "2027-01-01",
+   "entry_rank": 18,
+   "entry_score": 56.7,
+   "entry_rank_date": "2026-12-31"
   }
  },
- "buy": [
+ "buy": [],
+ "sell": [],
+ "keep": [
   {
-   "symbol": "DIVISLAB",
-   "rank": 1,
-   "score": 65.17,
-   "close": 13080.0,
-   "limit": 13210.8,
-   "qty": 1,
-   "watch": null
-  },
-  {
-   "symbol": "GLENMARK",
-   "rank": 2,
-   "score": 61.67,
-   "close": 3361.3,
-   "limit": 3394.9,
-   "qty": 2,
+   "symbol": "ACUTAAS",
+   "rank": 11,
    "watch": null
   },
   {
    "symbol": "ANANDRATHI",
    "rank": 3,
-   "score": 61.42,
-   "close": 2490.0,
-   "limit": 2514.9,
-   "qty": 4,
-   "watch": null
-  },
-  {
-   "symbol": "LAURUSLABS",
-   "rank": 4,
-   "score": 60.79,
-   "close": 2687.0,
-   "limit": 2713.85,
-   "qty": 3,
-   "watch": "LT-ASM stage 1"
-  },
-  {
-   "symbol": "SONACOMS",
-   "rank": 5,
-   "score": 60.52,
-   "close": 1034.0,
-   "limit": 1044.35,
-   "qty": 9,
-   "watch": null
-  },
-  {
-   "symbol": "FORCEMOT",
-   "rank": 6,
-   "score": 60.3,
-   "close": 27200.0,
-   "limit": 27472.0,
-   "qty": 1,
-   "watch": null
-  },
-  {
-   "symbol": "NAVINFLUOR",
-   "rank": 7,
-   "score": 59.12,
-   "close": 11193.0,
-   "limit": 11304.95,
-   "qty": 1,
-   "watch": null
-  },
-  {
-   "symbol": "ETERNAL",
-   "rank": 8,
-   "score": 59.03,
-   "close": 417.0,
-   "limit": 421.15,
-   "qty": 23,
-   "watch": null
-  },
-  {
-   "symbol": "MOTILALOFS",
-   "rank": 9,
-   "score": 58.39,
-   "close": 1352.0,
-   "limit": 1365.5,
-   "qty": 7,
-   "watch": null
-  },
-  {
-   "symbol": "KOTAKBANK",
-   "rank": 10,
-   "score": 57.61,
-   "close": 521.7,
-   "limit": 526.9,
-   "qty": 19,
-   "watch": null
-  },
-  {
-   "symbol": "ACUTAAS",
-   "rank": 11,
-   "score": 57.56,
-   "close": 4255.0,
-   "limit": 4297.55,
-   "qty": 2,
-   "watch": null
-  },
-  {
-   "symbol": "AUROPHARMA",
-   "rank": 12,
-   "score": 57.22,
-   "close": 1922.6,
-   "limit": 1941.85,
-   "qty": 5,
-   "watch": null
-  },
-  {
-   "symbol": "INDHOTEL",
-   "rank": 13,
-   "score": 57.11,
-   "close": 925.3,
-   "limit": 934.55,
-   "qty": 10,
-   "watch": null
-  },
-  {
-   "symbol": "COFORGE",
-   "rank": 14,
-   "score": 57.03,
-   "close": 2290.0,
-   "limit": 2312.9,
-   "qty": 4,
-   "watch": null
-  },
-  {
-   "symbol": "PHOENIXLTD",
-   "rank": 15,
-   "score": 56.99,
-   "close": 2414.5,
-   "limit": 2438.65,
-   "qty": 4,
-   "watch": null
-  },
-  {
-   "symbol": "BOSCHLTD",
-   "rank": 16,
-   "score": 56.84,
-   "close": 2855.0,
-   "limit": 2883.55,
-   "qty": 3,
-   "watch": null
-  },
-  {
-   "symbol": "NYKAA",
-   "rank": 17,
-   "score": 56.75,
-   "close": 385.6,
-   "limit": 389.45,
-   "qty": 25,
-   "watch": null
-  },
-  {
-   "symbol": "SUNPHARMA",
-   "rank": 18,
-   "score": 56.7,
-   "close": 2136.0,
-   "limit": 2157.35,
-   "qty": 4,
    "watch": null
   },
   {
    "symbol": "APOLLOHOSP",
    "rank": 19,
-   "score": 56.23,
-   "close": 9618.0,
-   "limit": 9714.2,
-   "qty": 1,
    "watch": null
+  },
+  {
+   "symbol": "AUROPHARMA",
+   "rank": 12,
+   "watch": null
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "rank": 16,
+   "watch": null
+  },
+  {
+   "symbol": "COFORGE",
+   "rank": 14,
+   "watch": null
+  },
+  {
+   "symbol": "DIVISLAB",
+   "rank": 1,
+   "watch": null
+  },
+  {
+   "symbol": "ETERNAL",
+   "rank": 8,
+   "watch": null
+  },
+  {
+   "symbol": "FORCEMOT",
+   "rank": 6,
+   "watch": null
+  },
+  {
+   "symbol": "GLENMARK",
+   "rank": 2,
+   "watch": null
+  },
+  {
+   "symbol": "INDHOTEL",
+   "rank": 13,
+   "watch": null
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "rank": 10,
+   "watch": null
+  },
+  {
+   "symbol": "LAURUSLABS",
+   "rank": 4,
+   "watch": "LT-ASM stage 1"
   },
   {
    "symbol": "MCX",
    "rank": 20,
-   "score": 56.21,
-   "close": 3908.5,
-   "limit": 3947.6,
-   "qty": 2,
+   "watch": null
+  },
+  {
+   "symbol": "MOTILALOFS",
+   "rank": 9,
+   "watch": null
+  },
+  {
+   "symbol": "NAVINFLUOR",
+   "rank": 7,
+   "watch": null
+  },
+  {
+   "symbol": "NYKAA",
+   "rank": 17,
+   "watch": null
+  },
+  {
+   "symbol": "PHOENIXLTD",
+   "rank": 15,
+   "watch": null
+  },
+  {
+   "symbol": "SONACOMS",
+   "rank": 5,
+   "watch": null
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "rank": 18,
    "watch": null
   }
  ],
- "sell": [],
- "keep": [],
  "top": [
   {
    "symbol": "DIVISLAB",
@@ -379,7 +326,7 @@
    "tv_cr": 648.49,
    "rank_all": 1,
    "rank": 1,
-   "held": false
+   "held": true
   },
   {
    "symbol": "GLENMARK",
@@ -392,7 +339,7 @@
    "tv_cr": 185.87,
    "rank_all": 2,
    "rank": 2,
-   "held": false
+   "held": true
   },
   {
    "symbol": "ANANDRATHI",
@@ -405,7 +352,7 @@
    "tv_cr": 58.86,
    "rank_all": 3,
    "rank": 3,
-   "held": false
+   "held": true
   },
   {
    "symbol": "LAURUSLABS",
@@ -418,7 +365,7 @@
    "tv_cr": 490.07,
    "rank_all": 4,
    "rank": 4,
-   "held": false
+   "held": true
   },
   {
    "symbol": "SONACOMS",
@@ -431,7 +378,7 @@
    "tv_cr": 161.64,
    "rank_all": 5,
    "rank": 5,
-   "held": false
+   "held": true
   },
   {
    "symbol": "FORCEMOT",
@@ -444,7 +391,7 @@
    "tv_cr": 174.27,
    "rank_all": 6,
    "rank": 6,
-   "held": false
+   "held": true
   },
   {
    "symbol": "NAVINFLUOR",
@@ -457,7 +404,7 @@
    "tv_cr": 170.1,
    "rank_all": 7,
    "rank": 7,
-   "held": false
+   "held": true
   },
   {
    "symbol": "ETERNAL",
@@ -470,7 +417,7 @@
    "tv_cr": 778.86,
    "rank_all": 8,
    "rank": 8,
-   "held": false
+   "held": true
   },
   {
    "symbol": "MOTILALOFS",
@@ -483,7 +430,7 @@
    "tv_cr": 127.06,
    "rank_all": 9,
    "rank": 9,
-   "held": false
+   "held": true
   },
   {
    "symbol": "KOTAKBANK",
@@ -496,7 +443,7 @@
    "tv_cr": 799.16,
    "rank_all": 10,
    "rank": 10,
-   "held": false
+   "held": true
   },
   {
    "symbol": "ACUTAAS",
@@ -509,7 +456,7 @@
    "tv_cr": 157.93,
    "rank_all": 11,
    "rank": 11,
-   "held": false
+   "held": true
   },
   {
    "symbol": "AUROPHARMA",
@@ -522,7 +469,7 @@
    "tv_cr": 187.37,
    "rank_all": 12,
    "rank": 12,
-   "held": false
+   "held": true
   },
   {
    "symbol": "INDHOTEL",
@@ -535,7 +482,7 @@
    "tv_cr": 317.15,
    "rank_all": 13,
    "rank": 13,
-   "held": false
+   "held": true
   },
   {
    "symbol": "COFORGE",
@@ -548,7 +495,7 @@
    "tv_cr": 431.66,
    "rank_all": 14,
    "rank": 14,
-   "held": false
+   "held": true
   },
   {
    "symbol": "PHOENIXLTD",
@@ -561,7 +508,7 @@
    "tv_cr": 110.72,
    "rank_all": 15,
    "rank": 15,
-   "held": false
+   "held": true
   },
   {
    "symbol": "BOSCHLTD",
@@ -574,7 +521,7 @@
    "tv_cr": 155.64,
    "rank_all": 16,
    "rank": 16,
-   "held": false
+   "held": true
   },
   {
    "symbol": "NYKAA",
@@ -587,7 +534,7 @@
    "tv_cr": 152.93,
    "rank_all": 17,
    "rank": 17,
-   "held": false
+   "held": true
   },
   {
    "symbol": "SUNPHARMA",
@@ -600,7 +547,7 @@
    "tv_cr": 354.15,
    "rank_all": 18,
    "rank": 18,
-   "held": false
+   "held": true
   },
   {
    "symbol": "APOLLOHOSP",
@@ -613,7 +560,7 @@
    "tv_cr": 369.63,
    "rank_all": 19,
    "rank": 19,
-   "held": false
+   "held": true
   },
   {
    "symbol": "MCX",
@@ -626,7 +573,7 @@
    "tv_cr": 721.42,
    "rank_all": 20,
    "rank": 20,
-   "held": false
+   "held": true
   },
   {
    "symbol": "EICHERMOT",
@@ -714,7 +661,7 @@
    "rsi252": 53.14,
    "close": 2846.5,
    "last": "2026-12-31",
-   "tv_cr": 112.04,
+   "tv_cr": 111.53,
    "rank_all": 27,
    "rank": 27,
    "held": false
@@ -893,24 +840,24 @@
   {
    "symbol": "LAURUSLABS",
    "rank": 4,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   }
  ],
  "sleeve": {
-  "capital": 200000,
+  "capital": 205769,
   "base": 200000,
   "positions": 20,
-  "slot_rs": 10000,
+  "slot_rs": 10288,
   "slot_pct": 5.0,
-  "deployed_rs": 204868,
+  "deployed_rs": 209957,
   "buy_basis": "slot",
   "sale_proceeds_rs": 0,
-  "buy_each_rs": 10000,
-  "buy_cost_rs": 204868,
-  "deployed_pct": 102.4,
-  "cash_rs": -4868,
+  "buy_each_rs": 0,
+  "buy_cost_rs": 0,
+  "deployed_pct": 102.0,
+  "cash_rs": -4188,
   "over_slot": [
    "DIVISLAB",
    "FORCEMOT",
@@ -928,7 +875,7 @@
    "limit": 13210.8,
    "qty": 1,
    "value": 13080,
-   "weight_pct": 6.54,
+   "weight_pct": 6.36,
    "watch": null
   },
   {
@@ -939,9 +886,9 @@
    "score": 61.67,
    "close": 3361.3,
    "limit": 3394.9,
-   "qty": 2,
-   "value": 6723,
-   "weight_pct": 3.36,
+   "qty": 3,
+   "value": 10084,
+   "weight_pct": 4.9,
    "watch": null
   },
   {
@@ -954,7 +901,7 @@
    "limit": 2514.9,
    "qty": 4,
    "value": 9960,
-   "weight_pct": 4.98,
+   "weight_pct": 4.84,
    "watch": null
   },
   {
@@ -967,7 +914,7 @@
    "limit": 2713.85,
    "qty": 3,
    "value": 8061,
-   "weight_pct": 4.03,
+   "weight_pct": 3.92,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -980,7 +927,7 @@
    "limit": 1044.35,
    "qty": 9,
    "value": 9306,
-   "weight_pct": 4.65,
+   "weight_pct": 4.52,
    "watch": null
   },
   {
@@ -993,7 +940,7 @@
    "limit": 27472.0,
    "qty": 1,
    "value": 27200,
-   "weight_pct": 13.6,
+   "weight_pct": 13.22,
    "watch": null
   },
   {
@@ -1006,7 +953,7 @@
    "limit": 11304.95,
    "qty": 1,
    "value": 11193,
-   "weight_pct": 5.6,
+   "weight_pct": 5.44,
    "watch": null
   },
   {
@@ -1017,9 +964,9 @@
    "score": 59.03,
    "close": 417.0,
    "limit": 421.15,
-   "qty": 23,
-   "value": 9591,
-   "weight_pct": 4.8,
+   "qty": 24,
+   "value": 10008,
+   "weight_pct": 4.86,
    "watch": null
   },
   {
@@ -1032,7 +979,7 @@
    "limit": 1365.5,
    "qty": 7,
    "value": 9464,
-   "weight_pct": 4.73,
+   "weight_pct": 4.6,
    "watch": null
   },
   {
@@ -1045,7 +992,7 @@
    "limit": 526.9,
    "qty": 19,
    "value": 9912,
-   "weight_pct": 4.96,
+   "weight_pct": 4.82,
    "watch": null
   },
   {
@@ -1058,7 +1005,7 @@
    "limit": 4297.55,
    "qty": 2,
    "value": 8510,
-   "weight_pct": 4.25,
+   "weight_pct": 4.14,
    "watch": null
   },
   {
@@ -1071,7 +1018,7 @@
    "limit": 1941.85,
    "qty": 5,
    "value": 9613,
-   "weight_pct": 4.81,
+   "weight_pct": 4.67,
    "watch": null
   },
   {
@@ -1082,9 +1029,9 @@
    "score": 57.11,
    "close": 925.3,
    "limit": 934.55,
-   "qty": 10,
-   "value": 9253,
-   "weight_pct": 4.63,
+   "qty": 11,
+   "value": 10178,
+   "weight_pct": 4.95,
    "watch": null
   },
   {
@@ -1097,7 +1044,7 @@
    "limit": 2312.9,
    "qty": 4,
    "value": 9160,
-   "weight_pct": 4.58,
+   "weight_pct": 4.45,
    "watch": null
   },
   {
@@ -1110,7 +1057,7 @@
    "limit": 2438.65,
    "qty": 4,
    "value": 9658,
-   "weight_pct": 4.83,
+   "weight_pct": 4.69,
    "watch": null
   },
   {
@@ -1123,7 +1070,7 @@
    "limit": 2883.55,
    "qty": 3,
    "value": 8565,
-   "weight_pct": 4.28,
+   "weight_pct": 4.16,
    "watch": null
   },
   {
@@ -1134,9 +1081,9 @@
    "score": 56.75,
    "close": 385.6,
    "limit": 389.45,
-   "qty": 25,
-   "value": 9640,
-   "weight_pct": 4.82,
+   "qty": 26,
+   "value": 10026,
+   "weight_pct": 4.87,
    "watch": null
   },
   {
@@ -1149,7 +1096,7 @@
    "limit": 2157.35,
    "qty": 4,
    "value": 8544,
-   "weight_pct": 4.27,
+   "weight_pct": 4.15,
    "watch": null
   },
   {
@@ -1162,7 +1109,7 @@
    "limit": 9714.2,
    "qty": 1,
    "value": 9618,
-   "weight_pct": 4.81,
+   "weight_pct": 4.67,
    "watch": null
   },
   {
@@ -1175,7 +1122,7 @@
    "limit": 3947.6,
    "qty": 2,
    "value": 7817,
-   "weight_pct": 3.91,
+   "weight_pct": 3.8,
    "watch": null
   }
  ],
@@ -1193,7 +1140,7 @@
    "rsi126": 65.4,
    "rsi252": 62.2,
    "score": 65.17,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1210,7 +1157,7 @@
    "rsi126": 61.2,
    "rsi252": 58.7,
    "score": 61.67,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1227,7 +1174,7 @@
    "rsi126": 61.5,
    "rsi252": 60.3,
    "score": 61.42,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1244,7 +1191,7 @@
    "rsi126": 61.2,
    "rsi252": 61.2,
    "score": 60.79,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "prev_rank": null
   },
@@ -1261,7 +1208,7 @@
    "rsi126": 60.9,
    "rsi252": 57.6,
    "score": 60.52,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1278,7 +1225,7 @@
    "rsi126": 58.8,
    "rsi252": 56.2,
    "score": 60.3,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1295,7 +1242,7 @@
    "rsi126": 59.3,
    "rsi252": 58.1,
    "score": 59.12,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1312,7 +1259,7 @@
    "rsi126": 58.7,
    "rsi252": 55.9,
    "score": 59.03,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1329,7 +1276,7 @@
    "rsi126": 58.2,
    "rsi252": 55.2,
    "score": 58.39,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1346,7 +1293,7 @@
    "rsi126": 57.6,
    "rsi252": 55.0,
    "score": 57.61,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1363,7 +1310,7 @@
    "rsi126": 57.6,
    "rsi252": 57.5,
    "score": 57.56,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1380,7 +1327,7 @@
    "rsi126": 57.4,
    "rsi252": 55.9,
    "score": 57.22,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1397,7 +1344,7 @@
    "rsi126": 56.9,
    "rsi252": 54.6,
    "score": 57.11,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1414,7 +1361,7 @@
    "rsi126": 56.9,
    "rsi252": 54.8,
    "score": 57.03,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1431,7 +1378,7 @@
    "rsi126": 56.8,
    "rsi252": 54.8,
    "score": 56.99,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1448,7 +1395,7 @@
    "rsi126": 57.0,
    "rsi252": 56.2,
    "score": 56.84,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1465,7 +1412,7 @@
    "rsi126": 56.9,
    "rsi252": 55.7,
    "score": 56.75,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1482,7 +1429,7 @@
    "rsi126": 56.3,
    "rsi252": 54.7,
    "score": 56.7,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1499,7 +1446,7 @@
    "rsi126": 56.0,
    "rsi252": 54.8,
    "score": 56.23,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1516,7 +1463,7 @@
    "rsi126": 56.2,
    "rsi252": 56.3,
    "score": 56.21,
-   "held": false,
+   "held": true,
    "watch": null,
    "prev_rank": null
   },
@@ -1625,7 +1572,7 @@
   {
    "rank": 27,
    "rank_all": 27,
-   "tv_cr": 112.04,
+   "tv_cr": 111.53,
    "liquid": true,
    "symbol": "MANKIND",
    "name": "Mankind Pharma Ltd.",
@@ -4910,7 +4857,7 @@
    "ATHERENERG": "short history: 412 closes",
    "ENRIN": "short history: 380 closes",
    "GROWW": "short history: 281 closes",
-   "ICICILIFE": "short history: 113 closes",
+   "ICICILIFE": "short history: 114 closes",
    "LENSKART": "short history: 283 closes"
   },
   "blanked": {
@@ -4919,5 +4866,291 @@
    "VEDL": "1 bad-move close(s) blanked"
   }
  },
- "prev_as_of": null
+ "prev_as_of": null,
+ "plan": {
+  "as_of": "2026-12-31",
+  "suggested": [
+   {
+    "rank": 1,
+    "symbol": "DIVISLAB",
+    "name": "Divi's Laboratories Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 65.17,
+    "close": 13080.0,
+    "limit": 13210.8,
+    "qty": 1,
+    "value": 13080,
+    "weight_pct": 6.36,
+    "watch": null
+   },
+   {
+    "rank": 2,
+    "symbol": "GLENMARK",
+    "name": "Glenmark Pharmaceuticals Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 61.67,
+    "close": 3361.3,
+    "limit": 3394.9,
+    "qty": 3,
+    "value": 10084,
+    "weight_pct": 4.9,
+    "watch": null
+   },
+   {
+    "rank": 3,
+    "symbol": "ANANDRATHI",
+    "name": "Anand Rathi Wealth Ltd.",
+    "sector": "Capital Markets",
+    "score": 61.42,
+    "close": 2490.0,
+    "limit": 2514.9,
+    "qty": 4,
+    "value": 9960,
+    "weight_pct": 4.84,
+    "watch": null
+   },
+   {
+    "rank": 4,
+    "symbol": "LAURUSLABS",
+    "name": "Laurus Labs Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 60.79,
+    "close": 2687.0,
+    "limit": 2713.85,
+    "qty": 3,
+    "value": 8061,
+    "weight_pct": 3.92,
+    "watch": "LT-ASM stage 1"
+   },
+   {
+    "rank": 5,
+    "symbol": "SONACOMS",
+    "name": "Sona BLW Precision Forgings Ltd.",
+    "sector": "Auto Components",
+    "score": 60.52,
+    "close": 1034.0,
+    "limit": 1044.35,
+    "qty": 9,
+    "value": 9306,
+    "weight_pct": 4.52,
+    "watch": null
+   },
+   {
+    "rank": 6,
+    "symbol": "FORCEMOT",
+    "name": "Force Motors Ltd.",
+    "sector": "Automobiles",
+    "score": 60.3,
+    "close": 27200.0,
+    "limit": 27472.0,
+    "qty": 1,
+    "value": 27200,
+    "weight_pct": 13.22,
+    "watch": null
+   },
+   {
+    "rank": 7,
+    "symbol": "NAVINFLUOR",
+    "name": "Navin Fluorine International Ltd.",
+    "sector": "Chemicals & Petrochemicals",
+    "score": 59.12,
+    "close": 11193.0,
+    "limit": 11304.95,
+    "qty": 1,
+    "value": 11193,
+    "weight_pct": 5.44,
+    "watch": null
+   },
+   {
+    "rank": 8,
+    "symbol": "ETERNAL",
+    "name": "Eternal Ltd.",
+    "sector": "Retailing",
+    "score": 59.03,
+    "close": 417.0,
+    "limit": 421.15,
+    "qty": 24,
+    "value": 10008,
+    "weight_pct": 4.86,
+    "watch": null
+   },
+   {
+    "rank": 9,
+    "symbol": "MOTILALOFS",
+    "name": "Motilal Oswal Financial Services Ltd.",
+    "sector": "Capital Markets",
+    "score": 58.39,
+    "close": 1352.0,
+    "limit": 1365.5,
+    "qty": 7,
+    "value": 9464,
+    "weight_pct": 4.6,
+    "watch": null
+   },
+   {
+    "rank": 10,
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Mahindra Bank Ltd.",
+    "sector": "Banks",
+    "score": 57.61,
+    "close": 521.7,
+    "limit": 526.9,
+    "qty": 19,
+    "value": 9912,
+    "weight_pct": 4.82,
+    "watch": null
+   },
+   {
+    "rank": 11,
+    "symbol": "ACUTAAS",
+    "name": "Acutaas Chemicals Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 57.56,
+    "close": 4255.0,
+    "limit": 4297.55,
+    "qty": 2,
+    "value": 8510,
+    "weight_pct": 4.14,
+    "watch": null
+   },
+   {
+    "rank": 12,
+    "symbol": "AUROPHARMA",
+    "name": "Aurobindo Pharma Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 57.22,
+    "close": 1922.6,
+    "limit": 1941.85,
+    "qty": 5,
+    "value": 9613,
+    "weight_pct": 4.67,
+    "watch": null
+   },
+   {
+    "rank": 13,
+    "symbol": "INDHOTEL",
+    "name": "Indian Hotels Co. Ltd.",
+    "sector": "Leisure Services",
+    "score": 57.11,
+    "close": 925.3,
+    "limit": 934.55,
+    "qty": 11,
+    "value": 10178,
+    "weight_pct": 4.95,
+    "watch": null
+   },
+   {
+    "rank": 14,
+    "symbol": "COFORGE",
+    "name": "Coforge Ltd.",
+    "sector": "IT - Software",
+    "score": 57.03,
+    "close": 2290.0,
+    "limit": 2312.9,
+    "qty": 4,
+    "value": 9160,
+    "weight_pct": 4.45,
+    "watch": null
+   },
+   {
+    "rank": 15,
+    "symbol": "PHOENIXLTD",
+    "name": "Phoenix Mills Ltd.",
+    "sector": "Realty",
+    "score": 56.99,
+    "close": 2414.5,
+    "limit": 2438.65,
+    "qty": 4,
+    "value": 9658,
+    "weight_pct": 4.69,
+    "watch": null
+   },
+   {
+    "rank": 16,
+    "symbol": "BOSCHLTD",
+    "name": "Bosch Ltd.",
+    "sector": "Auto Components",
+    "score": 56.84,
+    "close": 2855.0,
+    "limit": 2883.55,
+    "qty": 3,
+    "value": 8565,
+    "weight_pct": 4.16,
+    "watch": null
+   },
+   {
+    "rank": 17,
+    "symbol": "NYKAA",
+    "name": "FSN E-Commerce Ventures Ltd.",
+    "sector": "Retailing",
+    "score": 56.75,
+    "close": 385.6,
+    "limit": 389.45,
+    "qty": 26,
+    "value": 10026,
+    "weight_pct": 4.87,
+    "watch": null
+   },
+   {
+    "rank": 18,
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries Ltd.",
+    "sector": "Pharmaceuticals & Biotechnology",
+    "score": 56.7,
+    "close": 2136.0,
+    "limit": 2157.35,
+    "qty": 4,
+    "value": 8544,
+    "weight_pct": 4.15,
+    "watch": null
+   },
+   {
+    "rank": 19,
+    "symbol": "APOLLOHOSP",
+    "name": "Apollo Hospitals Enterprise Ltd.",
+    "sector": "Healthcare Services",
+    "score": 56.23,
+    "close": 9618.0,
+    "limit": 9714.2,
+    "qty": 1,
+    "value": 9618,
+    "weight_pct": 4.67,
+    "watch": null
+   },
+   {
+    "rank": 20,
+    "symbol": "MCX",
+    "name": "Multi Commodity Exchange of India Ltd.",
+    "sector": "Capital Markets",
+    "score": 56.21,
+    "close": 3908.5,
+    "limit": 3947.6,
+    "qty": 2,
+    "value": 7817,
+    "weight_pct": 3.8,
+    "watch": null
+   }
+  ],
+  "buy": [],
+  "sell": [],
+  "sleeve": {
+   "capital": 205769,
+   "base": 200000,
+   "positions": 20,
+   "slot_rs": 10288,
+   "slot_pct": 5.0,
+   "deployed_rs": 209957,
+   "buy_basis": "slot",
+   "sale_proceeds_rs": 0,
+   "buy_each_rs": 0,
+   "buy_cost_rs": 0,
+   "deployed_pct": 102.0,
+   "cash_rs": -4188,
+   "over_slot": [
+    "DIVISLAB",
+    "FORCEMOT",
+    "NAVINFLUOR"
+   ]
+  }
+ }
 }

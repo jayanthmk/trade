@@ -11,128 +11,26 @@
  "nav": [
   {
    "date": "2027-01-01",
-   "value": 205999,
-   "open_value": 175363,
+   "value": 206310,
+   "open_value": 175675,
    "invested": 169364,
    "cash": 30636,
    "deposits": 200000,
    "realized": 0,
-   "profit": 5999,
+   "profit": 6310,
    "index": 100.0,
-   "ts": "2027-01-01T14:35:58+05:30"
+   "ts": "2027-01-01T14:47:50+05:30"
   }
  ],
  "plans": [
   {
    "as_of": "2026-12-31",
    "sell": [],
-   "buy": [
-    "SAILIFE",
-    "SANSERA",
-    "LUMAXTECH",
-    "ICIL",
-    "PGIL",
-    "AETHER",
-    "INOXINDIA",
-    "APLLTD",
-    "HONASA",
-    "AEGISLOG",
-    "GLAND",
-    "ALIVUS",
-    "PPLPHARMA",
-    "PRIVISCL",
-    "RKFORGE",
-    "ABDL",
-    "WELSPUNLIV",
-    "AARTIPHARM",
-    "FLUOROCHEM",
-    "SHAILY"
-   ],
-   "ranks": {
-    "SAILIFE": {
-     "rank": 1,
-     "score": 62.62
-    },
-    "SANSERA": {
-     "rank": 2,
-     "score": 61.68
-    },
-    "LUMAXTECH": {
-     "rank": 3,
-     "score": 60.56
-    },
-    "ICIL": {
-     "rank": 4,
-     "score": 59.59
-    },
-    "PGIL": {
-     "rank": 5,
-     "score": 59.35
-    },
-    "AETHER": {
-     "rank": 6,
-     "score": 59.32
-    },
-    "INOXINDIA": {
-     "rank": 7,
-     "score": 58.95
-    },
-    "APLLTD": {
-     "rank": 8,
-     "score": 58.22
-    },
-    "HONASA": {
-     "rank": 9,
-     "score": 58.21
-    },
-    "AEGISLOG": {
-     "rank": 10,
-     "score": 57.77
-    },
-    "GLAND": {
-     "rank": 11,
-     "score": 57.74
-    },
-    "ALIVUS": {
-     "rank": 12,
-     "score": 57.71
-    },
-    "PPLPHARMA": {
-     "rank": 13,
-     "score": 57.4
-    },
-    "PRIVISCL": {
-     "rank": 14,
-     "score": 57.34
-    },
-    "RKFORGE": {
-     "rank": 15,
-     "score": 57.28
-    },
-    "ABDL": {
-     "rank": 16,
-     "score": 57.05
-    },
-    "WELSPUNLIV": {
-     "rank": 17,
-     "score": 56.93
-    },
-    "AARTIPHARM": {
-     "rank": 18,
-     "score": 56.83
-    },
-    "FLUOROCHEM": {
-     "rank": 19,
-     "score": 56.82
-    },
-    "SHAILY": {
-     "rank": 20,
-     "score": 56.82
-    }
-   },
-   "slot_rs": 10000,
-   "equity": 200000
+   "buy": [],
+   "ranks": {},
+   "slot_rs": 10246,
+   "equity": 204915
   }
  ],
- "updated": "2027-01-01T14:35:58+05:30"
+ "updated": "2027-01-01T14:47:50+05:30"
 }
