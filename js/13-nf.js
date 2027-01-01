@@ -18,7 +18,7 @@ async function nfStamp() {
     const r = await fetch('nf-live/data/market_refresh.json?t=' + Date.now()); if (!r.ok) return;
     const m = await r.json(), t = m.refreshed_at, hm = t.slice(11, 16) + ' IST', stale = Object.values(m.ok || {}).some(v => !v);
     const txt = 'refreshed ' + ndFmtDate(t.slice(0, 10)) + ' ' + hm + ' · ' + wsAgo(t) + (stale ? ' · a part failed' : '');
-    const asof = document.getElementById('nf-asof'); if (asof && nfSt.j) asof.textContent = 'Close of ' + ndFmtDate(nfSt.j.as_of) + ' · ' + txt;
+    const asof = document.getElementById('nf-asof'); if (asof && nfSt.j) asof.textContent = wsCloseLabel(nfSt.j.as_of) + ' · ' + txt;
     [['d2-nifty', 'nifty'], ['d2-metals', 'metals']].forEach(([id, k]) => { const ti = document.querySelector('#' + id + ' .d2-title'); if (!ti) return; let sp = ti.querySelector('.nf-stamp'); if (!sp) { sp = document.createElement('span'); sp.className = 'nf-stamp'; sp.style.cssText = 'font-weight:400;font-size:11px;color:var(--text-muted);margin-left:10px'; ti.appendChild(sp); } sp.textContent = 'data of ' + ndFmtDate((m.as_of || {})[k] || '') + ' · ' + txt; });
   } catch (e) { /* the stamp is optional */ }
 }
@@ -79,7 +79,7 @@ function nfChart(J) {
 function nfRender() {
   const root = document.getElementById('nf-root'), J = nfSt.j; if (!root || !J) return;
   nfSt.phone = nfPhone(); nfSt.lm = nfLabelMax(); if (nfSt.phone && !nfSt.ranged && nfSt.range === '6M') nfSt.range = '3M';   // a phone opens on three months
-  const asof = document.getElementById('nf-asof'); if (asof) asof.textContent = 'Close of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at);
+  const asof = document.getElementById('nf-asof'); if (asof) asof.textContent = wsCloseLabel(J.as_of) + ' · ' + wsAgo(J.generated_at);
   if (nfSt.stamped) nfStamp();
   const S = J.state, T = J.tranches, openN = J.open_tranches, below = S.filter(s => s.below), chg = (J.close / J.prev_close - 1) * 100, ev = J.latest_events || [];
   const near = S.slice().sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct))[0];

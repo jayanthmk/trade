@@ -66,7 +66,7 @@ function icxGauge(depth, below, ok) {
 }
 function icxRender() {
   const root = document.getElementById('ic-root'), J = icx.j; if (!root || !J) return;
-  const asof = document.getElementById('ic-asof'); if (asof) { asof.style.display = ''; asof.textContent = 'Close of ' + ndFmtDate(J.as_of) + ' · ' + wsAgo(J.generated_at); }
+  const asof = document.getElementById('ic-asof'); if (asof) { asof.style.display = ''; asof.textContent = wsCloseLabel(J.as_of) + ' · ' + wsAgo(J.generated_at); }
   const E = J.etfs || [], W = J.wheel || [], n = J.ema_days || 50, call = icxCalls(J.as_of), eb = E.filter(r => r.below);
   const buys = W.filter(r => icxBuyish(r)), full = W.filter(r => r.plan.status === 'full'), build = W.filter(r => r.plan.status === 'wait' || icxBuyish(r)), nolot = W.filter(r => r.plan.status === 'no_lot');
   const kpi = (l, v, sub, cls) => '<div class="d2-kpi"><div class="d2-label">' + l + '</div><div class="d2-value"' + (cls ? ' style="color:var(--' + cls + ')"' : '') + '>' + v + '</div>' + (sub ? '<div class="d2-note">' + sub + '</div>' : '') + '</div>';

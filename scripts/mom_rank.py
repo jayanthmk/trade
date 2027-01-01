@@ -349,6 +349,27 @@ def carry_prev_rank(path, out):
         r["prev_rank"] = ref.get(r["symbol"])
 
 
+PLAN_KEYS = ("as_of", "suggested", "buy", "sell", "sleeve")
+
+
+def carry_plan(path, out, plan_day):
+    """Frozen plan (user 2026-12-31): `plan` is the suggested portfolio with its buys and sells as ranked on the last REBALANCE day (AZ and ND: month-end; MC: Thursday).
+    On a rebalance day it is this run; on any other day it is carried from the file on disk (the rebalance-day file itself the first time), so the daily run updates
+    ranks, Day chg and prices but never replaces the list the user trades. No time stamp inside, so a same-day re-run stays a no-op write."""
+    try:
+        old = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        old = {}
+    if plan_day:
+        plan = {k: out.get(k) for k in PLAN_KEYS}
+    elif (old.get("rebalance_day") or old.get("week_end")) and old.get("suggested"):
+        plan = {k: old.get(k) for k in PLAN_KEYS}
+    else:
+        plan = old.get("plan")
+    if plan:
+        out["plan"] = plan
+
+
 def write_if_changed(path, obj, **dump):
     """Write JSON only when the content differs from the file, ignoring the top-level time stamps (user 2026-12-31: a re-run with nothing new leaves the tree clean, no commit churn). True = written."""
     text = json.dumps(obj, **dump) + "\n"
@@ -515,6 +536,7 @@ def run(broker, raw, as_of_arg):
            "sell": [{**x, "watch": watch.get(x["symbol"])} for x in sells], "keep": [{**x, "watch": watch.get(x["symbol"])} for x in keeps], "top": top,
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": None} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and rows[x]["rank"] <= sell_rank)], "sleeve": sleeve, "suggested": sug, "table": table, "warnings": warn}
     carry_prev_rank(ROOT / f"{broker}-live" / "data" / "mom_rank.json", out)
+    carry_plan(ROOT / f"{broker}-live" / "data" / "mom_rank.json", out, out["rebalance_day"])
     write_if_changed(ROOT / f"{broker}-live" / "data" / "mom_rank.json", out, indent=1)
     if is_rebalance_day(as_of.date()):    # the rule's plan for the month-end, kept so the Live tracking page can compare it with what was done
         L = ledger_load(broker)
@@ -928,6 +950,7 @@ def run_roc(raw, as_of_arg):
            "watch": [{"symbol": x, "rank": rows[x]["rank"] if x in rows else None, "held": x in held, "reason": r, "checked": (json.loads(RED_FLAGS.read_text()).get(x) or {}).get("checked")} for x, r in sorted(watch.items()) if x in held or (x in rows and rows[x]["rank"] is not None and (static_list() is None or rows[x]["rank"] <= sell_rank))],
            "move_flags": flags, "screened_top": sct, "split_suspects": ssp, "suggested": sug, "table": [row(s) for s in ranked_all], "warnings": warn}
     carry_prev_rank(ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json", out)
+    carry_plan(ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json", out, out["week_end"])
     write_if_changed(ROOT / f"{broker}-live" / "data" / "mom_rank_roc.json", out, indent=1)
     write_chart(broker, raw, as_of, ranked[:CHART_TOP] + [s for s in held if s in rows])    # hover candles for the ROC top 100 and the held stocks (the old RSI chart file missed the ROC leaders, e.g. CUPID)
     if out["week_end"]:    # the rule's plan for this week-end (orders for the next session's open), kept so Live tracking can compare it with the fills; MC only, AZ and ND stay monthly

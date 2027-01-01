@@ -63,7 +63,7 @@ function azwRender() {
   h += '<div class="icx-list"><div class="icx-lh"><span>Stock</span><span>Shares toward one lot</span><span>Dip below the ' + J.ema_days + '-day EMA</span><span>P/L ₹</span><span>P/L %</span><span>What to do</span></div>'
     + list.map(x => { const r = x.r; return '<div class="icx-row icx-' + x.st + '"><div class="icx-s"><b class="azw-hv" data-s="' + ndEsc(r.symbol) + '">' + ndEsc(r.symbol) + '</b><span>' + icNum(r.close) + '' + '</span></div>' + icxMeter(r.held, r.lot) + icxGauge(r.depth_pct, r.below, r.enough_history) + icxPlCells(r) + '<div class="icx-do">' + x.txt + '</div></div>'; }).join('')
     + (list.length ? '' : '<div class="icx-row"><span class="icx-dim">No stock in this stage.</span></div>') + '</div>';
-  h += '<div class="d2-edge-foot" style="border:0">Shares held and lots come from the latest AZ holdings pull; open call legs from the AZ positions pull. Close of ' + ndFmtDate(J.as_of) + '. Information only: no order is placed. Weekly rules: more than 5% below the EMA buys 1/10 of a lot; at or above it adds about ₹5,000 (rounded up to whole shares); below the EMA with the shares in profit flags Exit (sell the shares, close any open call first). P/L is against your average cost.</div>';
+  h += '<div class="d2-edge-foot" style="border:0">Shares held and lots come from the latest AZ holdings pull; open call legs from the AZ positions pull. Last completed close ' + ndFmtDate(J.as_of) + '. Information only: no order is placed. Weekly rules: more than 5% below the EMA buys 1/10 of a lot; at or above it adds about ₹5,000 (rounded up to whole shares); below the EMA with the shares in profit flags Exit (sell the shares, close any open call first). P/L is against your average cost.</div>';
   root.innerHTML = h;
 }
 
@@ -102,5 +102,5 @@ function azwRefresh() { azw.j = null; azwEnsure(); }
 function azwPage() {
   const root = document.getElementById('wh-root'); if (!root) return;
   if (!document.getElementById('azw-root')) root.innerHTML = '<div id="azw-root"><div class="a2-pending">Loading wheel data…</div></div>';
-  azwEnsure().then(() => { const a = document.getElementById('wh-asof'); if (a && azw.j) a.textContent = 'Close of ' + ndFmtDate(azw.j.as_of) + ' · ' + wsAgo(azw.j.generated_at); });
+  azwEnsure().then(() => { const a = document.getElementById('wh-asof'); if (a && azw.j) a.textContent = wsCloseLabel(azw.j.as_of) + ' · ' + wsAgo(azw.j.generated_at); });
 }

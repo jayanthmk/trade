@@ -174,6 +174,12 @@ function wsSelect(id) {
   // AZ is still sheet-backed: load the legacy sheet feed the first time it's selected
 }
 
+// 'Last completed close 31-Dec-26' (+ '(today's session still open)' while NSE trades): the date a page's numbers are based on, not the refresh time (user 2026-12-31)
+function wsCloseLabel(asOf) {
+  const n = new Date(Date.now() + 5.5 * 3600e3), iso = n.toISOString(), today = iso.slice(0, 10), mins = +iso.slice(11, 13) * 60 + +iso.slice(14, 16), wd = n.getUTCDay();
+  const hol = new Set(((window._momHol || {}).holidays) || []), open = asOf && asOf < today && wd !== 0 && wd !== 6 && !hol.has(today) && mins >= 555 && mins < 945;   // 09:15 to 15:45 IST
+  return 'Last completed close ' + ndFmtDate(asOf) + (open ? ' (today\'s session still open)' : '');
+}
 function wsInit() {
   WS.id = 'nf';   // always open on NF (user, 2026-12-31; was AZ from 2026-12-05)
   // Opening on a workspace whose first page isn't Dashboard: land on a page that has data
