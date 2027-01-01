@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:01:16.197160+00:00",
+  "generated_at": "2027-01-01T18:34:30.416850+00:00",
   "threshold_pct": 10.0,
   "universe": "nse_fno",
   "universe_size": 213,
@@ -139609,7 +139609,7 @@
     {
       "symbol": "POWERINDIA.NS",
       "month": "2021-02",
-      "return_pct": 19.92,
+      "return_pct": 19.93,
       "status": "Loose",
       "rsi_at_start": 44.8
     },

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T14:01:07.033138+00:00",
+  "generated_at": "2027-01-01T18:34:20.917767+00:00",
   "as_of_date": "2027-01-01",
   "newest_date_any_symbol": "2027-01-01",
-  "symbols_behind_as_of": 51,
+  "symbols_behind_as_of": 50,
   "universe_size": 2445,
   "pulse": {
     "counted": 2141,
@@ -12553,8 +12553,8 @@
     },
     {
       "date": "2027-01-01",
-      "above_ema50_pct": 24.55,
-      "above_ema200_pct": 31.35
+      "above_ema50_pct": 24.58,
+      "above_ema200_pct": 31.33
     }
   ]
 }
