@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T09:35:23+05:30",
+ "fetched_at": "2027-01-01T15:11:51+05:30",
  "stale_inputs": [],
  "open_legs": 49,
  "shorts": 33,
@@ -82,6 +82,14 @@
    "section": "B",
    "severity": "INFO",
    "symbol": "CGPOWER",
+   "leg": "CGPOWER 860CE 2027-01-25",
+   "concern": "Short 860CE (850 qty) is a naked call (by design; covered by shares you hold)",
+   "action": "Watch the 3x stop and the Supertrend colour"
+  },
+  {
+   "section": "B",
+   "severity": "INFO",
+   "symbol": "CGPOWER",
    "leg": "CGPOWER 880CE 2027-01-25",
    "concern": "Short 880CE (850 qty) is a naked call (by design; covered by shares you hold)",
    "action": "Watch the 3x stop and the Supertrend colour"
@@ -89,17 +97,9 @@
   {
    "section": "B",
    "severity": "INFO",
-   "symbol": "CGPOWER",
-   "leg": "CGPOWER 940CE 2027-01-25",
-   "concern": "Short 940CE (850 qty) is a naked call (by design; covered by shares you hold)",
-   "action": "Watch the 3x stop and the Supertrend colour"
-  },
-  {
-   "section": "B",
-   "severity": "INFO",
    "symbol": "CUMMINSIND",
-   "leg": "CUMMINSIND 4800CE 2027-01-25",
-   "concern": "Short 4800CE (100 qty) is a naked call (by design; covered by shares you hold)",
+   "leg": "CUMMINSIND 4600CE 2027-01-25",
+   "concern": "Short 4600CE (100 qty) is a naked call (by design; covered by shares you hold)",
    "action": "Watch the 3x stop and the Supertrend colour"
   },
   {
@@ -195,7 +195,7 @@
    "severity": "WARN",
    "symbol": "BANKINDIA",
    "leg": "BANKINDIA 185CE 2027-01-25",
-   "concern": "No super order matches this short (5200 @ 0.73, premium 0.53)",
+   "concern": "No super order matches this short (5200 @ 0.73, premium 0.46)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -203,7 +203,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 2625PE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 18, premium 38.11)",
+   "concern": "No super order matches this short (300 @ 18, premium 15.5)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -211,7 +211,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 3200CE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 13, premium 14)",
+   "concern": "No super order matches this short (300 @ 13, premium 17)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -219,7 +219,7 @@
    "severity": "WARN",
    "symbol": "BOSCHLTD",
    "leg": "BOSCHLTD 3250CE 2027-01-25",
-   "concern": "No super order matches this short (300 @ 15.78, premium 10.25)",
+   "concern": "No super order matches this short (300 @ 15.78, premium 12.9)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -227,7 +227,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4400CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 113.3, premium 44.2)",
+   "concern": "No super order matches this short (200 @ 113.4, premium 63.55)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -235,7 +235,15 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4700CE 2027-01-25",
-   "concern": "No super order matches this short (200 @ 24.75, premium 15.35)",
+   "concern": "No super order matches this short (200 @ 24.75, premium 18)",
+   "action": "Close and re-enter as a super order, or place a daily stop order"
+  },
+  {
+   "section": "C",
+   "severity": "WARN",
+   "symbol": "CGPOWER",
+   "leg": "CGPOWER 860CE 2027-01-25",
+   "concern": "No super order matches this short (850 @ 3, premium 2.4)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -243,15 +251,7 @@
    "severity": "WARN",
    "symbol": "CGPOWER",
    "leg": "CGPOWER 880CE 2027-01-25",
-   "concern": "No super order matches this short (850 @ 3.4, premium 2)",
-   "action": "Close and re-enter as a super order, or place a daily stop order"
-  },
-  {
-   "section": "C",
-   "severity": "WARN",
-   "symbol": "CGPOWER",
-   "leg": "CGPOWER 940CE 2027-01-25",
-   "concern": "No super order matches this short (850 @ 4.9, premium 1)",
+   "concern": "No super order matches this short (850 @ 3.4, premium 1.7)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -259,7 +259,7 @@
    "severity": "WARN",
    "symbol": "DIXON",
    "leg": "DIXON 13000CE 2027-01-25",
-   "concern": "No super order matches this short (50 @ 57.7, premium 56.7)",
+   "concern": "No super order matches this short (50 @ 57.7, premium 64)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -275,7 +275,7 @@
    "severity": "WARN",
    "symbol": "HCLTECH",
    "leg": "HCLTECH 1600CE 2027-01-25",
-   "concern": "No super order matches this short (400 @ 7.25, premium 5.55)",
+   "concern": "No super order matches this short (400 @ 7.25, premium 4.7)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -283,7 +283,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4450CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 18.6, premium 18.85)",
+   "concern": "No super order matches this short (225 @ 18.6, premium 36)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -291,7 +291,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4500CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 14.1, premium 16.05)",
+   "concern": "No super order matches this short (225 @ 14.1, premium 30)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -299,7 +299,7 @@
    "severity": "WARN",
    "symbol": "MCX",
    "leg": "MCX 4650CE 2027-01-25",
-   "concern": "No super order matches this short (225 @ 38.38, premium 9.6)",
+   "concern": "No super order matches this short (225 @ 38.38, premium 16.7)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -307,7 +307,7 @@
    "severity": "WARN",
    "symbol": "SIEMENS",
    "leg": "SIEMENS 4300CE 2027-01-25",
-   "concern": "No super order matches this short (175 @ 12.2, premium 10)",
+   "concern": "No super order matches this short (175 @ 12.2, premium 7.55)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -315,7 +315,7 @@
    "severity": "WARN",
    "symbol": "SOLARINDS",
    "leg": "SOLARINDS 18000PE 2027-01-25",
-   "concern": "No super order matches this short (25 @ 159.3, premium 80)",
+   "concern": "No super order matches this short (25 @ 159.3, premium 56.8)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -323,7 +323,7 @@
    "severity": "WARN",
    "symbol": "SOLARINDS",
    "leg": "SOLARINDS 23000CE 2027-01-25",
-   "concern": "No super order matches this short (25 @ 62.35, premium 76.35)",
+   "concern": "No super order matches this short (25 @ 62.35, premium 72.25)",
    "action": "Close and re-enter as a super order, or place a daily stop order"
   },
   {
@@ -363,7 +363,7 @@
    "severity": "WARN",
    "symbol": "BSE",
    "leg": "BSE 4400CE 2027-01-25",
-   "concern": "S2 NO STOP: No super order matches this short (200 @ 113.3): no stop protects it",
+   "concern": "S2 NO STOP: No super order matches this short (200 @ 113.4): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
@@ -378,16 +378,16 @@
    "section": "F",
    "severity": "WARN",
    "symbol": "CGPOWER",
-   "leg": "CGPOWER 880CE 2027-01-25",
-   "concern": "S2 NO STOP: No super order matches this short (850 @ 3.4): no stop protects it",
+   "leg": "CGPOWER 860CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (850 @ 3): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
    "section": "F",
    "severity": "WARN",
    "symbol": "CGPOWER",
-   "leg": "CGPOWER 940CE 2027-01-25",
-   "concern": "S2 NO STOP: No super order matches this short (850 @ 4.9): no stop protects it",
+   "leg": "CGPOWER 880CE 2027-01-25",
+   "concern": "S2 NO STOP: No super order matches this short (850 @ 3.4): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {

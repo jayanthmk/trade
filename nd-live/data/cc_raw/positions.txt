@@ -1,124 +1,124 @@
-📈 Open Positions (56)
+📈 Open Positions (69)
 
 MCX-Jan2027-3400-PE [MARGIN] LONG
   Net: 225 | Buy 225 @ ₹23.00 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹506.25 (Realized ₹0.00)
+  P&L: ▼ ₹3,476.25 (Realized ₹0.00)
 
 MCX-Jan2027-3500-PE [MARGIN] SHORT
   Net: -225 | Buy 0 @ ₹0.00 | Sell 225 @ ₹32.75
-  P&L: ▼ ₹607.50 (Realized ₹0.00)
+  P&L: ▲ ₹4,533.75 (Realized ₹0.00)
 
 MCX-Jan2027-4450-CE [MARGIN] SHORT
   Net: -225 | Buy 0 @ ₹0.00 | Sell 225 @ ₹18.60
-  P&L: ▼ ₹56.25 (Realized ₹0.00)
+  P&L: ▼ ₹3,915.00 (Realized ₹0.00)
 
 SHRIRAMFIN-Jan2027-720-PE [MARGIN] LONG
   Net: 825 | Buy 825 @ ₹3.00 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹825.00 (Realized ₹0.00)
+  P&L: ▼ ₹1,650.00 (Realized ₹0.00)
 
 SHRIRAMFIN-Jan2027-760-PE [MARGIN] SHORT
   Net: -825 | Buy 0 @ ₹0.00 | Sell 825 @ ₹4.85
-  P&L: ▼ ₹701.25 (Realized ₹0.00)
+  P&L: ▲ ₹1,526.25 (Realized ₹0.00)
 
 SHRIRAMFIN-Jan2027-960-CE [MARGIN] SHORT
   Net: -825 | Buy 0 @ ₹0.00 | Sell 825 @ ₹4.55
-  P&L: ▲ ₹1,608.75 (Realized ₹0.00)
+  P&L: ▲ ₹1,361.25 (Realized ₹0.00)
 
 SHRIRAMFIN-Jan2027-1000-CE [MARGIN] SHORT
   Net: -825 | Buy 0 @ ₹0.00 | Sell 825 @ ₹3.60
-  P&L: ▲ ₹1,732.50 (Realized ₹0.00)
+  P&L: ▲ ₹1,691.25 (Realized ₹0.00)
 
 SHRIRAMFIN-Jan2027-1080-CE [MARGIN] LONG
   Net: 1650 | Buy 1650 @ ₹3.73 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹5,073.75 (Realized ₹0.00)
+  P&L: ▼ ₹4,991.25 (Realized ₹0.00)
 
 SIEMENS-Jan2027-3300-PE [MARGIN] LONG
   Net: 350 | Buy 350 @ ₹24.15 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹4,392.50 (Realized ₹0.00)
+  P&L: ▼ ₹5,932.50 (Realized ₹0.00)
 
 SIEMENS-Jan2027-3400-PE [MARGIN] SHORT
   Net: -350 | Buy 0 @ ₹0.00 | Sell 350 @ ₹35.90
-  P&L: ▲ ₹5,040.00 (Realized ₹0.00)
+  P&L: ▲ ₹8,260.00 (Realized ₹0.00)
 
 SIEMENS-Jan2027-4300-CE [MARGIN] SHORT
   Net: -175 | Buy 0 @ ₹0.00 | Sell 175 @ ₹12.20
-  P&L: ▲ ₹385.00 (Realized ₹0.00)
+  P&L: ▲ ₹813.75 (Realized ₹0.00)
 
 SOLARINDS-Jan2027-18000-PE [MARGIN] SHORT
   Net: -25 | Buy 0 @ ₹0.00 | Sell 25 @ ₹159.30
-  P&L: ▲ ₹1,982.50 (Realized ₹0.00)
+  P&L: ▲ ₹2,562.50 (Realized ₹0.00)
 
 SOLARINDS-Jan2027-23000-CE [MARGIN] SHORT
   Net: -25 | Buy 0 @ ₹0.00 | Sell 25 @ ₹62.35
-  P&L: ▼ ₹350.00 (Realized ₹0.00)
+  P&L: ▼ ₹247.50 (Realized ₹0.00)
 
 MCX-Jan2027-4650-CE [MARGIN] SHORT
   Net: -225 | Buy 0 @ ₹0.00 | Sell 225 @ ₹38.38
-  P&L: ▲ ₹6,474.38 (Realized ₹0.00)
+  P&L: ▲ ₹4,876.88 (Realized ₹0.00)
 
 BOSCHLTD-Jan2027-3250-CE [MARGIN] SHORT
   Net: -300 | Buy 0 @ ₹0.00 | Sell 300 @ ₹15.78
-  P&L: ▲ ₹1,658.25 (Realized ₹0.00)
+  P&L: ▲ ₹863.25 (Realized ₹0.00)
 
 BSE-Jan2027-4500-CE [MARGIN] LONG
-  Net: 200 | Buy 200 @ ₹83.60 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹10,740.00 (Realized ₹0.00)
+  Net: 200 | Buy 200 @ ₹83.65 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹8,310.00 (Realized ₹0.00)
 
 INFY-Jan2027-960-PE [MARGIN] LONG
   Net: 1000 | Buy 1000 @ ₹5.53 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹1,675.00 (Realized ₹0.00)
+  P&L: ▼ ₹1,125.00 (Realized ₹0.00)
 
 INFY-Jan2027-1000-PE [MARGIN] SHORT
   Net: -1000 | Buy 0 @ ₹0.00 | Sell 1000 @ ₹9.53
-  P&L: ▲ ₹1,825.00 (Realized ₹0.00)
+  P&L: ▲ ₹175.00 (Realized ₹0.00)
 
 INFY-Jan2027-1280-CE [MARGIN] SHORT
   Net: -1000 | Buy 0 @ ₹0.00 | Sell 1000 @ ₹5.55
-  P&L: ▲ ₹2,850.00 (Realized ₹0.00)
+  P&L: ▲ ₹3,750.00 (Realized ₹0.00)
 
 INFY-Jan2027-1320-CE [MARGIN] LONG
   Net: 1000 | Buy 1000 @ ₹3.45 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹1,850.00 (Realized ₹0.00)
+  P&L: ▼ ₹2,300.00 (Realized ₹0.00)
 
 BANKINDIA-Jan2027-185-CE [MARGIN] SHORT
   Net: -5200 | Buy 0 @ ₹0.00 | Sell 5200 @ ₹0.73
-  P&L: ▲ ₹1,040.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,404.00 (Realized ₹0.00)
 
 BSE-Jan2027-4700-CE [MARGIN] SHORT
   Net: -200 | Buy 0 @ ₹0.00 | Sell 200 @ ₹24.75
-  P&L: ▲ ₹1,880.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,350.00 (Realized ₹0.00)
 
 MCX-Jan2027-4500-CE [MARGIN] SHORT
   Net: -225 | Buy 0 @ ₹0.00 | Sell 225 @ ₹14.10
-  P&L: ▼ ₹438.75 (Realized ₹0.00)
+  P&L: ▼ ₹3,577.50 (Realized ₹0.00)
 
 ABB-Jan2027-7000-PE [MARGIN] SHORT
   Net: -250 | Buy 0 @ ₹0.00 | Sell 250 @ ₹81.70
-  P&L: ▲ ₹5,325.00 (Realized ₹0.00)
+  P&L: ▲ ₹7,975.00 (Realized ₹0.00)
 
 ABB-Jan2027-8400-CE [MARGIN] SHORT
   Net: -250 | Buy 0 @ ₹0.00 | Sell 250 @ ₹49.62
-  P&L: ▲ ₹7,918.75 (Realized ₹0.00)
+  P&L: ▲ ₹7,493.75 (Realized ₹0.00)
 
 ABB-Jan2027-8600-CE [MARGIN] LONG
   Net: 250 | Buy 250 @ ₹33.25 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹5,537.50 (Realized ₹0.00)
+  P&L: ▼ ₹5,550.00 (Realized ₹0.00)
 
 BOSCHLTD-Jan2027-3200-CE [MARGIN] SHORT
   Net: -300 | Buy 0 @ ₹0.00 | Sell 300 @ ₹13.00
-  P&L: ▼ ₹300.00 (Realized ₹0.00)
+  P&L: ▼ ₹1,200.00 (Realized ₹0.00)
 
 ABB-Jan2027-6900-PE [MARGIN] LONG
   Net: 250 | Buy 250 @ ₹65.22 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹4,806.25 (Realized ₹0.00)
+  P&L: ▼ ₹7,306.25 (Realized ₹0.00)
 
 BPCL-Jan2027-270-PE [MARGIN] LONG
   Net: 1975 | Buy 1975 @ ₹3.45 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹4,641.25 (Realized ₹0.00)
+  P&L: ▼ ₹3,950.00 (Realized ₹0.00)
 
 BPCL-Jan2027-280-PE [MARGIN] SHORT
   Net: -1975 | Buy 0 @ ₹0.00 | Sell 1975 @ ₹5.20
-  P&L: ▲ ₹5,530.00 (Realized ₹0.00)
+  P&L: ▲ ₹3,456.25 (Realized ₹0.00)
 
 BPCL-Jan2027-360-CE [MARGIN] LONG
   Net: 3950 | Buy 3950 @ ₹1.48 | Sell 0 @ ₹0.00
@@ -126,51 +126,51 @@ BPCL-Jan2027-360-CE [MARGIN] LONG
 
 BSE-Jan2027-3500-PE [MARGIN] LONG
   Net: 200 | Buy 200 @ ₹32.55 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹3,230.00 (Realized ₹0.00)
+  P&L: ▼ ₹5,020.00 (Realized ₹0.00)
 
 BSE-Jan2027-3600-PE [MARGIN] SHORT
   Net: -200 | Buy 0 @ ₹0.00 | Sell 200 @ ₹47.50
-  P&L: ▲ ₹4,270.00 (Realized ₹0.00)
+  P&L: ▲ ₹7,190.00 (Realized ₹0.00)
 
 BSE-Jan2027-3700-PE [MARGIN] LONG
   Net: 400 | Buy 400 @ ₹15.50 | Sell 0 @ ₹0.00
-  P&L: ▲ ₹9,400.00 (Realized ₹0.00)
+  P&L: ▲ ₹960.00 (Realized ₹0.00)
 
 BSE-Jan2027-3800-PE [MARGIN] SHORT
   Net: -400 | Buy 0 @ ₹0.00 | Sell 400 @ ₹22.05
-  P&L: ▼ ₹14,860.00 (Realized ₹0.00)
+  P&L: ▼ ₹2,500.00 (Realized ₹0.00)
 
 BSE-Jan2027-4400-CE [MARGIN] SHORT
-  Net: -200 | Buy 0 @ ₹0.00 | Sell 200 @ ₹113.30
-  P&L: ▲ ₹13,820.00 (Realized ₹0.00)
+  Net: -200 | Buy 0 @ ₹0.00 | Sell 200 @ ₹113.40
+  P&L: ▲ ₹9,970.00 (Realized ₹0.00)
+
+CGPOWER-Jan2027-860-CE [MARGIN] SHORT
+  Net: -850 | Buy 0 @ ₹0.00 | Sell 850 @ ₹3.00
+  P&L: ▲ ₹510.00 (Realized ₹0.00)
 
 CGPOWER-Jan2027-880-CE [MARGIN] SHORT
   Net: -850 | Buy 0 @ ₹0.00 | Sell 850 @ ₹3.40
-  P&L: ▲ ₹1,190.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,445.00 (Realized ₹0.00)
 
-CGPOWER-Jan2027-940-CE [MARGIN] SHORT
-  Net: -850 | Buy 0 @ ₹0.00 | Sell 850 @ ₹4.90
-  P&L: ▲ ₹3,315.00 (Realized ₹0.00)
-
-CUMMINSIND-Jan2027-4800-CE [MARGIN] SHORT
-  Net: -100 | Buy 0 @ ₹0.00 | Sell 100 @ ₹32.00
-  P&L: ▲ ₹2,185.00 (Realized ₹0.00)
+CUMMINSIND-Jan2027-4800-CE [MARGIN] CLOSED
+  Net: 0 | Buy 100 @ ₹6.55 | Sell 100 @ ₹32.00
+  P&L: ▲ ₹2,545.00 (Realized ₹2,545.00)
 
 CUMMINSIND-Jan2027-5000-CE [MARGIN] LONG
   Net: 100 | Buy 100 @ ₹19.10 | Sell 0 @ ₹0.00
-  P&L: ▼ ₹1,450.00 (Realized ₹0.00)
+  P&L: ▼ ₹1,510.00 (Realized ₹0.00)
 
 DIXON-Jan2027-10500-PE [MARGIN] LONG
   Net: 100 | Buy 100 @ ₹119.10 | Sell 0 @ ₹0.00
-  P&L: ▲ ₹3,630.00 (Realized ₹0.00)
+  P&L: ▼ ₹2,060.00 (Realized ₹0.00)
 
 DIXON-Jan2027-11000-PE [MARGIN] SHORT
   Net: -100 | Buy 0 @ ₹0.00 | Sell 100 @ ₹202.75
-  P&L: ▼ ₹9,900.00 (Realized ₹0.00)
+  P&L: ▲ ₹75.00 (Realized ₹0.00)
 
 DIXON-Jan2027-13000-CE [MARGIN] SHORT
   Net: -50 | Buy 0 @ ₹0.00 | Sell 50 @ ₹57.70
-  P&L: ▲ ₹50.00 (Realized ₹0.00)
+  P&L: ▼ ₹315.00 (Realized ₹0.00)
 
 DIXON-Jan2027-14000-CE [MARGIN] SHORT
   Net: -50 | Buy 0 @ ₹0.00 | Sell 50 @ ₹61.90
@@ -178,53 +178,105 @@ DIXON-Jan2027-14000-CE [MARGIN] SHORT
 
 BOSCHLTD-Jan2027-2625-PE [MARGIN] SHORT
   Net: -300 | Buy 0 @ ₹0.00 | Sell 300 @ ₹18.00
-  P&L: ▼ ₹6,031.50 (Realized ₹0.00)
+  P&L: ▲ ₹748.50 (Realized ₹0.00)
 
 BPCL-Jan2027-325-CE [MARGIN] SHORT
   Net: -3950 | Buy 0 @ ₹0.00 | Sell 3950 @ ₹1.00
-  P&L: ▲ ₹790.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,975.00 (Realized ₹0.00)
 
 CGPOWER-Jan2027-690-PE [MARGIN] LONG
   Net: 1700 | Buy 1700 @ ₹3.45 | Sell 0 @ ₹0.00
-  P&L: ▲ ₹4,930.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,955.00 (Realized ₹0.00)
 
 CGPOWER-Jan2027-710-PE [MARGIN] SHORT
   Net: -1700 | Buy 0 @ ₹0.00 | Sell 1700 @ ₹5.35
-  P&L: ▼ ₹16,405.00 (Realized ₹0.00)
+  P&L: ▼ ₹5,525.00 (Realized ₹0.00)
 
 HCLTECH-Jan2027-1600-CE [MARGIN] SHORT
   Net: -400 | Buy 0 @ ₹0.00 | Sell 400 @ ₹7.25
-  P&L: ▲ ₹680.00 (Realized ₹0.00)
+  P&L: ▲ ₹1,020.00 (Realized ₹0.00)
 
-SMSPHARMA [CNC] SHORT
-  Net: -2 | Buy 0 @ ₹0.00 | Sell 2 @ ₹465.05
-  P&L: ▲ ₹22.90 (Realized ₹0.00)
+LIQUIDCASE [CNC] LONG
+  Net: 5000 | Buy 5000 @ ₹117.80 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹0.02 (Realized ₹0.00)
 
-LAURUSLABS [CNC] SHORT
-  Net: -1 | Buy 0 @ ₹0.00 | Sell 1 @ ₹2,676.40
-  P&L: ▲ ₹40.40 (Realized ₹0.00)
+CUMMINSIND-Jan2027-4600-CE [MARGIN] SHORT
+  Net: -100 | Buy 0 @ ₹0.00 | Sell 100 @ ₹17.10
+  P&L: ▲ ₹270.00 (Realized ₹0.00)
 
-AVTNPL [CNC] SHORT
-  Net: -19 | Buy 0 @ ₹0.00 | Sell 19 @ ₹94.38
-  P&L: ▲ ₹30.02 (Realized ₹0.00)
+SAILIFE [CNC] LONG
+  Net: 3 | Buy 3 @ ₹2,113.60 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹14.70 (Realized ₹0.00)
 
-GRAPHITE [CNC] SHORT
-  Net: -5 | Buy 0 @ ₹0.00 | Sell 5 @ ₹770.00
-  P&L: ▲ ₹16.75 (Realized ₹0.00)
+LUMAXTECH [CNC] LONG
+  Net: 2 | Buy 2 @ ₹2,883.00 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹4.00 (Realized ₹0.00)
 
-SBC [CNC] SHORT
-  Net: -15 | Buy 0 @ ₹0.00 | Sell 15 @ ₹67.85
-  P&L: ▲ ₹59.55 (Realized ₹0.00)
+ICIL [CNC] LONG
+  Net: 11 | Buy 11 @ ₹736.95 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹132.00 (Realized ₹0.00)
 
-ZENTEC [CNC] SHORT
-  Net: -2 | Buy 0 @ ₹0.00 | Sell 2 @ ₹1,773.10
-  P&L: ▲ ₹43.40 (Realized ₹0.00)
+PGIL [CNC] LONG
+  Net: 3 | Buy 3 @ ₹1,710.30 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹11.10 (Realized ₹0.00)
 
-DIFFNKG [CNC] SHORT
-  Net: -10 | Buy 0 @ ₹0.00 | Sell 10 @ ₹413.50
-  P&L: ▲ ₹81.50 (Realized ₹0.00)
+AETHER [CNC] LONG
+  Net: 2 | Buy 2 @ ₹2,135.60 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹34.80 (Realized ₹0.00)
+
+INOXINDIA [CNC] LONG
+  Net: 1 | Buy 1 @ ₹2,611.00 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹47.90 (Realized ₹0.00)
+
+APLLTD [CNC] LONG
+  Net: 7 | Buy 7 @ ₹1,177.60 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹4.20 (Realized ₹0.00)
+
+HONASA [CNC] LONG
+  Net: 14 | Buy 14 @ ₹603.65 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹5.60 (Realized ₹0.00)
+
+AEGISLOG [CNC] LONG
+  Net: 3 | Buy 3 @ ₹1,670.00 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹0.00 (Realized ₹0.00)
+
+GLAND [CNC] LONG
+  Net: 1 | Buy 1 @ ₹3,385.70 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹5.70 (Realized ₹0.00)
+
+ALIVUS [CNC] LONG
+  Net: 6 | Buy 6 @ ₹1,556.92 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹41.50 (Realized ₹0.00)
+
+PPLPHARMA [CNC] LONG
+  Net: 32 | Buy 32 @ ₹277.15 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹12.80 (Realized ₹0.00)
+
+PRIVISCL [CNC] LONG
+  Net: 1 | Buy 1 @ ₹4,080.00 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹28.70 (Realized ₹0.00)
+
+RKFORGE [CNC] LONG
+  Net: 8 | Buy 8 @ ₹942.25 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹59.60 (Realized ₹0.00)
+
+ABDL [CNC] LONG
+  Net: 11 | Buy 11 @ ₹845.30 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹72.60 (Realized ₹0.00)
+
+WELSPUNLIV [CNC] LONG
+  Net: 32 | Buy 32 @ ₹266.37 | Sell 0 @ ₹0.00
+  P&L: ▲ ₹7.35 (Realized ₹0.00)
+
+AARTIPHARM [CNC] LONG
+  Net: 7 | Buy 7 @ ₹1,180.70 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹24.50 (Realized ₹0.00)
+
+SHAILY [CNC] LONG
+  Net: 1 | Buy 1 @ ₹3,801.00 | Sell 0 @ ₹0.00
+  P&L: ▼ ₹15.40 (Realized ₹0.00)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Realized P&L: ₹0.00
-Unrealized P&L: ₹-7,706.85
-Total P&L: ▼ ₹7,706.85
+Realized P&L: ₹2,545.00
+Unrealized P&L: ₹4,241.05
+Total P&L: ▲ ₹6,786.05

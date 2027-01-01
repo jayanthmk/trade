@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T09:32:07+05:30",
+ "fetched_at": "2027-01-01T15:11:49+05:30",
  "orders_checked": 0,
  "shorts": 33,
  "findings": [
@@ -72,7 +72,19 @@
    "expiry": "2027-01-25",
    "strike": 4400.0,
    "opt_type": "CE",
-   "concern": "No super order matches this short (200 @ 113.3): no stop protects it",
+   "concern": "No super order matches this short (200 @ 113.4): no stop protects it",
+   "action": "Close and re-enter as a super order, or use a daily stop order"
+  },
+  {
+   "check": "S2",
+   "name": "NO STOP",
+   "severity": "WARN",
+   "order_id": null,
+   "symbol": "CGPOWER",
+   "expiry": "2027-01-25",
+   "strike": 860.0,
+   "opt_type": "CE",
+   "concern": "No super order matches this short (850 @ 3): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
@@ -85,18 +97,6 @@
    "strike": 880.0,
    "opt_type": "CE",
    "concern": "No super order matches this short (850 @ 3.4): no stop protects it",
-   "action": "Close and re-enter as a super order, or use a daily stop order"
-  },
-  {
-   "check": "S2",
-   "name": "NO STOP",
-   "severity": "WARN",
-   "order_id": null,
-   "symbol": "CGPOWER",
-   "expiry": "2027-01-25",
-   "strike": 940.0,
-   "opt_type": "CE",
-   "concern": "No super order matches this short (850 @ 4.9): no stop protects it",
    "action": "Close and re-enter as a super order, or use a daily stop order"
   },
   {
