@@ -5,7 +5,7 @@
 <script>try{if(location.search.includes('reset=1')){localStorage.removeItem('tj_config_v1');localStorage.removeItem('tj_config_v2');localStorage.removeItem('tj_config_v3');localStorage.removeItem('tj_config_v4');history.replaceState(null,'',location.pathname);}var t=localStorage.getItem('tj_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TradeIQ</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230C0F16'/%3E%3Cpolyline points='2,10 11,13 18.5,3' fill='none' stroke='%234C86FF' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cline x1='11.5' y1='8' x2='18' y2='8' stroke='%234C86FF' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/tradeiq-favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +88,11 @@ nav {
 }
 .nav-logo span { color: var(--accent); }
 .nav-logo-mark { color: var(--accent); flex-shrink: 0; }
+/* Logo (user 2026-12-31): transparent PNGs cut from the supplied artwork, the same artwork in both themes; the white and silver parts need a dark ground, so on the light theme it sits on the artwork's own navy chip */
+.nav-logo-img { display: block; height: 36px; width: auto; flex-shrink: 0; }
+.nav-logo-mark-img { display: none; }
+[data-theme="light"] .app-header .topbar .nav-logo { background: #090E1A; border-radius: 10px; padding: 4px 12px; justify-self: start; width: fit-content; }
+@media (max-width: 640px) { .nav-logo-full { display: none; } .nav-logo-mark-img { display: block; height: 30px; width: auto; } [data-theme="light"] .app-header .topbar .nav-logo { padding: 3px 6px; border-radius: 8px; } }
 .nav-tabs { display: flex; align-items: center; gap: 2px; flex: 1; }
 .nav-tab {
   padding: 6px 16px; border-radius: var(--radius-sm);
@@ -1409,11 +1414,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <div class="app-header">
   <div class="topbar">
     <div class="nav-logo">
-      <svg class="nav-logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polyline points="2,10 11,13 18.5,3" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
-        <line x1="11.5" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="1.6"/>
-      </svg>
-      <span class="nav-logo-text">TradeIQ</span>
+      <img class="nav-logo-img nav-logo-full" src="assets/tradeiq-logo.png" width="136" height="36" alt="TradeIQ">
+      <img class="nav-logo-img nav-logo-mark-img" src="assets/tradeiq-mark.png" width="45" height="36" alt="TradeIQ">
     </div>
     <div class="ws-switch" id="ws-switch" role="group" aria-label="Broker workspace">
       <button class="ws-btn" data-ws="nf" onclick="wsSelect('nf')" aria-pressed="false">NF</button>
@@ -4489,7 +4491,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 <!-- ════════════════════ SCRIPTS ════════════════════ -->
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
-<script src="js/02-workspaces.js?v=c9e8b2bf"></script>
+<script src="js/02-workspaces.js?v=24aae4f8"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
 <script src="js/04-dashboard.js?v=08ed8e42"></script>
 <script src="js/05-ic-mc-wheel.js?v=dee7da85"></script>

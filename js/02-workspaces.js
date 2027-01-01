@@ -70,7 +70,7 @@ const WORKSPACES = {
              pages: { dashboard: 'v2' } },
 };
 const WS_PAGE_ORDER = ['dashboard', 'momentum', 'icuniverse', 'ndlive', 'covcall', 'wheel', 'performance', 'analysis', 'sheet'];
-const WS = { id: 'az' }; // AZ is always the workspace on launch (user, 2026-12-05); a saved choice is no longer read
+const WS = { id: 'nf' }; // NF is always the workspace on launch (user, 2026-12-31; was AZ from 2026-12-05); a saved choice is no longer read
 const WS_ALT = { // pages whose DOM differs per workspace version: legacy page id -> { v2 element, ensure fn }
   dashboard:   { el: 'page-dashboard2',   fn: 'd2Ensure' },
   performance: { el: 'page-performance2', fn: 'p2Ensure' },
@@ -175,7 +175,7 @@ function wsSelect(id) {
 }
 
 function wsInit() {
-  WS.id = 'az';   // always open on AZ (user, 2026-12-05)
+  WS.id = 'nf';   // always open on NF (user, 2026-12-31; was AZ from 2026-12-05)
   // Opening on a workspace whose first page isn't Dashboard: land on a page that has data
   if (!wsHasPage(WS.id, 'dashboard')) {
     const next = WS_PAGE_ORDER.find(p => wsHasPage(WS.id, p));
