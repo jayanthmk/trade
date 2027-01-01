@@ -135,10 +135,35 @@
    "entry_rank": 20,
    "entry_score": 56.21,
    "entry_rank_date": "2026-12-31"
+  },
+  "ANANDRATHI": {
+   "qty": 9,
+   "avg_cost": 2222.0,
+   "date": "2027-01-01",
+   "entry_rank": 3,
+   "entry_score": 61.42,
+   "entry_rank_date": "2026-12-31"
+  },
+  "NYKAA": {
+   "qty": 60,
+   "avg_cost": 336.75,
+   "date": "2027-01-01",
+   "entry_rank": 17,
+   "entry_score": 56.75,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SUNPHARMA": {
+   "qty": 10,
+   "avg_cost": 1967.0,
+   "date": "2027-01-01",
+   "entry_rank": 18,
+   "entry_score": 56.7,
+   "entry_rank_date": "2026-12-31"
   }
  },
  "holdings": [
   "ACUTAAS",
+  "ANANDRATHI",
   "APOLLOHOSP",
   "AUROPHARMA",
   "BOSCHLTD",
@@ -153,8 +178,10 @@
   "MCX",
   "MOTILALOFS",
   "NAVINFLUOR",
+  "NYKAA",
   "PHOENIXLTD",
-  "SONACOMS"
+  "SONACOMS",
+  "SUNPHARMA"
  ],
  "applied": [
   "2027-01-01|DIVISLAB|BUY|1|13121|270101150665934",
@@ -175,5 +202,5 @@
   "2027-01-01|APOLLOHOSP|BUY|1|9597.5|270101150673565",
   "2027-01-01|MCX|BUY|2|4044.9|270101150673851"
  ],
- "updated": "2027-01-01T14:21:28+05:30"
+ "updated": "2027-01-01T14:25:46+05:30"
 }
