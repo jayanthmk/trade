@@ -1055,6 +1055,26 @@ tr.cc-det td { background:var(--surface2); white-space:normal !important; paddin
 .a2-t th:not(:first-child) { font-family: var(--font-ui); }
 .a2-t td:first-child { font-family: var(--font-ui); }
 .a2-t td.txt, .a2-t th.txt { text-align:left; font-family: var(--font-ui); }
+/* MOM holdings table (user 2026-12-31): sortable, bordered, rows tinted by how the rank moved since the buy (green kept or improved, yellow slipped but inside 40, red outside 40) */
+.mh-panel { overflow:hidden; }
+.mh-panel .d2-panel-head { padding:14px 18px; background:var(--surface); }
+.mh-ts { font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-variant-numeric:tabular-nums; }
+.mh-wrap { overflow-x:auto; margin:14px 18px 18px; border:1px solid var(--border); border-radius:10px; }
+.mh-t { width:100%; border-collapse:separate; border-spacing:0; }
+.mh-t thead th { background:var(--surface2); border-bottom:2px solid var(--border); border-right:1px solid var(--border); padding:0; white-space:nowrap; }
+.mh-t thead th:last-child, .mh-t td:last-child { border-right:0; }
+.mh-sort { all:unset; box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; gap:5px; width:100%; padding:11px 12px; cursor:pointer; font:600 var(--fs-xs) var(--font-ui); letter-spacing:.02em; color:var(--text-secondary); }
+.mh-t th.txt .mh-sort { justify-content:flex-start; }
+.mh-sort:hover { color:var(--text-primary); background:color-mix(in srgb, var(--accent) 7%, var(--surface2)); }
+.mh-sort:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.mh-ar { display:inline-block; min-width:9px; font-size:9px; color:var(--accent); }
+.mh-t td { padding:11px 12px; border-bottom:1px solid var(--border); border-right:1px solid color-mix(in srgb, var(--border) 55%, transparent); background:var(--surface); font-size:var(--fs-md); }
+.mh-t tbody tr:last-child td { border-bottom:0; }
+.mh-t tbody tr.mh-up td { background:color-mix(in srgb, var(--green) 13%, var(--surface)); }
+.mh-t tbody tr.mh-slip td { background:color-mix(in srgb, #ffe14d 17%, var(--surface)); }
+.mh-t tbody tr.mh-out td { background:color-mix(in srgb, var(--red) 15%, var(--surface)); }
+.mh-t tbody tr:hover td { filter:brightness(.96); }
+.mh-t td .stk { font-size:var(--fs-md); }
 /* Options tables, legibility pass (user, 2026-12-13): UI font for text, tabular figures, larger type,
    darker secondary text (>= 4.5:1), one hairline per row instead of full cell borders, quiet hover. Scoped to #cc-root. */
 #cc-root .p2-table.a2-t { border-collapse:separate; border-spacing:0; font-family:var(--font-ui); }
@@ -4465,7 +4485,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/08-sheet-pages.js?v=bd2d7140"></script>
 <script src="js/09-strategy-features.js?v=4435139b"></script>
 <script src="js/10-today.js?v=2629113c"></script>
-<script src="js/11-momentum.js?v=aebdafb0"></script>
+<script src="js/11-momentum.js?v=a8733120"></script>
 <script src="js/12-mf.js?v=9e0ab27e"></script>
 <script src="js/13-nf.js?v=19a5ad4d"></script>
 <script src="js/14-ic-dash.js?v=52981cfe"></script>

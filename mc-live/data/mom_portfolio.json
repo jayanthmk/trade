@@ -4,7 +4,7 @@
    "qty": 173,
    "avg_cost": 58.0,
    "date": "2027-01-01",
-   "entry_rank": 23,
+   "entry_rank": 20,
    "entry_score": 128.4,
    "entry_rank_date": "2026-12-31"
   },
@@ -12,7 +12,7 @@
    "qty": 13,
    "avg_cost": 729.9,
    "date": "2027-01-01",
-   "entry_rank": 22,
+   "entry_rank": 19,
    "entry_score": 131.5,
    "entry_rank_date": "2026-12-31"
   },
@@ -20,7 +20,7 @@
    "qty": 59,
    "avg_cost": 168.5,
    "date": "2027-01-01",
-   "entry_rank": 21,
+   "entry_rank": 18,
    "entry_score": 132.2,
    "entry_rank_date": "2026-12-31"
   },
@@ -28,7 +28,7 @@
    "qty": 20,
    "avg_cost": 497.0,
    "date": "2027-01-01",
-   "entry_rank": 19,
+   "entry_rank": 17,
    "entry_score": 137.8,
    "entry_rank_date": "2026-12-31"
   },
@@ -36,7 +36,7 @@
    "qty": 39,
    "avg_cost": 257.0,
    "date": "2027-01-01",
-   "entry_rank": 18,
+   "entry_rank": 16,
    "entry_score": 140.7,
    "entry_rank_date": "2026-12-31"
   },
@@ -44,7 +44,7 @@
    "qty": 48,
    "avg_cost": 206.41,
    "date": "2027-01-01",
-   "entry_rank": 17,
+   "entry_rank": 15,
    "entry_score": 142.8,
    "entry_rank_date": "2026-12-31"
   },
@@ -52,7 +52,7 @@
    "qty": 6,
    "avg_cost": 1544.0,
    "date": "2027-01-01",
-   "entry_rank": 16,
+   "entry_rank": 14,
    "entry_score": 144.1,
    "entry_rank_date": "2026-12-31"
   },
@@ -60,7 +60,7 @@
    "qty": 21,
    "avg_cost": 472.0,
    "date": "2027-01-01",
-   "entry_rank": 15,
+   "entry_rank": 13,
    "entry_score": 145.4,
    "entry_rank_date": "2026-12-31"
   },
@@ -68,7 +68,7 @@
    "qty": 74,
    "avg_cost": 132.77,
    "date": "2027-01-01",
-   "entry_rank": 14,
+   "entry_rank": 12,
    "entry_score": 148.9,
    "entry_rank_date": "2026-12-31"
   },
@@ -76,7 +76,7 @@
    "qty": 20,
    "avg_cost": 490.6,
    "date": "2027-01-01",
-   "entry_rank": 13,
+   "entry_rank": 11,
    "entry_score": 158.9,
    "entry_rank_date": "2026-12-31"
   },
@@ -84,7 +84,7 @@
    "qty": 44,
    "avg_cost": 227.0,
    "date": "2027-01-01",
-   "entry_rank": 12,
+   "entry_rank": 10,
    "entry_score": 159.3,
    "entry_rank_date": "2026-12-31"
   },
@@ -92,7 +92,7 @@
    "qty": 8,
    "avg_cost": 1101.6,
    "date": "2027-01-01",
-   "entry_rank": 11,
+   "entry_rank": 9,
    "entry_score": 163.0,
    "entry_rank_date": "2026-12-31"
   },
@@ -100,7 +100,7 @@
    "qty": 26,
    "avg_cost": 381.0,
    "date": "2027-01-01",
-   "entry_rank": 10,
+   "entry_rank": 8,
    "entry_score": 165.0,
    "entry_rank_date": "2026-12-31"
   },
@@ -108,7 +108,7 @@
    "qty": 84,
    "avg_cost": 119.48,
    "date": "2027-01-01",
-   "entry_rank": 8,
+   "entry_rank": 7,
    "entry_score": 194.5,
    "entry_rank_date": "2026-12-31"
   },
@@ -116,7 +116,7 @@
    "qty": 9,
    "avg_cost": 1030.4,
    "date": "2027-01-01",
-   "entry_rank": 7,
+   "entry_rank": 6,
    "entry_score": 222.9,
    "entry_rank_date": "2026-12-31"
   },
@@ -124,7 +124,7 @@
    "qty": 18,
    "avg_cost": 539.8,
    "date": "2027-01-01",
-   "entry_rank": 6,
+   "entry_rank": 5,
    "entry_score": 229.9,
    "entry_rank_date": "2026-12-31"
   },
@@ -132,7 +132,7 @@
    "qty": 33,
    "avg_cost": 293.55,
    "date": "2027-01-01",
-   "entry_rank": 5,
+   "entry_rank": 4,
    "entry_score": 234.9,
    "entry_rank_date": "2026-12-31"
   },
@@ -140,7 +140,7 @@
    "qty": 27,
    "avg_cost": 360.5,
    "date": "2027-01-01",
-   "entry_rank": 4,
+   "entry_rank": 3,
    "entry_score": 240.2,
    "entry_rank_date": "2026-12-31"
   },
@@ -148,7 +148,7 @@
    "qty": 46,
    "avg_cost": 203.15,
    "date": "2027-01-01",
-   "entry_rank": 3,
+   "entry_rank": 2,
    "entry_score": 272.5,
    "entry_rank_date": "2026-12-31"
   },
