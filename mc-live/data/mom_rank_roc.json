@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T10:23:07+05:30",
+ "generated_at": "2027-01-01T10:27:36+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2026-12-31",
@@ -44,205 +44,307 @@
  "universe_size": 692,
  "ranked": 559,
  "tradable": 559,
- "held": [],
- "sleeve_positions": {},
+ "held": [
+  "AEROFLEX",
+  "BLISSGVS",
+  "BODALCHEM",
+  "DEEDEV",
+  "INDSWFTLAB",
+  "KAPSTON",
+  "KRISHANA",
+  "MBAPL",
+  "MENONBE",
+  "NITINSPIN",
+  "NRL",
+  "RAYMOND",
+  "ROSSTECH",
+  "SBCL",
+  "SCPL",
+  "SPORTKING",
+  "SSWL",
+  "TBZ",
+  "UNITEDPOLY",
+  "ZIMLAB"
+ ],
+ "sleeve_positions": {
+  "UNITEDPOLY": {
+   "qty": 173,
+   "avg_cost": 58.0,
+   "date": "2027-01-01",
+   "entry_rank": 23,
+   "entry_score": 128.4,
+   "entry_rank_date": "2026-12-31"
+  },
+  "NITINSPIN": {
+   "qty": 13,
+   "avg_cost": 729.9,
+   "date": "2027-01-01",
+   "entry_rank": 22,
+   "entry_score": 131.5,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ZIMLAB": {
+   "qty": 59,
+   "avg_cost": 168.5,
+   "date": "2027-01-01",
+   "entry_rank": 21,
+   "entry_score": 132.2,
+   "entry_rank_date": "2026-12-31"
+  },
+  "DEEDEV": {
+   "qty": 20,
+   "avg_cost": 497.0,
+   "date": "2027-01-01",
+   "entry_rank": 19,
+   "entry_score": 137.8,
+   "entry_rank_date": "2026-12-31"
+  },
+  "KRISHANA": {
+   "qty": 39,
+   "avg_cost": 257.0,
+   "date": "2027-01-01",
+   "entry_rank": 18,
+   "entry_score": 140.7,
+   "entry_rank_date": "2026-12-31"
+  },
+  "MBAPL": {
+   "qty": 48,
+   "avg_cost": 206.41,
+   "date": "2027-01-01",
+   "entry_rank": 17,
+   "entry_score": 142.8,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ROSSTECH": {
+   "qty": 6,
+   "avg_cost": 1544.0,
+   "date": "2027-01-01",
+   "entry_rank": 16,
+   "entry_score": 144.1,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SSWL": {
+   "qty": 21,
+   "avg_cost": 472.0,
+   "date": "2027-01-01",
+   "entry_rank": 15,
+   "entry_score": 145.4,
+   "entry_rank_date": "2026-12-31"
+  },
+  "BODALCHEM": {
+   "qty": 74,
+   "avg_cost": 132.77,
+   "date": "2027-01-01",
+   "entry_rank": 14,
+   "entry_score": 148.9,
+   "entry_rank_date": "2026-12-31"
+  },
+  "AEROFLEX": {
+   "qty": 20,
+   "avg_cost": 490.6,
+   "date": "2027-01-01",
+   "entry_rank": 13,
+   "entry_score": 158.9,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SPORTKING": {
+   "qty": 44,
+   "avg_cost": 227.0,
+   "date": "2027-01-01",
+   "entry_rank": 12,
+   "entry_score": 159.3,
+   "entry_rank_date": "2026-12-31"
+  },
+  "RAYMOND": {
+   "qty": 8,
+   "avg_cost": 1101.6,
+   "date": "2027-01-01",
+   "entry_rank": 11,
+   "entry_score": 163.0,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SBCL": {
+   "qty": 26,
+   "avg_cost": 381.0,
+   "date": "2027-01-01",
+   "entry_rank": 10,
+   "entry_score": 165.0,
+   "entry_rank_date": "2026-12-31"
+  },
+  "KAPSTON": {
+   "qty": 84,
+   "avg_cost": 119.48,
+   "date": "2027-01-01",
+   "entry_rank": 8,
+   "entry_score": 194.5,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SCPL": {
+   "qty": 9,
+   "avg_cost": 1030.4,
+   "date": "2027-01-01",
+   "entry_rank": 7,
+   "entry_score": 222.9,
+   "entry_rank_date": "2026-12-31"
+  },
+  "TBZ": {
+   "qty": 18,
+   "avg_cost": 539.8,
+   "date": "2027-01-01",
+   "entry_rank": 6,
+   "entry_score": 229.9,
+   "entry_rank_date": "2026-12-31"
+  },
+  "INDSWFTLAB": {
+   "qty": 33,
+   "avg_cost": 293.55,
+   "date": "2027-01-01",
+   "entry_rank": 5,
+   "entry_score": 234.9,
+   "entry_rank_date": "2026-12-31"
+  },
+  "MENONBE": {
+   "qty": 27,
+   "avg_cost": 360.5,
+   "date": "2027-01-01",
+   "entry_rank": 4,
+   "entry_score": 240.2,
+   "entry_rank_date": "2026-12-31"
+  },
+  "NRL": {
+   "qty": 46,
+   "avg_cost": 203.15,
+   "date": "2027-01-01",
+   "entry_rank": 3,
+   "entry_score": 272.5,
+   "entry_rank_date": "2026-12-31"
+  },
+  "BLISSGVS": {
+   "qty": 13,
+   "avg_cost": 706.0,
+   "date": "2027-01-01",
+   "entry_rank": 1,
+   "entry_score": 340.0,
+   "entry_rank_date": "2026-12-31"
+  }
+ },
  "sleeve": {
-  "capital": 200000,
+  "capital": 200347,
   "base": 200000,
   "positions": 20,
-  "slot_rs": 10000,
-  "deployed_rs": 193951,
-  "cash_rs": 6049,
+  "slot_rs": 10017,
+  "deployed_rs": 194202,
+  "cash_rs": 6145,
   "buy_basis": "slot",
   "sale_proceeds_rs": 0,
-  "buy_each_rs": 10000,
-  "buy_cost_rs": 193951,
+  "buy_each_rs": 0,
+  "buy_cost_rs": 0,
   "over_slot": []
  },
- "buy": [
-  {
-   "symbol": "BLISSGVS",
-   "rank": 1,
-   "roc12_pct": 340.0,
-   "close": 715.95,
-   "limit": 723.1,
-   "qty": 13,
-   "watch": "series BE; LT-ASM stage 4"
-  },
-  {
-   "symbol": "BAFNAPH",
-   "rank": 2,
-   "roc12_pct": 337.6,
-   "close": 659.55,
-   "limit": 666.15,
-   "qty": 15,
-   "watch": "LIQ Rs 0.37 Cr a day, 6,800 shares a day; series BE"
-  },
-  {
-   "symbol": "NRL",
-   "rank": 3,
-   "roc12_pct": 272.5,
-   "close": 211.13,
-   "limit": 213.25,
-   "qty": 47,
-   "watch": "LT-ASM stage 1"
-  },
-  {
-   "symbol": "MENONBE",
-   "rank": 4,
-   "roc12_pct": 240.2,
-   "close": 360.5,
-   "limit": 364.1,
-   "qty": 27,
-   "watch": "LT-ASM stage 1"
-  },
-  {
-   "symbol": "INDSWFTLAB",
-   "rank": 5,
-   "roc12_pct": 234.9,
-   "close": 295.2,
-   "limit": 298.15,
-   "qty": 33,
-   "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale"
-  },
-  {
-   "symbol": "TBZ",
-   "rank": 6,
-   "roc12_pct": 229.9,
-   "close": 539.8,
-   "limit": 545.2,
-   "qty": 18,
-   "watch": "series BE; LT-ASM stage 4"
-  },
-  {
-   "symbol": "SCPL",
-   "rank": 7,
-   "roc12_pct": 222.9,
-   "close": 1029.9,
-   "limit": 1040.2,
-   "qty": 9,
-   "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr"
-  },
-  {
-   "symbol": "KAPSTON",
-   "rank": 8,
-   "roc12_pct": 194.5,
-   "close": 117.75,
-   "limit": 118.95,
-   "qty": 84,
-   "watch": "series BE; LT-ASM stage 4"
-  },
-  {
-   "symbol": "YASHHV",
-   "rank": 9,
-   "roc12_pct": 178.4,
-   "close": 1128.05,
-   "limit": 1139.35,
-   "qty": 8,
-   "watch": "BSE only: no NSE series, ASM or GSM check"
-  },
-  {
-   "symbol": "SBCL",
-   "rank": 10,
-   "roc12_pct": 165.0,
-   "close": 378.6,
-   "limit": 382.4,
-   "qty": 26,
-   "watch": "LT-ASM stage 1"
-  },
-  {
-   "symbol": "RAYMOND",
-   "rank": 11,
-   "roc12_pct": 163.0,
-   "close": 1123.6,
-   "limit": 1134.85,
-   "qty": 8,
-   "watch": "series BE; LT-ASM stage 4"
-  },
-  {
-   "symbol": "SPORTKING",
-   "rank": 12,
-   "roc12_pct": 159.3,
-   "close": 225.1,
-   "limit": 227.35,
-   "qty": 44,
-   "watch": "LT-ASM stage 1"
-  },
+ "buy": [],
+ "sell": [],
+ "keep": [
   {
    "symbol": "AEROFLEX",
    "rank": 13,
-   "roc12_pct": 158.9,
-   "close": 499.4,
-   "limit": 504.4,
-   "qty": 20,
    "watch": null
+  },
+  {
+   "symbol": "BLISSGVS",
+   "rank": 1,
+   "watch": "series BE; LT-ASM stage 4"
   },
   {
    "symbol": "BODALCHEM",
    "rank": 14,
-   "roc12_pct": 148.9,
-   "close": 133.43,
-   "limit": 134.75,
-   "qty": 74,
    "watch": "LT-ASM stage 3"
   },
   {
-   "symbol": "SSWL",
-   "rank": 15,
-   "roc12_pct": 145.4,
-   "close": 472.05,
-   "limit": 476.75,
-   "qty": 21,
-   "watch": "LT-ASM stage 1"
+   "symbol": "DEEDEV",
+   "rank": 19,
+   "watch": null
   },
   {
-   "symbol": "ROSSTECH",
-   "rank": 16,
-   "roc12_pct": 144.1,
-   "close": 1535.8,
-   "limit": 1551.15,
-   "qty": 6,
+   "symbol": "INDSWFTLAB",
+   "rank": 5,
+   "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale"
+  },
+  {
+   "symbol": "KAPSTON",
+   "rank": 8,
+   "watch": "series BE; LT-ASM stage 4"
+  },
+  {
+   "symbol": "KRISHANA",
+   "rank": 18,
    "watch": null
   },
   {
    "symbol": "MBAPL",
    "rank": 17,
-   "roc12_pct": 142.8,
-   "close": 204.7,
-   "limit": 206.75,
-   "qty": 48,
    "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found"
   },
   {
-   "symbol": "KRISHANA",
-   "rank": 18,
-   "roc12_pct": 140.7,
-   "close": 256.04,
-   "limit": 258.6,
-   "qty": 39,
+   "symbol": "MENONBE",
+   "rank": 4,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "symbol": "NITINSPIN",
+   "rank": 22,
    "watch": null
   },
   {
-   "symbol": "DEEDEV",
-   "rank": 19,
-   "roc12_pct": 137.8,
-   "close": 497.6,
-   "limit": 502.6,
-   "qty": 20,
+   "symbol": "NRL",
+   "rank": 3,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "symbol": "RAYMOND",
+   "rank": 11,
+   "watch": "series BE; LT-ASM stage 4"
+  },
+  {
+   "symbol": "ROSSTECH",
+   "rank": 16,
    "watch": null
   },
   {
-   "symbol": "AERPACE",
-   "rank": 20,
-   "roc12_pct": 133.3,
-   "close": 68.23,
-   "limit": 68.9,
-   "qty": 146,
-   "watch": "BSE only: no NSE series, ASM or GSM check"
+   "symbol": "SBCL",
+   "rank": 10,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "symbol": "SCPL",
+   "rank": 7,
+   "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr"
+  },
+  {
+   "symbol": "SPORTKING",
+   "rank": 12,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "symbol": "SSWL",
+   "rank": 15,
+   "watch": "LT-ASM stage 1"
+  },
+  {
+   "symbol": "TBZ",
+   "rank": 6,
+   "watch": "series BE; LT-ASM stage 4"
+  },
+  {
+   "symbol": "UNITEDPOLY",
+   "rank": 23,
+   "watch": null
+  },
+  {
+   "symbol": "ZIMLAB",
+   "rank": 21,
+   "watch": "CAP Rs 927 Cr"
   }
  ],
- "sell": [],
- "keep": [],
  "watch": [
   {
    "symbol": "AERPACE",
@@ -261,14 +363,14 @@
   {
    "symbol": "BLISSGVS",
    "rank": 1,
-   "held": false,
+   "held": true,
    "reason": "series BE; LT-ASM stage 4",
    "checked": null
   },
   {
    "symbol": "BODALCHEM",
    "rank": 14,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 3",
    "checked": null
   },
@@ -289,14 +391,14 @@
   {
    "symbol": "INDSWFTLAB",
    "rank": 5,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale",
    "checked": "2026-12-30"
   },
   {
    "symbol": "KAPSTON",
    "rank": 8,
-   "held": false,
+   "held": true,
    "reason": "series BE; LT-ASM stage 4",
    "checked": null
   },
@@ -317,14 +419,14 @@
   {
    "symbol": "MBAPL",
    "rank": 17,
-   "held": false,
+   "held": true,
    "reason": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found",
    "checked": "2026-12-31"
   },
   {
    "symbol": "MENONBE",
    "rank": 4,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   },
@@ -338,14 +440,14 @@
   {
    "symbol": "NRL",
    "rank": 3,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   },
   {
    "symbol": "RAYMOND",
    "rank": 11,
-   "held": false,
+   "held": true,
    "reason": "series BE; LT-ASM stage 4",
    "checked": null
   },
@@ -359,35 +461,35 @@
   {
    "symbol": "SBCL",
    "rank": 10,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   },
   {
    "symbol": "SCPL",
    "rank": 7,
-   "held": false,
+   "held": true,
    "reason": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr",
    "checked": null
   },
   {
    "symbol": "SPORTKING",
    "rank": 12,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   },
   {
    "symbol": "SSWL",
    "rank": 15,
-   "held": false,
+   "held": true,
    "reason": "LT-ASM stage 1",
    "checked": null
   },
   {
    "symbol": "TBZ",
    "rank": 6,
-   "held": false,
+   "held": true,
    "reason": "series BE; LT-ASM stage 4",
    "checked": null
   },
@@ -415,7 +517,7 @@
   {
    "symbol": "ZIMLAB",
    "rank": 21,
-   "held": false,
+   "held": true,
    "reason": "CAP Rs 927 Cr",
    "checked": null
   }
@@ -446,7 +548,7 @@
    "mcap_cr": 7623.3,
    "tv_cr": 9.38,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4",
    "limit": 723.1,
    "qty": 13,
@@ -469,7 +571,7 @@
    "limit": 666.15,
    "qty": 15,
    "value": 9893,
-   "weight_pct": 4.95
+   "weight_pct": 4.94
   },
   {
    "rank": 3,
@@ -482,12 +584,12 @@
    "mcap_cr": 1424.3,
    "tv_cr": 1.42,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "limit": 213.25,
    "qty": 47,
    "value": 9923,
-   "weight_pct": 4.96
+   "weight_pct": 4.95
   },
   {
    "rank": 4,
@@ -500,12 +602,12 @@
    "mcap_cr": 2081.9,
    "tv_cr": 7.18,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "limit": 364.1,
    "qty": 27,
    "value": 9734,
-   "weight_pct": 4.87
+   "weight_pct": 4.86
   },
   {
    "rank": 5,
@@ -518,12 +620,12 @@
    "mcap_cr": 2681.8,
    "tv_cr": 12.21,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale",
    "limit": 298.15,
    "qty": 33,
    "value": 9742,
-   "weight_pct": 4.87
+   "weight_pct": 4.86
   },
   {
    "rank": 6,
@@ -536,12 +638,12 @@
    "mcap_cr": 3543.4,
    "tv_cr": 7.21,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4",
    "limit": 545.2,
    "qty": 18,
    "value": 9716,
-   "weight_pct": 4.86
+   "weight_pct": 4.85
   },
   {
    "rank": 7,
@@ -554,7 +656,7 @@
    "mcap_cr": 853.5,
    "tv_cr": 0.94,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr",
    "limit": 1040.2,
    "qty": 9,
@@ -572,12 +674,12 @@
    "mcap_cr": 1850.3,
    "tv_cr": 2.37,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4",
    "limit": 118.95,
-   "qty": 84,
-   "value": 9891,
-   "weight_pct": 4.95
+   "qty": 85,
+   "value": 10009,
+   "weight_pct": 5.0
   },
   {
    "rank": 9,
@@ -595,7 +697,7 @@
    "limit": 1139.35,
    "qty": 8,
    "value": 9024,
-   "weight_pct": 4.51
+   "weight_pct": 4.5
   },
   {
    "rank": 10,
@@ -608,12 +710,12 @@
    "mcap_cr": 6660.2,
    "tv_cr": 21.02,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "limit": 382.4,
    "qty": 26,
    "value": 9844,
-   "weight_pct": 4.92
+   "weight_pct": 4.91
   },
   {
    "rank": 11,
@@ -626,7 +728,7 @@
    "mcap_cr": 7236.5,
    "tv_cr": 66.37,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4",
    "limit": 1134.85,
    "qty": 8,
@@ -644,12 +746,12 @@
    "mcap_cr": 2884.0,
    "tv_cr": 8.28,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "limit": 227.35,
    "qty": 44,
    "value": 9904,
-   "weight_pct": 4.95
+   "weight_pct": 4.94
   },
   {
    "rank": 13,
@@ -662,7 +764,7 @@
    "mcap_cr": 6608.6,
    "tv_cr": 75.35,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null,
    "limit": 504.4,
    "qty": 20,
@@ -680,12 +782,12 @@
    "mcap_cr": 1680.5,
    "tv_cr": 3.54,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 3",
    "limit": 134.75,
-   "qty": 74,
-   "value": 9874,
-   "weight_pct": 4.94
+   "qty": 75,
+   "value": 10007,
+   "weight_pct": 4.99
   },
   {
    "rank": 15,
@@ -698,12 +800,12 @@
    "mcap_cr": 7483.5,
    "tv_cr": 29.38,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1",
    "limit": 476.75,
    "qty": 21,
    "value": 9913,
-   "weight_pct": 4.96
+   "weight_pct": 4.95
   },
   {
    "rank": 16,
@@ -716,12 +818,12 @@
    "mcap_cr": 6328.4,
    "tv_cr": 16.18,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null,
    "limit": 1551.15,
    "qty": 6,
    "value": 9215,
-   "weight_pct": 4.61
+   "weight_pct": 4.6
   },
   {
    "rank": 17,
@@ -734,12 +836,12 @@
    "mcap_cr": 8424.5,
    "tv_cr": 14.02,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found",
    "limit": 206.75,
    "qty": 48,
    "value": 9826,
-   "weight_pct": 4.91
+   "weight_pct": 4.9
   },
   {
    "rank": 18,
@@ -752,12 +854,12 @@
    "mcap_cr": 7642.5,
    "tv_cr": 21.66,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null,
    "limit": 258.6,
    "qty": 39,
    "value": 9986,
-   "weight_pct": 4.99
+   "weight_pct": 4.98
   },
   {
    "rank": 19,
@@ -770,12 +872,12 @@
    "mcap_cr": 3749.9,
    "tv_cr": 13.92,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null,
    "limit": 502.6,
    "qty": 20,
    "value": 9952,
-   "weight_pct": 4.98
+   "weight_pct": 4.97
   },
   {
    "rank": 20,
@@ -793,7 +895,7 @@
    "limit": 68.9,
    "qty": 146,
    "value": 9962,
-   "weight_pct": 4.98
+   "weight_pct": 4.97
   }
  ],
  "table": [
@@ -808,7 +910,7 @@
    "mcap_cr": 7623.3,
    "tv_cr": 9.38,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4"
   },
   {
@@ -836,7 +938,7 @@
    "mcap_cr": 1424.3,
    "tv_cr": 1.42,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -850,7 +952,7 @@
    "mcap_cr": 2081.9,
    "tv_cr": 7.18,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -864,7 +966,7 @@
    "mcap_cr": 2681.8,
    "tv_cr": 12.21,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1; HARD FLAG: bank invoked a pledge of shares and gave 7 days to repay (company filing 15 Jul 2026), plus large borrowings and a promoter-group stake sale"
   },
   {
@@ -878,7 +980,7 @@
    "mcap_cr": 3543.4,
    "tv_cr": 7.21,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4"
   },
   {
@@ -892,7 +994,7 @@
    "mcap_cr": 853.5,
    "tv_cr": 0.94,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LIQ Rs 0.94 Cr a day, 13,230 shares a day; CAP Rs 854 Cr"
   },
   {
@@ -906,7 +1008,7 @@
    "mcap_cr": 1850.3,
    "tv_cr": 2.37,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4"
   },
   {
@@ -934,7 +1036,7 @@
    "mcap_cr": 6660.2,
    "tv_cr": 21.02,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -948,7 +1050,7 @@
    "mcap_cr": 7236.5,
    "tv_cr": 66.37,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "series BE; LT-ASM stage 4"
   },
   {
@@ -962,7 +1064,7 @@
    "mcap_cr": 2884.0,
    "tv_cr": 8.28,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -976,7 +1078,7 @@
    "mcap_cr": 6608.6,
    "tv_cr": 75.35,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
@@ -990,7 +1092,7 @@
    "mcap_cr": 1680.5,
    "tv_cr": 3.54,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 3"
   },
   {
@@ -1004,7 +1106,7 @@
    "mcap_cr": 7483.5,
    "tv_cr": 29.38,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "LT-ASM stage 1"
   },
   {
@@ -1018,7 +1120,7 @@
    "mcap_cr": 6328.4,
    "tv_cr": 16.18,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
@@ -1032,7 +1134,7 @@
    "mcap_cr": 8424.5,
    "tv_cr": 14.02,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "preferential issue (dilution) with an EGM on 28 Aug 2026 and an income-tax demand notice under 143(3) disclosed Apr 2026; no pledge, no SEBI order found"
   },
   {
@@ -1046,7 +1148,7 @@
    "mcap_cr": 7642.5,
    "tv_cr": 21.66,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
@@ -1060,7 +1162,7 @@
    "mcap_cr": 3749.9,
    "tv_cr": 13.92,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
@@ -1088,7 +1190,7 @@
    "mcap_cr": 927.2,
    "tv_cr": 1.5,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": "CAP Rs 927 Cr"
   },
   {
@@ -1102,7 +1204,7 @@
    "mcap_cr": 4140.3,
    "tv_cr": 6.53,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
@@ -1116,7 +1218,7 @@
    "mcap_cr": 1454.0,
    "tv_cr": 1.5,
    "liquid": true,
-   "held": false,
+   "held": true,
    "watch": null
   },
   {
