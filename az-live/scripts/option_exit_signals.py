@@ -12,6 +12,9 @@ the option position scan (data/option_scan.json). Groups are ordered from the mo
   8 Profit exit       premium decayed 60% or more since it was sold: book the profit
   9 Near strike       price within 2% of a short strike: watch, plan the roll
  10 Orphaned long     a bought leg that hedges nothing: sell it or let it expire
+ 2.5 Loss limit       the short's premium is 2x or more of what it was sold for (alert 'Spread 2x loss'; the page's Exit tab "loss more than 100%") - added 2027-01-01, the report had missed it
+ 12 Call near strike  CMP within call_near_strike_pct (5%) of a short call, or past it: hedge with a debit call spread or roll (the page's Fix tab; built from the open legs like js ccFixRows)
+ 13 Put hedge too far the covering long put has more than put_hedge_max_between (1) listed strikes between it and the short put (the page's Fix tab; engine field hedge_gap)
 Usage: python az-live/scripts/option_exit_signals.py [--json] [--group 1,2] [--all]   (--all also lists Near strike and Orphaned long in full)
 """
 import argparse
@@ -24,6 +27,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 GROUPS = [
     (1, "3x premium (close now)", lambda a: a["type"].startswith("3") and "premium" in a["type"]),
     (2, "Through the hedge (maximum loss)", lambda a: a["type"] == "Through hedge"),
+    (2.5, "Loss limit (short premium 2x or more of sold)", lambda a: a["type"] in ("Spread 2x loss",)),
     (3, "Beyond the strike (in the money)", lambda a: a["type"] == "Beyond strike"),
     (4, "Stop fired but not fixed / trigger passed (from the option scan)", None),
     (5, "Expiry risk (in the money near expiry)", lambda a: a["type"] == "Expiry risk"),
@@ -34,6 +38,8 @@ GROUPS = [
     (9, "Near the short strike (watch)", lambda a: a["type"] == "Near strike"),
     (10, "Orphaned long leg (hedges nothing)", lambda a: a["type"] == "Leftover hedge"),
     (11, "Over-hedged (more long puts than shorts)", lambda a: a["type"] == "Over-hedged"),
+    (12, "Call within 5% of its strike or past it (hedge with a debit call spread, or roll)", None),
+    (13, "Put hedge too far (over 1 listed strike between the hedge and the short put)", None),
 ]
 
 
@@ -48,7 +54,7 @@ def main():
     ap.add_argument("--group", default="")
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args()
-    want = {int(x) for x in a.group.split(",") if x} or {g[0] for g in GROUPS}
+    want = {float(x) for x in a.group.split(",") if x} or {g[0] for g in GROUPS}
 
     cc = load("covered_call_signals.json")
     pos = load("data/cc_positions.json") or {"legs": []}
@@ -79,6 +85,39 @@ def main():
             for al in cc["alerts"]:
                 if test(al):
                     rows.append(row(al["symbol"], al.get("expiry"), al.get("strike"), al.get("opt_type"), al.get("concern", ""), al.get("action", "")))
+        elif no in (12, 13):
+            rules = cc.get("rules") or {}
+            near, max_gap = rules.get("call_near_strike_pct", 5), rules.get("put_hedge_max_between", 1)
+            for st in cc.get("stocks", []):
+                sp, lg = st.get("spot"), st.get("legs") or []
+                if not lg:
+                    continue
+                if no == 12 and sp:
+                    for l in lg:
+                        if l["side"] == "SHORT" and l["type"] == "CE":
+                            dist = (l["strike"] / sp - 1) * 100
+                            if dist <= near:
+                                hedged = sum(z["qty"] for z in lg if z["side"] == "LONG" and z["type"] == "CE" and z["expiry"] == l["expiry"] and z["strike"] != l["strike"]) >= l["qty"]
+                                rows.append(row(st["symbol"], l["expiry"], l["strike"], "CE", (f"{abs(dist):.1f}% in the money" if dist <= 0 else f"{dist:.1f}% below strike") + (", already hedged" if hedged else ", unhedged"),
+                                                "Hedge with a debit call spread, or roll the call" if not hedged else "Already hedged: roll the call or leave it"))
+                if no == 13:
+                    by = {}
+                    for l in lg:
+                        if l["type"] == "PE":
+                            by.setdefault(l["expiry"], []).append(l)
+                    for exp, g in by.items():
+                        sh = [l for l in g if l["side"] == "SHORT"]
+                        if not sh:
+                            continue
+                        sq = sum(l["qty"] for l in sh)
+                        lq = sum(l["qty"] for l in g if l["side"] == "LONG" and not any(x["strike"] == l["strike"] for x in sh))
+                        if lq < sq:
+                            continue   # no / partly hedged: a different Fix row
+                        gaps = [x.get("hedge_gap") for x in sh if x.get("hedge_gap") is not None]
+                        if gaps and max(gaps) > max_gap:
+                            top = max(sh, key=lambda x: x["strike"])
+                            rows.append(row(st["symbol"], exp, top["strike"], "PE", f"{max(gaps)} strikes between the hedge and the short",
+                                            f"Move the hedge closer: buy a put within {max_gap + 1} listed strikes of the short, then sell the far one"))
         elif scan:
             for f in scan["findings"]:
                 if f["section"] in ("D", "E") and f["severity"] in ("HIGH", "WARN") and f.get("kind") != "profit":   # a fired profit target with the short open is a callout, not an exit
@@ -109,7 +148,7 @@ def main():
         if not rows:
             print("   none")
             continue
-        limit = None if a.all or no < 9 else 8
+        limit = None if a.all or no < 9 or no in (12, 13) else 8
         shown = rows if limit is None else rows[:limit]
         for r in shown:
             qty = f"{r['qty']}" if r["qty"] is not None else "-"
