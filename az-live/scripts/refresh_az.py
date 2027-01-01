@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--branch", default="main", help="backtester branch to read screens from")
     ap.add_argument("--options-only", action="store_true", help="/opr (user, 2026-12-11): only rebuild covered_call_signals.json and the guardrails from the option files already pulled; no screens download, no signals rebuild")
-    ap.add_argument("--signals-only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): F&O list, screens, provisional roll, signal audit, official-bar heal, signal engine, bar check, swing chart, exit notes; no option files, no guardrails, no broker input beyond the last committed holdings")
+    ap.add_argument("--broker-free", "--signals-only", dest="signals_only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): everything that needs no broker login, from the last committed holdings, orders and option files: screens, signals, bar check, swing chart, exit notes, options master / lot sizes and events, the option engine with its candle charts, wheel, projection and insight facts; no guardrails (the job runs them next) and no broker pull")
     args = ap.parse_args()
     py = sys.executable
     if args.options_only:
@@ -86,8 +86,6 @@ def main():
         run([py, SCRIPTS / "exit_notes.py", "--html", DATA / "cache" / "exit_ticket.html"])
     except subprocess.CalledProcessError:
         print("WARNING: exit_notes.py failed - keeping the previous data/exit_notes.json")
-    if args.signals_only:
-        return
     # covered call (signals only): lot sizes / expiries from AZ's public instrument list, then the rule per stock
     run([py, SCRIPTS / "update_options_master.py"])
     try:   # NSE F&O ban list (informational; a failure keeps the old file and never stops the refresh)
@@ -101,6 +99,13 @@ def main():
     run([py, SCRIPTS / "compute_covered_call.py"])
     subprocess.run([py, str(SCRIPTS / "wheel.py")], check=False)   # WHEEL tab data (user, 2026-12-13); a failure never blocks
     subprocess.run([py, str(SCRIPTS / "refresh_az_wheel.py")], check=False)   # AZ Wheel page: 50-day EMA of the seven wheel stocks (user 2026-12-31); a failure never blocks
+    if args.signals_only:    # the job (user 2027-01-01): projection and insight facts read only committed files; guardrails run as the job's next step
+        for name in ("compute_projection.py", "compute_insights_facts.py"):
+            try:
+                run([py, SCRIPTS / name])
+            except subprocess.CalledProcessError:
+                print(f"WARNING: {name} failed - keeping the previous output")
+        return
     run([py, SCRIPTS / "guardrails.py"])          # checks and balances over everything above
     run([py, SCRIPTS / "test_guardrails.py"])     # the checks themselves must still fire
     print("\nDone. Review `git diff --stat`, then commit az-live/ if the numbers look right.")

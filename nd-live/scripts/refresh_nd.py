@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--branch", default="main", help="backtester branch to read screens from")
     ap.add_argument("--skip-closes", action="store_true", help="reuse existing data/nd252_daily_closes.json")
     ap.add_argument("--cc-only", action="store_true", help="only rebuild covered_call_signals.json from the cached screens")
-    ap.add_argument("--signals-only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): screens, provisional roll, signal audit, official-bar heal, signal engine, bar check, swing chart, exit notes; no option files, no guardrails, no broker input beyond the last committed holdings")
+    ap.add_argument("--broker-free", "--signals-only", dest="signals_only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): everything that needs no broker login, from the last committed holdings, orders and option files: screens, signals, bar check, swing chart, exit notes, options master / lot sizes and events, the option engine with its candle charts, wheel, projection and insight facts; no guardrails (the job runs them next) and no broker pull")
     args = ap.parse_args()
 
     py = sys.executable
@@ -108,14 +108,19 @@ def main():
         run([py, SCRIPTS / "exit_notes.py", "--html", DATA / "cache" / "exit_ticket.html"])
     except subprocess.CalledProcessError:
         print("WARNING: exit_notes.py failed - keeping the previous data/exit_notes.json")
-    if args.signals_only:
-        return
     run([py, SCRIPTS / "update_lot_sizes.py"])   # NSE's official lot file (best effort)
     run(cc)
     try:   # ND wheel view (user 2026-12-31): 50-day EMA of the 14 option stocks; information only, never stops the refresh
         run([py, SCRIPTS / "refresh_nd_wheel.py"])
     except subprocess.CalledProcessError:
         print("WARNING: refresh_nd_wheel.py failed - keeping the previous data/nd_wheel.json")
+    if args.signals_only:    # the job (user 2027-01-01): projection and insight facts read only committed files; guardrails run as the job's next step
+        for name in ("compute_projection.py", "compute_insights_facts.py"):
+            try:
+                run([py, SCRIPTS / name])
+            except subprocess.CalledProcessError:
+                print(f"WARNING: {name} failed - keeping the previous output")
+        return
     run([py, SCRIPTS / "guardrails.py"])          # checks and balances over everything above; order tickets refuse on a BLOCK
     run([py, SCRIPTS / "test_guardrails.py"])     # the checks themselves must still fire
     print("\nDone. Review `git diff --stat`, then commit nd-live/ if the numbers look right.")
