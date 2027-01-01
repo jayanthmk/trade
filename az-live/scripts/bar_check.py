@@ -60,18 +60,23 @@ def sessions(n, hol, today=None):
     return sorted(out)[-(n + 3):]
 
 
+SERIES = ("EQ", "BE", "BZ")      # plain equity, trade-for-trade and trade-for-trade with a surveillance flag; EQ wins when a symbol has several rows
+
+
 def parse_day(text, wanted):
-    """{symbol: {o,h,l,c,v}} for the EQ rows of one NSE file, for the symbols in `wanted`."""
-    out = {}
+    """{symbol: {o,h,l,c,v}} for the EQ / BE / BZ rows of one NSE file, for the symbols in `wanted`."""
+    out, rank = {}, {}
     for x in csv.DictReader(io.StringIO(text), skipinitialspace=True):
-        if (x.get("SERIES") or "").strip() != "EQ":
+        ser = (x.get("SERIES") or "").strip()
+        if ser not in SERIES:
             continue
         s = x["SYMBOL"].strip()
-        if s not in wanted:
+        if s not in wanted or (s in out and SERIES.index(ser) >= rank[s]):
             continue
         try:
             out[s] = {"o": float(x["OPEN_PRICE"]), "h": float(x["HIGH_PRICE"]), "l": float(x["LOW_PRICE"]), "c": float(x["CLOSE_PRICE"]),
                       "v": int(float(x["TTL_TRD_QNTY"]))}
+            rank[s] = SERIES.index(ser)
         except (ValueError, KeyError):
             continue
     return out
@@ -129,7 +134,7 @@ def update_store(fetch=None, today=None):
     except Exception:
         store = {"days": {}}
     wanted = universe()
-    refetch = bool(wanted - set(store.get("symbols", [])))
+    refetch = bool(wanted - set(store.get("symbols", []))) or store.get("series") != list(SERIES)   # a new symbol, or a store built before BE / BZ rows counted
     hol = holidays()
     newest = None
     for d in sessions(WINDOW, hol, today):
@@ -145,7 +150,8 @@ def update_store(fetch=None, today=None):
     store["days"] = {k: store["days"][k] for k in keep}
     store["as_of"] = keep[-1] if keep else None
     store["symbols"] = sorted(wanted)
-    store["source"] = "NSE end-of-day cash file (sec_bhavdata_full), series EQ, official close"
+    store["series"] = list(SERIES)
+    store["source"] = "NSE end-of-day cash file (sec_bhavdata_full), series EQ, BE or BZ, official close"
     return store, newest
 
 
@@ -272,7 +278,7 @@ def check(store, raw):
             if abs(e["close"] - nse[md]) > max(ABS_TOL, REL_TOL * nse[md]):
                 res["reasons"].append(f"signal close {e['close']:.2f} differs from NSE's official close {nse[md]:.2f} on {md}")
         elif md and md not in nse:
-            res["reasons"].append(f"no official NSE close for {md} in the store (file not published yet, or the stock is not an EQ-series stock)")
+            res["reasons"].append(f"no official NSE close for {md} in the store (file not published yet, or the stock trades in a series other than EQ, BE or BZ)")
         elif e is not None and e.get("date") != md:
             res["reasons"].append(f"Supertrend row is dated {e.get('date')}, signals are dated {md}")
         df = load_df(raw, s) if raw else None

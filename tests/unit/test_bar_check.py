@@ -106,4 +106,14 @@ for b in ("az", "nd"):
         out = bc.split_candidates(st, str(raw))
         assert [x["symbol"] for x in out] == ["SPL"] and out[0]["ratio"] == 3 and out[0]["sessions"] == 4, out
 
+        # series: BE and BZ rows count, EQ wins when a symbol has both, SM (SME) does not
+        txt = "\n".join([HEAD,
+                         "AAA, BE, 31-Dec-2026, 1, 10, 11, 9, 10.5, 10.5, 10.5, 1000",
+                         "BBB, BE, 31-Dec-2026, 1, 20, 22, 19, 99.0, 99.0, 99.0, 2000",
+                         "BBB, EQ, 31-Dec-2026, 1, 20, 22, 19, 21.0, 21.0, 21.0, 2000",
+                         "CCC, BZ, 31-Dec-2026, 1, 5, 6, 4, 5.5, 5.5, 5.5, 300",
+                         "DDD, SM, 31-Dec-2026, 1, 5, 6, 4, 5.5, 5.5, 5.5, 300"])
+        got = bc.parse_day(txt, {"AAA", "BBB", "CCC", "DDD"})
+        assert {k: v["c"] for k, v in got.items()} == {"AAA": 10.5, "BBB": 21.0, "CCC": 5.5}, got
+
 print("bar check tests pass")
