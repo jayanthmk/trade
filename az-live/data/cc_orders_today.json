@@ -1,8 +1,8 @@
 {
- "fetched_at": "2027-01-01T15:20:05+05:30",
+ "fetched_at": "2027-01-01T23:32:31+05:30",
  "orders": [
   {
-   "order_id": "270101150128121",
+   "order_id": "x0",
    "tradingsymbol": "ASIANPAINT27JAN2920CE",
    "side": "BUY",
    "qty": 500,
@@ -13,10 +13,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:39:10+05:30"
+   "time": "2027-01-01T09:39:00+05:30"
   },
   {
-   "order_id": "270101150136503",
+   "order_id": "x1",
    "tradingsymbol": "ASIANPAINT27JAN2680CE",
    "side": "SELL",
    "qty": 500,
@@ -27,10 +27,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:41:22+05:30"
+   "time": "2027-01-01T09:41:00+05:30"
   },
   {
-   "order_id": "270101150141232",
+   "order_id": "x2",
    "tradingsymbol": "ASTRAL27JAN1300CE",
    "side": "BUY",
    "qty": 850,
@@ -41,10 +41,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:42:43+05:30"
+   "time": "2027-01-01T09:42:00+05:30"
   },
   {
-   "order_id": "270101150145723",
+   "order_id": "x3",
    "tradingsymbol": "ASTRAL27JAN1240CE",
    "side": "SELL",
    "qty": 850,
@@ -55,10 +55,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:44:16+05:30"
+   "time": "2027-01-01T09:44:00+05:30"
   },
   {
-   "order_id": "270101150158138",
+   "order_id": "x4",
    "tradingsymbol": "BAJAJ-AUTO27JAN9800PE",
    "side": "SELL",
    "qty": 150,
@@ -69,10 +69,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:48:11+05:30"
+   "time": "2027-01-01T09:48:00+05:30"
   },
   {
-   "order_id": "270101150159464",
+   "order_id": "x5",
    "tradingsymbol": "BAJAJ-AUTO27JAN9600PE",
    "side": "BUY",
    "qty": 150,
@@ -83,10 +83,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:48:28+05:30"
+   "time": "2027-01-01T09:48:00+05:30"
   },
   {
-   "order_id": "270101150167489",
+   "order_id": "x6",
    "tradingsymbol": "BDL27JAN1320CE",
    "side": "BUY",
    "qty": 425,
@@ -97,10 +97,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:50:34+05:30"
+   "time": "2027-01-01T09:50:00+05:30"
   },
   {
-   "order_id": "270101150173641",
+   "order_id": "x7",
    "tradingsymbol": "HAL27JAN6200CE",
    "side": "BUY",
    "qty": 150,
@@ -111,10 +111,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:52:25+05:30"
+   "time": "2027-01-01T09:52:00+05:30"
   },
   {
-   "order_id": "270101150177804",
+   "order_id": "x8",
    "tradingsymbol": "HAL27JAN5900CE",
    "side": "SELL",
    "qty": 150,
@@ -125,10 +125,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T09:53:31+05:30"
+   "time": "2027-01-01T09:53:00+05:30"
   },
   {
-   "order_id": "270101150206396",
+   "order_id": "x9",
    "tradingsymbol": "TITAN27JAN5400CE",
    "side": "BUY",
    "qty": 175,
@@ -139,10 +139,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:04:37+05:30"
+   "time": "2027-01-01T10:04:00+05:30"
   },
   {
-   "order_id": "270101150213873",
+   "order_id": "x10",
    "tradingsymbol": "TMPV27JAN300CE",
    "side": "BUY",
    "qty": 3500,
@@ -153,10 +153,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:07:35+05:30"
+   "time": "2027-01-01T10:07:00+05:30"
   },
   {
-   "order_id": "270101150214648",
+   "order_id": "x11",
    "tradingsymbol": "TMPV27JAN280CE",
    "side": "SELL",
    "qty": 3500,
@@ -167,10 +167,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:07:54+05:30"
+   "time": "2027-01-01T10:07:00+05:30"
   },
   {
-   "order_id": "270101150225876",
+   "order_id": "x12",
    "tradingsymbol": "UPL27JAN550CE",
    "side": "BUY",
    "qty": 2710,
@@ -181,10 +181,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:10:52+05:30"
+   "time": "2027-01-01T10:10:00+05:30"
   },
   {
-   "order_id": "270101150233256",
+   "order_id": "x13",
    "tradingsymbol": "UPL27JAN540CE",
    "side": "SELL",
    "qty": 2710,
@@ -195,10 +195,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:12:48+05:30"
+   "time": "2027-01-01T10:12:00+05:30"
   },
   {
-   "order_id": "270101150236084",
+   "order_id": "x14",
    "tradingsymbol": "VEDL27JAN270CE",
    "side": "BUY",
    "qty": 3950,
@@ -209,10 +209,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:13:47+05:30"
+   "time": "2027-01-01T10:13:00+05:30"
   },
   {
-   "order_id": "270101150242445",
+   "order_id": "x15",
    "tradingsymbol": "VEDL27JAN255CE",
    "side": "SELL",
    "qty": 3950,
@@ -223,10 +223,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:15:55+05:30"
+   "time": "2027-01-01T10:15:00+05:30"
   },
   {
-   "order_id": "270101150244627",
+   "order_id": "x16",
    "tradingsymbol": "VOLTAS27JAN1320CE",
    "side": "BUY",
    "qty": 475,
@@ -237,24 +237,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T10:16:46+05:30"
+   "time": "2027-01-01T10:16:00+05:30"
   },
   {
-   "order_id": "270101150245085",
-   "tradingsymbol": "VOLTAS27JAN1400CE",
-   "side": "BUY",
-   "qty": 475,
-   "filled": 0,
-   "pending": 475,
-   "price": 0.65,
-   "avg": 0,
-   "status": "OPEN",
-   "message": "",
-   "gtt": false,
-   "time": "2027-01-01T10:16:57+05:30"
-  },
-  {
-   "order_id": "270101150205057",
+   "order_id": "x17",
    "tradingsymbol": "RVNL27JAN225CE",
    "side": "BUY",
    "qty": 2525,
@@ -265,10 +251,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T11:08:53+05:30"
+   "time": "2027-01-01T11:08:00+05:30"
   },
   {
-   "order_id": "270101150757791",
+   "order_id": "x18",
    "tradingsymbol": "CAMS27JAN800CE",
    "side": "BUY",
    "qty": 825,
@@ -279,10 +265,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T15:12:23+05:30"
+   "time": "2027-01-01T15:12:00+05:30"
   },
   {
-   "order_id": "270101150758653",
+   "order_id": "x19",
    "tradingsymbol": "CUPID27JAN440CE",
    "side": "BUY",
    "qty": 1200,
@@ -293,10 +279,10 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T15:12:53+05:30"
+   "time": "2027-01-01T15:12:00+05:30"
   },
   {
-   "order_id": "270101150760070",
+   "order_id": "x20",
    "tradingsymbol": "VOLTAS27JAN1400CE",
    "side": "BUY",
    "qty": 475,
@@ -307,7 +293,91 @@
    "status": "COMPLETE",
    "message": "",
    "gtt": false,
-   "time": "2027-01-01T15:13:43+05:30"
+   "time": "2027-01-01T15:13:00+05:30"
+  },
+  {
+   "order_id": "x21",
+   "tradingsymbol": "FORCEMOT27JAN29000CE",
+   "side": "BUY",
+   "qty": 30,
+   "filled": 30,
+   "pending": 0,
+   "price": 827,
+   "avg": 826.7,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T15:23:00+05:30"
+  },
+  {
+   "order_id": "x22",
+   "tradingsymbol": "FORCEMOT27JAN29500CE",
+   "side": "SELL",
+   "qty": 30,
+   "filled": 30,
+   "pending": 0,
+   "price": 649,
+   "avg": 650.4,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T15:24:00+05:30"
+  },
+  {
+   "order_id": "x23",
+   "tradingsymbol": "FORCEMOT27JAN26000PE",
+   "side": "SELL",
+   "qty": 30,
+   "filled": 30,
+   "pending": 0,
+   "price": 371,
+   "avg": 373.05,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T15:24:00+05:30"
+  },
+  {
+   "order_id": "x24",
+   "tradingsymbol": "FORCEMOT27JAN25000PE",
+   "side": "BUY",
+   "qty": 30,
+   "filled": 30,
+   "pending": 0,
+   "price": 214,
+   "avg": 214,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T15:25:00+05:30"
+  },
+  {
+   "order_id": "x25",
+   "tradingsymbol": "SHRIRAMFIN27JAN1020CE",
+   "side": "BUY",
+   "qty": 825,
+   "filled": 825,
+   "pending": 0,
+   "price": 1.2,
+   "avg": 1.2,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T15:27:00+05:30"
+  },
+  {
+   "order_id": "x26",
+   "tradingsymbol": "VOLTAS27JAN1400CE",
+   "side": "BUY",
+   "qty": 475,
+   "filled": 475,
+   "pending": 0,
+   "price": 0.65,
+   "avg": 0.65,
+   "status": "COMPLETE",
+   "message": "",
+   "gtt": false,
+   "time": "2027-01-01T10:16:00+05:30"
   }
  ]
 }

@@ -1,551 +1,539 @@
 {
- "fetched_at": "2027-01-01T15:10:03+05:30",
+ "fetched_at": "2027-01-01T23:32:31+05:30",
  "bars": {
   "360ONE": {
-   "open": 1280,
+   "open": 1280.0,
    "high": 1303.5,
    "low": 1271.1,
-   "last": 1288.9
+   "last": 1292.0
   },
   "ABCAPITAL": {
    "open": 404.4,
-   "high": 412.55,
+   "high": 415.2,
    "low": 403.8,
-   "last": 410.95
+   "last": 411.85
   },
   "ACUTAAS": {
    "open": 4249.6,
    "high": 4341.1,
    "low": 4217.5,
-   "last": 4309.6
+   "last": 4312.0
   },
   "ADANIENT": {
    "open": 2246.8,
    "high": 2246.8,
-   "low": 2205,
-   "last": 2243
+   "low": 2205.0,
+   "last": 2237.0
   },
   "ADANIGREEN": {
    "open": 1055.1,
    "high": 1066.7,
    "low": 1046.8,
-   "last": 1062.6
+   "last": 1063.0
   },
   "ADANIPORTS": {
    "open": 1841.7,
    "high": 1845.7,
-   "low": 1819.6,
-   "last": 1820.1
+   "low": 1817.9,
+   "last": 1817.9
   },
   "ADANIPOWER": {
    "open": 185.98,
    "high": 187.89,
    "low": 183.88,
-   "last": 187.42
+   "last": 187.09
   },
   "ALKEM": {
-   "open": 5300,
-   "high": 5313,
+   "open": 5300.0,
+   "high": 5313.0,
    "low": 5262.5,
-   "last": 5266.5
+   "last": 5275.0
   },
   "AMBER": {
-   "open": 6055,
-   "high": 6138,
-   "low": 6050,
-   "last": 6070.5
+   "open": 6055.0,
+   "high": 6138.0,
+   "low": 6050.0,
+   "last": 6058.0
   },
   "ANGELONE": {
    "open": 385.1,
    "high": 396.9,
    "low": 383.55,
-   "last": 394.45
+   "last": 394.6
   },
   "ASHOKLEY": {
    "open": 132.5,
    "high": 135.56,
    "low": 132.5,
-   "last": 134.59
+   "last": 134.47
   },
   "ASIANPAINT": {
-   "open": 2436,
+   "open": 2436.0,
    "high": 2462.1,
-   "low": 2421,
-   "last": 2453.3
+   "low": 2421.0,
+   "last": 2451.0
   },
   "ASTRAL": {
-   "open": 1101,
+   "open": 1101.0,
    "high": 1102.8,
-   "low": 1085,
-   "last": 1085.4
+   "low": 1085.0,
+   "last": 1087.6
   },
   "AUBANK": {
-   "open": 957,
+   "open": 957.0,
    "high": 972.4,
    "low": 952.05,
-   "last": 967.2
+   "last": 968.8
   },
   "BAJAJ-AUTO": {
-   "open": 10800,
-   "high": 11032,
-   "low": 10683,
-   "last": 10854
+   "open": 10800.0,
+   "high": 11032.0,
+   "low": 10683.0,
+   "last": 10845.0
   },
   "BAJFINANCE": {
    "open": 1099.2,
    "high": 1107.4,
    "low": 1087.5,
-   "last": 1103.9
+   "last": 1102.0
   },
   "BDL": {
    "open": 1060.8,
    "high": 1075.5,
    "low": 1056.6,
-   "last": 1063.6
+   "last": 1067.0
   },
   "BEL": {
    "open": 403.4,
-   "high": 405.75,
+   "high": 405.95,
    "low": 400.25,
-   "last": 404.5
+   "last": 404.75
   },
   "BHARTIARTL": {
-   "open": 1955,
+   "open": 1955.0,
    "high": 1985.9,
    "low": 1951.4,
-   "last": 1970
+   "last": 1963.1
   },
   "BHEL": {
    "open": 439.6,
    "high": 441.35,
-   "low": 430.1,
-   "last": 430.3
+   "low": 429.1,
+   "last": 430.0
   },
   "BIOCON": {
    "open": 429.35,
    "high": 432.45,
    "low": 424.05,
-   "last": 427.4
+   "last": 427.45
   },
   "BLUESTARCO": {
    "open": 1548.5,
    "high": 1568.7,
    "low": 1539.3,
-   "last": 1547.6
+   "last": 1549.0
   },
   "BSE": {
-   "open": 4117,
-   "high": 4210,
+   "open": 4117.0,
+   "high": 4210.0,
    "low": 4107.6,
-   "last": 4173.1
+   "last": 4170.0
   },
   "CAMS": {
-   "open": 695,
+   "open": 695.0,
    "high": 706.5,
    "low": 691.5,
-   "last": 702.5
+   "last": 701.45
   },
   "CANBK": {
-   "open": 120,
-   "high": 121,
+   "open": 120.0,
+   "high": 121.0,
    "low": 119.55,
-   "last": 120.86
+   "last": 120.53
   },
   "CDSL": {
    "open": 1320.5,
    "high": 1348.8,
    "low": 1320.5,
-   "last": 1339.1
+   "last": 1341.3
   },
   "CIPLA": {
    "open": 1493.2,
    "high": 1505.7,
-   "low": 1482,
-   "last": 1484.5
+   "low": 1481.9,
+   "last": 1482.1
   },
   "COFORGE": {
-   "open": 2270,
-   "high": 2286,
+   "open": 2270.0,
+   "high": 2286.0,
    "low": 2262.2,
-   "last": 2271.9
+   "last": 2271.2
   },
   "COROMANDEL": {
    "open": 1969.9,
-   "high": 1985,
-   "low": 1954.9,
-   "last": 1957.5
+   "high": 1985.0,
+   "low": 1951.3,
+   "last": 1953.6
   },
   "CUB": {
    "open": 190.34,
    "high": 193.6,
    "low": 188.1,
-   "last": 193
-  },
-  "CUPID": {
-   "open": 178.34,
-   "high": 233.8,
-   "low": 168.43,
-   "last": 222.41
+   "last": 192.8
   },
   "DIXON": {
-   "open": 11584,
-   "high": 11664,
-   "low": 11549,
-   "last": 11559
+   "open": 11584.0,
+   "high": 11710.0,
+   "low": 11549.0,
+   "last": 11670.0
   },
   "ENRIN": {
    "open": 3312.3,
    "high": 3349.6,
    "low": 3284.2,
-   "last": 3332
+   "last": 3326.7
   },
   "ETERNAL": {
-   "open": 414,
+   "open": 414.0,
    "high": 419.5,
    "low": 413.55,
-   "last": 417.2
+   "last": 417.95
   },
   "FEDERALBNK": {
    "open": 339.8,
    "high": 341.85,
    "low": 338.5,
-   "last": 340.75
+   "last": 341.2
   },
   "FORCEMOT": {
-   "open": 27245,
-   "high": 28355,
-   "low": 27245,
-   "last": 28125
+   "open": 27245.0,
+   "high": 28355.0,
+   "low": 27245.0,
+   "last": 28100.0
   },
   "FORTIS": {
-   "open": 911,
+   "open": 911.0,
    "high": 917.7,
-   "low": 902,
-   "last": 912.85
+   "low": 902.0,
+   "last": 913.2
   },
   "GODREJCP": {
-   "open": 835,
+   "open": 835.0,
    "high": 848.4,
    "low": 830.8,
-   "last": 844.65
+   "last": 841.9
   },
   "GODREJPROP": {
-   "open": 1750,
-   "high": 1815,
-   "low": 1750,
-   "last": 1768.6
+   "open": 1750.0,
+   "high": 1815.0,
+   "low": 1750.0,
+   "last": 1765.8
   },
   "HAL": {
-   "open": 5420,
-   "high": 5420,
-   "low": 5360,
-   "last": 5378
+   "open": 5420.0,
+   "high": 5420.0,
+   "low": 5360.0,
+   "last": 5380.5
   },
   "HEROMOTOCO": {
-   "open": 5310,
-   "high": 5411,
-   "low": 5292.5,
-   "last": 5326
+   "open": 5310.0,
+   "high": 5411.0,
+   "low": 5255.0,
+   "last": 5260.0
   },
   "IDFCFIRSTB": {
    "open": 80.79,
    "high": 82.35,
    "low": 79.89,
-   "last": 82.09
+   "last": 82.18
   },
   "INDIANB": {
    "open": 839.95,
    "high": 841.7,
-   "low": 833.1,
-   "last": 833.9
+   "low": 833.0,
+   "last": 834.5
   },
   "INDIGO": {
-   "open": 5341,
-   "high": 5373,
+   "open": 5341.0,
+   "high": 5373.0,
    "low": 5285.5,
-   "last": 5308
+   "last": 5300.0
   },
   "INDUSTOWER": {
    "open": 358.45,
    "high": 360.6,
    "low": 354.5,
-   "last": 355.35
+   "last": 355.3
   },
   "INFY": {
    "open": 1090.1,
    "high": 1095.4,
    "low": 1072.5,
-   "last": 1075.6
+   "last": 1074.0
   },
   "IRFC": {
    "open": 74.36,
    "high": 75.43,
    "low": 73.83,
-   "last": 75
+   "last": 75.0
   },
   "KALYANKJIL": {
    "open": 689.6,
-   "high": 697.75,
-   "low": 685,
-   "last": 696.2
+   "high": 699.0,
+   "low": 685.0,
+   "last": 695.0
   },
   "KARURVYSYA": {
-   "open": 301,
+   "open": 301.0,
    "high": 307.65,
    "low": 298.3,
-   "last": 304.5
+   "last": 305.4
   },
   "KEI": {
    "open": 3663.5,
    "high": 3748.5,
    "low": 3646.6,
-   "last": 3689
+   "last": 3696.0
   },
   "KOTAKBANK": {
-   "open": 515,
+   "open": 515.0,
    "high": 523.35,
    "low": 514.85,
-   "last": 517.7
+   "last": 519.1
   },
   "LAURUSLABS": {
-   "open": 2659,
-   "high": 2724,
+   "open": 2659.0,
+   "high": 2724.0,
    "low": 2615.1,
-   "last": 2716.1
+   "last": 2701.9
   },
   "LODHA": {
    "open": 1250.2,
-   "high": 1262,
-   "low": 1235,
-   "last": 1252.9
+   "high": 1262.0,
+   "low": 1235.0,
+   "last": 1245.0
   },
   "LTF": {
    "open": 259.45,
-   "high": 265.45,
+   "high": 265.5,
    "low": 258.3,
-   "last": 264.85
+   "last": 264.8
   },
   "LTM": {
-   "open": 4110,
+   "open": 4110.0,
    "high": 4116.4,
    "low": 4057.1,
-   "last": 4076.3
+   "last": 4078.1
   },
   "LUPIN": {
    "open": 2116.4,
    "high": 2124.7,
-   "low": 2095,
-   "last": 2116.7
+   "low": 2095.0,
+   "last": 2111.2
   },
   "MAHABANK": {
    "open": 85.11,
    "high": 86.15,
    "low": 84.82,
-   "last": 85.66
+   "last": 85.4
   },
   "MARUTI": {
-   "open": 12878,
-   "high": 13135,
-   "low": 12793,
-   "last": 13050
+   "open": 12878.0,
+   "high": 13135.0,
+   "low": 12793.0,
+   "last": 13000.0
   },
   "MAZDOCK": {
-   "open": 1852,
+   "open": 1852.0,
    "high": 1870.9,
    "low": 1843.1,
-   "last": 1861
+   "last": 1859.1
   },
   "MPHASIS": {
    "open": 2280.2,
    "high": 2288.5,
    "low": 2263.2,
-   "last": 2282.9
+   "last": 2276.0
   },
   "NAUKRI": {
    "open": 1147.3,
-   "high": 1147.3,
+   "high": 1150.0,
    "low": 1131.3,
-   "last": 1140.9
+   "last": 1150.0
   },
   "NAVINFLUOR": {
-   "open": 11100,
-   "high": 11284,
-   "low": 10960,
-   "last": 11192
+   "open": 11100.0,
+   "high": 11284.0,
+   "low": 10960.0,
+   "last": 11189.0
   },
   "PAYTM": {
    "open": 1692.4,
    "high": 1716.7,
    "low": 1673.7,
-   "last": 1707.5
+   "last": 1708.0
   },
   "PERSISTENT": {
-   "open": 6150,
-   "high": 6265,
-   "low": 6120,
-   "last": 6204.5
+   "open": 6150.0,
+   "high": 6265.0,
+   "low": 6120.0,
+   "last": 6240.0
   },
   "PGEL": {
-   "open": 517,
+   "open": 517.0,
    "high": 519.7,
-   "low": 505,
-   "last": 514.6
+   "low": 505.0,
+   "last": 511.2
   },
   "PNB": {
-   "open": 142,
+   "open": 142.0,
    "high": 142.74,
    "low": 140.17,
-   "last": 141.18
+   "last": 141.2
   },
   "POLYCAB": {
-   "open": 7220,
-   "high": 7299,
-   "low": 7175,
-   "last": 7240.5
+   "open": 7220.0,
+   "high": 7299.0,
+   "low": 7175.0,
+   "last": 7195.0
   },
   "POWERGRID": {
    "open": 271.25,
    "high": 273.1,
    "low": 269.1,
-   "last": 272.4
+   "last": 272.25
   },
   "POWERINDIA": {
-   "open": 30205,
-   "high": 30555,
-   "low": 29930,
-   "last": 30230
+   "open": 30205.0,
+   "high": 30555.0,
+   "low": 29930.0,
+   "last": 30220.0
   },
   "RECLTD": {
    "open": 275.1,
-   "high": 279.25,
+   "high": 279.3,
    "low": 274.3,
-   "last": 278.3
+   "last": 279.3
   },
   "SAGILITY": {
    "open": 40.2,
    "high": 40.98,
    "low": 40.19,
-   "last": 40.78
+   "last": 40.75
   },
   "SHRIRAMFIN": {
-   "open": 832,
-   "high": 847.4,
+   "open": 832.0,
+   "high": 848.4,
    "low": 830.5,
-   "last": 847.3
+   "last": 845.0
   },
   "SRF": {
-   "open": 2460,
+   "open": 2460.0,
    "high": 2493.8,
-   "low": 2456,
-   "last": 2490.4
+   "low": 2456.0,
+   "last": 2493.0
   },
   "SUPREMEIND": {
-   "open": 2890,
+   "open": 2890.0,
    "high": 2907.8,
-   "low": 2879.8,
-   "last": 2885.6
+   "low": 2875.0,
+   "last": 2875.0
   },
   "SYRMA": {
    "open": 1625.6,
    "high": 1643.8,
-   "low": 1613.2,
-   "last": 1616.3
+   "low": 1612.1,
+   "last": 1615.2
   },
   "TATACONSUM": {
    "open": 1082.1,
    "high": 1096.7,
    "low": 1079.4,
-   "last": 1093.4
+   "last": 1088.1
   },
   "TATAPOWER": {
-   "open": 320,
+   "open": 320.0,
    "high": 326.7,
    "low": 318.6,
-   "last": 325.95
+   "last": 324.75
   },
   "TECHM": {
    "open": 916.75,
    "high": 921.9,
    "low": 907.5,
-   "last": 911.9
+   "last": 914.5
   },
   "TIINDIA": {
    "open": 1961.3,
-   "high": 1980,
-   "low": 1946,
-   "last": 1971
+   "high": 1980.0,
+   "low": 1946.0,
+   "last": 1969.7
   },
   "TITAN": {
-   "open": 4730,
-   "high": 4771,
+   "open": 4730.0,
+   "high": 4771.0,
    "low": 4686.6,
-   "last": 4751.1
+   "last": 4750.0
   },
   "TMPV": {
-   "open": 245,
+   "open": 245.0,
    "high": 250.5,
    "low": 243.5,
-   "last": 249.42
+   "last": 247.75
   },
   "TVSMOTOR": {
    "open": 4328.1,
    "high": 4448.7,
    "low": 4318.7,
-   "last": 4403.8
+   "last": 4399.0
   },
   "UJJIVANSFB": {
    "open": 52.45,
    "high": 53.84,
    "low": 51.83,
-   "last": 52.68
+   "last": 52.6
   },
   "UNITDSPR": {
    "open": 1330.8,
-   "high": 1360,
+   "high": 1360.0,
    "low": 1330.8,
-   "last": 1347.3
+   "last": 1346.7
   },
   "UNOMINDA": {
    "open": 1407.1,
    "high": 1425.9,
    "low": 1391.2,
-   "last": 1418.1
+   "last": 1413.4
   },
   "UPL": {
-   "open": 470,
+   "open": 470.0,
    "high": 476.6,
    "low": 469.3,
-   "last": 473.4
+   "last": 473.05
   },
   "VEDL": {
    "open": 226.32,
-   "high": 227,
+   "high": 227.0,
    "low": 223.7,
-   "last": 224.98
-  },
-  "VOLTAS": {
-   "open": 1074,
-   "high": 1085,
-   "low": 1066.3,
-   "last": 1080.4
+   "last": 225.06
   },
   "WIPRO": {
    "open": 185.44,
    "high": 186.34,
    "low": 183.82,
-   "last": 184.02
+   "last": 184.0
   },
   "WOCKPHARMA": {
    "open": 2237.5,
    "high": 2243.5,
    "low": 2206.3,
-   "last": 2221
+   "last": 2222.0
   },
   "ZYDUSLIFE": {
    "open": 1295.5,
-   "high": 1297.6,
-   "low": 1279,
-   "last": 1296.5
+   "high": 1304.4,
+   "low": 1279.0,
+   "last": 1303.0
   }
  }
 }

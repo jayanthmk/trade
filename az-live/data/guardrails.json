@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:33:23+05:30",
+ "generated_at": "2027-01-01T23:32:41+05:30",
  "broker": "az",
  "market_data_date": "2027-01-01",
  "signals_generated_at": "2027-01-01T14:02:29.917960+00:00",
@@ -30,7 +30,5 @@
    "symbol": null,
    "msg": "4 open option exit / strike-breach alerts on 4 stocks (BAJAJ-AUTO, CAMS, HAL, LAURUSLABS) - see the Options alerts"
   }
- ],
- "run_by": "momentum_refresh job",
- "inputs_note": "run on the last committed holdings, orders and option files; a refresh skill re-runs it on fresh broker inputs"
+ ]
 }
