@@ -1,8 +1,27 @@
 {
- "deposits": [],
+ "deposits": [
+  {
+   "date": "2027-01-01",
+   "amount": 200000,
+   "note": "initial MOM capital"
+  }
+ ],
  "closed": [],
  "fills": [],
- "nav": [],
+ "nav": [
+  {
+   "date": "2027-01-01",
+   "value": 205982,
+   "open_value": 171545,
+   "invested": 165563,
+   "cash": 34437,
+   "deposits": 200000,
+   "realized": 0,
+   "profit": 5982,
+   "index": 100.0,
+   "ts": "2027-01-01T14:33:56+05:30"
+  }
+ ],
  "plans": [
   {
    "as_of": "2026-12-31",
@@ -115,5 +134,5 @@
    "equity": 200000
   }
  ],
- "updated": "2027-01-01T08:25:32+05:30"
+ "updated": "2027-01-01T14:33:56+05:30"
 }

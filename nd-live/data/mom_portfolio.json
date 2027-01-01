@@ -1,0 +1,187 @@
+{
+ "sleeve": {
+  "SAILIFE": {
+   "qty": 4,
+   "avg_cost": 2049.95,
+   "date": "2027-01-01",
+   "entry_rank": 1,
+   "entry_score": 62.62,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SANSERA": {
+   "qty": 1,
+   "avg_cost": 4655.4,
+   "date": "2027-01-01",
+   "entry_rank": 2,
+   "entry_score": 61.68,
+   "entry_rank_date": "2026-12-31"
+  },
+  "LUMAXTECH": {
+   "qty": 3,
+   "avg_cost": 2708.4,
+   "date": "2027-01-01",
+   "entry_rank": 3,
+   "entry_score": 60.56,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ICIL": {
+   "qty": 14,
+   "avg_cost": 702.3,
+   "date": "2027-01-01",
+   "entry_rank": 4,
+   "entry_score": 59.59,
+   "entry_rank_date": "2026-12-31"
+  },
+  "PGIL": {
+   "qty": 6,
+   "avg_cost": 1611.15,
+   "date": "2027-01-01",
+   "entry_rank": 5,
+   "entry_score": 59.35,
+   "entry_rank_date": "2026-12-31"
+  },
+  "AETHER": {
+   "qty": 4,
+   "avg_cost": 1982.8,
+   "date": "2027-01-01",
+   "entry_rank": 6,
+   "entry_score": 59.32,
+   "entry_rank_date": "2026-12-31"
+  },
+  "INOXINDIA": {
+   "qty": 3,
+   "avg_cost": 2402.8,
+   "date": "2027-01-01",
+   "entry_rank": 7,
+   "entry_score": 58.95,
+   "entry_rank_date": "2026-12-31"
+  },
+  "APLLTD": {
+   "qty": 8,
+   "avg_cost": 1157.13,
+   "date": "2027-01-01",
+   "entry_rank": 8,
+   "entry_score": 58.22,
+   "entry_rank_date": "2026-12-31"
+  },
+  "HONASA": {
+   "qty": 17,
+   "avg_cost": 588.75,
+   "date": "2027-01-01",
+   "entry_rank": 9,
+   "entry_score": 58.21,
+   "entry_rank_date": "2026-12-31"
+  },
+  "AEGISLOG": {
+   "qty": 6,
+   "avg_cost": 1618.25,
+   "date": "2027-01-01",
+   "entry_rank": 10,
+   "entry_score": 57.77,
+   "entry_rank_date": "2026-12-31"
+  },
+  "GLAND": {
+   "qty": 2,
+   "avg_cost": 3357.4,
+   "date": "2027-01-01",
+   "entry_rank": 11,
+   "entry_score": 57.74,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ALIVUS": {
+   "qty": 7,
+   "avg_cost": 1545.09,
+   "date": "2027-01-01",
+   "entry_rank": 12,
+   "entry_score": 57.71,
+   "entry_rank_date": "2026-12-31"
+  },
+  "PPLPHARMA": {
+   "qty": 36,
+   "avg_cost": 272.46,
+   "date": "2027-01-01",
+   "entry_rank": 13,
+   "entry_score": 57.4,
+   "entry_rank_date": "2026-12-31"
+  },
+  "PRIVISCL": {
+   "qty": 2,
+   "avg_cost": 3991.0,
+   "date": "2027-01-01",
+   "entry_rank": 14,
+   "entry_score": 57.34,
+   "entry_rank_date": "2026-12-31"
+  },
+  "RKFORGE": {
+   "qty": 10,
+   "avg_cost": 911.47,
+   "date": "2027-01-01",
+   "entry_rank": 15,
+   "entry_score": 57.28,
+   "entry_rank_date": "2026-12-31"
+  },
+  "ABDL": {
+   "qty": 11,
+   "avg_cost": 845.3,
+   "date": "2027-01-01",
+   "entry_rank": 16,
+   "entry_score": 57.05,
+   "entry_rank_date": "2026-12-31"
+  },
+  "WELSPUNLIV": {
+   "qty": 36,
+   "avg_cost": 264.13,
+   "date": "2027-01-01",
+   "entry_rank": 17,
+   "entry_score": 56.93,
+   "entry_rank_date": "2026-12-31"
+  },
+  "AARTIPHARM": {
+   "qty": 8,
+   "avg_cost": 1160.44,
+   "date": "2027-01-01",
+   "entry_rank": 18,
+   "entry_score": 56.83,
+   "entry_rank_date": "2026-12-31"
+  },
+  "FLUOROCHEM": {
+   "qty": 1,
+   "avg_cost": 4990.8,
+   "date": "2027-01-01",
+   "entry_rank": 19,
+   "entry_score": 56.82,
+   "entry_rank_date": "2026-12-31"
+  },
+  "SHAILY": {
+   "qty": 1,
+   "avg_cost": 3451.9,
+   "date": "2027-01-01",
+   "entry_rank": 20,
+   "entry_score": 56.82,
+   "entry_rank_date": "2026-12-31"
+  }
+ },
+ "holdings": [
+  "AARTIPHARM",
+  "ABDL",
+  "AEGISLOG",
+  "AETHER",
+  "ALIVUS",
+  "APLLTD",
+  "FLUOROCHEM",
+  "GLAND",
+  "HONASA",
+  "ICIL",
+  "INOXINDIA",
+  "LUMAXTECH",
+  "PGIL",
+  "PPLPHARMA",
+  "PRIVISCL",
+  "RKFORGE",
+  "SAILIFE",
+  "SANSERA",
+  "SHAILY",
+  "WELSPUNLIV"
+ ],
+ "updated": "2027-01-01T14:33:28+05:30"
+}
