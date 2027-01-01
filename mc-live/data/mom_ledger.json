@@ -16,6 +16,7 @@
     "TBZ",
     "SCPL",
     "KAPSTON",
+    "YASHHV",
     "SBCL",
     "RAYMOND",
     "SPORTKING",
@@ -26,9 +27,8 @@
     "MBAPL",
     "KRISHANA",
     "DEEDEV",
-    "ZIMLAB",
-    "NITINSPIN",
-    "UNITEDPOLY"
+    "AERPACE",
+    "ZIMLAB"
    ],
    "ranks": {
     "BLISSGVS": {
@@ -59,62 +59,62 @@
      "rank": 7,
      "score": 194.5
     },
-    "SBCL": {
+    "YASHHV": {
      "rank": 8,
+     "score": 178.4
+    },
+    "SBCL": {
+     "rank": 9,
      "score": 165.0
     },
     "RAYMOND": {
-     "rank": 9,
+     "rank": 10,
      "score": 163.0
     },
     "SPORTKING": {
-     "rank": 10,
+     "rank": 11,
      "score": 159.3
     },
     "AEROFLEX": {
-     "rank": 11,
+     "rank": 12,
      "score": 158.9
     },
     "BODALCHEM": {
-     "rank": 12,
+     "rank": 13,
      "score": 148.9
     },
     "SSWL": {
-     "rank": 13,
+     "rank": 14,
      "score": 145.4
     },
     "ROSSTECH": {
-     "rank": 14,
+     "rank": 15,
      "score": 144.1
     },
     "MBAPL": {
-     "rank": 15,
+     "rank": 16,
      "score": 142.8
     },
     "KRISHANA": {
-     "rank": 16,
+     "rank": 17,
      "score": 140.7
     },
     "DEEDEV": {
-     "rank": 17,
+     "rank": 18,
      "score": 137.8
     },
-    "ZIMLAB": {
-     "rank": 18,
-     "score": 132.2
-    },
-    "NITINSPIN": {
+    "AERPACE": {
      "rank": 19,
-     "score": 131.5
+     "score": 133.3
     },
-    "UNITEDPOLY": {
+    "ZIMLAB": {
      "rank": 20,
-     "score": 128.4
+     "score": 132.2
     }
    },
    "slot_rs": 10000,
    "equity": 200000
   }
  ],
- "updated": "2027-01-01T08:25:38+05:30"
+ "updated": "2027-01-01T10:18:20+05:30"
 }
