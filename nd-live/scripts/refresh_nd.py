@@ -6,8 +6,8 @@ Steps (run from anywhere; paths are resolved relative to this repo):
   2. rebuild daily closes + SMA50/200 from fresh yfinance history   (build_nd252_daily_closes.py)
   3. rebuild nd_live_signals.json from holdings + trade log + the above (compute_nd252_live_signals.py)
 
-It also runs crosscheck_signals.py (data/signal_crosscheck.json): Supertrend + closing high recomputed from complete the price feed
-history for every signal stock; build_order_ticket.py refuses to order a flagged signal.
+It also runs bar_check.py (data/signal_crosscheck.json): the bars under the signals against NSE's official closes over 15 sessions
+(splits and dividends explained); flags are advisory since 2027-01-01.
 
 The MCP-fed inputs must already be current before this runs (the nd-refresh skill does that):
   data/holdings_snapshot.json   <- ND MCP holdings
@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--branch", default="main", help="backtester branch to read screens from")
     ap.add_argument("--skip-closes", action="store_true", help="reuse existing data/nd252_daily_closes.json")
     ap.add_argument("--cc-only", action="store_true", help="only rebuild covered_call_signals.json from the cached screens")
+    ap.add_argument("--signals-only", action="store_true", help="broker-free half (user 2027-01-01, run by the momentum_refresh job): screens, provisional roll, signal audit, official-bar heal, signal engine, bar check, swing chart, exit notes; no option files, no guardrails, no broker input beyond the last committed holdings")
     args = ap.parse_args()
 
     py = sys.executable
@@ -74,6 +75,10 @@ def main():
         run([py, SCRIPTS / "signal_audit.py"])
     except subprocess.CalledProcessError:
         print("WARNING: signal_audit.py failed - Supertrend rows left as published")
+    try:   # NSE's official bar for the market date replaces a Supertrend row's bar that disagrees with it (user 2027-01-01), through the same overlay the broker's bars use; never stops the refresh
+        run([py, SCRIPTS / "bar_check.py", "heal"])
+    except subprocess.CalledProcessError:
+        print("WARNING: bar_check.py heal failed - Supertrend rows left as they are")
     try:   # the broker's own bar is final for the signal day (user 2026-12-30): rows whose colour changes on it are rewritten, listed in data/broker_bar_applied.json
         run([py, SCRIPTS / "apply_broker_bars.py"])
     except subprocess.CalledProcessError:
@@ -91,7 +96,10 @@ def main():
          "--entry-signals", tmp / "nd252_entry_signals.json",
          "--trade-log", DATA / "nd252_trade_log.json",
          "--out", ROOT / "nd_live_signals.json"])
-    run([py, SCRIPTS / "crosscheck_signals.py"])   # recompute every signal on complete the price feed data; flagged signals are blocked from orders
+    try:   # bar check (user 2027-01-01, replaces the colour recompute): the last 15 sessions of bars under the signals against NSE's official closes; flags are advisory (data/signal_crosscheck.json, guardrail F5)
+        run([py, SCRIPTS / "bar_check.py", "check"])
+    except subprocess.CalledProcessError:
+        print("WARNING: bar_check.py failed - the previous data/signal_crosscheck.json stays")
     try:   # Swing Trading hover chart: plain candles + Supertrend + 252-session closing high (user, 2026-12-07); information only, never stops the refresh
         run([py, SCRIPTS / "swing_chart.py"])
     except subprocess.CalledProcessError:
@@ -100,6 +108,8 @@ def main():
         run([py, SCRIPTS / "exit_notes.py", "--html", DATA / "cache" / "exit_ticket.html"])
     except subprocess.CalledProcessError:
         print("WARNING: exit_notes.py failed - keeping the previous data/exit_notes.json")
+    if args.signals_only:
+        return
     run([py, SCRIPTS / "update_lot_sizes.py"])   # NSE's official lot file (best effort)
     run(cc)
     try:   # ND wheel view (user 2026-12-31): 50-day EMA of the 14 option stocks; information only, never stops the refresh
