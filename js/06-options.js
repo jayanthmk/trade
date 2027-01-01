@@ -4,7 +4,7 @@ const ccP = v => v == null ? '—' : '₹' + Number(v).toFixed(2);
 const ccStrike = v => Number(v).toString();
 function ccPill(st) {
   const m = { ENTER: ['rgba(76,134,255,.16)', 'var(--accent)'], HOLD: ['var(--surface2)', 'var(--text-muted)'], WAIT: ['var(--amber-soft, var(--surface2))', 'var(--amber)'],
-              FLIP: ['var(--red-soft)', 'var(--red)'], BREACH: ['var(--red)', '#fff'], EXIT: ['var(--red-soft)', 'var(--red)'], ADD: ['var(--green-soft)', 'var(--green)'], NO: ['var(--surface2)', 'var(--text-muted)'], WARN: ['var(--amber-soft, var(--surface2))', 'var(--amber)'],
+              FLIP: ['var(--red-soft)', 'var(--red)'], BREACH: ['var(--red-solid)', '#fff'], EXIT: ['var(--red-soft)', 'var(--red)'], ADD: ['var(--green-soft)', 'var(--green)'], NO: ['var(--surface2)', 'var(--text-muted)'], WARN: ['var(--amber-soft, var(--surface2))', 'var(--amber)'],
               OK: ['var(--green-soft)', 'var(--green)'], NEAR: ['var(--amber-soft, var(--surface2))', 'var(--amber)'], HEDGE: ['var(--surface2)', 'var(--text-muted)'], NO_DATA: ['var(--surface2)', 'var(--text-muted)'] };
   const [bg, fg] = m[st] || m.HOLD;
   return `<span class="trend-pill" style="background:${bg};color:${fg}">${st}</span>`;
@@ -162,7 +162,7 @@ const ccTabBar = (id, tabs, extra) => `<div class="ndm-tabs" id="${id}" role="ta
 const CC_HA_TYPES = ['HA red on put spread', 'HA green on call'];   // Candle prompts for the user's discretion (user, 2026-11-30)
 const CC_TYPE_ORDER = ['Exit', 'HA exit', 'F&O ban', 'Near flip', 'HA green on call', 'HA red on put spread', '3× premium', 'Near 3× stop', 'Through hedge', 'Beyond strike', 'Call 2 strikes', 'Expiry risk', 'Event close', 'Gap', 'Near strike', 'Release signal', 'Hedge signal', 'Level break', 'Spread 2x loss', 'Spread profit', 'Profit Exit', 'Invalid GTT', 'Invalid stop order', 'No GTT placed', 'No stop placed', 'No hedge', 'Partly hedged', 'Over-hedged', 'Leftover hedge', 'New trade'];
 function ccTypePill(a) {
-  const m = { EXIT: ['var(--red-soft)', 'var(--red)'], BREACH: ['var(--red)', '#fff'], WARN: ['var(--amber-soft, var(--surface2))', 'var(--amber)'], ENTER: ['rgba(76,134,255,.16)', 'var(--accent)'], PROFIT: ['var(--green-soft)', 'var(--green)'] };
+  const m = { EXIT: ['var(--red-soft)', 'var(--red)'], BREACH: ['var(--red-solid)', '#fff'], WARN: ['var(--amber-soft, var(--surface2))', 'var(--amber)'], ENTER: ['rgba(76,134,255,.16)', 'var(--accent)'], PROFIT: ['var(--green-soft)', 'var(--green)'] };
   const [bg, fg] = m[a.level] || ['var(--surface2)', 'var(--text-muted)'];
   return `<span class="trend-pill" style="background:${bg};color:${fg};white-space:nowrap">${ndEsc(a.type || a.level)}</span>`;
 }
@@ -1093,7 +1093,7 @@ const ccTierAlert = r => {
   const chip = (bg, fg, t, tip) => `<span class="trend-pill" style="background:${bg};color:${fg};white-space:nowrap" title="${ndEsc(tip || '')}">${t}</span>`;
   const parts = [];
   if (banned) parts.push(ccBanChip(false));
-  if (r.main && r.main.l === 3) parts.push(chip('var(--red)', '#fff', '✕ Do not open · ' + ndEsc(r.main.txt), 'This event is inside the ' + 'close window right now: a new option would have to be closed at once'));
+  if (r.main && r.main.l === 3) parts.push(chip('var(--red-solid)', '#fff', '✕ Do not open · ' + ndEsc(r.main.txt), 'This event is inside the ' + 'close window right now: a new option would have to be closed at once'));
   else if (r.main && r.main.l === 2) parts.push(chip('var(--amber-soft, var(--surface2))', 'var(--amber)', '⚠ Close by ' + ndFmtDate(r.main.start.getFullYear() + '-' + String(r.main.start.getMonth() + 1).padStart(2, '0') + '-' + String(r.main.start.getDate()).padStart(2, '0')) + ' · ' + ndEsc(r.main.txt), 'The close window opens before the expiry: the trade must be closed early'));
   else if (r.main) parts.push(`<span style="color:var(--text-muted)">${ndEsc(r.main.txt)}</span>`);
   if (r.short) parts.push(chip('var(--amber-soft, var(--surface2))', 'var(--amber)', '⚠ Short expiry ' + r.dte + 'd', 'Only a near expiry is listed for this stock'));
