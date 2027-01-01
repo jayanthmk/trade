@@ -293,6 +293,37 @@ def check(store, raw):
     return len(bad)
 
 
+def split_candidates(store, raw):
+    """Stocks whose stored history differs from NSE's official close by a whole ratio (2 or more) on some session of the window with NO split on
+    the feed's record: a split or bonus the feed adjusted for but never recorded (SBCL 2026-12). Information only: written to
+    data/split_candidates.json for the user's yes before anything goes into corporate_actions.json (guardrail I8)."""
+    days = sorted(store["days"])[-WINDOW:]
+    out = []
+    for s in sorted(store.get("symbols", [])):
+        df = load_df(raw, s) if raw else None
+        if df is None:
+            continue
+        idx = {str(i.date()): k for k, i in enumerate(df.index)}
+        closes, splits = df["Close"].tolist(), df["Stock Splits"].tolist()
+        hits = []
+        for d in days:
+            c = store["days"][d].get(s)
+            if c is None or d not in idx or closes[idx[d]] <= 0:
+                continue
+            feed = closes[idx[d]]
+            if any(splits[idx[x]] and splits[idx[x]] > 0 for x in days if x in idx and x >= d):
+                continue                       # a recorded split explains it
+            r = c / feed
+            if r >= 1.95 and abs(r - round(r)) <= SPLIT_TOL * r:
+                hits.append((d, round(r)))
+        if hits:
+            out.append({"symbol": s, "ratio": hits[0][1], "first_date": hits[0][0], "last_date": hits[-1][0], "sessions": len(hits),
+                        "note": "history is about 1/%d of NSE's official close with no split on the feed's record: record it in corporate_actions.json only on the user's ratio" % hits[0][1]})
+    (DATA / "split_candidates.json").write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "window": days[:1] + days[-1:], "candidates": out}, indent=1))
+    print(f"split candidates: {len(out)}" + ("" if not out else " - " + ", ".join(f"{x['symbol']} 1:{x['ratio']}" for x in out)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["heal", "check"])
@@ -311,6 +342,7 @@ def main():
         heal(store, newest)
     else:
         check(store, raw)
+        split_candidates(store, raw)
 
 
 if __name__ == "__main__":

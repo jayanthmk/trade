@@ -95,4 +95,15 @@ for b in ("az", "nd"):
 
     
 
+        # split_candidates: a feed history at 1/3 of NSE's close with no split on record is listed; the same gap with a recorded split is not
+        import pandas as pd
+        raw = tmp / "raw"; raw.mkdir()
+        ix = pd.bdate_range("2026-12-14", periods=4)
+        days4 = [str(d.date()) for d in ix]
+        for sym, spl in (("SPL", 0.0), ("REC", 3.0)):
+            pd.DataFrame({"Close": [100.0] * 4, "Dividends": 0.0, "Stock Splits": [0.0, 0.0, 0.0, spl]}, index=ix).to_parquet(raw / f"{sym}_NS.parquet")
+        st = {"days": {d: {"SPL": 300.0, "REC": 300.0} for d in days4}, "symbols": ["SPL", "REC"]}
+        out = bc.split_candidates(st, str(raw))
+        assert [x["symbol"] for x in out] == ["SPL"] and out[0]["ratio"] == 3 and out[0]["sessions"] == 4, out
+
 print("bar check tests pass")

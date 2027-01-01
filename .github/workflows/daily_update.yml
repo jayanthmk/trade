@@ -44,6 +44,8 @@ on:
     - cron: "30 11 * * 1-5"
     - cron: "30 13 * * 1-5"
     - cron: "30 14 * * 1-5"
+    # Saturday 09:00 IST (user 2027-01-01): the weekend data refresh for the IC, MF and NF pages, where the weekend buys are placed
+    - cron: "30 3 * * 6"
   workflow_dispatch: {}
 
 permissions:
@@ -148,6 +150,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      issues: write
     concurrency:
       group: momentum-refresh
       cancel-in-progress: false
@@ -192,6 +195,26 @@ jobs:
             done
             exit 1
           fi
+
+      # user 2027-01-01: a failed step opens (or comments on) one issue, which GitHub sends to the owner's email and phone app; the next green run closes it
+      - name: Alert on failure
+        if: steps.refresh.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bad=$(python -c "import json;print(', '.join(s['name']+': '+s['note'][:120] for s in json.load(open('market-data/data_refresh.json'))['steps'] if not s['ok']))" || echo "see market-data/data_refresh.json")
+          body="momentum_refresh failed: $bad. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --search "momentum_refresh failed in:title" --json number --jq '.[0].number' || true)
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "momentum_refresh failed" --body "$body"; fi
+
+      - name: Close the alert when the run is green
+        if: steps.refresh.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search "momentum_refresh failed in:title" --json number --jq '.[].number' || true); do
+            gh issue close "$n" --comment "Green again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          done
 
       - name: Fail the run when a step failed
         if: steps.refresh.outcome == 'failure'

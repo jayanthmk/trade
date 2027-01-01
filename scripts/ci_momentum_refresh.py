@@ -65,6 +65,44 @@ def run(name, cmd, timeout=900, env=None, after=None):
     return s
 
 
+def skipped(name, why):
+    print(f"SKIP {name}: {why}", flush=True)
+    return {"name": name, "ok": True, "secs": 0.0, "note": "skipped: " + why}
+
+
+def mc_universe_due():
+    """True when the MC market-cap file is from an earlier month than today (IST): the monthly build (user 2026-12-31: once a month)."""
+    try:
+        gen = json.loads((ROOT / "mc-live/data/mc_universe.json").read_text()).get("generated_at", "")[:7]
+    except Exception:
+        return True
+    return gen != datetime.now(IST).strftime("%Y-%m")
+
+
+def holidays_due():
+    """True in December and January while the calendar year that is about to start (or just started) is not yet NSE's own list in the file."""
+    now = datetime.now(IST)
+    if now.month not in (12, 1):
+        return False
+    want = str(now.year + 1 if now.month == 12 else now.year)
+    try:
+        return want not in json.loads((ROOT / "market-data/nse_holidays.json").read_text()).get("calendar_years_from_nse", [])
+    except Exception:
+        return True
+
+
+def stamp_guardrails(path):
+    """The job runs the guardrails on the last committed broker inputs: say so inside the file, so a page or a skill never reads it as a fresh refresh."""
+    def f():
+        p = ROOT / path
+        d = json.loads(p.read_text())
+        d["run_by"] = "momentum_refresh job"
+        d["inputs_note"] = "run on the last committed holdings, orders and option files; a refresh skill re-runs it on fresh broker inputs"
+        p.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+        return True, f"{d.get('status')} (BLOCK {d['counts']['block']}, WARN {d['counts']['warn']})"
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoints")
@@ -80,6 +118,15 @@ def main():
     steps.append(run("Live prices (broker-free: Yahoo)", [PY, "scripts/mom_live_prices.py"], 300))
     for b in ("az", "nd", "mc"):
         steps.append(run(f"Value log {b.upper()}", [PY, "scripts/mom_sleeve_sync.py", "--broker", b, "--nav"], 300, env={"MOM_NO_BENCH": "1"}))
+    steps.append(run("Guardrails AZ (last committed inputs)", [PY, "az-live/scripts/guardrails.py"], 300, after=stamp_guardrails("az-live/data/guardrails.json")))
+    steps.append(run("Guardrails ND (last committed inputs)", [PY, "nd-live/scripts/guardrails.py"], 300, after=stamp_guardrails("nd-live/data/guardrails.json")))
+    steps.append(run("MC market caps (monthly)", [PY, "mc-live/scripts/build_mc_universe.py"], 900) if mc_universe_due() else skipped("MC market caps (monthly)", "built this month"))
+    if holidays_due():
+        h = run("NSE holiday calendar (annual)", [PY, "scripts/fetch_nse_holidays.py"], 300)
+        h["ok"] = True      # best effort like the F&O list: a failed download keeps the file and is retried on the next run, it never turns the run red
+        steps.append(h)
+    else:
+        steps.append(skipped("NSE holiday calendar (annual)", "next year's list is already on file, or not December / January"))
     for name, cmd in (("Nifty 500", [PY, "scripts/n500_regime.py"]), ("NF market data", [PY, "scripts/nf_market_refresh.py"]),
                       ("IV history and IVP (AZ, ND, IC)", [PY, "scripts/ivp_update.py"]), ("Nifty direction (ND, AZ)", [PY, "scripts/nifty_trend.py"]),
                       ("Gold and silver (ND, AZ)", [PY, "scripts/metals_trend.py"]), ("F&O ban list AZ", [PY, "az-live/scripts/fetch_fno_ban.py"]),
