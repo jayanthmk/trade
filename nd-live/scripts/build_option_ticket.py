@@ -18,6 +18,8 @@ import json
 import math
 import re
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import stop_rules  # noqa: E402  (which protective orders a short takes, user 2027-01-01)
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -173,11 +175,14 @@ def main():
         a.lots = min(range(1, MAX_LOTS + 1), key=lambda n: abs(n * per_lot - a.target_credit)) if per_lot > 0 else 1
     qty = lot * a.lots
     stop = tick(rules.get("stop_premium_multiple", 3) * prem)
-    target_px = max(TICK, tick(prem * (1 - rules.get("profit_exit_decay_pct", 60) / 100)))
     credit = prem - (hedge["ltp"] if hedge else 0)
+    # user 2027-01-01: no stop or target on a short call; a put spread whose hedge is within 2 listed strikes takes none; a wider hedge takes a stop only
+    plan = "none" if a.structure == "call" else ("none" if rules.get("hedge_strikes_below", 2) <= stop_rules.NEAR_STRIKES else "stop")
+    base = {"transactionType": "SELL", "exchangeSegment": "NSE_FNO", "orderType": "LIMIT", "productType": "MARGIN", "price": prem}
+    order = base if plan == "none" else {**base, "stopLossPrice": stop, "trailingJump": 0.05}
     ticket = {"symbol": sym, "structure": a.structure, "expiry": a.expiry, "spot": spot, "otm_pct_asked": a.otm_pct, "lot": lot, "lots": a.lots, "quantity": qty,
-              "legs": legs, "super_order": {"transactionType": "SELL", "exchangeSegment": "NSE_FNO", "orderType": "LIMIT", "productType": "MARGIN", "price": prem,
-                                             "stopLossPrice": stop, "targetPrice": target_px, "trailingJump": 0.05},
+              "legs": legs, "stop_rule": plan, "order_kind": "plain limit order (no stop, no target)" if plan == "none" else "super order (stop only)",
+              "super_order": None if plan == "none" else order, "order": order if plan == "none" else None,
               "net_credit_per_share": round(credit, 2), "net_credit_rs": round(credit * qty)}
     if not a.preview:
         (DATA / "option_ticket.json").write_text(json.dumps(ticket, indent=1))
@@ -198,7 +203,10 @@ def main():
             alt = rows[j]
             print(f"    nearest liquid alternative: {alt['strike']:g}{kind} ({(alt['strike'] / spot - 1) * 100:+.1f}%)  premium Rs{(alt['ce_ltp'] if kind == 'CE' else alt['pe_ltp']):g}  OI {(alt['ce_oi'] if kind == 'CE' else alt['pe_oi']):,}")
     print(f"  lot {lot} x {a.lots} = {qty} qty;  net credit Rs{credit:g}/share = Rs{round(credit * qty):,}")
-    print(f"  super order: SELL LIMIT {prem:g}, stop {stop:g} ({stop / prem:.1f}x), target {target_px:g}, trailing jump 0.05")
+    if plan == "none":
+        print(f"  order: plain SELL LIMIT {prem:g}, NO stop and NO target (user 2027-01-01: no stop on a short call; a put spread hedged within 2 listed strikes takes none)")
+    else:
+        print(f"  super order: SELL LIMIT {prem:g}, stop {stop:g} ({stop / prem:.1f}x), no target (hedge wider than 2 listed strikes), trailing jump 0.05")
     print("  Premium is the chain's last price, not a bid/ask: get a live quote for the contract before the limit price is agreed.")
     if a.preview:
         print("PREVIEW ONLY - not placeable" + (f": {blocked_note}" if blocked_note else "") + ". No ticket was written.")

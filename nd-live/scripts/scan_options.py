@@ -31,6 +31,8 @@ if "--data-dir" in sys.argv:   # used by test_scan_options.py: a folder holding 
     ROOT = Path(sys.argv[sys.argv.index("--data-dir") + 1])
     DATA = ROOT / "data"
 IST = timezone(timedelta(hours=5, minutes=30))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import stop_rules  # noqa: E402  (which protective orders a short takes, user 2027-01-01)
 TITLES = {"A": "ORPHANED LONG (bought leg that hedges nothing)", "B": "UNHEDGED SHORT PUT / NAKED CALL", "C": "SHORT WITH NO STOP ORDER", "D": "STOP FIRED BUT NOT FIXED",
           "E": "TRIGGER ALREADY PASSED, STOP STILL PENDING", "F": "STOP-ORDER HYGIENE (orphaned / off-rule / quantity)", "G": "STOP BUT NO PROFIT TARGET"}
 HEAD = re.compile(r"^(\d+)\s*\|\s*(BUY|SELL)\s+(\S+)\s*\|\s*(\S+)")
@@ -94,6 +96,10 @@ def main():
     if scan is None or str(scan.get("fetched_at", ""))[:10] != today:
         stale.append("stop-order scan (scan_super_orders.py): missing or not from today")
 
+    try:
+        master = json.loads((DATA / "nfo_options.json").read_text(encoding="utf-8")).get("symbols", {})
+    except Exception:
+        master = {}
     legs = [l for s in cc["stocks"] for l in s.get("legs", [])]
     shorts = [l for l in legs if l["side"] == "SHORT"]
     orders = [o for o in parse_super(so_file.read_text(encoding="utf-8")) if o["side"] == "SELL"] if so_file.exists() else []
@@ -123,7 +129,7 @@ def main():
                 if cover < s["qty"]:
                     add("B", "WARN" if cover else "HIGH", sym, label(s), f"Short {s['strike']:g}PE: {s['qty'] - cover} of {s['qty']} qty has no put hedge below it (expiry {exp})", "Buy the hedge put or close the short")
             else:
-                add("B", "INFO", sym, label(s), f"Short {s['strike']:g}CE ({s['qty']} qty) is a naked call (by design; covered by shares you hold)", "Watch the 3x stop and the Supertrend colour")
+                add("B", "INFO", sym, label(s), f"Short {s['strike']:g}CE ({s['qty']} qty) is a short call (no stop, no target by rule; covered by shares you hold)", "No stop or target on a short call (user 2027-01-01): watch the strike and the Supertrend colour")
 
     # match each SELL super order to an open short: same symbol, same sold average, same quantity first
     used, matched = set(), {}
@@ -168,12 +174,12 @@ def main():
         elif tg and tg["status"] == "PENDING" and 0 < tg["price"] and s["ltp"] <= tg["price"]:
             add("E", "WARN", s["symbol"], lab, f"Premium {s['ltp']:g} is at or below the target price {tg['price']:g} (order {o['order_id']}) but the target is still PENDING", "Book the profit or check the order")
         # G: a live stop but no real profit target (user, 2026-11-16): the book shows TARGET_LEG ... @ 0.00 when none is set
-        if sl and sl["status"] == "PENDING" and not (tg and tg["status"] == "PENDING" and tg["price"] > 0) and not (tg and tg["status"] == "TRADED"):
+        if stop_rules.plan(s, legs, master) == "stop+target" and sl and sl["status"] == "PENDING" and not (tg and tg["status"] == "PENDING" and tg["price"] > 0) and not (tg and tg["status"] == "TRADED"):
             want = round(o["entry"] * (1 - decay / 100), 2)
             add("G", "WARN", s["symbol"], lab, f"Order {o['order_id']} has a stop ({sl['price']:g}) but no profit target (target leg {tg['status'] + ' @ ' + format(tg['price'], 'g') if tg else 'missing'}); sold {o['entry']:g}",
                 f"Set the target to about {want:g} (the {decay:g}% decay rule) in the ND app")
     for j, s in enumerate(shorts):
-        if j not in used and not is_spread_short(s, legs):
+        if j not in used and stop_rules.takes_stop(stop_rules.plan(s, legs, master)):
             hit = s["ltp"] >= mult * s["sell_avg"]
             add("C", "HIGH" if hit else "WARN", s["symbol"], label(s), f"No super order matches this short ({s['qty']} @ {s['sell_avg']:g}, premium {s['ltp']:g}" + (f", already {s['ltp'] / s['sell_avg']:.1f}x)" if hit else ")"),
                 "Close it now" if hit else "Close and re-enter as a super order, or place a daily stop order")

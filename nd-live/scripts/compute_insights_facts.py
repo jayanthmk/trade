@@ -387,7 +387,7 @@ def _options_rules():
     return {"decision_layer": "v3: clean Heikin-Ashi candle against the 50-day EMA decides call sales (CS), bull put spreads (BPS), hedge and release signals; the Supertrend colour is NOT a reason to open or close an option structure",
             "profit_target_decay_pct": c.get("profit_exit_decay_pct"), "stop_premium_multiple": c.get("stop_premium_multiple"), "event_close_days": c.get("event_close_days"),
             "expiry_risk_days": c.get("expiry_risk_days"),
-            "stops": "naked shorts (plain call or unhedged put) keep the stop at the multiple above and the profit target; spreads take no stop or GTT",
+            "stops": "short calls take no stop or target (user 2027-01-01); a naked put keeps the stop and the profit target; a put spread takes none when the hedge is within 2 listed strikes or above the short, else a stop only",
             "hedge_calls": "a short call on a green stock while the Heikin-Ashi candle is red is a deliberate hedge, not a breach"}
 
 
@@ -688,7 +688,7 @@ def risk_daily(sig, cc, facts, events):
     opt, orisk = facts.get("options") or {}, facts.get("openrisk") or {}
     checks = [("no guardrail BLOCK", (g.get("counts") or {}).get("block", 0) == 0, f"{(g.get('counts') or {}).get('block', 0)} blocks, {(g.get('counts') or {}).get('warn', 0)} warnings"),
               ("every exit signal has an order", not exits_without_order, ", ".join(exits_without_order[:6]) or "all ordered"),
-              ("every short option has a stop", not nostop, ", ".join(sorted(set(nostop))[:6]) or "all stopped"),
+              ("every short that takes a stop has one", not nostop, ", ".join(sorted(set(nostop))[:6]) or "all stopped"),
               ("no add-on deviation", rf.get("swing_add_on_deviations_n", 0) == 0, f"{rf.get('swing_add_on_deviations_n', 0)} deviations"),
               ("no open short leg crosses a results or ex-dividend date", events.get("exposed_open_positions_n", 0) == 0, f"{events.get('exposed_open_positions_n', 0)} exposed")]
     passed = sum(1 for _, ok, _ in checks if ok)

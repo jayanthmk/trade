@@ -16,6 +16,7 @@ Checks (the user's pattern: SELL entry, stop-loss leg at ~3x the sold price, opt
   S2 NO STOP    an open short option leg with no matching super order stop leg, so nothing protects it.
   S3 OFF-RULE   the stop is not near stop_premium_multiple x the sold price (outside +-1x).
   S4 QUANTITY   the super order quantity differs from the open short quantity (unless several orders on the stock add up to it).
+  S5 NOT NEEDED a pending stop or target leg on a short that takes none (every short call; a put debit spread; a put spread with the hedge within 2 listed strikes): user rule 2027-01-01.
 """
 import json
 import re
@@ -29,11 +30,12 @@ DATA = ROOT / "data"
 IST = timezone(timedelta(hours=5, minutes=30))
 sys.path.insert(0, str(ROOT / "scripts"))
 from compute_covered_call import parse_positions  # noqa: E402  (same parser the covered-call engine uses)
+import stop_rules  # noqa: E402  (which protective orders a short takes, user 2027-01-01)
 
 HEAD = re.compile(r"^(\d+)\s*\|\s*(BUY|SELL)\s+(\S+)\s*\|\s*(\S+)")
 ENTRY = re.compile(r"Qty:\s*(\d+)\s*\(remaining\s*(\d+)\)\s*@\s*₹([\d,.]+)")
 LEG = re.compile(r"(STOP_LOSS_LEG|TARGET_LEG|ENTRY_LEG):\s*(\S+)\s+qty\s*(\S+)\s*@\s*₹([\d,.]+)\s*\(trail\s*([\d.]+)\)")
-NAMES = {"S1": "ORPHAN", "S2": "NO STOP", "S3": "OFF-RULE", "S4": "QUANTITY"}
+NAMES = {"S1": "ORPHAN", "S2": "NO STOP", "S3": "OFF-RULE", "S4": "QUANTITY", "S5": "NOT NEEDED"}
 
 
 def num(x):
@@ -136,6 +138,11 @@ def main():
                          "symbol": (o or leg)["symbol"], "expiry": leg.get("expiry") if leg else None, "strike": leg.get("strike") if leg else None,
                          "opt_type": leg.get("type") if leg else None, "concern": concern, "action": action})
 
+    try:
+        master = json.loads((DATA / "nfo_options.json").read_text(encoding="utf-8")).get("symbols", {})
+    except Exception:
+        master = {}
+    plan = lambda l: stop_rules.plan(l, legs, master)   # noqa: E731
     matched, used = match_orders(shorts, orders, mult)
     for i, o in enumerate(orders):
         pending = {k: v for k, v in o["legs"].items() if v["status"] == "PENDING" and k != "ENTRY_LEG"}
@@ -147,17 +154,21 @@ def main():
                     f"Check the position; if closed, cancel the legs (order {o['order_id']})")
             continue
         sl = o["legs"].get("STOP_LOSS_LEG")
-        if sl and sl["status"] == "PENDING":
+        if not stop_rules.takes_stop(plan(l)):
+            if pending:
+                legs_txt = " + ".join(f"{k.replace('_LEG', '').lower()} {v['price']:g}" for k, v in pending.items())
+                add("S5", "WARN", o, l, f"This short takes no stop or target (rule 2027-01-01) but the super order still has {legs_txt} pending", f"Cancel the pending stop and target legs of order {o['order_id']}; keep the short")
+        elif sl and sl["status"] == "PENDING":
             r = sl["price"] / (l["sell_avg"] if o.get("entry_stale") else o["entry"])
             # a contract closed and reopened the same day has a blended average, so the stop (3x the REAL sold price) cannot be judged against it
             if not l.get("blended") and not (mult - 1) <= r <= (mult + 1):
                 add("S3", "WARN", o, l, f"Stop {sl['price']:g} is {r:.1f}x the sold {o['entry']:g} (rule {mult}x)", f"Move the stop leg to {mult * o['entry']:.2f}")
-        elif not is_spread_short(l, legs):
+        else:
             add("S2", "WARN", o, l, "Super order has no pending stop leg", "Place a protective stop")
         if o["qty"] != l["qty"] and not o.get("group"):
             add("S4", "WARN", o, l, f"Super order covers {o['qty']} but {l['qty']} are open", "Check the legs")
     for j, l in enumerate(shorts):
-        if j not in used and not is_spread_short(l, legs):
+        if j not in used and stop_rules.takes_stop(plan(l)):
             add("S2", "WARN", None, l, f"No super order matches this short ({l['qty']} @ {l['sell_avg']:g}): no stop protects it", "Close and re-enter as a super order, or use a daily stop order")
     order = {"HIGH": 0, "WARN": 1}
     findings.sort(key=lambda f: (order[f["severity"]], f["check"], f["symbol"]))

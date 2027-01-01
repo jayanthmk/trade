@@ -29,8 +29,12 @@ import argparse
 import json
 import math
 import re
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import stop_rules  # noqa: E402  (which protective orders a short takes, user 2027-01-01)
 
 
 def _ban_symbols(data_dir):
@@ -1059,6 +1063,10 @@ def main():
 
     stocks, alerts, shares_rows, share_entries, share_exits = [], [], [], [], []
     mult = rules["stop_premium_multiple"]
+    try:
+        option_master = json.loads((DATA / "nfo_options.json").read_text(encoding="utf-8")).get("symbols", {})   # listed strikes for the 'hedge within 2 strikes' test
+    except Exception:
+        option_master = {}
     events = load_events(DATA / "option_events.json")
     ev_days = rules.get("event_close_days", 15)
     sf = DATA / "super_scan.json"
@@ -1094,10 +1102,13 @@ def main():
         my_legs = [l for l in legs if l["symbol"] == sym]
         _spr = _mark_spreads(my_legs)
         for l in my_legs:
+            if l["side"] == "SHORT":   # user 2027-01-01: no stop or target on any short call; the put rules are AZ's (stop_rules.py)
+                l["stop_rule"] = stop_rules.plan(l, my_legs, option_master)
+        for l in my_legs:
             if l["side"] == "SHORT":
                 l["ltp"] = leg_premium(l)
                 l["stop_at"] = round(mult * l["sell_avg"], 2)
-                l["stop_hit"] = l["ltp"] >= l["stop_at"] and not l.get("spread")
+                l["stop_hit"] = l["ltp"] >= l["stop_at"] and stop_rules.takes_stop(l["stop_rule"])
             else:
                 l["ltp"] = leg_premium(l)
             strike_zone(l, spot_now, rules.get("near_strike_pct", 2))
@@ -1116,7 +1127,10 @@ def main():
                                "text": f"{sym} {l['expiry']} {l['strike']:g}{l['type']}: premium decayed {(1 - l['ltp'] / l['sell_avg']) * 100:.0f}% (sold {l['sell_avg']:g}, now {l['ltp']:g}) - book the profit"})
         alerts.extend(spread_alerts(sym, _spr))
         # spread shorts take no stop order (V2 phase 2): drop the super-order scan's "No stop placed" for them
-        alerts[:] = [a for a in alerts if not (a.get("type") == "No stop placed" and a.get("symbol") == sym and (a.get("strike") is None and all(s.get("spread") for s in my_legs if s["side"] == "SHORT") or any(s.get("spread") and s["strike"] == a.get("strike") and s["expiry"] == a.get("expiry") for s in my_legs)))]
+        _nostop = [x for x in my_legs if x["side"] == "SHORT" and not stop_rules.takes_stop(x.get("stop_rule"))]
+        alerts[:] = [a for a in alerts if not (a.get("type") == "No stop placed" and a.get("symbol") == sym and (
+            (a.get("strike") is None and _nostop and len(_nostop) == sum(1 for x in my_legs if x["side"] == "SHORT"))
+            or any(x["strike"] == a.get("strike") and x["expiry"] == a.get("expiry") for x in _nostop)))]
         alerts.extend(a for a in strike_alerts(sym, my_legs, spot_now, rules.get("near_strike_pct", 2), None))
         alerts.extend(structure_alerts(sym, my_legs, held.get(sym, 0), None))   # ND: no GTT data, hedge check only
         alerts.extend(leftover_hedge_alerts(sym, my_legs, today))
