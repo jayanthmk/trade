@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:11:47.458540+00:00",
+  "generated_at": "2027-01-02T10:54:40.612124+00:00",
   "universe": "nse_fno",
   "universe_size": 213,
   "skipped": [],
@@ -206,12 +206,12 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 435.0,
+      "close": 434.6,
       "high_52w": 522.35,
-      "pct_from_high": -16.72,
+      "pct_from_high": -16.8,
       "low_52w": 407.0,
-      "pct_from_low": 6.88,
-      "date": "2026-12-31"
+      "pct_from_low": 6.78,
+      "date": "2027-01-01"
     },
     {
       "symbol": "HDFCAMC.NS",
@@ -2209,9 +2209,9 @@
     },
     {
       "symbol": "ICICIPRULI.NS",
-      "close": 435.0,
-      "rsi14": 35.7,
-      "date": "2026-12-31"
+      "close": 434.6,
+      "rsi14": 35.5,
+      "date": "2027-01-01"
     },
     {
       "symbol": "HDFCAMC.NS",

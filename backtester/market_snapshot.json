@@ -1,17 +1,17 @@
 {
-  "generated_at": "2027-01-02T06:11:46.629731+00:00",
+  "generated_at": "2027-01-02T10:54:39.720891+00:00",
   "as_of_date": "2027-01-01",
   "newest_date_any_symbol": "2027-01-01",
-  "symbols_behind_as_of": 50,
+  "symbols_behind_as_of": 4,
   "universe_size": 2445,
   "pulse": {
     "counted": 2141,
-    "above_ema50": 531,
-    "above_ema50_pct": 24.8,
+    "above_ema50": 532,
+    "above_ema50_pct": 24.85,
     "above_ema200": 680,
     "above_ema200_pct": 31.76,
-    "above_both": 450,
-    "above_both_pct": 21.02,
+    "above_both": 451,
+    "above_both_pct": 21.06,
     "below_both": 1380,
     "below_both_pct": 64.46
   },
@@ -12553,8 +12553,8 @@
     },
     {
       "date": "2027-01-01",
-      "above_ema50_pct": 24.58,
-      "above_ema200_pct": 31.33
+      "above_ema50_pct": 24.98,
+      "above_ema200_pct": 31.78
     }
   ]
 }
