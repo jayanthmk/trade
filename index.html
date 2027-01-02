@@ -1073,6 +1073,40 @@ tr.cc-det td { background:var(--surface2); white-space:normal !important; paddin
 .eq-chart { position:relative; border:1px solid var(--border); border-radius:10px; background:var(--surface); padding:6px 4px 2px; }
 .eq-chart svg { width:100%; height:auto; display:block; cursor:crosshair; }
 .eq-tip { position:absolute; z-index:3; pointer-events:none; min-width:210px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); padding:10px 13px; font-size:var(--fs-sm); line-height:1.7; color:var(--text-primary); }
+/* AZ strategy health (user 2027-01-02): js/17-az-health.js */
+#d2-health-wrap { margin:0 0 14px; }
+.ah-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:2px 2px 8px; }
+.ah-title { font-size:var(--fs-sm); letter-spacing:1.2px; text-transform:uppercase; color:var(--text-secondary); font-weight:600; }
+.ah-sub, .ah-cap, .ah-dim { font-size:var(--fs-xs,11.5px); color:var(--text-muted); }
+.ah-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+.ah-card { background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--ahc,var(--border)); border-radius:14px; padding:14px 16px 12px; min-width:0; }
+.ah-g { --ahc:var(--green); } .ah-a { --ahc:var(--amber); } .ah-r { --ahc:var(--red); } .ah-n { --ahc:var(--text-muted); } .ah-hero { --ahc:var(--accent); }
+.ah-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.ah-name { font-size:16px; font-weight:600; } .ah-code { font:11px var(--mono,monospace); color:var(--text-muted); margin-left:8px; font-weight:400; }
+.ah-lenses { display:flex; gap:10px; align-items:center; }
+.ah-lens { display:inline-flex; gap:4px; align-items:center; font-size:10.5px; color:var(--text-muted); cursor:default; } .ah-lens i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.ah-pill { font-size:11px; font-weight:600; letter-spacing:.6px; padding:3px 10px; border-radius:999px; color:var(--ahc); background:color-mix(in srgb,var(--ahc) 15%,transparent); }
+.ah-kr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:8px; }
+.ah-kl { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.6px; }
+.ah-kv { font-size:24px; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums; } .ah-kv.pos, .ah-hsr b.pos, .ah-pv.pos { color:var(--green); } .ah-kv.neg, .ah-hsr b.neg, .ah-pv.neg { color:var(--red); }
+.ah-ks { font-size:11px; color:var(--text-muted); margin-top:2px; } .ah-bar { display:block; margin-top:4px; max-width:150px; } .ah-kr > *, .ah-hg > *, .ah-top > * { min-width:0; } .ah-chip { overflow-wrap:anywhere; }
+.ah-ch { min-height:150px; } .ah-cap { margin-top:2px; }
+.ah-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+.ah-chip { font-size:11.5px; padding:3px 9px; border-radius:999px; background:color-mix(in srgb,var(--text-muted) 12%,transparent); color:var(--text-secondary); }
+.ah-chip.r { background:color-mix(in srgb,var(--red) 14%,transparent); color:var(--red); } .ah-chip.a { background:color-mix(in srgb,var(--amber) 16%,transparent); color:var(--amber); }
+.ah-tgs { display:flex; gap:6px; flex-wrap:wrap; }
+.ah-tg { font:inherit; font-size:11.5px; padding:3px 11px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text-secondary); cursor:pointer; }
+.ah-tg.on { background:color-mix(in srgb,var(--accent) 16%,transparent); color:var(--accent); border-color:transparent; font-weight:600; } .ah-tg:disabled { opacity:.45; cursor:not-allowed; }
+.ah-hg { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:18px; align-items:center; } .ah-hc { position:relative; }
+.ah-hs { display:flex; flex-direction:column; gap:7px; } .ah-hsr { display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); border-bottom:1px solid var(--border); padding-bottom:6px; } .ah-hsr b { font-weight:600; color:var(--text-primary); font-variant-numeric:tabular-nums; }
+.ah-big b { font-size:22px; } .ah-hn { font-size:11px; color:var(--text-muted); line-height:1.4; margin-top:4px; }
+.ah-tip { position:absolute; z-index:3; pointer-events:none; min-width:170px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); padding:9px 12px; font-size:var(--fs-sm); line-height:1.7; }
+.ah-tip i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:7px; vertical-align:middle; } .ah-tip-d { font-weight:600; } .ah-tv { font-weight:600; }
+.ah-bt { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; margin-top:12px; } .ah-bxt { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:9px; }
+.ah-stk { display:flex; height:30px; border-radius:8px; overflow:hidden; gap:2px; } .ah-stk div { display:flex; align-items:center; justify-content:center; color:#fff; font-size:11.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+.ah-leg { display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:var(--text-muted); } .ah-leg i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+.ah-pr { display:grid; grid-template-columns:78px 1fr 72px; gap:8px; align-items:center; font-size:12px; margin:5px 0; } .ah-pb { height:8px; background:color-mix(in srgb,var(--text-muted) 14%,transparent); border-radius:4px; } .ah-pb i { display:block; height:100%; border-radius:4px; } .ah-pv { text-align:right; font-weight:600; }
+@media (max-width:900px) { .ah-grid, .ah-bt, .ah-hg { grid-template-columns:1fr; } .ah-kv { font-size:20px; } }
 .eq-tip hr { border:0; border-top:1px solid var(--border); margin:6px 0; }
 .eq-tip-d { font-weight:600; } .eq-tip-s { color:var(--text-secondary); }
 .eq-note { padding:0 18px 14px; font-size:var(--fs-xs); color:var(--text-secondary); }
@@ -1753,6 +1787,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   </div>
 
   <div class="nd-stale-slot"></div>
+  <div id="d2-health-wrap" style="display:none"></div>
   <section class="d2-panel" id="d2-actions" style="margin-bottom:13px">
     <div class="d2-panel-head" style="cursor:pointer" onclick="d2ToggleActions()"><div><div class="d2-title"><span id="d2-act-chev" style="display:inline-block;width:14px;color:var(--text-muted)">▾</span>Today</div><div class="d2-hint" id="d2-act-sum">…</div></div><span class="d2-pill" id="d2-act-pill">…</span></div>
     <div id="d2-act-body">
@@ -4508,7 +4543,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/01-config-sheet.js?v=511e75ea"></script>
 <script src="js/02-workspaces.js?v=eb5fe36b"></script>
 <script src="js/03-swing.js?v=191f1dbb"></script>
-<script src="js/04-dashboard.js?v=bfb2f949"></script>
+<script src="js/04-dashboard.js?v=80c007bd"></script>
 <script src="js/05-ic-mc-wheel.js?v=dee7da85"></script>
 <script src="js/06-options.js?v=077aeb06"></script>
 <script src="js/07-performance-analysis.js?v=50489e1a"></script>
@@ -4521,5 +4556,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 <script src="js/14-ic-dash.js?v=0abb3a9e"></script>
 <script src="js/15-nd-wheel.js?v=3f388419"></script>
 <script src="js/16-az-wheel.js?v=bf39de52"></script>
+<script src="js/17-az-health.js?v=978f4583"></script>
 </body>
 </html>

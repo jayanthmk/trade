@@ -39,9 +39,11 @@ def main():
     args = ap.parse_args()
     py = sys.executable
     if args.options_only:
+        subprocess.run([py, str(SCRIPTS / "ledger_sync.py")], check=False)   # book today's closed option contracts before the next positions pull drops them (user 2027-01-02); a failure never blocks
         run([py, SCRIPTS / "compute_covered_call.py"])
         subprocess.run([py, str(SCRIPTS / "wheel.py")], check=False)   # WHEEL tab data (user, 2026-12-13); a failure never blocks
         subprocess.run([py, str(SCRIPTS / "refresh_az_wheel.py")], check=False)   # AZ Wheel page: 50-day EMA of the seven wheel stocks (user 2026-12-31); a failure never blocks
+        subprocess.run([py, str(SCRIPTS / "health.py")], check=False)   # strategy health cards + daily value log (user 2027-01-02); a failure never blocks
         run([py, SCRIPTS / "guardrails.py"])
         return
     cache = DATA / "cache"
@@ -105,7 +107,9 @@ def main():
                 run([py, SCRIPTS / name])
             except subprocess.CalledProcessError:
                 print(f"WARNING: {name} failed - keeping the previous output")
+        subprocess.run([py, str(SCRIPTS / "health.py")], check=False)   # strategy health cards + daily value log (user 2027-01-02); a failure never blocks
         return
+    subprocess.run([py, str(SCRIPTS / "health.py")], check=False)   # strategy health cards + daily value log, after the ledger, wheel and MOM files above (user 2027-01-02); a failure never blocks
     run([py, SCRIPTS / "guardrails.py"])          # checks and balances over everything above
     run([py, SCRIPTS / "test_guardrails.py"])     # the checks themselves must still fire
     print("\nDone. Review `git diff --stat`, then commit az-live/ if the numbers look right.")

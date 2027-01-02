@@ -1,0 +1,715 @@
+{
+ "generated_at": "2027-01-02T17:41:32+05:30",
+ "as_of": "2027-01-01",
+ "info_only": true,
+ "strategies": {
+  "momentum": {
+   "name": "Momentum",
+   "code": "AZMI",
+   "light": "a",
+   "pill": "AMBER",
+   "lenses": {
+    "edge": "n",
+    "risk": "a",
+    "process": "g"
+   },
+   "kpis": [
+    {
+     "l": "MOM value",
+     "v": "₹2.07L",
+     "sub": "Start ₹2.00L",
+     "cls": "",
+     "bar": null
+    },
+    {
+     "l": "Return",
+     "v": "+3.44%",
+     "sub": "vs Nifty 500: from day 5",
+     "cls": "pos",
+     "bar": null
+    },
+    {
+     "l": "Below rank 40",
+     "v": "0",
+     "sub": "20 of 20 slots",
+     "cls": "",
+     "bar": null
+    }
+   ],
+   "chips": [
+    {
+     "t": "Rebalance 29 Jan",
+     "c": ""
+    },
+    {
+     "t": "one share over a slot: DIVISLAB, FORCEMOT, NAVINFLUOR",
+     "c": ""
+    },
+    {
+     "t": "NYKAA 11.2% of MOM value",
+     "c": "a"
+    }
+   ],
+   "chart": {
+    "type": "rank_dots",
+    "pts": [
+     [
+      "DIVISLAB",
+      1,
+      -0.3
+     ],
+     [
+      "GLENMARK",
+      2,
+      0.2
+     ],
+     [
+      "LAURUSLABS",
+      4,
+      -0.0
+     ],
+     [
+      "SONACOMS",
+      6,
+      0.1
+     ],
+     [
+      "FORCEMOT",
+      3,
+      -0.2
+     ],
+     [
+      "NAVINFLUOR",
+      8,
+      -0.5
+     ],
+     [
+      "ETERNAL",
+      9,
+      -0.1
+     ],
+     [
+      "MOTILALOFS",
+      7,
+      -0.2
+     ],
+     [
+      "KOTAKBANK",
+      12,
+      0.0
+     ],
+     [
+      "ACUTAAS",
+      10,
+      -0.2
+     ],
+     [
+      "AUROPHARMA",
+      16,
+      -0.0
+     ],
+     [
+      "INDHOTEL",
+      20,
+      -0.1
+     ],
+     [
+      "COFORGE",
+      18,
+      0.4
+     ],
+     [
+      "PHOENIXLTD",
+      19,
+      -0.3
+     ],
+     [
+      "BOSCHLTD",
+      13,
+      0.8
+     ],
+     [
+      "APOLLOHOSP",
+      21,
+      0.2
+     ],
+     [
+      "MCX",
+      15,
+      -0.4
+     ],
+     [
+      "ANANDRATHI",
+      5,
+      11.0
+     ],
+     [
+      "NYKAA",
+      14,
+      15.0
+     ],
+     [
+      "SUNPHARMA",
+      17,
+      8.9
+     ]
+    ],
+    "cut": 40
+   },
+   "facts": {
+    "value": 206879,
+    "profit": 6879,
+    "deposits": 200000,
+    "invested": 237861,
+    "drawdown_pct": 0.0,
+    "largest_pct": 11.2,
+    "largest": "NYKAA",
+    "nifty500_ret_pct": 0.0,
+    "sessions": 0
+   }
+  },
+  "wheel": {
+   "name": "Wheel",
+   "code": "AZWH",
+   "light": "r",
+   "pill": "RED",
+   "lenses": {
+    "edge": "g",
+    "risk": "r",
+    "process": "a"
+   },
+   "kpis": [
+    {
+     "l": "Total P&L",
+     "v": "+₹2.33L",
+     "sub": "shares +₹2.21L · spreads +₹11.6k",
+     "cls": "pos",
+     "bar": null
+    },
+    {
+     "l": "Capital",
+     "v": "₹12.64L",
+     "sub": "6 wheels",
+     "cls": "",
+     "bar": null
+    },
+    {
+     "l": "Full lots",
+     "v": "1 / 5",
+     "sub": "",
+     "cls": "",
+     "bar": {
+      "val": 1,
+      "max": 5,
+      "plan": 5,
+      "gate": null,
+      "col": "g"
+     }
+    }
+   ],
+   "chips": [
+    {
+     "t": "1 exit flag: FEDERALBNK",
+     "c": "a"
+    },
+    {
+     "t": "5 buys due ₹36.2k",
+     "c": "a"
+    },
+    {
+     "t": "BAJAJ-AUTO spread 2x loss",
+     "c": "r"
+    },
+    {
+     "t": "ABCAPITAL put unhedged (wheel design)",
+     "c": ""
+    },
+    {
+     "t": "POWERINDIA below EMA at a loss",
+     "c": ""
+    }
+   ],
+   "chart": {
+    "type": "ema_bars",
+    "rows": [
+     [
+      "ABCAPITAL",
+      -2.17,
+      -0.29,
+      "add"
+     ],
+     [
+      "BAJAJ-AUTO",
+      -2.87,
+      -6.57,
+      "add"
+     ],
+     [
+      "FEDERALBNK",
+      1.6,
+      0.51,
+      "exit"
+     ],
+     [
+      "IDFCFIRSTB",
+      -0.47,
+      -6.57,
+      "add"
+     ],
+     [
+      "PERSISTENT",
+      -2.35,
+      3.98,
+      "add"
+     ],
+     [
+      "POWERINDIA",
+      1.6,
+      -2.59,
+      "wait"
+     ],
+     [
+      "TVSMOTOR",
+      -1.7,
+      -0.44,
+      "add"
+     ]
+    ]
+   },
+   "facts": {
+    "total": 232758,
+    "shares_pnl": 221196,
+    "realised_spreads": 8904,
+    "open_pnl": 2658,
+    "capital": 1263802,
+    "wheels": 6,
+    "exit_flags": [
+     "FEDERALBNK"
+    ],
+    "buys_due": 5,
+    "buys_due_rs": 36250
+   }
+  },
+  "options": {
+   "name": "Options",
+   "code": "AZOP",
+   "light": "r",
+   "pill": "RED",
+   "lenses": {
+    "edge": "a",
+    "risk": "r",
+    "process": "a"
+   },
+   "kpis": [
+    {
+     "l": "Realised",
+     "v": "+₹2.44L",
+     "sub": "471 closed · open −₹24.8k",
+     "cls": "pos",
+     "bar": null
+    },
+    {
+     "l": "Profit factor",
+     "v": "1.27",
+     "sub": "win 59%",
+     "cls": "",
+     "bar": {
+      "val": 1.27,
+      "max": 2.5,
+      "plan": 1.5,
+      "gate": 1.0,
+      "col": "a"
+     }
+    },
+    {
+     "l": "Captured",
+     "v": "25%",
+     "sub": "target 70%",
+     "cls": "neg",
+     "bar": {
+      "val": 25,
+      "max": 100,
+      "plan": 70,
+      "gate": null,
+      "col": "a"
+     }
+    }
+   ],
+   "chips": [
+    {
+     "t": "3 past 2× loss: CAMS, HAL, LAURUSLABS",
+     "c": "r"
+    },
+    {
+     "t": "2 partly hedged · 1 near strike",
+     "c": "a"
+    },
+    {
+     "t": "19 legs in results window",
+     "c": "a"
+    },
+    {
+     "t": "GTT 5 checked · 0 issues",
+     "c": ""
+    },
+    {
+     "t": "Open −₹24.8k",
+     "c": "r"
+    }
+   ],
+   "chart": {
+    "type": "daily_cum",
+    "pts": [
+     [
+      "2026-11-26",
+      9126,
+      9126
+     ],
+     [
+      "2026-11-27",
+      2048,
+      11173
+     ],
+     [
+      "2026-11-30",
+      23680,
+      34853
+     ],
+     [
+      "2026-12-01",
+      -3872,
+      30980
+     ],
+     [
+      "2026-12-02",
+      4365,
+      35346
+     ],
+     [
+      "2026-12-03",
+      1500,
+      36846
+     ],
+     [
+      "2026-12-04",
+      -20812,
+      16034
+     ],
+     [
+      "2026-12-07",
+      4098,
+      20131
+     ],
+     [
+      "2026-12-08",
+      36085,
+      56216
+     ],
+     [
+      "2026-12-09",
+      7704,
+      63920
+     ],
+     [
+      "2026-12-10",
+      -5790,
+      58130
+     ],
+     [
+      "2026-12-11",
+      10826,
+      68957
+     ],
+     [
+      "2026-12-15",
+      -12898,
+      56058
+     ],
+     [
+      "2026-12-16",
+      2783,
+      58841
+     ],
+     [
+      "2026-12-17",
+      14646,
+      73487
+     ],
+     [
+      "2026-12-21",
+      54,
+      73541
+     ],
+     [
+      "2026-12-22",
+      16370,
+      89910
+     ],
+     [
+      "2026-12-23",
+      51892,
+      141802
+     ],
+     [
+      "2026-12-28",
+      28446,
+      170249
+     ],
+     [
+      "2026-12-29",
+      8667,
+      178915
+     ],
+     [
+      "2026-12-30",
+      23894,
+      202809
+     ],
+     [
+      "2027-01-01",
+      40858,
+      243667
+     ]
+    ],
+    "label": "Daily realised (bars) · cumulative (line)"
+   },
+   "facts": {
+    "realised": 243667,
+    "open": -24810,
+    "total": 218857,
+    "trades": 471,
+    "pf": 1.27,
+    "win": 59,
+    "capture_pct": 25,
+    "loss2x": [
+     "CAMS",
+     "HAL",
+     "LAURUSLABS"
+    ],
+    "unhedged": [],
+    "event_legs": 19
+   }
+  },
+  "swing": {
+   "name": "Swing",
+   "code": "AZSW",
+   "note": "run-down",
+   "light": "r",
+   "pill": "RED",
+   "lenses": {
+    "edge": "r",
+    "risk": "a",
+    "process": "a"
+   },
+   "kpis": [
+    {
+     "l": "Realised",
+     "v": "−₹39.3k",
+     "sub": "29 trades",
+     "cls": "neg",
+     "bar": null
+    },
+    {
+     "l": "Profit factor",
+     "v": "0.14",
+     "sub": "plan 1.75 · gate 1.3",
+     "cls": "neg",
+     "bar": {
+      "val": 0.14,
+      "max": 2.5,
+      "plan": 1.75,
+      "gate": 1.3,
+      "col": "r"
+     }
+    },
+    {
+     "l": "Win rate",
+     "v": "21%",
+     "sub": "plan 41%",
+     "cls": "neg",
+     "bar": {
+      "val": 21,
+      "max": 60,
+      "plan": 41,
+      "gate": null,
+      "col": "r"
+     }
+    }
+   ],
+   "chips": [
+    {
+     "t": "2 exits pending",
+     "c": "a"
+    },
+    {
+     "t": "Worst HCG −14.7%",
+     "c": "a"
+    },
+    {
+     "t": "27 open · ₹6.33L",
+     "c": ""
+    }
+   ],
+   "chart": {
+    "type": "cum_line",
+    "pts": [
+     [
+      "2026-11-09",
+      1125
+     ],
+     [
+      "2026-11-16",
+      -3517
+     ],
+     [
+      "2026-11-25",
+      -10264
+     ],
+     [
+      "2026-11-25",
+      -12071
+     ],
+     [
+      "2026-11-25",
+      -13668
+     ],
+     [
+      "2026-11-27",
+      -15464
+     ],
+     [
+      "2026-11-30",
+      -15538
+     ],
+     [
+      "2026-12-07",
+      -18063
+     ],
+     [
+      "2026-12-07",
+      -21223
+     ],
+     [
+      "2026-12-08",
+      -23056
+     ],
+     [
+      "2026-12-16",
+      -22101
+     ],
+     [
+      "2026-12-17",
+      -24582
+     ],
+     [
+      "2026-12-17",
+      -21773
+     ],
+     [
+      "2026-12-17",
+      -22077
+     ],
+     [
+      "2026-12-17",
+      -20799
+     ],
+     [
+      "2026-12-18",
+      -20690
+     ],
+     [
+      "2026-12-21",
+      -21940
+     ],
+     [
+      "2026-12-22",
+      -22214
+     ],
+     [
+      "2026-12-23",
+      -23917
+     ],
+     [
+      "2026-12-24",
+      -24089
+     ],
+     [
+      "2026-12-24",
+      -25956
+     ],
+     [
+      "2026-12-28",
+      -25678
+     ],
+     [
+      "2026-12-28",
+      -27541
+     ],
+     [
+      "2026-12-28",
+      -29629
+     ],
+     [
+      "2026-12-28",
+      -31387
+     ],
+     [
+      "2026-12-29",
+      -32416
+     ],
+     [
+      "2026-12-29",
+      -34394
+     ],
+     [
+      "2026-12-31",
+      -38344
+     ],
+     [
+      "2026-12-31",
+      -39270
+     ]
+    ],
+    "label": "Cumulative realised P&L · 29 closed trades"
+   },
+   "facts": {
+    "realised": -39270,
+    "unrealised": 27824,
+    "total": -11446,
+    "invested": 633162.8,
+    "open": 27,
+    "pf": 0.14,
+    "win": 21,
+    "closed": 29,
+    "equity": 2988554.12,
+    "worst": [
+     "HCG",
+     -14.7045
+    ]
+   }
+  }
+ },
+ "capital": {
+  "momentum": 237861,
+  "wheel": 1263802,
+  "swing": 633162.8,
+  "options": null
+ },
+ "pnl": {
+  "momentum": 6879,
+  "wheel": 232758,
+  "options": 218857,
+  "swing": -11446
+ },
+ "base": {
+  "swing_base": 3000000,
+  "mom_deposits": 200000
+ },
+ "order": [
+  "momentum",
+  "wheel",
+  "options",
+  "swing"
+ ],
+ "note": "Light = worst of Edge, Risk and Process. Thresholds: az-live/data/health_rules.json. Options = every option trade except the wheel stocks' own (those are AZWH)."
+}

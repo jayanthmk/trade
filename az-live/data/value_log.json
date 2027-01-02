@@ -1,0 +1,371 @@
+{
+ "info_only": true,
+ "updated": "2027-01-02T17:41:32+05:30",
+ "base": {
+  "swing_base": 3000000,
+  "mom_deposits": 200000
+ },
+ "rows": [
+  {
+   "date": "2026-11-08",
+   "swing": 13979,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-09",
+   "swing": 17506,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-12",
+   "swing": 19701,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-13",
+   "swing": 21872,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-16",
+   "swing": 18349,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-17",
+   "swing": 18518,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-18",
+   "swing": 8939,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-19",
+   "swing": 23017,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-20",
+   "swing": 33979,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-23",
+   "swing": 13864,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-25",
+   "swing": 25264,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 0,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-26",
+   "swing": 20100,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 9126,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-27",
+   "swing": 18621,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 11173,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-11-30",
+   "swing": 41126,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 34853,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-01",
+   "swing": 31902,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 30981,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-02",
+   "swing": 19529,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 35346,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-03",
+   "swing": 9316,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 36846,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-04",
+   "swing": 14602,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 16034,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-07",
+   "swing": 12267,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 20131,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-08",
+   "swing": 20053,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 56216,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-09",
+   "swing": 19167,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 63920,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-10",
+   "swing": 8619,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 58130,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-11",
+   "swing": 8750,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 68957,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-15",
+   "swing": 22364,
+   "mom": null,
+   "wheel_real": 0,
+   "wheel": null,
+   "opt_real": 56058,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-16",
+   "swing": 13637,
+   "mom": null,
+   "wheel_real": 1577,
+   "wheel": null,
+   "opt_real": 58841,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-17",
+   "swing": 13512,
+   "mom": null,
+   "wheel_real": 1577,
+   "wheel": null,
+   "opt_real": 73487,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-18",
+   "swing": 19339,
+   "mom": null,
+   "wheel_real": 1577,
+   "wheel": null,
+   "opt_real": 73487,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-21",
+   "swing": 12630,
+   "mom": null,
+   "wheel_real": 3782,
+   "wheel": null,
+   "opt_real": 73541,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-22",
+   "swing": 6939,
+   "mom": null,
+   "wheel_real": 6572,
+   "wheel": null,
+   "opt_real": 89910,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-23",
+   "swing": 6500,
+   "mom": null,
+   "wheel_real": 6572,
+   "wheel": null,
+   "opt_real": 141802,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-24",
+   "swing": -3422,
+   "mom": null,
+   "wheel_real": 6572,
+   "wheel": null,
+   "opt_real": 141802,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-28",
+   "swing": -4484,
+   "mom": null,
+   "wheel_real": 8904,
+   "wheel": null,
+   "opt_real": 170249,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-29",
+   "swing": -4639,
+   "mom": null,
+   "wheel_real": 8904,
+   "wheel": null,
+   "opt_real": 178915,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-30",
+   "swing": -10273,
+   "mom": null,
+   "wheel_real": 8904,
+   "wheel": null,
+   "opt_real": 202809,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2026-12-31",
+   "swing": -12788,
+   "mom": null,
+   "wheel_real": 8904,
+   "wheel": null,
+   "opt_real": 202809,
+   "options": null,
+   "full": false
+  },
+  {
+   "date": "2027-01-01",
+   "swing": -11446,
+   "mom": 6879,
+   "wheel_real": 8904,
+   "wheel": 232758,
+   "opt_real": 243667,
+   "options": 218857,
+   "full": true,
+   "options_open_as_of": "2027-01-01T18:02"
+  }
+ ]
+}

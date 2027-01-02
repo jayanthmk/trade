@@ -118,6 +118,7 @@ def main():
     steps.append(run("Live prices (broker-free: Yahoo)", [PY, "scripts/mom_live_prices.py"], 300))
     for b in ("az", "nd", "mc"):
         steps.append(run(f"Value log {b.upper()}", [PY, "scripts/mom_sleeve_sync.py", "--broker", b, "--nav"], 300, env={"MOM_NO_BENCH": "1"}))
+    steps.append(run("AZ strategy health and value log", [PY, "az-live/scripts/health.py"], 300))   # user 2027-01-02: after the MOM value log above, so the MOM figure is today's
     steps.append(run("Guardrails AZ (last committed inputs)", [PY, "az-live/scripts/guardrails.py"], 300, after=stamp_guardrails("az-live/data/guardrails.json")))
     steps.append(run("Guardrails ND (last committed inputs)", [PY, "nd-live/scripts/guardrails.py"], 300, after=stamp_guardrails("nd-live/data/guardrails.json")))
     steps.append(run("MC market caps (monthly)", [PY, "mc-live/scripts/build_mc_universe.py"], 900) if mc_universe_due() else skipped("MC market caps (monthly)", "built this month"))

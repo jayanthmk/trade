@@ -1,0 +1,7 @@
+{
+  "_note": "Thresholds for az-live/scripts/health.py (the AZ strategy-health cards). Information only; change a number here, re-run health.py. User 2027-01-02: first draft, to be tuned.",
+  "momentum": {"edge_min_days": 126, "edge_red_gap_pts": 5, "dd_amber": 25, "dd_red": 40, "holding_amber_pct": 8, "below_rank_amber": 5, "slots": 20},
+  "swing": {"min_trades": 10, "pf_plan": 1.75, "pf_gate": 1.3, "win_plan": 41, "worst_amber_pct": -5, "worst_red_pct": -15, "exit_overdue_sessions": 3},
+  "wheel": {"below_ema_loss_amber": 3, "full_lot_cap": 5},
+  "options": {"min_trades": 30, "pf_gate": 1.3, "pf_red": 1.0, "capture_target_pct": 70}
+}

@@ -308,6 +308,20 @@ def _by_stock(closed):
     return d
 
 
+def sync_ledger(closed, sig, stocks):
+    """Book today's closed option contracts (from the positions pull) into option_ledger.json once per (date, contract); also run by ledger_sync.py so a /zor-only day is not lost."""
+    ledger_p = DATA / "option_ledger.json"
+    led = load(ledger_p, {"entries": []}) or {"entries": []}
+    seen = {(e["date"], e["contract"]) for e in led["entries"]}
+    for c in closed:
+        k = (broker_today(sig), c["contract"])
+        if k not in seen:
+            colour = (stocks.get(c["symbol"]) or {}).get("st_colour")
+            led["entries"].append({"date": k[0], "contract": c["contract"], "symbol": c["symbol"], "type": c["type"], "pnl_rs": c["pnl_rs"], "colour_at_close": colour})
+    ledger_p.write_text(json.dumps(led, indent=0))
+    return led
+
+
 def options(sig, cc):
     stocks = cc.get("stocks", {})
     stocks = stocks if isinstance(stocks, dict) else {x["symbol"]: x for x in stocks}
@@ -323,15 +337,7 @@ def options(sig, cc):
     out["realised_today"] = {"contracts_closed": len(closed), "pnl_rs": r2(sum(c["pnl_rs"] for c in closed), 0), "contracts": [{"contract": c["contract"], "pnl_rs": r2(c["pnl_rs"], 0)} for c in sorted(closed, key=lambda c: c["pnl_rs"])],
                              "by_stock": {k: r2(v, 0) for k, v in sorted(_by_stock(closed).items(), key=lambda kv: kv[1])},
                              "note": "Stock options only (Nifty index options are outside the insights by decision), gross of charges."}
-    ledger_p = DATA / "option_ledger.json"
-    led = load(ledger_p, {"entries": []}) or {"entries": []}
-    seen = {(e["date"], e["contract"]) for e in led["entries"]}
-    for c in closed:
-        k = (broker_today(sig), c["contract"])
-        if k not in seen:
-            colour = (stocks.get(c["symbol"]) or {}).get("st_colour")
-            led["entries"].append({"date": k[0], "contract": c["contract"], "symbol": c["symbol"], "type": c["type"], "pnl_rs": c["pnl_rs"], "colour_at_close": colour})
-    ledger_p.write_text(json.dumps(led, indent=0))
+    led = sync_ledger(closed, sig, stocks)
     ent = led["entries"]
     out["ledger"] = {"closed_contracts": len(ent), "total_pnl_rs": r2(sum(e["pnl_rs"] for e in ent), 0), "tier": tier(len(ent)),
                      "puts": {"n": sum(1 for e in ent if e["type"] == "PE"), "pnl_rs": r2(sum(e["pnl_rs"] for e in ent if e["type"] == "PE"), 0)},
