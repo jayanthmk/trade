@@ -2484,9 +2484,9 @@
 }
 },
 "63MOONS": {
-"t": 1798212061.0556002,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 39030824960,
+"marketCap": 38685233152,
 "returnOnEquity": -0.026400002,
 "profitMargins": -0.1442,
 "earningsGrowth": null,
@@ -2532,39 +2532,39 @@
 }
 },
 "JSWSTEEL": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 3197399465984,
+"marketCap": 3251171753984,
 "returnOnEquity": 0.31928,
 "profitMargins": 0.14288999,
 "earningsGrowth": 2.252,
 "revenueGrowth": 0.207,
 "debtToEquity": 61.529,
-"trailingPE": 11.20582
+"trailingPE": 11.097133
 }
 },
 "LALPATHLAB": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 324589453312,
+"marketCap": 328151040000,
 "returnOnEquity": 0.22607,
 "profitMargins": 0.19231,
 "earningsGrowth": 0.274,
 "revenueGrowth": 0.196,
 "debtToEquity": 8.394,
-"trailingPE": 55.669632
+"trailingPE": 55.784534
 }
 },
 "ONEPOINT": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 24966533120,
+"marketCap": 14280119296,
 "returnOnEquity": 0.11806,
 "profitMargins": 0.105979994,
 "earningsGrowth": 0.892,
 "revenueGrowth": 1.469,
 "debtToEquity": 54.746,
-"trailingPE": 46.74877
+"trailingPE": 26.738916
 }
 },
 "ZENTEC": {
@@ -2856,27 +2856,27 @@
 }
 },
 "FAZE3Q": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 16272440320,
+"marketCap": 16324621312,
 "returnOnEquity": 0.112749994,
 "profitMargins": 0.0512,
 "earningsGrowth": null,
 "revenueGrowth": 0.278,
 "debtToEquity": 77.642,
-"trailingPE": 31.910995
+"trailingPE": 32.013325
 }
 },
 "ITCHOTELS": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 407936368640,
+"marketCap": 424353005568,
 "returnOnEquity": 0.08214,
 "profitMargins": 0.20834999,
 "earningsGrowth": 0.5,
 "revenueGrowth": 0.256,
 "debtToEquity": 0.711,
-"trailingPE": 43.70759
+"trailingPE": 45.46652
 }
 },
 "BLISSGVS": {
@@ -3120,15 +3120,15 @@
 }
 },
 "ASTRAMICRO": {
-"t": 1798212180.0480568,
+"t": 1798870503.323703,
 "d": {
-"marketCap": 183494705152,
+"marketCap": 180653817856,
 "returnOnEquity": 0.17167,
 "profitMargins": 0.18201,
 "earningsGrowth": 1.12,
 "revenueGrowth": 0.225,
 "debtToEquity": 35.92,
-"trailingPE": 83.44356
+"trailingPE": 82.15167
 }
 },
 "MCX": {

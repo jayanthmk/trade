@@ -100,7 +100,8 @@
 "772878e64e13c1c2a94d6ebdcbd5c74b724e0640": "2026-12-30",
 "5d16b05e9d87cd5ea7fdcfcc9dcaf1e9d469139a": "2026-12-30",
 "16d5ba7e0938f3ae140dc9054b36935631cacd7e": "2026-12-24",
-"d4834dc7b369e6d2bbbd0781b2acfaada7600b5f": "2026-12-30"
+"d4834dc7b369e6d2bbbd0781b2acfaada7600b5f": "2026-12-30",
+"1998d816557bef930058462075115a2d9167a423": "2027-01-01"
 },
 "days": {
 "2026-11-26": {
@@ -496,6 +497,23 @@
 "hash": "d4834dc7b369e6d2bbbd0781b2acfaada7600b5f",
 "entries": [],
 "exits": [],
+"addons": []
+},
+"2027-01-01": {
+"hash": "1998d816557bef930058462075115a2d9167a423",
+"entries": [],
+"exits": [
+{
+"symbol": "BHARATFORG",
+"cmp": 1833.3,
+"qty": 10
+},
+{
+"symbol": "HAL",
+"cmp": 5380.5,
+"qty": 3
+}
+],
 "addons": []
 }
 }

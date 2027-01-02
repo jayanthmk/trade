@@ -1,8 +1,8 @@
 {
  "_note": "V2 Phase 2b tracker (compute_covered_call.py via v2_phase2b.py). level = frozen at first sight; level_override wins when set (scripts/set_level.py). Information only.",
  "level_atr_buffer": 0.5,
- "as_of": "2027-01-01",
- "positions_fetched_at": "2027-01-01T15:11:49.342602+05:30",
+ "as_of": "2027-01-02",
+ "positions_fetched_at": "2027-01-02T11:42:11.510381+05:30",
  "open": {
   "DIXON|2027-01-25|11000PE": {
    "symbol": "DIXON",

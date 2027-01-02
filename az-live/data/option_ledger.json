@@ -6995,6 +6995,36 @@
 "bought_avg": 0.85,
 "buyback_vs_sold": 0.24,
 "reason": "profit target"
+},
+{
+"date": "2027-01-01",
+"contract": "FORCEMOT27JAN29000CE",
+"symbol": "FORCEMOT",
+"type": "CE",
+"pnl_rs": -13227.0,
+"colour_at_close": "green",
+"ivp": 36,
+"vix": 13.37,
+"side": "short",
+"sold_avg": 385.8,
+"bought_avg": 826.7,
+"buyback_vs_sold": 2.14,
+"reason": "trend flip"
+},
+{
+"date": "2027-01-01",
+"contract": "SHRIRAMFIN27JAN1020CE",
+"symbol": "SHRIRAMFIN",
+"type": "CE",
+"pnl_rs": 2021.25,
+"colour_at_close": "red",
+"ivp": 43,
+"vix": 13.37,
+"side": "short",
+"sold_avg": 3.65,
+"bought_avg": 1.2,
+"buyback_vs_sold": 0.33,
+"reason": "profit target"
 }
 ]
 }

@@ -1,22 +1,23 @@
 {
- "generated_at": "2027-01-01T14:03:14.436774+00:00",
+ "generated_at": "2027-01-02T06:14:43.905803+00:00",
  "market_data_date": "2027-01-01",
  "mode": "bars",
  "official_closes_through": "2027-01-01",
  "sessions_compared": 15,
  "checked": 3,
- "flagged": 1,
+ "flagged": 0,
  "results": [
   {
    "symbol": "BLISSGVS",
    "kind": "exit",
    "ok": true,
-   "reasons": [
-    "no official NSE close for 2027-01-01 in the store (file not published yet, or the stock is not an EQ-series stock)"
-   ],
+   "reasons": [],
    "mode": "bars",
-   "history_sessions_checked": 0,
-   "flagged": true
+   "close": 687.1,
+   "published_close": 687.1,
+   "nse_close": 687.1,
+   "history_sessions_checked": 15,
+   "flagged": false
   },
   {
    "symbol": "HMAAGRO",

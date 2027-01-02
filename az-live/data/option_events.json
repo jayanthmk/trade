@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T17:53:07.164325+00:00",
- "as_of": "2026-12-30",
+ "generated_at": "2027-01-02T06:13:36.786462+00:00",
+ "as_of": "2027-01-02",
  "source": "yfinance (the price feed)",
  "stocks": {
   "360ONE": {
@@ -32,7 +32,7 @@
    "last_ex_div": "2026-09-17"
   },
   "ADANIENSOL": {
-   "earnings": "2027-01-21",
+   "earnings": "2027-01-19",
    "earnings_source": "the price feed calendar",
    "ex_div": null,
    "ex_div_estimated": null,
@@ -60,7 +60,7 @@
    "last_ex_div": "2026-06-12"
   },
   "ADANIPOWER": {
-   "earnings": "2027-01-28",
+   "earnings": "2027-01-20",
    "earnings_source": "the price feed calendar",
    "ex_div": null,
    "ex_div_estimated": null,
@@ -249,7 +249,7 @@
    "last_ex_div": "2026-07-03"
   },
   "BLUESTARCO": {
-   "earnings": "2027-01-27",
+   "earnings": "2027-01-28",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-07-17",
    "ex_div_estimated": true,
@@ -277,7 +277,7 @@
    "last_ex_div": "2026-07-31"
   },
   "CAMS": {
-   "earnings": "2027-01-21",
+   "earnings": "2027-01-25",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-01-30",
    "ex_div_estimated": true,
@@ -381,8 +381,15 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-07-17"
   },
+  "CUPID": {
+   "earnings": null,
+   "earnings_source": null,
+   "ex_div": null,
+   "ex_div_estimated": null,
+   "last_ex_div": "2023-09-18"
+  },
   "DABUR": {
-   "earnings": "2027-01-28",
+   "earnings": "2027-01-29",
    "earnings_source": "the price feed calendar",
    "ex_div": "2027-07-17",
    "ex_div_estimated": true,
@@ -528,6 +535,13 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-08-07"
   },
+  "GROWW": {
+   "earnings": "2027-04-19",
+   "earnings_source": "estimated: last year + 364 days",
+   "ex_div": null,
+   "ex_div_estimated": null,
+   "last_ex_div": null
+  },
   "GVT&D": {
    "earnings": null,
    "earnings_source": null,
@@ -548,6 +562,13 @@
    "ex_div": "2027-01-23",
    "ex_div_estimated": true,
    "last_ex_div": "2026-05-22"
+  },
+  "HBLENGINE": {
+   "earnings": null,
+   "earnings_source": null,
+   "ex_div": "2027-02-13",
+   "ex_div_estimated": true,
+   "last_ex_div": "2026-09-11"
   },
   "HCLTECH": {
    "earnings": "2027-01-12",
@@ -696,19 +717,12 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-11-03"
   },
-  "INOXWIND": {
-   "earnings": "2027-02-12",
-   "earnings_source": "estimated: last year + 364 days",
-   "ex_div": null,
-   "ex_div_estimated": null,
-   "last_ex_div": null
-  },
   "IOC": {
    "earnings": "2027-02-04",
    "earnings_source": "the price feed calendar",
-   "ex_div": "2026-12-30",
-   "ex_div_estimated": false,
-   "last_ex_div": "2026-08-14"
+   "ex_div": "2027-03-12",
+   "ex_div_estimated": true,
+   "last_ex_div": "2026-12-30"
   },
   "IRFC": {
    "earnings": "2027-01-18",
@@ -815,6 +829,13 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-11-06"
   },
+  "LENSKART": {
+   "earnings": "2027-02-10",
+   "earnings_source": "estimated: last year + 364 days",
+   "ex_div": null,
+   "ex_div_estimated": null,
+   "last_ex_div": null
+  },
   "LICHSGFIN": {
    "earnings": "2027-01-28",
    "earnings_source": "the price feed calendar",
@@ -828,6 +849,13 @@
    "ex_div": "2027-06-25",
    "ex_div_estimated": true,
    "last_ex_div": "2026-06-25"
+  },
+  "LLOYDSME": {
+   "earnings": "2027-02-03",
+   "earnings_source": "estimated: last year + 364 days",
+   "ex_div": "2027-06-12",
+   "ex_div_estimated": true,
+   "last_ex_div": "2026-06-12"
   },
   "LODHA": {
    "earnings": "2027-01-28",
@@ -1217,9 +1245,9 @@
   "RVNL": {
    "earnings": null,
    "earnings_source": null,
-   "ex_div": "2026-12-31",
-   "ex_div_estimated": false,
-   "last_ex_div": "2026-08-18"
+   "ex_div": "2027-02-11",
+   "ex_div_estimated": true,
+   "last_ex_div": "2026-12-31"
   },
   "SAGILITY": {
    "earnings": "2027-01-27",
@@ -1368,6 +1396,13 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-10-14"
   },
+  "TDPOWERSYS": {
+   "earnings": "2027-05-13",
+   "earnings_source": "estimated: last year + 364 days",
+   "ex_div": "2027-08-05",
+   "ex_div_estimated": true,
+   "last_ex_div": "2026-11-18"
+  },
   "TECHM": {
    "earnings": "2027-01-14",
    "earnings_source": "the price feed calendar",
@@ -1501,6 +1536,13 @@
    "ex_div_estimated": true,
    "last_ex_div": "2026-07-27"
   },
+  "WOCKPHARMA": {
+   "earnings": null,
+   "earnings_source": null,
+   "ex_div": null,
+   "ex_div_estimated": null,
+   "last_ex_div": "2016-11-17"
+  },
   "YESBANK": {
    "earnings": "2027-01-16",
    "earnings_source": "the price feed calendar",
@@ -1516,5 +1558,8 @@
    "last_ex_div": "2026-07-24"
   }
  },
- "missing": []
+ "missing": [
+  "CUPID",
+  "WOCKPHARMA"
+ ]
 }

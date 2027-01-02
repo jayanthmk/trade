@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T19:33:23+05:30",
+ "generated_at": "2027-01-02T11:45:07+05:30",
  "broker": "nd",
  "market_data_date": "2027-01-01",
- "signals_generated_at": "2027-01-01T14:03:14.079418+00:00",
+ "signals_generated_at": "2027-01-02T06:14:43.567789+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
   "block": 0,
-  "warn": 31,
+  "warn": 29,
   "info": 0
  },
  "per_symbol_blocks": {},
@@ -16,19 +16,13 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 7 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRAPHITE, GRASIM, SPAL, SPORTKING, TECHM, TVSMOTOR; 13 differ from an independent recompute and were left as published: AMANTA, ANURAS, CUPID, GCSL, HUBTOWN, IRBINVIT, MAHESHWARI, MANAKCOAT, NXST, RATNAVEER (data/signal_audit.json)"
+   "msg": "signal audit: 3 differ from an independent recompute and were left as published: IRBINVIT, NXST, SAAKSHI (data/signal_audit.json)"
   },
   {
    "id": "F2",
    "level": "WARN",
    "symbol": null,
    "msg": "holdings were pulled 2026-12-31, 1 session ago"
-  },
-  {
-   "id": "F5",
-   "level": "WARN",
-   "symbol": null,
-   "msg": "the cross-check flagged 1 of 3 signals (advisory only, the backtester signal stands and they are not blocked): BLISSGVS"
   },
   {
    "id": "I3",
@@ -191,12 +185,6 @@
    "level": "WARN",
    "symbol": "AEGISLOG",
    "msg": "AEGISLOG: trade log says 3, ND holdings say 0. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
-  },
-  {
-   "id": "P5",
-   "level": "WARN",
-   "symbol": null,
-   "msg": "17 super order stop findings (0 high: likely orphaned stop legs that could BUY a new long) - see Options > Alerts; the nd-superorder skill can cancel them"
   }
  ],
  "run_by": "momentum_refresh job",

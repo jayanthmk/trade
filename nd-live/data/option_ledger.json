@@ -777,6 +777,20 @@
 "sold_avg": 7.08,
 "bought_avg": 79.97,
 "reason": "hedge closed"
+},
+{
+"date": "2027-01-02",
+"contract": "CUMMINSIND-Jan2027-4800-CE",
+"symbol": "CUMMINSIND",
+"type": "CE",
+"pnl_rs": 2545.0,
+"colour_at_close": "red",
+"ivp": 33,
+"vix": 13.37,
+"side": "long",
+"sold_avg": 32.0,
+"bought_avg": 6.55,
+"reason": "hedge closed"
 }
 ]
 }

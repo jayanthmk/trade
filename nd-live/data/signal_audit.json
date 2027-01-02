@@ -1,155 +1,15 @@
 {
- "generated_at": "2027-01-01T19:32:36+05:30",
+ "generated_at": "2027-01-02T11:43:54+05:30",
  "market_data_date": "2027-01-01",
  "special_sessions": [
   "2026-11-08"
  ],
  "requested": 423,
  "no_data": 22,
- "checked": 363,
- "skipped_no_bar": 60,
- "corrected": [
-  {
-   "symbol": "BOSCHLTD",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 36
-   }
-  },
-  {
-   "symbol": "GRAPHITE",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-30",
-    "flip_trading_days_ago": 2
-   }
-  },
-  {
-   "symbol": "GRASIM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-04",
-    "flip_trading_days_ago": 19
-   }
-  },
-  {
-   "symbol": "SPAL",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 36
-   }
-  },
-  {
-   "symbol": "SPORTKING",
-   "published": {
-    "colour": "red",
-    "flip_date": "2026-12-28"
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 5
-   }
-  },
-  {
-   "symbol": "TECHM",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-11-09",
-    "flip_trading_days_ago": 36
-   }
-  },
-  {
-   "symbol": "TVSMOTOR",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "corrected": {
-    "colour": "red",
-    "flip_date": "2026-12-24",
-    "flip_trading_days_ago": 5
-   }
-  }
- ],
+ "checked": 10,
+ "skipped_no_bar": 413,
+ "corrected": [],
  "unexplained": [
-  {
-   "symbol": "AMANTA",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "ANURAS",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "CUPID",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "GCSL",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "HUBTOWN",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
   {
    "symbol": "IRBINVIT",
    "published": {
@@ -159,28 +19,6 @@
    "recomputed": {
     "colour": "red",
     "flip_date": "2026-10-22"
-   }
-  },
-  {
-   "symbol": "MAHESHWARI",
-   "published": {
-    "colour": "green",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "green",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "MANAKCOAT",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
    }
   },
   {
@@ -195,17 +33,6 @@
    }
   },
   {
-   "symbol": "RATNAVEER",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
    "symbol": "SAAKSHI",
    "published": {
     "colour": "green",
@@ -214,28 +41,6 @@
    "recomputed": {
     "colour": "green",
     "flip_date": "2026-12-21"
-   }
-  },
-  {
-   "symbol": "SHALPAINTS",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
-   }
-  },
-  {
-   "symbol": "TIMEX",
-   "published": {
-    "colour": "red",
-    "flip_date": null
-   },
-   "recomputed": {
-    "colour": "red",
-    "flip_date": "2026-12-22"
    }
   }
  ],
