@@ -469,8 +469,16 @@ def _ha_state(symbols, data_dir, ttl_minutes=30):
             continue
     if out:
         try:
-            (Path(data_dir) / "ha_chart.json").write_text(json.dumps(_ha_chart_pack(chart), separators=(",", ":")), encoding="utf-8")
-            (Path(data_dir) / "ha_chart_asof.json").write_text(json.dumps({"as_of": max(r["bar"] for r in out.values())}), encoding="utf-8")   # tiny file for the dashboard alert (chart not updated by 5 pm IST)
+            new_asof = max(r["bar"] for r in out.values())
+            try:
+                old_asof = json.loads((Path(data_dir) / "ha_chart_asof.json").read_text(encoding="utf-8")).get("as_of")
+            except Exception:  # noqa: BLE001
+                old_asof = None
+            if old_asof and new_asof < old_asof:   # user 2027-01-02: a download that lags (the job's feed came back a session short) must never replace a newer chart
+                print(f"HA chart kept: the new download ends {new_asof}, the chart on file {old_asof}")
+            else:
+                (Path(data_dir) / "ha_chart.json").write_text(json.dumps(_ha_chart_pack(chart), separators=(",", ":")), encoding="utf-8")
+                (Path(data_dir) / "ha_chart_asof.json").write_text(json.dumps({"as_of": new_asof}), encoding="utf-8")   # tiny file for the dashboard alert (chart not updated by 5 pm IST)
         except Exception:  # noqa: BLE001
             pass
         try:
