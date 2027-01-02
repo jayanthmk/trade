@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T19:32:04+05:30",
+ "generated_at": "2027-01-02T16:25:39+05:30",
  "broker": "nd",
  "universe": "ND static list (307 stocks, loaded 2027-01-01), F&O members removed",
  "universe_size": 307,
@@ -505,7 +505,7 @@
    "rsi252": 55.19,
    "close": 5592.0,
    "last": "2027-01-01",
-   "tv_cr": 51.67,
+   "tv_cr": 51.68,
    "rank_all": 15,
    "rank": 15,
    "held": true
@@ -557,7 +557,7 @@
    "rsi252": 54.88,
    "close": 341.25,
    "last": "2027-01-01",
-   "tv_cr": 89.5,
+   "tv_cr": 89.51,
    "rank_all": 19,
    "rank": 19,
    "held": false
@@ -797,6 +797,19 @@
    "held": false
   },
   {
+   "symbol": "NXST",
+   "score": 55.14,
+   "rsi63": 56.07,
+   "rsi126": 54.78,
+   "rsi252": 54.56,
+   "close": 167.73,
+   "last": "2027-01-01",
+   "tv_cr": 5.03,
+   "rank_all": 38,
+   "rank": 38,
+   "held": false
+  },
+  {
    "symbol": "SHILPAMED",
    "score": 55.13,
    "rsi63": 53.85,
@@ -805,8 +818,8 @@
    "close": 936.35,
    "last": "2027-01-01",
    "tv_cr": 65.4,
-   "rank_all": 38,
-   "rank": 38,
+   "rank_all": 39,
+   "rank": 39,
    "held": false
   },
   {
@@ -818,19 +831,6 @@
    "close": 2218.1,
    "last": "2027-01-01",
    "tv_cr": 27.43,
-   "rank_all": 39,
-   "rank": 39,
-   "held": false
-  },
-  {
-   "symbol": "MEDANTA",
-   "score": 55.07,
-   "rsi63": 56.74,
-   "rsi126": 54.89,
-   "rsi252": 53.58,
-   "close": 1584.5,
-   "last": "2027-01-01",
-   "tv_cr": 31.26,
    "rank_all": 40,
    "rank": 40,
    "held": false
@@ -845,8 +845,15 @@
    "checked": null
   },
   {
-   "symbol": "SHILPAMED",
+   "symbol": "NXST",
    "rank": 38,
+   "held": false,
+   "reason": "series RR",
+   "checked": null
+  },
+  {
+   "symbol": "SHILPAMED",
+   "rank": 39,
    "held": false,
    "reason": "LT-ASM stage 1",
    "checked": null
@@ -1378,7 +1385,7 @@
   {
    "rank": 15,
    "rank_all": 15,
-   "tv_cr": 51.67,
+   "tv_cr": 51.68,
    "liquid": true,
    "symbol": "FLUOROCHEM",
    "name": "Gujarat Fluorochemicals Ltd.",
@@ -1446,7 +1453,7 @@
   {
    "rank": 19,
    "rank_all": 19,
-   "tv_cr": 89.5,
+   "tv_cr": 89.51,
    "liquid": true,
    "symbol": "ENGINERSIN",
    "name": "Engineers India Ltd.",
@@ -1769,6 +1776,23 @@
   {
    "rank": 38,
    "rank_all": 38,
+   "tv_cr": 5.03,
+   "liquid": true,
+   "symbol": "NXST",
+   "name": "Nexus Select Trust",
+   "sector": "Realty",
+   "close": 167.73,
+   "rsi63": 56.1,
+   "rsi126": 54.8,
+   "rsi252": 54.6,
+   "score": 55.14,
+   "held": false,
+   "watch": "series RR",
+   "prev_rank": 53
+  },
+  {
+   "rank": 39,
+   "rank_all": 39,
    "tv_cr": 65.4,
    "liquid": true,
    "symbol": "SHILPAMED",
@@ -1784,8 +1808,8 @@
    "prev_rank": 38
   },
   {
-   "rank": 39,
-   "rank_all": 39,
+   "rank": 40,
+   "rank_all": 40,
    "tv_cr": 27.43,
    "liquid": true,
    "symbol": "EMCURE",
@@ -1801,8 +1825,8 @@
    "prev_rank": 40
   },
   {
-   "rank": 40,
-   "rank_all": 40,
+   "rank": 41,
+   "rank_all": 41,
    "tv_cr": 31.26,
    "liquid": true,
    "symbol": "MEDANTA",
@@ -1818,8 +1842,8 @@
    "prev_rank": 33
   },
   {
-   "rank": 41,
-   "rank_all": 41,
+   "rank": 42,
+   "rank_all": 42,
    "tv_cr": 28.2,
    "liquid": true,
    "symbol": "ACE",
@@ -1835,8 +1859,8 @@
    "prev_rank": 31
   },
   {
-   "rank": 42,
-   "rank_all": 42,
+   "rank": 43,
+   "rank_all": 43,
    "tv_cr": 12.66,
    "liquid": true,
    "symbol": "POLYMED",
@@ -1852,8 +1876,8 @@
    "prev_rank": 55
   },
   {
-   "rank": 43,
-   "rank_all": 43,
+   "rank": 44,
+   "rank_all": 44,
    "tv_cr": 78.37,
    "liquid": true,
    "symbol": "ASTERDM",
@@ -1869,8 +1893,8 @@
    "prev_rank": 39
   },
   {
-   "rank": 44,
-   "rank_all": 44,
+   "rank": 45,
+   "rank_all": 45,
    "tv_cr": 201.88,
    "liquid": true,
    "symbol": "WELCORP",
@@ -1886,8 +1910,8 @@
    "prev_rank": 44
   },
   {
-   "rank": 45,
-   "rank_all": 45,
+   "rank": 46,
+   "rank_all": 46,
    "tv_cr": 15.68,
    "liquid": true,
    "symbol": "VIJAYA",
@@ -1903,8 +1927,8 @@
    "prev_rank": 46
   },
   {
-   "rank": 46,
-   "rank_all": 46,
+   "rank": 47,
+   "rank_all": 47,
    "tv_cr": 111.99,
    "liquid": true,
    "symbol": "SKYGOLD",
@@ -1920,8 +1944,8 @@
    "prev_rank": 41
   },
   {
-   "rank": 47,
-   "rank_all": 47,
+   "rank": 48,
+   "rank_all": 48,
    "tv_cr": 9.06,
    "liquid": true,
    "symbol": "ASKAUTOLTD",
@@ -1937,8 +1961,8 @@
    "prev_rank": 63
   },
   {
-   "rank": 48,
-   "rank_all": 48,
+   "rank": 49,
+   "rank_all": 49,
    "tv_cr": 30.47,
    "liquid": true,
    "symbol": "GABRIEL",
@@ -1954,8 +1978,8 @@
    "prev_rank": 49
   },
   {
-   "rank": 49,
-   "rank_all": 49,
+   "rank": 50,
+   "rank_all": 50,
    "tv_cr": 21.72,
    "liquid": true,
    "symbol": "YATHARTH",
@@ -1969,23 +1993,6 @@
    "held": false,
    "watch": null,
    "prev_rank": 50
-  },
-  {
-   "rank": 50,
-   "rank_all": 50,
-   "tv_cr": 4.38,
-   "liquid": true,
-   "symbol": "IRBINVIT",
-   "name": "IRB InvIT Fund",
-   "sector": "Transport Infrastructure",
-   "close": 61.98,
-   "rsi63": 53.8,
-   "rsi126": 54.2,
-   "rsi252": 54.3,
-   "score": 54.1,
-   "held": false,
-   "watch": "series IV",
-   "prev_rank": 52
   },
   {
    "rank": 51,
@@ -2007,23 +2014,6 @@
   {
    "rank": 52,
    "rank_all": 52,
-   "tv_cr": 5.1,
-   "liquid": true,
-   "symbol": "NXST",
-   "name": "Nexus Select Trust",
-   "sector": "Realty",
-   "close": 165.25,
-   "rsi63": 54.3,
-   "rsi126": 53.9,
-   "rsi252": 54.1,
-   "score": 54.07,
-   "held": false,
-   "watch": "series RR",
-   "prev_rank": 53
-  },
-  {
-   "rank": 53,
-   "rank_all": 53,
    "tv_cr": 96.17,
    "liquid": true,
    "symbol": "PARAS",
@@ -2039,8 +2029,8 @@
    "prev_rank": 47
   },
   {
-   "rank": 54,
-   "rank_all": 54,
+   "rank": 53,
+   "rank_all": 53,
    "tv_cr": 8.74,
    "liquid": true,
    "symbol": "CHALET",
@@ -2056,8 +2046,8 @@
    "prev_rank": 48
   },
   {
-   "rank": 55,
-   "rank_all": 55,
+   "rank": 54,
+   "rank_all": 54,
    "tv_cr": 40.5,
    "liquid": true,
    "symbol": "COHANCE",
@@ -2073,8 +2063,8 @@
    "prev_rank": 51
   },
   {
-   "rank": 56,
-   "rank_all": 56,
+   "rank": 55,
+   "rank_all": 55,
    "tv_cr": 42.95,
    "liquid": true,
    "symbol": "LTTS",
@@ -2090,8 +2080,8 @@
    "prev_rank": 59
   },
   {
-   "rank": 57,
-   "rank_all": 57,
+   "rank": 56,
+   "rank_all": 56,
    "tv_cr": 69.35,
    "liquid": true,
    "symbol": "POONAWALLA",
@@ -2107,8 +2097,8 @@
    "prev_rank": 61
   },
   {
-   "rank": 58,
-   "rank_all": 58,
+   "rank": 57,
+   "rank_all": 57,
    "tv_cr": 21.49,
    "liquid": true,
    "symbol": "ARVIND",
@@ -2124,8 +2114,8 @@
    "prev_rank": 58
   },
   {
-   "rank": 59,
-   "rank_all": 59,
+   "rank": 58,
+   "rank_all": 58,
    "tv_cr": 47.6,
    "liquid": true,
    "symbol": "LALPATHLAB",
@@ -2141,8 +2131,8 @@
    "prev_rank": 57
   },
   {
-   "rank": 60,
-   "rank_all": 60,
+   "rank": 59,
+   "rank_all": 59,
    "tv_cr": 31.27,
    "liquid": true,
    "symbol": "CEMPRO",
@@ -2158,8 +2148,8 @@
    "prev_rank": 56
   },
   {
-   "rank": 61,
-   "rank_all": 61,
+   "rank": 60,
+   "rank_all": 60,
    "tv_cr": 134.52,
    "liquid": true,
    "symbol": "MTARTECH",
@@ -2175,8 +2165,8 @@
    "prev_rank": 60
   },
   {
-   "rank": 62,
-   "rank_all": 62,
+   "rank": 61,
+   "rank_all": 61,
    "tv_cr": 20.29,
    "liquid": true,
    "symbol": "GLAXO",
@@ -2192,8 +2182,8 @@
    "prev_rank": 62
   },
   {
-   "rank": 63,
-   "rank_all": 63,
+   "rank": 62,
+   "rank_all": 62,
    "tv_cr": 32.62,
    "liquid": true,
    "symbol": "SHYAMMETL",
@@ -2209,8 +2199,8 @@
    "prev_rank": 42
   },
   {
-   "rank": 64,
-   "rank_all": 64,
+   "rank": 63,
+   "rank_all": 63,
    "tv_cr": 42.86,
    "liquid": true,
    "symbol": "BALRAMCHIN",
@@ -2226,8 +2216,8 @@
    "prev_rank": 64
   },
   {
-   "rank": 65,
-   "rank_all": 65,
+   "rank": 64,
+   "rank_all": 64,
    "tv_cr": 18.68,
    "liquid": true,
    "symbol": "EMAMILTD",
@@ -2243,8 +2233,8 @@
    "prev_rank": 79
   },
   {
-   "rank": 66,
-   "rank_all": 66,
+   "rank": 65,
+   "rank_all": 65,
    "tv_cr": 29.75,
    "liquid": true,
    "symbol": "ACMESOLAR",
@@ -2260,8 +2250,8 @@
    "prev_rank": 65
   },
   {
-   "rank": 67,
-   "rank_all": 67,
+   "rank": 66,
+   "rank_all": 66,
    "tv_cr": 60.32,
    "liquid": true,
    "symbol": "AVALON",
@@ -2275,6 +2265,23 @@
    "held": false,
    "watch": "LT-ASM stage 1",
    "prev_rank": 66
+  },
+  {
+   "rank": 67,
+   "rank_all": 67,
+   "tv_cr": 4.38,
+   "liquid": true,
+   "symbol": "IRBINVIT",
+   "name": "IRB InvIT Fund",
+   "sector": "Transport Infrastructure",
+   "close": 60.95,
+   "rsi63": 51.3,
+   "rsi126": 52.7,
+   "rsi252": 53.5,
+   "score": 52.52,
+   "held": false,
+   "watch": "series IV",
+   "prev_rank": 52
   },
   {
    "rank": 68,
@@ -2551,19 +2558,19 @@
   {
    "rank": 84,
    "rank_all": 84,
-   "tv_cr": 12.15,
+   "tv_cr": 19.36,
    "liquid": true,
-   "symbol": "BIRET",
-   "name": "Brookfield India Real Estate Trust",
+   "symbol": "EMBASSY",
+   "name": "EMBASSY OFFICE PARKS REIT",
    "sector": "Realty",
-   "close": 320.93,
-   "rsi63": 50.6,
-   "rsi126": 51.1,
+   "close": 424.0,
+   "rsi63": 50.4,
+   "rsi126": 51.4,
    "rsi252": 52.3,
-   "score": 51.33,
+   "score": 51.36,
    "held": false,
    "watch": "series RR",
-   "prev_rank": 84
+   "prev_rank": 90
   },
   {
    "rank": 85,
@@ -2602,6 +2609,23 @@
   {
    "rank": 87,
    "rank_all": 87,
+   "tv_cr": 12.31,
+   "liquid": true,
+   "symbol": "INDIGRID",
+   "name": "Indigrid Infrastructure Trust",
+   "sector": "Power",
+   "close": 162.99,
+   "rsi63": 47.3,
+   "rsi126": 51.6,
+   "rsi252": 54.9,
+   "score": 51.25,
+   "held": false,
+   "watch": "series IV",
+   "prev_rank": 86
+  },
+  {
+   "rank": 88,
+   "rank_all": 88,
    "tv_cr": 37.71,
    "liquid": true,
    "symbol": "ZENSARTECH",
@@ -2617,8 +2641,8 @@
    "prev_rank": 91
   },
   {
-   "rank": 88,
-   "rank_all": 88,
+   "rank": 89,
+   "rank_all": 89,
    "tv_cr": 70.63,
    "liquid": true,
    "symbol": "JSWINFRA",
@@ -2632,23 +2656,6 @@
    "held": false,
    "watch": null,
    "prev_rank": 93
-  },
-  {
-   "rank": 89,
-   "rank_all": 89,
-   "tv_cr": 11.94,
-   "liquid": true,
-   "symbol": "INDIGRID",
-   "name": "Indigrid Infrastructure Trust",
-   "sector": "Power",
-   "close": 162.89,
-   "rsi63": 47.2,
-   "rsi126": 51.5,
-   "rsi252": 54.8,
-   "score": 51.17,
-   "held": false,
-   "watch": "series IV",
-   "prev_rank": 86
   },
   {
    "rank": 90,
@@ -2687,19 +2694,19 @@
   {
    "rank": 92,
    "rank_all": 92,
-   "tv_cr": 19.36,
+   "tv_cr": 12.15,
    "liquid": true,
-   "symbol": "EMBASSY",
-   "name": "EMBASSY OFFICE PARKS REIT",
+   "symbol": "BIRET",
+   "name": "Brookfield India Real Estate Trust",
    "sector": "Realty",
-   "close": 422.04,
-   "rsi63": 49.8,
-   "rsi126": 51.1,
-   "rsi252": 52.1,
-   "score": 51.02,
+   "close": 319.92,
+   "rsi63": 50.1,
+   "rsi126": 50.9,
+   "rsi252": 52.2,
+   "score": 51.05,
    "held": false,
    "watch": "series RR",
-   "prev_rank": 90
+   "prev_rank": 84
   },
   {
    "rank": 93,
@@ -2942,7 +2949,7 @@
   {
    "rank": 107,
    "rank_all": 107,
-   "tv_cr": 456.14,
+   "tv_cr": 456.18,
    "liquid": true,
    "symbol": "PCJEWELLER",
    "name": "PC Jeweller Ltd.",

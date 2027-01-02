@@ -1,11 +1,11 @@
 {
  "label": "ND",
  "as_of": "2027-01-01",
- "generated_at": "2027-01-02T11:44:52+05:30",
+ "generated_at": "2027-01-02T16:27:10+05:30",
  "fundamentals_note": "the price feed trailing figures, current (not as of entry); thresholds are assumptions; the exit rule does not read this.",
  "rows": {
   "BLISSGVS": {
-   "reason": "Supertrend turned red on 2027-01-01; the close 687.1 is under its 688.9 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2027-01-01; the close 687.1 is under its 787.7 line. Rule: sell the whole position.",
    "concerns": [
     "low return on equity (13.3%)",
     "rich P/E (50) for that growth"
@@ -46,7 +46,7 @@
    "sell_ordered": true
   },
   "RATNAVEER": {
-   "reason": "Supertrend turned red on 2026-12-22; the close 205.96 is under its 303.2 line. Rule: sell the whole position.",
+   "reason": "Supertrend turned red on 2026-12-22; the close 205.96 is under its 287 line. Rule: sell the whole position.",
    "concerns": [
     "slow profit growth (2.9%)",
     "low return on equity (10.1%)"

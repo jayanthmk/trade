@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-02T11:45:07+05:30",
+ "generated_at": "2027-01-02T16:27:25+05:30",
  "broker": "nd",
  "market_data_date": "2027-01-01",
- "signals_generated_at": "2027-01-02T06:14:43.567789+00:00",
+ "signals_generated_at": "2027-01-02T10:57:03.555604+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -16,7 +16,7 @@
    "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit: 3 differ from an independent recompute and were left as published: IRBINVIT, NXST, SAAKSHI (data/signal_audit.json)"
+   "msg": "signal audit: 7 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRAPHITE, GRASIM, SPAL, SPORTKING, TECHM, TVSMOTOR; 12 differ from an independent recompute and were left as published: AMANTA, ANURAS, CUPID, GCSL, HUBTOWN, IRBINVIT, MAHESHWARI, MANAKCOAT, NXST, RATNAVEER (data/signal_audit.json)"
   },
   {
    "id": "F2",

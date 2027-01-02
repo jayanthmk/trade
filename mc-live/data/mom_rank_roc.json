@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T19:32:09+05:30",
+ "generated_at": "2027-01-02T16:25:44+05:30",
  "broker": "mc",
  "strategy": "weekly 12-month ROC",
  "as_of": "2027-01-01",
@@ -535,18 +535,7 @@
   }
  ],
  "screened_top": [],
- "split_suspects": [
-  {
-   "symbol": "VMARCIND",
-   "date": "2026-06-29",
-   "move_pct": -83.7,
-   "implied_ratio": 6.13,
-   "roc_now_pct": -68.9,
-   "roc_if_adjusted_pct": 93.2,
-   "rank_now": 557,
-   "would_rank": 39
-  }
- ],
+ "split_suspects": [],
  "suggested": [
   {
    "rank": 1,
@@ -2638,6 +2627,21 @@
   {
    "rank": 116,
    "rank_all": 116,
+   "symbol": "KARNIKA",
+   "name": "Karnika Industries Limited",
+   "sector": "Textiles & Apparels",
+   "roc12_pct": 36.9,
+   "close": 160.95,
+   "mcap_cr": 977.4,
+   "tv_cr": 0.68,
+   "liquid": true,
+   "held": false,
+   "watch": "LIQ Rs 0.68 Cr a day, 45,000 shares a day; series SM; CAP Rs 977 Cr",
+   "prev_rank": 126
+  },
+  {
+   "rank": 117,
+   "rank_all": 117,
    "symbol": "SUNFLAG",
    "name": "Sunflag Iron & Steel Company Ltd.",
    "sector": "Industrial Products",
@@ -2651,8 +2655,8 @@
    "prev_rank": 118
   },
   {
-   "rank": 117,
-   "rank_all": 117,
+   "rank": 118,
+   "rank_all": 118,
    "symbol": "AXISCADES",
    "name": "AXISCADES Technologies Ltd.",
    "sector": "Aerospace & Defense",
@@ -2666,8 +2670,8 @@
    "prev_rank": 110
   },
   {
-   "rank": 118,
-   "rank_all": 118,
+   "rank": 119,
+   "rank_all": 119,
    "symbol": "GMMPFAUDLR",
    "name": "GMM Pfaudler Limited",
    "sector": "Industrial Manufacturing",
@@ -2681,8 +2685,8 @@
    "prev_rank": 127
   },
   {
-   "rank": 119,
-   "rank_all": 119,
+   "rank": 120,
+   "rank_all": 120,
    "symbol": "PANAMAPET",
    "name": "Panama Petrochem",
    "sector": "Petroleum Products",
@@ -2696,8 +2700,8 @@
    "prev_rank": 91
   },
   {
-   "rank": 120,
-   "rank_all": 120,
+   "rank": 121,
+   "rank_all": 121,
    "symbol": "RATNAVEER",
    "name": "Ratnaveer Precision Engineering",
    "sector": "Industrial Products",
@@ -2711,8 +2715,8 @@
    "prev_rank": 99
   },
   {
-   "rank": 121,
-   "rank_all": 121,
+   "rank": 122,
+   "rank_all": 122,
    "symbol": "CHEMPLASTS",
    "name": "Chemplast Sanmar Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -2726,8 +2730,8 @@
    "prev_rank": 123
   },
   {
-   "rank": 122,
-   "rank_all": 122,
+   "rank": 123,
+   "rank_all": 123,
    "symbol": "UTTAMSUGAR",
    "name": "Uttam Sugar Mills",
    "sector": "Agricultural Food & other Products",
@@ -2739,21 +2743,6 @@
    "held": false,
    "watch": null,
    "prev_rank": 120
-  },
-  {
-   "rank": 123,
-   "rank_all": 123,
-   "symbol": "KARNIKA",
-   "name": "Karnika Industries Limited",
-   "sector": "Textiles & Apparels",
-   "roc12_pct": 33.0,
-   "close": 157.65,
-   "mcap_cr": 977.4,
-   "tv_cr": 0.68,
-   "liquid": true,
-   "held": false,
-   "watch": "LIQ Rs 0.68 Cr a day, 45,000 shares a day; series SM; BASE STALE: no volume on the base date 2025-12-31 (close Rs 118.50 is a stale quote), ROC unreliable; CAP Rs 977 Cr",
-   "prev_rank": 126
   },
   {
    "rank": 124,
@@ -3223,6 +3212,21 @@
   {
    "rank": 155,
    "rank_all": 155,
+   "symbol": "PGINVIT",
+   "name": "Powergrid Infrastructure Investment Trust",
+   "sector": "Power",
+   "roc12_pct": 18.3,
+   "close": 92.99,
+   "mcap_cr": 8475.7,
+   "tv_cr": 13.38,
+   "liquid": true,
+   "held": false,
+   "watch": "series IV",
+   "prev_rank": 154
+  },
+  {
+   "rank": 156,
+   "rank_all": 156,
    "symbol": "JAGSNPHARM",
    "name": "Jagsonpal Pharmaceuticals",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3236,8 +3240,8 @@
    "prev_rank": 153
   },
   {
-   "rank": 156,
-   "rank_all": 156,
+   "rank": 157,
+   "rank_all": 157,
    "symbol": "BAJAJCON",
    "name": "Bajaj Consumer Care Ltd.",
    "sector": "Personal Products",
@@ -3251,23 +3255,23 @@
    "prev_rank": 143
   },
   {
-   "rank": 157,
-   "rank_all": 157,
-   "symbol": "PGINVIT",
-   "name": "Powergrid Infrastructure Investment Trust",
-   "sector": "Power",
-   "roc12_pct": 17.9,
-   "close": 93.14,
-   "mcap_cr": 8475.7,
-   "tv_cr": 13.98,
-   "liquid": true,
-   "held": false,
-   "watch": "series IV",
-   "prev_rank": 154
-  },
-  {
    "rank": 158,
    "rank_all": 158,
+   "symbol": "CELLECOR",
+   "name": "Cellecor Gadgets Limited",
+   "sector": "Consumer Durables",
+   "roc12_pct": 16.9,
+   "close": 33.95,
+   "mcap_cr": 758.8,
+   "tv_cr": 0.45,
+   "liquid": true,
+   "held": false,
+   "watch": "LIQ Rs 0.45 Cr a day, 156,000 shares a day; series SM; CAP Rs 759 Cr",
+   "prev_rank": 174
+  },
+  {
+   "rank": 159,
+   "rank_all": 159,
    "symbol": "SURAKSHA",
    "name": "Suraksha Diagnostic",
    "sector": "Healthcare Services",
@@ -3281,8 +3285,8 @@
    "prev_rank": 162
   },
   {
-   "rank": 159,
-   "rank_all": 159,
+   "rank": 160,
+   "rank_all": 160,
    "symbol": "VRLLOG",
    "name": "VRL Logistics",
    "sector": "Transport Services",
@@ -3296,8 +3300,8 @@
    "prev_rank": 155
   },
   {
-   "rank": 160,
-   "rank_all": 160,
+   "rank": 161,
+   "rank_all": 161,
    "symbol": "EMUDHRA",
    "name": "eMudhra Limited",
    "sector": "IT - Services",
@@ -3311,8 +3315,8 @@
    "prev_rank": 183
   },
   {
-   "rank": 161,
-   "rank_all": 161,
+   "rank": 162,
+   "rank_all": 162,
    "symbol": "RBZJEWEL",
    "name": "RBZ Jewellers",
    "sector": "Consumer Durables",
@@ -3326,8 +3330,8 @@
    "prev_rank": 158
   },
   {
-   "rank": 162,
-   "rank_all": 162,
+   "rank": 163,
+   "rank_all": 163,
    "symbol": "EXICOM",
    "name": "Exicom Tele-Systems Limited",
    "sector": "Electrical Equipment",
@@ -3341,8 +3345,8 @@
    "prev_rank": 166
   },
   {
-   "rank": 163,
-   "rank_all": 163,
+   "rank": 164,
+   "rank_all": 164,
    "symbol": "INDOCO",
    "name": "Indoco Remedies",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3356,8 +3360,8 @@
    "prev_rank": 178
   },
   {
-   "rank": 164,
-   "rank_all": 164,
+   "rank": 165,
+   "rank_all": 165,
    "symbol": "ROTO",
    "name": "Roto Pumps",
    "sector": "Industrial Products",
@@ -3371,8 +3375,8 @@
    "prev_rank": 185
   },
   {
-   "rank": 165,
-   "rank_all": 165,
+   "rank": 166,
+   "rank_all": 166,
    "symbol": "DCBBANK",
    "name": "DCB Bank Ltd.",
    "sector": "Banks",
@@ -3386,8 +3390,8 @@
    "prev_rank": 172
   },
   {
-   "rank": 166,
-   "rank_all": 166,
+   "rank": 167,
+   "rank_all": 167,
    "symbol": "MANGLMCEM",
    "name": "Mangalam Cement",
    "sector": "Cement & Cement Products",
@@ -3401,8 +3405,8 @@
    "prev_rank": 165
   },
   {
-   "rank": 167,
-   "rank_all": 167,
+   "rank": 168,
+   "rank_all": 168,
    "symbol": "JINDWORLD",
    "name": "Jindal Worldwide",
    "sector": "Textiles & Apparels",
@@ -3416,8 +3420,8 @@
    "prev_rank": 195
   },
   {
-   "rank": 168,
-   "rank_all": 168,
+   "rank": 169,
+   "rank_all": 169,
    "symbol": "63MOONS",
    "name": "63 moons technologies limited",
    "sector": "IT - Software",
@@ -3431,8 +3435,8 @@
    "prev_rank": 168
   },
   {
-   "rank": 169,
-   "rank_all": 169,
+   "rank": 170,
+   "rank_all": 170,
    "symbol": "HLEGLAS",
    "name": "HLE Glascoat Limited",
    "sector": "Industrial Manufacturing",
@@ -3446,8 +3450,8 @@
    "prev_rank": 161
   },
   {
-   "rank": 170,
-   "rank_all": 170,
+   "rank": 171,
+   "rank_all": 171,
    "symbol": "SHOPERSTOP",
    "name": "Shoppers Stop",
    "sector": "Retailing",
@@ -3461,8 +3465,8 @@
    "prev_rank": 176
   },
   {
-   "rank": 171,
-   "rank_all": 171,
+   "rank": 172,
+   "rank_all": 172,
    "symbol": "SPARC",
    "name": "Sun Pharma Advanced Research Company Ltd.",
    "sector": "Pharmaceuticals & Biotechnology",
@@ -3476,8 +3480,8 @@
    "prev_rank": 164
   },
   {
-   "rank": 172,
-   "rank_all": 172,
+   "rank": 173,
+   "rank_all": 173,
    "symbol": "BEPL",
    "name": "Bhansali Engineering Polymers Limited",
    "sector": "Chemicals & Petrochemicals",
@@ -3491,8 +3495,8 @@
    "prev_rank": 159
   },
   {
-   "rank": 173,
-   "rank_all": 173,
+   "rank": 174,
+   "rank_all": 174,
    "symbol": "PATELRMART",
    "name": "Patel Retail",
    "sector": "Retailing",
@@ -3506,8 +3510,8 @@
    "prev_rank": 180
   },
   {
-   "rank": 174,
-   "rank_all": 174,
+   "rank": 175,
+   "rank_all": 175,
    "symbol": "BOROLTD",
    "name": "Borosil Limited",
    "sector": "Consumer Durables",
@@ -3521,8 +3525,8 @@
    "prev_rank": 181
   },
   {
-   "rank": 175,
-   "rank_all": 175,
+   "rank": 176,
+   "rank_all": 176,
    "symbol": "DWARKESH",
    "name": "Dwarikesh Sugar Industries Limited",
    "sector": "Agricultural Food & other Products",
@@ -3536,8 +3540,8 @@
    "prev_rank": 170
   },
   {
-   "rank": 176,
-   "rank_all": 176,
+   "rank": 177,
+   "rank_all": 177,
    "symbol": "TIMETECHNO",
    "name": "Time Technoplast Ltd.",
    "sector": "Industrial Products",
@@ -3551,8 +3555,8 @@
    "prev_rank": 184
   },
   {
-   "rank": 177,
-   "rank_all": 177,
+   "rank": 178,
+   "rank_all": 178,
    "symbol": "MIDHANI",
    "name": "Mishra Dhatu Nigam Ltd.",
    "sector": "Aerospace & Defense",
@@ -3566,8 +3570,8 @@
    "prev_rank": 175
   },
   {
-   "rank": 178,
-   "rank_all": 178,
+   "rank": 179,
+   "rank_all": 179,
    "symbol": "THYROCARE",
    "name": "Thyrocare Technologies Ltd.",
    "sector": "Healthcare Services",
@@ -3581,8 +3585,8 @@
    "prev_rank": 177
   },
   {
-   "rank": 179,
-   "rank_all": 179,
+   "rank": 180,
+   "rank_all": 180,
    "symbol": "APEX",
    "name": "Apex Frozen Foods Limited",
    "sector": "Food Products",
@@ -3596,8 +3600,8 @@
    "prev_rank": 163
   },
   {
-   "rank": 180,
-   "rank_all": 180,
+   "rank": 181,
+   "rank_all": 181,
    "symbol": "SKIPPER",
    "name": "Skipper Ltd.",
    "sector": "Electrical Equipment",
@@ -3611,8 +3615,8 @@
    "prev_rank": 182
   },
   {
-   "rank": 181,
-   "rank_all": 181,
+   "rank": 182,
+   "rank_all": 182,
    "symbol": "VMART",
    "name": "V-Mart Retail Ltd.",
    "sector": "Retailing",
@@ -3626,8 +3630,8 @@
    "prev_rank": 192
   },
   {
-   "rank": 182,
-   "rank_all": 182,
+   "rank": 183,
+   "rank_all": 183,
    "symbol": "DOLPHIN",
    "name": "Dolphin Offshore Enterprises (India) Limited",
    "sector": "Oil",
@@ -3641,8 +3645,8 @@
    "prev_rank": 167
   },
   {
-   "rank": 183,
-   "rank_all": 183,
+   "rank": 184,
+   "rank_all": 184,
    "symbol": "SKMEGGPROD",
    "name": "SKM Egg Products Export",
    "sector": "Food Products",
@@ -3654,21 +3658,6 @@
    "held": false,
    "watch": null,
    "prev_rank": 196
-  },
-  {
-   "rank": 184,
-   "rank_all": 184,
-   "symbol": "CELLECOR",
-   "name": "Cellecor Gadgets Limited",
-   "sector": "Consumer Durables",
-   "roc12_pct": 10.3,
-   "close": 32.0,
-   "mcap_cr": 758.8,
-   "tv_cr": 0.45,
-   "liquid": true,
-   "held": false,
-   "watch": "LIQ Rs 0.45 Cr a day, 157,500 shares a day; series SM; CAP Rs 759 Cr",
-   "prev_rank": 174
   },
   {
    "rank": 185,
@@ -5659,7 +5648,7 @@
    "roc12_pct": -19.2,
    "close": 163.91,
    "mcap_cr": 2252.4,
-   "tv_cr": 5.03,
+   "tv_cr": 5.06,
    "liquid": true,
    "held": false,
    "watch": null,
@@ -8908,6 +8897,21 @@
   {
    "rank": 534,
    "rank_all": 534,
+   "symbol": "TAC",
+   "name": "TAC Infosec Limited",
+   "sector": "IT - Software",
+   "roc12_pct": -55.7,
+   "close": 337.2,
+   "mcap_cr": 675.3,
+   "tv_cr": 1.92,
+   "liquid": true,
+   "held": false,
+   "watch": "series SM; CAP Rs 675 Cr",
+   "prev_rank": 534
+  },
+  {
+   "rank": 535,
+   "rank_all": 535,
    "symbol": "AFCONS",
    "name": "Afcons Infrastructure Ltd.",
    "sector": "Construction",
@@ -8921,8 +8925,8 @@
    "prev_rank": 524
   },
   {
-   "rank": 535,
-   "rank_all": 535,
+   "rank": 536,
+   "rank_all": 536,
    "symbol": "ABFRL",
    "name": "Aditya Birla Fashion and Retail Ltd.",
    "sector": "Retailing",
@@ -8936,8 +8940,8 @@
    "prev_rank": 532
   },
   {
-   "rank": 536,
-   "rank_all": 536,
+   "rank": 537,
+   "rank_all": 537,
    "symbol": "DIGITIDE",
    "name": "Digitide Solutions Limited",
    "sector": "IT - Services",
@@ -8951,8 +8955,8 @@
    "prev_rank": 533
   },
   {
-   "rank": 537,
-   "rank_all": 537,
+   "rank": 538,
+   "rank_all": 538,
    "symbol": "MAPMYINDIA",
    "name": "C.E. Info Systems Ltd.",
    "sector": "IT - Software",
@@ -8966,8 +8970,8 @@
    "prev_rank": 531
   },
   {
-   "rank": 538,
-   "rank_all": 538,
+   "rank": 539,
+   "rank_all": 539,
    "symbol": "NEWGEN",
    "name": "Newgen Software Technologies Ltd.",
    "sector": "IT - Software",
@@ -8981,8 +8985,8 @@
    "prev_rank": 539
   },
   {
-   "rank": 539,
-   "rank_all": 539,
+   "rank": 540,
+   "rank_all": 540,
    "symbol": "RPOWER",
    "name": "Reliance Power Ltd.",
    "sector": "Power",
@@ -8994,21 +8998,6 @@
    "held": false,
    "watch": null,
    "prev_rank": 536
-  },
-  {
-   "rank": 540,
-   "rank_all": 540,
-   "symbol": "TAC",
-   "name": "TAC Infosec Limited",
-   "sector": "IT - Software",
-   "roc12_pct": -57.5,
-   "close": 321.15,
-   "mcap_cr": 675.3,
-   "tv_cr": 1.92,
-   "liquid": true,
-   "held": false,
-   "watch": "series SM; CAP Rs 675 Cr",
-   "prev_rank": 534
   },
   {
    "rank": 541,
@@ -9256,8 +9245,8 @@
    "symbol": "VMARCIND",
    "name": "V-MARC India Limited",
    "sector": "Industrial Products",
-   "roc12_pct": -68.9,
-   "close": 212.6,
+   "roc12_pct": -69.2,
+   "close": 207.55,
    "mcap_cr": 3115.1,
    "tv_cr": 5.02,
    "liquid": true,
@@ -9361,8 +9350,8 @@
    "symbol": "ORIANA",
    "name": "Oriana Power Limited",
    "sector": "Electrical Equipment",
-   "roc12_pct": -92.2,
-   "close": 174.8,
+   "roc12_pct": -91.8,
+   "close": 183.85,
    "mcap_cr": 1775.9,
    "tv_cr": 3.74,
    "liquid": true,

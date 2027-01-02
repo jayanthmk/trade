@@ -1,6 +1,6 @@
 {
  "broker": "AZ",
- "generated_at": "2027-01-02T11:43:50+05:30",
+ "generated_at": "2027-01-02T16:26:21+05:30",
  "as_of": "2027-01-01",
  "scope": "AZ swing shares and AZ stock options; Nifty index options are outside by decision",
  "adherence_leakage": {
@@ -319,8 +319,8 @@
     "pl_pct": -0.6
    }
   ],
-  "pnl_if_all_hit_line_rs": -49464,
-  "extra_loss_if_all_hit_line_rs": -38018,
+  "pnl_if_all_hit_line_rs": -49023,
+  "extra_loss_if_all_hit_line_rs": -37577,
   "top_sectors": [
    {
     "sector": "Technology",
@@ -339,18 +339,18 @@
  },
  "trend": {
   "universe": 222,
-  "green": 92,
-  "green_share_pct": 41.4,
-  "fresh_green_flips_today": 2,
-  "fresh_red_flips_today": 0,
+  "green": 90,
+  "green_share_pct": 40.5,
+  "fresh_green_flips_today": 0,
+  "fresh_red_flips_today": 2,
   "holds": 25,
   "holds_green_share_pct": 100.0,
   "entries_today": 0,
   "exits_today": 2,
   "addons_today": 0,
-  "green_share_pct_own_percentile": 12.0,
-  "fresh_green_flips_today_own_percentile": 96.0,
-  "fresh_red_flips_today_own_percentile": 12.0,
+  "green_share_pct_own_percentile": 8.0,
+  "fresh_green_flips_today_own_percentile": 56.0,
+  "fresh_red_flips_today_own_percentile": 60.0,
   "entries_today_own_percentile": 64.0,
   "history_days": 25,
   "note": "Breadth = share of the F&O universe with a green Supertrend (covered_call_signals.json); percentiles against own history appear after 10 days."
@@ -856,7 +856,7 @@
    "in_profit": 20,
    "in_profit_pct": 80.0,
    "unrealised_pnl_rs": 28831.0,
-   "green_share_pct": 41.4
+   "green_share_pct": 40.5
   },
   "robustness": {
    "regime": {
@@ -927,20 +927,20 @@
     }
    ],
    "ivp_of_closed_stocks": {
-    "FORCEMOT": 36,
-    "HAL": 24,
+    "FORCEMOT": 26,
+    "HAL": 19,
     "BDL": 17,
-    "RVNL": 40,
-    "VOLTAS": 52,
-    "SHRIRAMFIN": 43,
-    "TITAN": 56,
+    "RVNL": 36,
+    "VOLTAS": 37,
+    "SHRIRAMFIN": 31,
+    "TITAN": 52,
     "CUPID": null,
-    "ASTRAL": 55,
-    "CAMS": 41,
-    "VEDL": 32,
-    "TMPV": 52,
-    "ASIANPAINT": 62,
-    "UPL": 40
+    "ASTRAL": 50,
+    "CAMS": 35,
+    "VEDL": 27,
+    "TMPV": 40,
+    "ASIANPAINT": 70,
+    "UPL": 37
    }
   },
   "vix": {
@@ -951,8 +951,8 @@
    "vix_1y_high": 27.89
   },
   "iv_regime": {
-   "universe_median_ivp": 43.0,
-   "stocks_ivp_70_plus": 42,
+   "universe_median_ivp": 38.0,
+   "stocks_ivp_70_plus": 39,
    "stocks_with_ivp": 204
   },
   "ledger": {
@@ -1062,43 +1062,43 @@
   "premium_rich_no_position": [
    {
     "symbol": "PATANJALI",
-    "ivp": 100,
-    "iv": 74.6,
+    "ivp": 99,
+    "iv": 69.0,
     "colour": "red",
     "wants": "CALL"
-   },
-   {
-    "symbol": "ATHERENERG",
-    "ivp": 97,
-    "iv": 49.8,
-    "colour": "green",
-    "wants": "PUT_SPREAD"
    },
    {
     "symbol": "DMART",
-    "ivp": 96,
-    "iv": 32.7,
+    "ivp": 97,
+    "iv": 33.7,
     "colour": "green",
     "wants": "PUT_SPREAD"
    },
    {
-    "symbol": "KAYNES",
-    "ivp": 96,
-    "iv": 64.1,
-    "colour": "red",
-    "wants": "CALL"
-   },
-   {
-    "symbol": "POLICYBZR",
-    "ivp": 94,
-    "iv": 54.5,
+    "symbol": "SWIGGY",
+    "ivp": 97,
+    "iv": 53.0,
     "colour": "green",
     "wants": "PUT_SPREAD"
    },
    {
-    "symbol": "ICICIGI",
-    "ivp": 91,
-    "iv": 28.2,
+    "symbol": "ATHERENERG",
+    "ivp": 96,
+    "iv": 49.7,
+    "colour": "green",
+    "wants": "PUT_SPREAD"
+   },
+   {
+    "symbol": "TATAELXSI",
+    "ivp": 93,
+    "iv": 40.2,
+    "colour": "green",
+    "wants": "PUT_SPREAD"
+   },
+   {
+    "symbol": "HDFCLIFE",
+    "ivp": 92,
+    "iv": 28.0,
     "colour": "green",
     "wants": "PUT_SPREAD"
    }
@@ -1430,15 +1430,15 @@
   "checks_total": 5,
   "guardrail_status": "WARN",
   "guardrail_top": [
-   "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR; 10 differ from an independent recompute and were left as published: CGCL, CLEANMAX, COLPAL, CUPID, DABUR, ICICILIFE, PARACABLES, PNBHOUSING, SBICARD, SCI (data/signal_audit.json)",
+   "signal audit price download incomplete: 0 of 310 stocks returned no bars (0%, limit 12%), 0 judged. The price feed may be rate-limiting: re-run the refresh before trusting the audit (data/signal_audit.json).",
    "VOLTAS27JAN1400CE: pending BUY order but no current signal for it",
    "4 open option exit / strike-breach alerts on 4 stocks (BAJAJ-AUTO, CAMS, HAL, LAURUSLABS) - see the Options alerts"
   ],
   "swing_risk": {
    "deep_losers_n": 2,
    "deep_losers_share_pct": 7.8,
-   "pnl_if_all_hit_line_rs": -49464,
-   "extra_loss_if_all_hit_line_rs": -38018,
+   "pnl_if_all_hit_line_rs": -49023,
+   "extra_loss_if_all_hit_line_rs": -37577,
    "top_sector": {
     "sector": "Technology",
     "share_pct": 20.5

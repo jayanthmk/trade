@@ -6,7 +6,7 @@
   "each_rs": 0,
   "leftover_rs": 0
  },
- "generated_at": "2027-01-01T19:32:01+05:30",
+ "generated_at": "2027-01-02T16:25:35+05:30",
  "broker": "az",
  "universe": "Nifty F&O (2027-01)",
  "universe_size": 224,
@@ -648,7 +648,7 @@
    "rsi252": 54.14,
    "close": 5065.0,
    "last": "2027-01-01",
-   "tv_cr": 197.14,
+   "tv_cr": 197.27,
    "rank_all": 26,
    "rank": 26,
    "held": false
@@ -1555,7 +1555,7 @@
   {
    "rank": 26,
    "rank_all": 26,
-   "tv_cr": 197.14,
+   "tv_cr": 197.27,
    "liquid": true,
    "symbol": "DATAPATTNS",
    "name": "Data Patterns (India) Ltd.",
@@ -4734,7 +4734,7 @@
   {
    "rank": 213,
    "rank_all": 213,
-   "tv_cr": 103.99,
+   "tv_cr": 104.01,
    "liquid": true,
    "symbol": "AMBUJACEM",
    "name": "Ambuja Cements Ltd.",
@@ -4857,7 +4857,7 @@
    "ATHERENERG": "short history: 413 closes",
    "ENRIN": "short history: 381 closes",
    "GROWW": "short history: 282 closes",
-   "ICICILIFE": "short history: 114 closes",
+   "ICICILIFE": "short history: 115 closes",
    "LENSKART": "short history: 284 closes"
   },
   "blanked": {

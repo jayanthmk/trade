@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-02T11:45:07+05:30",
+ "generated_at": "2027-01-02T16:27:25+05:30",
  "broker": "az",
  "market_data_date": "2027-01-01",
- "signals_generated_at": "2027-01-02T06:13:15.579617+00:00",
+ "signals_generated_at": "2027-01-02T10:56:04.081618+00:00",
  "status": "WARN",
  "global_block": false,
  "counts": {
@@ -13,10 +13,10 @@
  "per_symbol_blocks": {},
  "findings": [
   {
-   "id": "F8",
+   "id": "F7",
    "level": "WARN",
    "symbol": null,
-   "msg": "signal audit price download incomplete: 0 of 310 stocks returned no bars (0%, limit 12%), 0 judged. The price feed may be rate-limiting: re-run the refresh before trusting the audit (data/signal_audit.json)."
+   "msg": "signal audit: 9 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRASIM, INDIGO, INDUSTOWER, JSWENERGY, LUMAXIND, TECHM, TITAGARH, TVSMOTOR; 10 differ from an independent recompute and were left as published: CGCL, CLEANMAX, COLPAL, CUPID, DABUR, ICICILIFE, PARACABLES, PNBHOUSING, SBICARD, SCI (data/signal_audit.json)"
   },
   {
    "id": "O3",

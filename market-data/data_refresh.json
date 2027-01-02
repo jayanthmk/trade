@@ -1,47 +1,47 @@
 {
- "finished_at": "2027-01-02T11:45:54+05:30",
+ "finished_at": "2027-01-02T16:27:57+05:30",
  "ok": true,
  "steps": [
   {
    "name": "F&O list (monthly)",
    "ok": true,
-   "secs": 0.0,
+   "secs": 0.1,
    "note": "F&O universe for 2027-01 already stored (224 stocks) - nothing to do"
   },
   {
    "name": "Rank AZ",
    "ok": true,
-   "secs": 3.3,
+   "secs": 4.2,
    "note": "Data: 0 without a price file, 5 excluded (short history or stale), 3 with blanked bad prints"
   },
   {
    "name": "Rank ND",
    "ok": true,
-   "secs": 3.6,
+   "secs": 3.9,
    "note": "Data: 10 without a price file, 66 excluded (short history or stale), 4 with blanked bad prints"
   },
   {
    "name": "Rank MC",
    "ok": true,
-   "secs": 4.9,
+   "secs": 5.1,
    "note": "MOM portfolio Rs 204,026, slot Rs 10,201; the 20 suggested deploy Rs 198,112; one share dearer than the slot (bought as one share): none"
   },
   {
    "name": "AZ swing signals and bar check (broker-free)",
    "ok": true,
-   "secs": 65.8,
-   "note": "RVNL.NS: No earnings dates found, symbol may be delisted"
+   "secs": 36.6,
+   "note": "$ /opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/trade/trade/az-live/scripts/compute_insights_facts.py"
   },
   {
    "name": "ND swing signals and bar check (broker-free)",
    "ok": true,
-   "secs": 71.9,
+   "secs": 60.0,
    "note": "['VALIANT.NS']: No data found, symbol may be delisted"
   },
   {
    "name": "Live prices (broker-free: Yahoo)",
    "ok": true,
-   "secs": 2.5,
+   "secs": 2.4,
    "note": "MC: 20 of 20 priced (broker 0, yahoo 20)"
   },
   {
@@ -89,31 +89,31 @@
   {
    "name": "Nifty 500",
    "ok": true,
-   "secs": 1.3,
+   "secs": 0.9,
    "note": "N500 above its 200 EMA since 2026-11-04 (38 sessions), +2.20% vs EMA, as of 2026-12-31"
   },
   {
    "name": "NF market data",
    "ok": true,
-   "secs": 1.5,
-   "note": "NF market data refreshed at 11:45 IST; all parts ok"
+   "secs": 0.8,
+   "note": "NF market data refreshed at 16:27 IST; all parts ok"
   },
   {
    "name": "IV history and IVP (AZ, ND, IC)",
    "ok": true,
-   "secs": 2.1,
-   "note": "IVP as of 2027-01-01 for 204 stocks (written: nd-live, az-live, ic-live)"
+   "secs": 0.5,
+   "note": "IVP as of 2027-01-01 for 204 stocks (written: nothing, unchanged)"
   },
   {
    "name": "Nifty direction (ND, AZ)",
    "ok": true,
-   "secs": 0.3,
+   "secs": 0.1,
    "note": "Nifty 50 2027-01-01: close 25275.5 (-0.14%), Supertrend GREEN since 2026-10-16 (51 sessions), line 24975.17 (1.2% away), vs 200-day +5.2%"
   },
   {
    "name": "Gold and silver (ND, AZ)",
    "ok": true,
-   "secs": 0.6,
+   "secs": 0.3,
    "note": "Gold 3596.7 (+1.79%) ST RED since 2026-09-14, HA green below 50EMA | Silver 42.44 ST GREEN HA green | ratio 84.74 | USDINR 93.68"
   },
   {
@@ -125,25 +125,25 @@
   {
    "name": "F&O ban list ND",
    "ok": true,
-   "secs": 0.1,
+   "secs": 0.4,
    "note": "F&O ban list for 04-JAN-2027: SAIL"
   },
   {
    "name": "IC 50-day EMA",
    "ok": true,
-   "secs": 1.1,
-   "note": "ic_ema.json: as of 2027-01-01; ETFs below EMA 1 of 2; wheel buys 2, full lot 5, no lot 5; missing []"
+   "secs": 1.5,
+   "note": "ic_ema.json: as of 2027-01-01; ETFs below EMA 1 of 2; wheel buys 1, full lot 5, no lot 5; missing []"
   },
   {
    "name": "IC data and option signals",
    "ok": true,
-   "secs": 18.0,
+   "secs": 13.2,
    "note": "Done."
   },
   {
    "name": "MF NAVs",
    "ok": true,
-   "secs": 21.9,
+   "secs": 13.6,
    "note": "Invesco Mid Cap      2027-01-01   261.9100   251.0268   +4.34%    0     1000        0"
   }
  ]

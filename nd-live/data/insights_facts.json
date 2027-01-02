@@ -1,6 +1,6 @@
 {
  "broker": "ND",
- "generated_at": "2027-01-02T11:45:02+05:30",
+ "generated_at": "2027-01-02T16:27:21+05:30",
  "as_of": "2027-01-01",
  "scope": "ND swing shares and ND stock options; Nifty index options are outside by decision",
  "adherence_leakage": {
@@ -335,8 +335,8 @@
     "pl_pct": -9.3
    }
   ],
-  "pnl_if_all_hit_line_rs": -50910,
-  "extra_loss_if_all_hit_line_rs": -41353,
+  "pnl_if_all_hit_line_rs": -46504,
+  "extra_loss_if_all_hit_line_rs": -40461,
   "top_sectors": [
    {
     "sector": "Healthcare",
@@ -677,7 +677,7 @@
     }
    ],
    "ivp_of_closed_stocks": {
-    "CUMMINSIND": 33
+    "CUMMINSIND": 25
    }
   },
   "vix": {
@@ -688,8 +688,8 @@
    "vix_1y_high": 27.89
   },
   "iv_regime": {
-   "universe_median_ivp": 43.0,
-   "stocks_ivp_70_plus": 42,
+   "universe_median_ivp": 38.0,
+   "stocks_ivp_70_plus": 39,
    "stocks_with_ivp": 204
   },
   "ledger": {
@@ -886,7 +886,7 @@
    {
     "check": "no guardrail BLOCK",
     "pass": true,
-    "detail": "0 blocks, 31 warnings"
+    "detail": "0 blocks, 29 warnings"
    },
    {
     "check": "every exit signal has an order",
@@ -913,16 +913,16 @@
   "checks_total": 5,
   "guardrail_status": "WARN",
   "guardrail_top": [
-   "signal audit: 7 Supertrend rows corrected for special sessions 2026-11-08: BOSCHLTD, GRAPHITE, GRASIM, SPAL, SPORTKING, TECHM, TVSMOTOR; 13 differ from an independent recompute and were left as published: AMANTA, ANURAS, CUPID, GCSL, HUBTOWN, IRBINVIT, MAHESHWARI, MANAKCOAT, NXST, RATNAVEER (data/signal_audit.json)",
+   "signal audit: 3 differ from an independent recompute and were left as published: IRBINVIT, NXST, SAAKSHI (data/signal_audit.json)",
    "holdings were pulled 2026-12-31, 1 session ago",
-   "the cross-check flagged 1 of 3 signals (advisory only, the backtester signal stands and they are not blocked): BLISSGVS",
-   "SBC: trade log says 0, ND holdings say 15. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
+   "SBC: trade log says 0, ND holdings say 15. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled).",
+   "LAURUSLABS: trade log says 0, ND holdings say 1. Holdings are used; it usually clears after the next refresh (a recent sale or buy not yet settled)."
   ],
   "swing_risk": {
    "deep_losers_n": 12,
    "deep_losers_share_pct": 10.6,
-   "pnl_if_all_hit_line_rs": -50910,
-   "extra_loss_if_all_hit_line_rs": -41353,
+   "pnl_if_all_hit_line_rs": -46504,
+   "extra_loss_if_all_hit_line_rs": -40461,
    "top_sector": {
     "sector": "Healthcare",
     "share_pct": 28.5
@@ -1286,9 +1286,9 @@
      "symbol": "PRIZOR",
      "signal_date": "2026-11-16",
      "ref_price": 1620.7,
-     "price_now": 1496.75,
-     "move_pct": -7.6,
-     "rs_at_signal_qty": -124.0,
+     "price_now": 1523.55,
+     "move_pct": -6.0,
+     "rs_at_signal_qty": -97.0,
      "held_now": false,
      "reading": "real miss"
     },
@@ -1296,9 +1296,9 @@
      "symbol": "KODYTECH",
      "signal_date": "2026-11-17",
      "ref_price": 1649.4,
-     "price_now": 1834.4,
-     "move_pct": 11.2,
-     "rs_at_signal_qty": 185.0,
+     "price_now": 1934.2,
+     "move_pct": 17.3,
+     "rs_at_signal_qty": 285.0,
      "held_now": false,
      "reading": "real miss"
     },
@@ -1323,8 +1323,8 @@
      "reading": "real miss"
     }
    ],
-   "avg_move_real_misses_pct": 2.0,
-   "rs_at_signal_qty_real_misses": 10683.0,
+   "avg_move_real_misses_pct": 2.4,
+   "rs_at_signal_qty_real_misses": 11010.0,
    "entries_filled_n": 109,
    "entries_filled_late_n": 17,
    "median_delay_days": 1.0,
@@ -1471,13 +1471,13 @@
     },
     "walk_forward_note": "ND walk-forward since 2022 about 20-23% CAGR and about -15% drawdown (Calmar about 1.3-1.5)",
     "live": {
-     "sessions": 51,
+     "sessions": 52,
      "available": false,
      "max_drawdown_pct": -0.6,
-     "return_pct": -0.2,
+     "return_pct": -0.1,
      "from": "2026-10-16",
-     "to": "2026-12-31",
-     "note": "Too early: 51 sessions of curve, a live Calmar needs about 250. The drawdown so far is shown for information."
+     "to": "2027-01-01",
+     "note": "Too early: 52 sessions of curve, a live Calmar needs about 250. The drawdown so far is shown for information."
     },
     "reading": "Calmar = CAGR / max drawdown. Backtest is the benchmark; judge live against it only after about a year. Below 1.0 on a live year means the book earns less than one point per point of drawdown suffered."
    },
