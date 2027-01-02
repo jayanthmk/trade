@@ -209,8 +209,9 @@ const wsFmtT = (iso, withDate) => { const x = new Date(iso); if (!iso || isNaN(x
   const t = x.toLocaleTimeString('en-GB', o), day = x.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }), today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   return (day === today && !withDate ? '' : ndFmtDate(day) + ' ') + t; };
 const wsAgo = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return isNaN(m) ? '' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm ago' : Math.floor(m / 1440) + ' d ago'; };
+const wsLiveStamp = cc => cc ? (cc.live_pull_at || cc.live_prices_at || null) : null;   // the pull's own time, not the engine's same-day copy
 function wsFresh(meta, extra) {
-  const m = meta || {}, cc = WS.cc[WS.id] || null, live = (extra && extra.livePricesAt) || (cc && cc.live_prices_at) || null;
+  const m = meta || {}, cc = WS.cc[WS.id] || null, live = (extra && extra.livePricesAt) || wsLiveStamp(cc);
   const stamps = [m.fetchedAt, m.computedAt, live].filter(x => x && !isNaN(new Date(x)));
   const last = stamps.length ? stamps.reduce((a, b) => (new Date(a) > new Date(b) ? a : b)) : null;
   const mins = last ? Math.round((Date.now() - new Date(last)) / 60000) : null;
@@ -234,7 +235,7 @@ function wsFresh(meta, extra) {
 // Two separate sources, shown as two labelled pills (user, 2026-11-17): (1) BROKER data = holdings, positions, orders and live option prices pulled from ND / AZ;
 // (2) BACKTESTER signals = the daily close prices, Supertrend and 52-week highs the backtester publishes after the market closes.
 function wsFreshParts(meta) {
-  const m = meta || {}, cc = WS.cc[WS.id] || null, live = (cc && cc.live_prices_at) || null, label = (WORKSPACES[WS.id] || {}).label || '';
+  const m = meta || {}, cc = WS.cc[WS.id] || null, live = wsLiveStamp(cc), label = (WORKSPACES[WS.id] || {}).label || '';
   const nowI = ndNowIst(), exp = ndExpectedSession(nowI), f = wsFresh(m);
   const pulled = [m.fetchedAt, live].filter(x => x && !isNaN(new Date(x))).sort().pop() || null;
   const mdOk = !!m.marketDate && m.marketDate >= exp;
@@ -261,7 +262,7 @@ function wsPaintFresh() {
   if (WS.id === 'ic') return;   // IC writes its own header lines in icRender
   const d = WS.data && WS.data[WS.id]; if (!d || !d.meta) return;
   const p = wsFreshParts(d.meta), m = d.meta, cc = WS.cc[WS.id] || null, label = (WORKSPACES[WS.id] || {}).label || '';
-  const pulled = [m.fetchedAt, cc && cc.live_prices_at].filter(x => x && !isNaN(new Date(x))).sort().pop() || null;
+  const pulled = [m.fetchedAt, wsLiveStamp(cc)].filter(x => x && !isNaN(new Date(x))).sort().pop() || null;
   // header top right, two tiny lines; red + warning sign when the data is not the latest (user, 2026-12-06)
   const line = (x, txt) => `<span class="${x.ok ? 'ok' : 'bad'}" title="${ndEsc(x.tip)}">${txt}</span>`;
   const hf = document.getElementById('ws-fresh');

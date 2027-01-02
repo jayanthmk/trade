@@ -22,7 +22,9 @@ async function ccBanLoad(ws) {
 const ccInBan = sym => { const b = (WS.ban || {})[WS.id]; return !!(b && b.symbols && b.symbols.has(sym)); };
 const ccBanChip = (closing) => `<b class="cc-ban" style="color:var(--red);font-weight:800;white-space:nowrap" title="NSE F&O ban period: no new positions in this stock, only reducing trades">⛔ F&amp;O BAN · ${closing ? 'closing only' : 'do not open'}</b>`;
 function ccAlias() { const c = WS.cc[WS.id] || null; window._cc = c; window._ccWs = c ? WS.id : null; return c; }
-function ccPut(ws, j) { WS.cc[ws] = j; if (ws === WS.id) ccAlias(); }
+function ccPut(ws, j) { WS.cc[ws] = j; if (ws === WS.id) ccAlias(); ccPullStamp(ws, j); }
+// When the last broker price pull was (user 2027-01-02): the engine writes live_prices_at only for a same-day pull, so the job's weekend rebuild blanked it and the header went red on a holiday. The pull's own stamp is read here and kept as live_pull_at.
+async function ccPullStamp(ws, j) { if (ws !== 'az' && ws !== 'nd') return; try { const r = await fetch(ws + '-live/data/cc_live_prices.json?t=' + Date.now()); if (!r.ok) return; const p = await r.json(); if (p && p.fetched_at) { j.live_pull_at = p.fetched_at; if (ws === WS.id) { try { wsPaintFresh(); } catch (e) {} } } } catch (e) { /* the stamp is optional */ } }
 async function ccPrefetch(ws) {   // load a workspace's covered-call file in the background so the freshness chip (live-price time) never depends on having opened Covered Call
   if (WS.cc[ws]) return WS.cc[ws];
   if (ws === 'mc' || ws === 'mf' || ws === 'nf') return null;   // MC, MF and NF have no options engine
