@@ -181,14 +181,16 @@ jobs:
         run: python scripts/ci_momentum_refresh.py --checkpoints ckpt/checkpoints/raw
 
       - name: Commit the data
+        id: commit
         run: |
           git config user.name "daily-update-bot"
           git config user.email "actions@github.com"
-          git add -A -- az-live/az_live_signals.json nd-live/nd_live_signals.json az-live/data nd-live/data mc-live/data ic-live/data ic-live/covered_call_signals.json ic-live/ic_live_signals.json mf-live/data nf-live/data market-data
+          git add -A -- az-live/az_live_signals.json nd-live/nd_live_signals.json az-live/data nd-live/data mc-live/data ic-live/data ic-live/covered_call_signals.json ic-live/ic_live_signals.json az-live/covered_call_signals.json nd-live/covered_call_signals.json mf-live/data nf-live/data market-data
           if git diff --cached --quiet; then
             echo "No data changes to commit"
           else
             git commit -m "Momentum and market data refresh: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git checkout -- .   # user 2027-01-02: leftover edits outside the add list made the rebase refuse ("unstaged changes") and every run failed to push
             for i in 1 2 3 4; do
               git pull --rebase origin main && git push origin HEAD:main && exit 0
               sleep $((i * 5))
@@ -198,7 +200,7 @@ jobs:
 
       # user 2027-01-01: a failed step opens (or comments on) one issue, which GitHub sends to the owner's email and phone app; the next green run closes it
       - name: Alert on failure
-        if: steps.refresh.outcome == 'failure'
+        if: always() && (steps.refresh.outcome == 'failure' || steps.commit.outcome == 'failure')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
